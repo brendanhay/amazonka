@@ -23,6 +23,7 @@ import Gen.AST.Data.Field
 import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
+import qualified Gen.Output.Shape.Field as Field
 import Gen.Prelude
 import Gen.Protocol (Names (..))
 import Gen.Types hiding (method)
@@ -120,9 +121,9 @@ operationData cfg m o = do
                     TMap {} ->
                       AWSRequest.HeaderMap name
                     TMaybe {} ->
-                      AWSRequest.HeaderSingle name AWSRequest.Optional
+                      AWSRequest.HeaderSingle name Field.Optional
                     _ ->
-                      AWSRequest.HeaderSingle name AWSRequest.Required
+                      AWSRequest.HeaderSingle name Field.Required
                 Just StatusCode -> AWSRequest.ResponseFieldStatus
                 Just Body
                   | hasStreamingBody ->
@@ -154,9 +155,9 @@ operationData cfg m o = do
                       | fieldMonoid f =
                           AWSRequest.JsonMonoid name
                       | fieldMaybe f =
-                          AWSRequest.JsonSingle name AWSRequest.Optional
+                          AWSRequest.JsonSingle name Field.Optional
                       | otherwise =
-                          AWSRequest.JsonSingle name AWSRequest.Required
+                          AWSRequest.JsonSingle name Field.Required
 
                     xmlParser =
                       case outputNames p f of
@@ -179,8 +180,8 @@ operationData cfg m o = do
                         NName n -> AWSRequest.XmlElement n presence
                       where
                         presence
-                          | fieldMaybe f = AWSRequest.Optional
-                          | otherwise = AWSRequest.Required
+                          | fieldMaybe f = Field.Optional
+                          | otherwise = Field.Required
 
                         sensitivity
                           | fieldSensitive f = AWSRequest.Sensitive

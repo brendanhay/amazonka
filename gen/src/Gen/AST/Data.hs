@@ -262,7 +262,7 @@ shapeData ::
   Either String (Maybe SData)
 shapeData m (a :< s) = case s of
   _ | s ^. infoException -> Just <$> errorData m a (s ^. info)
-  Enum i vs -> Just <$> sumData p a i vs
+  Enum i vs -> Just <$> sumData a i vs
   Struct st -> do
     (d, fs) <- prodData m a st
     is <- renderInsts p (a ^. annId) (addInstances a fs (shapeInsts p r fs))
@@ -307,12 +307,11 @@ errorData m s i = Fun <$> mk
     n = s ^. annId
 
 sumData ::
-  Protocol ->
   Solved ->
   Info ->
   HashMap Id Text ->
   Either String SData
-sumData p s i vs = Sum s <$> mk <*> fmap HashMap.keys insts
+sumData s i vs = Sum s <$> mk
   where
     mk =
       Sum' (typeId n) (i ^. infoDocumentation)
@@ -339,8 +338,6 @@ sumData p s i vs = Sum s <$> mk <*> fmap HashMap.keys insts
     -- Sometimes the values share a name with a type, so we prime the
     -- data constructor to avoid clashes.
     ctor = ((<> "'") . typeId) n
-
-    insts = renderInsts p n $ shapeInsts p (s ^. relMode) []
 
     branches = vs & kvTraversal %~ first (branchId (s ^. annPrefix))
 

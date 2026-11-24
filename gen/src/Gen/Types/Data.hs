@@ -49,7 +49,7 @@ data Prod = Prod'
   }
   deriving stock (Eq, Show)
 
-prodToJSON :: ToJSON a => Solved -> Prod -> HashMap Text a -> [Pair]
+prodToJSON :: (ToJSON a) => Solved -> Prod -> HashMap Text a -> [Pair]
 prodToJSON s Prod' {..} is =
   [ "type" .= Text.pack "product",
     "name" .= _prodName,
@@ -72,15 +72,14 @@ data Sum = Sum'
   }
   deriving stock (Eq, Show)
 
-sumToJSON :: Solved -> Sum -> [Text] -> [Pair]
-sumToJSON s Sum' {..} is =
+sumToJSON :: Solved -> Sum -> [Pair]
+sumToJSON s Sum' {..} =
   [ "type" .= Text.pack "sum",
     "name" .= _sumName,
     "constructor" .= _sumCtor,
     "constructors" .= _sumCtors,
     "documentation" .= _sumDoc,
     "declaration" .= _sumDecl,
-    "instances" .= is,
     "shared" .= isShared s,
     "eq" .= True
   ]
@@ -105,7 +104,7 @@ data SData
   = -- | A product type (record).
     Prod !Solved Prod (HashMap Text Rendered)
   | -- | A nullary sum type.
-    Sum !Solved Sum [Text]
+    Sum !Solved Sum
   | -- | A function declaration.
     Fun Fun
   deriving stock (Eq, Show)
@@ -114,7 +113,7 @@ instance Ord SData where
   compare a b =
     case (a, b) of
       (Prod _ x _, Prod _ y _) -> comparing _prodName x y
-      (Sum _ x _, Sum _ y _) -> comparing _sumName x y
+      (Sum _ x, Sum _ y) -> comparing _sumName x y
       (Fun x, Fun y) -> comparing _funName x y
       (Prod {}, _) -> GT
       (_, Prod {}) -> LT
@@ -124,13 +123,13 @@ instance Ord SData where
 instance ToJSON SData where
   toJSON = \case
     Prod s x is -> Aeson.object (prodToJSON s x is)
-    Sum s st is -> Aeson.object (sumToJSON s st is)
+    Sum s st -> Aeson.object (sumToJSON s st)
     Fun f -> Aeson.toJSON f
 
 instance HasId SData where
   identifier = \case
     Prod _ p _ -> mkId (_prodName p)
-    Sum _ s _ -> mkId (_sumName s)
+    Sum _ s -> mkId (_sumName s)
     Fun (Fun' n _ _ _ _) -> mkId n
 
 data WData = WData

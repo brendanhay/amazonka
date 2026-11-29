@@ -111,8 +111,7 @@ instance Core.AWSRequest ListRxNormInferenceJobs where
     Response.receiveJSON
       ( \s h x ->
           ListRxNormInferenceJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ComprehendMedicalAsyncJobPropertiesList"
+            Prelude.<$> ( x Data..?> "ComprehendMedicalAsyncJobPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

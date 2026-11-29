@@ -112,7 +112,7 @@ instance Core.AWSPager ListAccountPermissions where
     | Core.stop
         ( rs
             Lens.^? listAccountPermissionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -125,8 +125,8 @@ instance Core.AWSPager ListAccountPermissions where
           rq
             Prelude.& listAccountPermissions_nextToken
               Lens..~ rs
-              Lens.^? listAccountPermissionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAccountPermissionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAccountPermissions where
   type

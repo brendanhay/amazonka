@@ -142,13 +142,13 @@ instance Core.AWSPager ListFindingAggregations where
     | Core.stop
         ( rs
             Lens.^? listFindingAggregationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFindingAggregationsResponse_responses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -156,8 +156,8 @@ instance Core.AWSPager ListFindingAggregations where
           rq
             Prelude.& listFindingAggregations_nextToken
               Lens..~ rs
-              Lens.^? listFindingAggregationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFindingAggregationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFindingAggregations where
   type

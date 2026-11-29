@@ -123,7 +123,7 @@ instance Core.AWSPager ListDeliverabilityTestReports where
     | Core.stop
         ( rs
             Lens.^? listDeliverabilityTestReportsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -136,8 +136,8 @@ instance Core.AWSPager ListDeliverabilityTestReports where
           rq
             Prelude.& listDeliverabilityTestReports_nextToken
               Lens..~ rs
-              Lens.^? listDeliverabilityTestReportsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDeliverabilityTestReportsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -154,8 +154,7 @@ instance
           ListDeliverabilityTestReportsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "DeliverabilityTestReports"
+            Prelude.<*> ( x Data..?> "DeliverabilityTestReports"
                             Core..!@ Prelude.mempty
                         )
       )

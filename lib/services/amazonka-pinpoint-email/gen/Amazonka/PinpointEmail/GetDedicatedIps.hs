@@ -120,13 +120,13 @@ instance Core.AWSPager GetDedicatedIps where
     | Core.stop
         ( rs
             Lens.^? getDedicatedIpsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getDedicatedIpsResponse_dedicatedIps
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,8 @@ instance Core.AWSPager GetDedicatedIps where
           rq
             Prelude.& getDedicatedIps_nextToken
               Lens..~ rs
-              Lens.^? getDedicatedIpsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getDedicatedIpsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDedicatedIps where
   type

@@ -128,14 +128,12 @@ instance Core.AWSPager ListModels where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listModelsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listModelsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listModelsResponse_models
-            Prelude.. Lens._Just
+            Lens.^? listModelsResponse_models Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -143,8 +141,7 @@ instance Core.AWSPager ListModels where
           rq
             Prelude.& listModels_nextToken
               Lens..~ rs
-              Lens.^? listModelsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listModelsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListModels where
   type AWSResponse ListModels = ListModelsResponse

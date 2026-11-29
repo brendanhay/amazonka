@@ -130,13 +130,13 @@ instance Core.AWSPager ListModelPackagingJobs where
     | Core.stop
         ( rs
             Lens.^? listModelPackagingJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listModelPackagingJobsResponse_modelPackagingJobs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance Core.AWSPager ListModelPackagingJobs where
           rq
             Prelude.& listModelPackagingJobs_nextToken
               Lens..~ rs
-              Lens.^? listModelPackagingJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listModelPackagingJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListModelPackagingJobs where
   type
@@ -157,8 +157,7 @@ instance Core.AWSRequest ListModelPackagingJobs where
     Response.receiveJSON
       ( \s h x ->
           ListModelPackagingJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ModelPackagingJobs"
+            Prelude.<$> ( x Data..?> "ModelPackagingJobs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

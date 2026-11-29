@@ -214,13 +214,13 @@ instance Core.AWSPager ListDatasetEntries where
     | Core.stop
         ( rs
             Lens.^? listDatasetEntriesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDatasetEntriesResponse_datasetEntries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -228,8 +228,8 @@ instance Core.AWSPager ListDatasetEntries where
           rq
             Prelude.& listDatasetEntries_nextToken
               Lens..~ rs
-              Lens.^? listDatasetEntriesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDatasetEntriesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDatasetEntries where
   type

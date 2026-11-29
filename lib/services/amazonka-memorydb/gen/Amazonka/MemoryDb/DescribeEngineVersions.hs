@@ -144,13 +144,13 @@ instance Core.AWSPager DescribeEngineVersions where
     | Core.stop
         ( rs
             Lens.^? describeEngineVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEngineVersionsResponse_engineVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -158,8 +158,8 @@ instance Core.AWSPager DescribeEngineVersions where
           rq
             Prelude.& describeEngineVersions_nextToken
               Lens..~ rs
-              Lens.^? describeEngineVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEngineVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeEngineVersions where
   type

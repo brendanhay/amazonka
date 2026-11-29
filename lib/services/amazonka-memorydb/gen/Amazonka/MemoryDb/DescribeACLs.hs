@@ -119,14 +119,12 @@ instance Core.AWSPager DescribeACLs where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeACLsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? describeACLsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeACLsResponse_aCLs
-            Prelude.. Lens._Just
+            Lens.^? describeACLsResponse_aCLs Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +132,7 @@ instance Core.AWSPager DescribeACLs where
           rq
             Prelude.& describeACLs_nextToken
               Lens..~ rs
-              Lens.^? describeACLsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeACLsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeACLs where
   type AWSResponse DescribeACLs = DescribeACLsResponse

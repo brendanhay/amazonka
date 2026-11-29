@@ -166,13 +166,13 @@ instance Core.AWSPager DescribeReservedNodesOfferings where
     | Core.stop
         ( rs
             Lens.^? describeReservedNodesOfferingsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedNodesOfferingsResponse_reservedNodesOfferings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -180,8 +180,8 @@ instance Core.AWSPager DescribeReservedNodesOfferings where
           rq
             Prelude.& describeReservedNodesOfferings_nextToken
               Lens..~ rs
-              Lens.^? describeReservedNodesOfferingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeReservedNodesOfferingsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -197,8 +197,7 @@ instance
       ( \s h x ->
           DescribeReservedNodesOfferingsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ReservedNodesOfferings"
+            Prelude.<*> ( x Data..?> "ReservedNodesOfferings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -98,12 +98,10 @@ instance Core.AWSRequest BatchUpdateCluster where
     Response.receiveJSON
       ( \s h x ->
           BatchUpdateClusterResponse'
-            Prelude.<$> ( x
-                            Data..?> "ProcessedClusters"
+            Prelude.<$> ( x Data..?> "ProcessedClusters"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "UnprocessedClusters"
+            Prelude.<*> ( x Data..?> "UnprocessedClusters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

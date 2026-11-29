@@ -134,13 +134,13 @@ instance Core.AWSPager DescribeEventAggregates where
     | Core.stop
         ( rs
             Lens.^? describeEventAggregatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEventAggregatesResponse_eventAggregates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -148,8 +148,8 @@ instance Core.AWSPager DescribeEventAggregates where
           rq
             Prelude.& describeEventAggregates_nextToken
               Lens..~ rs
-              Lens.^? describeEventAggregatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEventAggregatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeEventAggregates where
   type
@@ -161,8 +161,7 @@ instance Core.AWSRequest DescribeEventAggregates where
     Response.receiveJSON
       ( \s h x ->
           DescribeEventAggregatesResponse'
-            Prelude.<$> ( x
-                            Data..?> "eventAggregates"
+            Prelude.<$> ( x Data..?> "eventAggregates"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

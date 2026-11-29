@@ -153,13 +153,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeAffectedAccountsForOrganizationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAffectedAccountsForOrganizationResponse_affectedAccounts
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -167,8 +167,8 @@ instance
           rq
             Prelude.& describeAffectedAccountsForOrganization_nextToken
               Lens..~ rs
-              Lens.^? describeAffectedAccountsForOrganizationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAffectedAccountsForOrganizationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -184,8 +184,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeAffectedAccountsForOrganizationResponse'
-            Prelude.<$> ( x
-                            Data..?> "affectedAccounts"
+            Prelude.<$> ( x Data..?> "affectedAccounts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "eventScopeCode")

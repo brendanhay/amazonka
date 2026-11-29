@@ -152,13 +152,13 @@ instance Core.AWSPager DescribeAffectedEntities where
     | Core.stop
         ( rs
             Lens.^? describeAffectedEntitiesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAffectedEntitiesResponse_entities
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -166,8 +166,8 @@ instance Core.AWSPager DescribeAffectedEntities where
           rq
             Prelude.& describeAffectedEntities_nextToken
               Lens..~ rs
-              Lens.^? describeAffectedEntitiesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAffectedEntitiesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAffectedEntities where
   type

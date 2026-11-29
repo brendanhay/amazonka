@@ -110,7 +110,7 @@ instance Core.AWSPager ListPagesByContact where
     | Core.stop
         ( rs
             Lens.^? listPagesByContactResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -121,8 +121,8 @@ instance Core.AWSPager ListPagesByContact where
           rq
             Prelude.& listPagesByContact_nextToken
               Lens..~ rs
-              Lens.^? listPagesByContactResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPagesByContactResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPagesByContact where
   type

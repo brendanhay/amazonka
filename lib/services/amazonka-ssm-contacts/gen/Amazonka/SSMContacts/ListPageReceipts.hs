@@ -108,13 +108,13 @@ instance Core.AWSPager ListPageReceipts where
     | Core.stop
         ( rs
             Lens.^? listPageReceiptsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPageReceiptsResponse_receipts
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +122,8 @@ instance Core.AWSPager ListPageReceipts where
           rq
             Prelude.& listPageReceipts_nextToken
               Lens..~ rs
-              Lens.^? listPageReceiptsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPageReceiptsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPageReceipts where
   type

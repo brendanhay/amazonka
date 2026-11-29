@@ -135,7 +135,7 @@ instance Core.AWSPager GetStatementResult where
     | Core.stop
         ( rs
             Lens.^? getStatementResultResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -146,8 +146,8 @@ instance Core.AWSPager GetStatementResult where
           rq
             Prelude.& getStatementResult_nextToken
               Lens..~ rs
-              Lens.^? getStatementResultResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getStatementResultResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetStatementResult where
   type

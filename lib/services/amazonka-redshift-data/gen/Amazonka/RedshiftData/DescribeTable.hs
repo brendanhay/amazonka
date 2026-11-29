@@ -252,14 +252,13 @@ instance Core.AWSPager DescribeTable where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeTableResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? describeTableResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeTableResponse_columnList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -267,8 +266,7 @@ instance Core.AWSPager DescribeTable where
           rq
             Prelude.& describeTable_nextToken
               Lens..~ rs
-              Lens.^? describeTableResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeTableResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTable where
   type

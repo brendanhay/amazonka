@@ -224,7 +224,7 @@ instance Core.AWSPager ListStatements where
     | Core.stop
         ( rs
             Lens.^? listStatementsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -235,8 +235,7 @@ instance Core.AWSPager ListStatements where
           rq
             Prelude.& listStatements_nextToken
               Lens..~ rs
-              Lens.^? listStatementsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStatementsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStatements where
   type

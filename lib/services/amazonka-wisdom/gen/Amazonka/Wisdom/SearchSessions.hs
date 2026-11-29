@@ -125,7 +125,7 @@ instance Core.AWSPager SearchSessions where
     | Core.stop
         ( rs
             Lens.^? searchSessionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -136,8 +136,7 @@ instance Core.AWSPager SearchSessions where
           rq
             Prelude.& searchSessions_nextToken
               Lens..~ rs
-              Lens.^? searchSessionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchSessionsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchSessions where
   type
@@ -151,8 +150,7 @@ instance Core.AWSRequest SearchSessions where
           SearchSessionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "sessionSummaries"
+            Prelude.<*> ( x Data..?> "sessionSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

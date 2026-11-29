@@ -127,7 +127,7 @@ instance Core.AWSPager QueryAssistant where
     | Core.stop
         ( rs
             Lens.^? queryAssistantResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -138,8 +138,7 @@ instance Core.AWSPager QueryAssistant where
           rq
             Prelude.& queryAssistant_nextToken
               Lens..~ rs
-              Lens.^? queryAssistantResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? queryAssistantResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest QueryAssistant where
   type

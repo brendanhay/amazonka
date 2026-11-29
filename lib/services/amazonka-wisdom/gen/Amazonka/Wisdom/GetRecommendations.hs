@@ -146,8 +146,7 @@ instance Core.AWSRequest GetRecommendations where
           GetRecommendationsResponse'
             Prelude.<$> (x Data..?> "triggers" Core..!@ Prelude.mempty)
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "recommendations"
+            Prelude.<*> ( x Data..?> "recommendations"
                             Core..!@ Prelude.mempty
                         )
       )

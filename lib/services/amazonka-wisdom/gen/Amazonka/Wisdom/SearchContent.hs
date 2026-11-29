@@ -125,8 +125,7 @@ instance Core.AWSPager SearchContent where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? searchContentResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? searchContentResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -137,8 +136,7 @@ instance Core.AWSPager SearchContent where
           rq
             Prelude.& searchContent_nextToken
               Lens..~ rs
-              Lens.^? searchContentResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchContentResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchContent where
   type
@@ -152,8 +150,7 @@ instance Core.AWSRequest SearchContent where
           SearchContentResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "contentSummaries"
+            Prelude.<*> ( x Data..?> "contentSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

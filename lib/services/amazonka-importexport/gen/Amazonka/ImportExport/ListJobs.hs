@@ -104,16 +104,15 @@ instance Core.AWSPager ListJobs where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listJobsResponse_isTruncated
-            Prelude.. Lens._Just
+            Lens.^? listJobsResponse_isTruncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listJobsResponse_jobs
-            Prelude.. Lens._Just
-            Prelude.. Lens._last
-            Prelude.. job_jobId
+              Prelude.. Lens._Just
+              Prelude.. Lens._last
+              Prelude.. job_jobId
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,10 +120,10 @@ instance Core.AWSPager ListJobs where
           rq
             Prelude.& listJobs_marker
               Lens..~ rs
-              Lens.^? listJobsResponse_jobs
-              Prelude.. Lens._Just
-              Prelude.. Lens._last
-              Prelude.. job_jobId
+                Lens.^? listJobsResponse_jobs
+                  Prelude.. Lens._Just
+                  Prelude.. Lens._last
+                  Prelude.. job_jobId
 
 instance Core.AWSRequest ListJobs where
   type AWSResponse ListJobs = ListJobsResponse

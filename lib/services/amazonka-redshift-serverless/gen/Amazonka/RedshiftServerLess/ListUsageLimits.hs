@@ -127,14 +127,14 @@ instance Core.AWSPager ListUsageLimits where
     | Core.stop
         ( rs
             Lens.^? listUsageLimitsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listUsageLimitsResponse_usageLimits
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +142,8 @@ instance Core.AWSPager ListUsageLimits where
           rq
             Prelude.& listUsageLimits_nextToken
               Lens..~ rs
-              Lens.^? listUsageLimitsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listUsageLimitsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUsageLimits where
   type

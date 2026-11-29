@@ -144,13 +144,13 @@ instance Core.AWSPager ListRecoveryPoints where
     | Core.stop
         ( rs
             Lens.^? listRecoveryPointsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRecoveryPointsResponse_recoveryPoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -158,8 +158,8 @@ instance Core.AWSPager ListRecoveryPoints where
           rq
             Prelude.& listRecoveryPoints_nextToken
               Lens..~ rs
-              Lens.^? listRecoveryPointsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRecoveryPointsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRecoveryPoints where
   type

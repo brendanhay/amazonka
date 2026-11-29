@@ -84,14 +84,12 @@ instance Core.AWSPager ListLexicons where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listLexiconsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listLexiconsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listLexiconsResponse_lexicons
-            Prelude.. Lens._Just
+            Lens.^? listLexiconsResponse_lexicons Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -99,8 +97,7 @@ instance Core.AWSPager ListLexicons where
           rq
             Prelude.& listLexicons_nextToken
               Lens..~ rs
-              Lens.^? listLexiconsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLexiconsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLexicons where
   type AWSResponse ListLexicons = ListLexiconsResponse

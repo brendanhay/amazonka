@@ -116,7 +116,7 @@ instance Core.AWSPager ListWorkflowSteps where
     | Core.stop
         ( rs
             Lens.^? listWorkflowStepsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -129,8 +129,8 @@ instance Core.AWSPager ListWorkflowSteps where
           rq
             Prelude.& listWorkflowSteps_nextToken
               Lens..~ rs
-              Lens.^? listWorkflowStepsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorkflowStepsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorkflowSteps where
   type
@@ -144,8 +144,7 @@ instance Core.AWSRequest ListWorkflowSteps where
           ListWorkflowStepsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "workflowStepsSummary"
+            Prelude.<*> ( x Data..?> "workflowStepsSummary"
                             Core..!@ Prelude.mempty
                         )
       )

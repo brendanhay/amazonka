@@ -105,7 +105,7 @@ instance Core.AWSPager ListTemplateStepGroups where
     | Core.stop
         ( rs
             Lens.^? listTemplateStepGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +118,8 @@ instance Core.AWSPager ListTemplateStepGroups where
           rq
             Prelude.& listTemplateStepGroups_nextToken
               Lens..~ rs
-              Lens.^? listTemplateStepGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTemplateStepGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTemplateStepGroups where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListTemplateStepGroups where
           ListTemplateStepGroupsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "templateStepGroupSummary"
+            Prelude.<*> ( x Data..?> "templateStepGroupSummary"
                             Core..!@ Prelude.mempty
                         )
       )

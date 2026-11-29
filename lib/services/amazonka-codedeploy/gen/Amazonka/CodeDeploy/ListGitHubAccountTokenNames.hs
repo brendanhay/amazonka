@@ -88,13 +88,13 @@ instance Core.AWSPager ListGitHubAccountTokenNames where
     | Core.stop
         ( rs
             Lens.^? listGitHubAccountTokenNamesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listGitHubAccountTokenNamesResponse_tokenNameList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -102,8 +102,8 @@ instance Core.AWSPager ListGitHubAccountTokenNames where
           rq
             Prelude.& listGitHubAccountTokenNames_nextToken
               Lens..~ rs
-              Lens.^? listGitHubAccountTokenNamesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGitHubAccountTokenNamesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGitHubAccountTokenNames where
   type

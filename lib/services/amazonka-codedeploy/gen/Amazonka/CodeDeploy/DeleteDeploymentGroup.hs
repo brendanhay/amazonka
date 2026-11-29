@@ -106,8 +106,7 @@ instance Core.AWSRequest DeleteDeploymentGroup where
     Response.receiveJSON
       ( \s h x ->
           DeleteDeploymentGroupResponse'
-            Prelude.<$> ( x
-                            Data..?> "hooksNotCleanedUp"
+            Prelude.<$> ( x Data..?> "hooksNotCleanedUp"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

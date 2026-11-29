@@ -167,8 +167,7 @@ instance Core.AWSRequest BatchGetDeploymentTargets where
     Response.receiveJSON
       ( \s h x ->
           BatchGetDeploymentTargetsResponse'
-            Prelude.<$> ( x
-                            Data..?> "deploymentTargets"
+            Prelude.<$> ( x Data..?> "deploymentTargets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

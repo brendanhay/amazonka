@@ -172,7 +172,7 @@ instance Core.AWSPager ListFeatureGroups where
     | Core.stop
         ( rs
             Lens.^? listFeatureGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -185,8 +185,8 @@ instance Core.AWSPager ListFeatureGroups where
           rq
             Prelude.& listFeatureGroups_nextToken
               Lens..~ rs
-              Lens.^? listFeatureGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFeatureGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFeatureGroups where
   type
@@ -200,8 +200,7 @@ instance Core.AWSRequest ListFeatureGroups where
           ListFeatureGroupsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "FeatureGroupSummaries"
+            Prelude.<*> ( x Data..?> "FeatureGroupSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

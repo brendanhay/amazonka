@@ -114,7 +114,7 @@ instance Core.AWSPager ListSubscribedWorkteams where
     | Core.stop
         ( rs
             Lens.^? listSubscribedWorkteamsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -127,8 +127,8 @@ instance Core.AWSPager ListSubscribedWorkteams where
           rq
             Prelude.& listSubscribedWorkteams_nextToken
               Lens..~ rs
-              Lens.^? listSubscribedWorkteamsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSubscribedWorkteamsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSubscribedWorkteams where
   type
@@ -142,8 +142,7 @@ instance Core.AWSRequest ListSubscribedWorkteams where
           ListSubscribedWorkteamsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "SubscribedWorkteams"
+            Prelude.<*> ( x Data..?> "SubscribedWorkteams"
                             Core..!@ Prelude.mempty
                         )
       )

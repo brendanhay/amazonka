@@ -127,7 +127,7 @@ instance Core.AWSPager ListWorkforces where
     | Core.stop
         ( rs
             Lens.^? listWorkforcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -138,8 +138,7 @@ instance Core.AWSPager ListWorkforces where
           rq
             Prelude.& listWorkforces_nextToken
               Lens..~ rs
-              Lens.^? listWorkforcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorkforcesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorkforces where
   type

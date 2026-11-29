@@ -163,14 +163,13 @@ instance Core.AWSPager ListContexts where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listContextsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listContextsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listContextsResponse_contextSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -178,8 +177,7 @@ instance Core.AWSPager ListContexts where
           rq
             Prelude.& listContexts_nextToken
               Lens..~ rs
-              Lens.^? listContextsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listContextsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListContexts where
   type AWSResponse ListContexts = ListContextsResponse
@@ -189,8 +187,7 @@ instance Core.AWSRequest ListContexts where
     Response.receiveJSON
       ( \s h x ->
           ListContextsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ContextSummaries"
+            Prelude.<$> ( x Data..?> "ContextSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

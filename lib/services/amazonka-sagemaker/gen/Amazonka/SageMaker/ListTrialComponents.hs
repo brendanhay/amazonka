@@ -199,13 +199,13 @@ instance Core.AWSPager ListTrialComponents where
     | Core.stop
         ( rs
             Lens.^? listTrialComponentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTrialComponentsResponse_trialComponentSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -213,8 +213,8 @@ instance Core.AWSPager ListTrialComponents where
           rq
             Prelude.& listTrialComponents_nextToken
               Lens..~ rs
-              Lens.^? listTrialComponentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTrialComponentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTrialComponents where
   type
@@ -227,8 +227,7 @@ instance Core.AWSRequest ListTrialComponents where
       ( \s h x ->
           ListTrialComponentsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TrialComponentSummaries"
+            Prelude.<*> ( x Data..?> "TrialComponentSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

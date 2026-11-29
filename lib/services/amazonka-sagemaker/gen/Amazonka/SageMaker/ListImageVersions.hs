@@ -187,13 +187,13 @@ instance Core.AWSPager ListImageVersions where
     | Core.stop
         ( rs
             Lens.^? listImageVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listImageVersionsResponse_imageVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -201,8 +201,8 @@ instance Core.AWSPager ListImageVersions where
           rq
             Prelude.& listImageVersions_nextToken
               Lens..~ rs
-              Lens.^? listImageVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listImageVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListImageVersions where
   type

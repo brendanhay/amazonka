@@ -132,14 +132,13 @@ instance Core.AWSPager ListAliases where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listAliasesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listAliasesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAliasesResponse_sageMakerImageVersionAliases
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -147,8 +146,7 @@ instance Core.AWSPager ListAliases where
           rq
             Prelude.& listAliases_nextToken
               Lens..~ rs
-              Lens.^? listAliasesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAliasesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAliases where
   type AWSResponse ListAliases = ListAliasesResponse
@@ -159,8 +157,7 @@ instance Core.AWSRequest ListAliases where
       ( \s h x ->
           ListAliasesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SageMakerImageVersionAliases"
+            Prelude.<*> ( x Data..?> "SageMakerImageVersionAliases"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

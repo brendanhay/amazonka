@@ -186,7 +186,7 @@ instance Core.AWSPager ListEdgePackagingJobs where
     | Core.stop
         ( rs
             Lens.^? listEdgePackagingJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -199,8 +199,8 @@ instance Core.AWSPager ListEdgePackagingJobs where
           rq
             Prelude.& listEdgePackagingJobs_nextToken
               Lens..~ rs
-              Lens.^? listEdgePackagingJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEdgePackagingJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEdgePackagingJobs where
   type
@@ -214,8 +214,7 @@ instance Core.AWSRequest ListEdgePackagingJobs where
           ListEdgePackagingJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "EdgePackagingJobSummaries"
+            Prelude.<*> ( x Data..?> "EdgePackagingJobSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

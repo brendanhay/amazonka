@@ -140,15 +140,13 @@ instance Core.AWSRequest DescribeHubContent where
       ( \s h x ->
           DescribeHubContentResponse'
             Prelude.<$> (x Data..?> "FailureReason")
-            Prelude.<*> ( x
-                            Data..?> "HubContentDependencies"
+            Prelude.<*> ( x Data..?> "HubContentDependencies"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "HubContentDescription")
             Prelude.<*> (x Data..?> "HubContentDisplayName")
             Prelude.<*> (x Data..?> "HubContentMarkdown")
-            Prelude.<*> ( x
-                            Data..?> "HubContentSearchKeywords"
+            Prelude.<*> ( x Data..?> "HubContentSearchKeywords"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

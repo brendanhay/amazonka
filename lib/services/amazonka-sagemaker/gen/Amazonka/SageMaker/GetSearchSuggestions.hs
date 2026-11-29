@@ -100,8 +100,7 @@ instance Core.AWSRequest GetSearchSuggestions where
     Response.receiveJSON
       ( \s h x ->
           GetSearchSuggestionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "PropertyNameSuggestions"
+            Prelude.<$> ( x Data..?> "PropertyNameSuggestions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

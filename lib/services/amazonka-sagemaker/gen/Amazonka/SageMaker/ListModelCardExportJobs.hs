@@ -193,7 +193,7 @@ instance Core.AWSPager ListModelCardExportJobs where
     | Core.stop
         ( rs
             Lens.^? listModelCardExportJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -206,8 +206,8 @@ instance Core.AWSPager ListModelCardExportJobs where
           rq
             Prelude.& listModelCardExportJobs_nextToken
               Lens..~ rs
-              Lens.^? listModelCardExportJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listModelCardExportJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListModelCardExportJobs where
   type
@@ -221,8 +221,7 @@ instance Core.AWSRequest ListModelCardExportJobs where
           ListModelCardExportJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ModelCardExportJobSummaries"
+            Prelude.<*> ( x Data..?> "ModelCardExportJobSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

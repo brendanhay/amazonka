@@ -201,13 +201,13 @@ instance Core.AWSPager ListStudioLifecycleConfigs where
     | Core.stop
         ( rs
             Lens.^? listStudioLifecycleConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listStudioLifecycleConfigsResponse_studioLifecycleConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -215,8 +215,8 @@ instance Core.AWSPager ListStudioLifecycleConfigs where
           rq
             Prelude.& listStudioLifecycleConfigs_nextToken
               Lens..~ rs
-              Lens.^? listStudioLifecycleConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStudioLifecycleConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStudioLifecycleConfigs where
   type
@@ -229,8 +229,7 @@ instance Core.AWSRequest ListStudioLifecycleConfigs where
       ( \s h x ->
           ListStudioLifecycleConfigsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "StudioLifecycleConfigs"
+            Prelude.<*> ( x Data..?> "StudioLifecycleConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

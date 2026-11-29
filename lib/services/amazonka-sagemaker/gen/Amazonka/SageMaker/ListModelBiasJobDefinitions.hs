@@ -171,7 +171,7 @@ instance Core.AWSPager ListModelBiasJobDefinitions where
     | Core.stop
         ( rs
             Lens.^? listModelBiasJobDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -184,8 +184,8 @@ instance Core.AWSPager ListModelBiasJobDefinitions where
           rq
             Prelude.& listModelBiasJobDefinitions_nextToken
               Lens..~ rs
-              Lens.^? listModelBiasJobDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listModelBiasJobDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListModelBiasJobDefinitions where
   type
@@ -199,8 +199,7 @@ instance Core.AWSRequest ListModelBiasJobDefinitions where
           ListModelBiasJobDefinitionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "JobDefinitionSummaries"
+            Prelude.<*> ( x Data..?> "JobDefinitionSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -176,7 +176,7 @@ instance Core.AWSPager ListAutoMLJobs where
     | Core.stop
         ( rs
             Lens.^? listAutoMLJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -189,8 +189,7 @@ instance Core.AWSPager ListAutoMLJobs where
           rq
             Prelude.& listAutoMLJobs_nextToken
               Lens..~ rs
-              Lens.^? listAutoMLJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAutoMLJobsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAutoMLJobs where
   type
@@ -204,8 +203,7 @@ instance Core.AWSRequest ListAutoMLJobs where
           ListAutoMLJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "AutoMLJobSummaries"
+            Prelude.<*> ( x Data..?> "AutoMLJobSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

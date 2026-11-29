@@ -184,7 +184,7 @@ instance Core.AWSPager ListCodeRepositories where
     | Core.stop
         ( rs
             Lens.^? listCodeRepositoriesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -197,8 +197,8 @@ instance Core.AWSPager ListCodeRepositories where
           rq
             Prelude.& listCodeRepositories_nextToken
               Lens..~ rs
-              Lens.^? listCodeRepositoriesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCodeRepositoriesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCodeRepositories where
   type
@@ -212,8 +212,7 @@ instance Core.AWSRequest ListCodeRepositories where
           ListCodeRepositoriesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "CodeRepositorySummaryList"
+            Prelude.<*> ( x Data..?> "CodeRepositorySummaryList"
                             Core..!@ Prelude.mempty
                         )
       )

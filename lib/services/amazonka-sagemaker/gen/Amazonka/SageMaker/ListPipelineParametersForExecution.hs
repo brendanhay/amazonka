@@ -116,13 +116,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listPipelineParametersForExecutionResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPipelineParametersForExecutionResponse_pipelineParameters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance
           rq
             Prelude.& listPipelineParametersForExecution_nextToken
               Lens..~ rs
-              Lens.^? listPipelineParametersForExecutionResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPipelineParametersForExecutionResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -147,8 +147,7 @@ instance
       ( \s h x ->
           ListPipelineParametersForExecutionResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PipelineParameters"
+            Prelude.<*> ( x Data..?> "PipelineParameters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

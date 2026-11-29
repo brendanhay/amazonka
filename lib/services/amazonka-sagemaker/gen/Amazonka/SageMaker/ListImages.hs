@@ -184,14 +184,12 @@ instance Core.AWSPager ListImages where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listImagesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listImagesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listImagesResponse_images
-            Prelude.. Lens._Just
+            Lens.^? listImagesResponse_images Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -199,8 +197,7 @@ instance Core.AWSPager ListImages where
           rq
             Prelude.& listImages_nextToken
               Lens..~ rs
-              Lens.^? listImagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listImagesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListImages where
   type AWSResponse ListImages = ListImagesResponse

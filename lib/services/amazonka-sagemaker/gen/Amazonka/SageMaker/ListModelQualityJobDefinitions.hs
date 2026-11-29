@@ -180,7 +180,7 @@ instance Core.AWSPager ListModelQualityJobDefinitions where
     | Core.stop
         ( rs
             Lens.^? listModelQualityJobDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -193,8 +193,8 @@ instance Core.AWSPager ListModelQualityJobDefinitions where
           rq
             Prelude.& listModelQualityJobDefinitions_nextToken
               Lens..~ rs
-              Lens.^? listModelQualityJobDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listModelQualityJobDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -211,8 +211,7 @@ instance
           ListModelQualityJobDefinitionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "JobDefinitionSummaries"
+            Prelude.<*> ( x Data..?> "JobDefinitionSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

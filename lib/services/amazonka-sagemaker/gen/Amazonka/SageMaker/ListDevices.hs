@@ -127,8 +127,7 @@ instance Core.AWSPager ListDevices where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listDevicesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listDevicesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -139,8 +138,7 @@ instance Core.AWSPager ListDevices where
           rq
             Prelude.& listDevices_nextToken
               Lens..~ rs
-              Lens.^? listDevicesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDevicesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDevices where
   type AWSResponse ListDevices = ListDevicesResponse
@@ -152,8 +150,7 @@ instance Core.AWSRequest ListDevices where
           ListDevicesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "DeviceSummaries"
+            Prelude.<*> ( x Data..?> "DeviceSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

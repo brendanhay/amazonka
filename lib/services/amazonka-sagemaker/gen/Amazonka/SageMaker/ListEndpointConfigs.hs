@@ -158,7 +158,7 @@ instance Core.AWSPager ListEndpointConfigs where
     | Core.stop
         ( rs
             Lens.^? listEndpointConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -171,8 +171,8 @@ instance Core.AWSPager ListEndpointConfigs where
           rq
             Prelude.& listEndpointConfigs_nextToken
               Lens..~ rs
-              Lens.^? listEndpointConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEndpointConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEndpointConfigs where
   type
@@ -186,8 +186,7 @@ instance Core.AWSRequest ListEndpointConfigs where
           ListEndpointConfigsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "EndpointConfigs"
+            Prelude.<*> ( x Data..?> "EndpointConfigs"
                             Core..!@ Prelude.mempty
                         )
       )

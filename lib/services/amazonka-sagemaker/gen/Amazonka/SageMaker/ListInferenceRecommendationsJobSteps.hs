@@ -149,13 +149,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listInferenceRecommendationsJobStepsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInferenceRecommendationsJobStepsResponse_steps
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -163,8 +163,8 @@ instance
           rq
             Prelude.& listInferenceRecommendationsJobSteps_nextToken
               Lens..~ rs
-              Lens.^? listInferenceRecommendationsJobStepsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listInferenceRecommendationsJobStepsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

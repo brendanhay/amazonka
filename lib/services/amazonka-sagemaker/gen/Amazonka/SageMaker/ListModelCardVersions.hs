@@ -167,7 +167,7 @@ instance Core.AWSPager ListModelCardVersions where
     | Core.stop
         ( rs
             Lens.^? listModelCardVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -180,8 +180,8 @@ instance Core.AWSPager ListModelCardVersions where
           rq
             Prelude.& listModelCardVersions_nextToken
               Lens..~ rs
-              Lens.^? listModelCardVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listModelCardVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListModelCardVersions where
   type
@@ -195,8 +195,7 @@ instance Core.AWSRequest ListModelCardVersions where
           ListModelCardVersionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ModelCardVersionSummaryList"
+            Prelude.<*> ( x Data..?> "ModelCardVersionSummaryList"
                             Core..!@ Prelude.mempty
                         )
       )

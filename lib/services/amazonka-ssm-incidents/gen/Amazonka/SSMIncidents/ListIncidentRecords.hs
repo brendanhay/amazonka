@@ -164,7 +164,7 @@ instance Core.AWSPager ListIncidentRecords where
     | Core.stop
         ( rs
             Lens.^? listIncidentRecordsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -177,8 +177,8 @@ instance Core.AWSPager ListIncidentRecords where
           rq
             Prelude.& listIncidentRecords_nextToken
               Lens..~ rs
-              Lens.^? listIncidentRecordsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listIncidentRecordsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListIncidentRecords where
   type
@@ -192,8 +192,7 @@ instance Core.AWSRequest ListIncidentRecords where
           ListIncidentRecordsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "incidentRecordSummaries"
+            Prelude.<*> ( x Data..?> "incidentRecordSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

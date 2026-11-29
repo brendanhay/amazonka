@@ -188,7 +188,7 @@ instance Core.AWSPager ListTimelineEvents where
     | Core.stop
         ( rs
             Lens.^? listTimelineEventsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -201,8 +201,8 @@ instance Core.AWSPager ListTimelineEvents where
           rq
             Prelude.& listTimelineEvents_nextToken
               Lens..~ rs
-              Lens.^? listTimelineEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTimelineEventsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTimelineEvents where
   type
@@ -216,8 +216,7 @@ instance Core.AWSRequest ListTimelineEvents where
           ListTimelineEventsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "eventSummaries"
+            Prelude.<*> ( x Data..?> "eventSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

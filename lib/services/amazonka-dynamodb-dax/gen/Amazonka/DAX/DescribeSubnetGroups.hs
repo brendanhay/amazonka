@@ -124,13 +124,13 @@ instance Core.AWSPager DescribeSubnetGroups where
     | Core.stop
         ( rs
             Lens.^? describeSubnetGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSubnetGroupsResponse_subnetGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager DescribeSubnetGroups where
           rq
             Prelude.& describeSubnetGroups_nextToken
               Lens..~ rs
-              Lens.^? describeSubnetGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSubnetGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSubnetGroups where
   type

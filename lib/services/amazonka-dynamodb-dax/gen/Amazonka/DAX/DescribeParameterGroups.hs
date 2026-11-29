@@ -126,13 +126,13 @@ instance Core.AWSPager DescribeParameterGroups where
     | Core.stop
         ( rs
             Lens.^? describeParameterGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeParameterGroupsResponse_parameterGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +140,8 @@ instance Core.AWSPager DescribeParameterGroups where
           rq
             Prelude.& describeParameterGroups_nextToken
               Lens..~ rs
-              Lens.^? describeParameterGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeParameterGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeParameterGroups where
   type
@@ -154,8 +154,7 @@ instance Core.AWSRequest DescribeParameterGroups where
       ( \s h x ->
           DescribeParameterGroupsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ParameterGroups"
+            Prelude.<*> ( x Data..?> "ParameterGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

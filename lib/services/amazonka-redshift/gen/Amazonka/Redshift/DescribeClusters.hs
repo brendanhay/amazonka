@@ -226,14 +226,13 @@ instance Core.AWSPager DescribeClusters where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeClustersResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? describeClustersResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClustersResponse_clusters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -241,8 +240,7 @@ instance Core.AWSPager DescribeClusters where
           rq
             Prelude.& describeClusters_marker
               Lens..~ rs
-              Lens.^? describeClustersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeClustersResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClusters where
   type

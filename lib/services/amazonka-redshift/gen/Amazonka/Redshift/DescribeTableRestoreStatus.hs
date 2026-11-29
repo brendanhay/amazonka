@@ -148,13 +148,13 @@ instance Core.AWSPager DescribeTableRestoreStatus where
     | Core.stop
         ( rs
             Lens.^? describeTableRestoreStatusResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeTableRestoreStatusResponse_tableRestoreStatusDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance Core.AWSPager DescribeTableRestoreStatus where
           rq
             Prelude.& describeTableRestoreStatus_marker
               Lens..~ rs
-              Lens.^? describeTableRestoreStatusResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeTableRestoreStatusResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTableRestoreStatus where
   type
@@ -177,8 +177,7 @@ instance Core.AWSRequest DescribeTableRestoreStatus where
       ( \s h x ->
           DescribeTableRestoreStatusResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "TableRestoreStatusDetails"
+            Prelude.<*> ( x Data..@? "TableRestoreStatusDetails"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "TableRestoreStatus")
                         )

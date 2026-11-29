@@ -210,13 +210,13 @@ instance Core.AWSPager DescribeClusterSubnetGroups where
     | Core.stop
         ( rs
             Lens.^? describeClusterSubnetGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClusterSubnetGroupsResponse_clusterSubnetGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -224,8 +224,8 @@ instance Core.AWSPager DescribeClusterSubnetGroups where
           rq
             Prelude.& describeClusterSubnetGroups_marker
               Lens..~ rs
-              Lens.^? describeClusterSubnetGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeClusterSubnetGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClusterSubnetGroups where
   type
@@ -238,8 +238,7 @@ instance Core.AWSRequest DescribeClusterSubnetGroups where
       "DescribeClusterSubnetGroupsResult"
       ( \s h x ->
           DescribeClusterSubnetGroupsResponse'
-            Prelude.<$> ( x
-                            Data..@? "ClusterSubnetGroups"
+            Prelude.<$> ( x Data..@? "ClusterSubnetGroups"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "ClusterSubnetGroup")
                         )

@@ -393,13 +393,13 @@ instance Core.AWSPager DescribeClusterSnapshots where
     | Core.stop
         ( rs
             Lens.^? describeClusterSnapshotsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClusterSnapshotsResponse_snapshots
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -407,8 +407,8 @@ instance Core.AWSPager DescribeClusterSnapshots where
           rq
             Prelude.& describeClusterSnapshots_marker
               Lens..~ rs
-              Lens.^? describeClusterSnapshotsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeClusterSnapshotsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClusterSnapshots where
   type

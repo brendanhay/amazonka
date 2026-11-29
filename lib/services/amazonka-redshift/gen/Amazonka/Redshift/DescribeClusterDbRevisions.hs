@@ -160,13 +160,13 @@ instance Core.AWSPager DescribeClusterDbRevisions where
     | Core.stop
         ( rs
             Lens.^? describeClusterDbRevisionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClusterDbRevisionsResponse_clusterDbRevisions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -174,8 +174,8 @@ instance Core.AWSPager DescribeClusterDbRevisions where
           rq
             Prelude.& describeClusterDbRevisions_marker
               Lens..~ rs
-              Lens.^? describeClusterDbRevisionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeClusterDbRevisionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClusterDbRevisions where
   type
@@ -188,8 +188,7 @@ instance Core.AWSRequest DescribeClusterDbRevisions where
       "DescribeClusterDbRevisionsResult"
       ( \s h x ->
           DescribeClusterDbRevisionsResponse'
-            Prelude.<$> ( x
-                            Data..@? "ClusterDbRevisions"
+            Prelude.<$> ( x Data..@? "ClusterDbRevisions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "ClusterDbRevision")
                         )

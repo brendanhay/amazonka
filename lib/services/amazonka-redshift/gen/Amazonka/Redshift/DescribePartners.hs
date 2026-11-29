@@ -132,8 +132,7 @@ instance Core.AWSRequest DescribePartners where
       "DescribePartnersResult"
       ( \s h x ->
           DescribePartnersResponse'
-            Prelude.<$> ( x
-                            Data..@? "PartnerIntegrationInfoList"
+            Prelude.<$> ( x Data..@? "PartnerIntegrationInfoList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               (Data.parseXMLList "PartnerIntegrationInfo")

@@ -884,15 +884,13 @@ instance Data.FromXML Cluster where
       Prelude.<*> ( x Data..@? "ClusterNodes" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "ClusterParameterGroups"
+      Prelude.<*> ( x Data..@? "ClusterParameterGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "ClusterParameterGroup")
                   )
       Prelude.<*> (x Data..@? "ClusterPublicKey")
       Prelude.<*> (x Data..@? "ClusterRevisionNumber")
-      Prelude.<*> ( x
-                      Data..@? "ClusterSecurityGroups"
+      Prelude.<*> ( x Data..@? "ClusterSecurityGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "ClusterSecurityGroup")
                   )
@@ -903,8 +901,7 @@ instance Data.FromXML Cluster where
       Prelude.<*> (x Data..@? "DBName")
       Prelude.<*> (x Data..@? "DataTransferProgress")
       Prelude.<*> (x Data..@? "DefaultIamRoleArn")
-      Prelude.<*> ( x
-                      Data..@? "DeferredMaintenanceWindows"
+      Prelude.<*> ( x Data..@? "DeferredMaintenanceWindows"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "DeferredMaintenanceWindow")
@@ -944,8 +941,7 @@ instance Data.FromXML Cluster where
                   )
       Prelude.<*> (x Data..@? "TotalStorageCapacityInMegaBytes")
       Prelude.<*> (x Data..@? "VpcId")
-      Prelude.<*> ( x
-                      Data..@? "VpcSecurityGroups"
+      Prelude.<*> ( x Data..@? "VpcSecurityGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "VpcSecurityGroup")
                   )

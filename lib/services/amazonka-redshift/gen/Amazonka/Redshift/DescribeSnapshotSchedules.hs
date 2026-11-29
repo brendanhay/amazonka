@@ -163,13 +163,13 @@ instance Core.AWSPager DescribeSnapshotSchedules where
     | Core.stop
         ( rs
             Lens.^? describeSnapshotSchedulesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSnapshotSchedulesResponse_snapshotSchedules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -177,8 +177,8 @@ instance Core.AWSPager DescribeSnapshotSchedules where
           rq
             Prelude.& describeSnapshotSchedules_marker
               Lens..~ rs
-              Lens.^? describeSnapshotSchedulesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeSnapshotSchedulesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSnapshotSchedules where
   type
@@ -192,8 +192,7 @@ instance Core.AWSRequest DescribeSnapshotSchedules where
       ( \s h x ->
           DescribeSnapshotSchedulesResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "SnapshotSchedules"
+            Prelude.<*> ( x Data..@? "SnapshotSchedules"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "SnapshotSchedule")
                         )

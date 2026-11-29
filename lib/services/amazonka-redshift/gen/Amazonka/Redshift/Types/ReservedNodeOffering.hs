@@ -150,8 +150,7 @@ instance Data.FromXML ReservedNodeOffering where
       Prelude.<*> (x Data..@? "FixedPrice")
       Prelude.<*> (x Data..@? "NodeType")
       Prelude.<*> (x Data..@? "OfferingType")
-      Prelude.<*> ( x
-                      Data..@? "RecurringCharges"
+      Prelude.<*> ( x Data..@? "RecurringCharges"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "RecurringCharge")
                   )

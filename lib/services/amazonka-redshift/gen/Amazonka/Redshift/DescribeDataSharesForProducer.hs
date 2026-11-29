@@ -150,13 +150,13 @@ instance Core.AWSPager DescribeDataSharesForProducer where
     | Core.stop
         ( rs
             Lens.^? describeDataSharesForProducerResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDataSharesForProducerResponse_dataShares
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -164,8 +164,8 @@ instance Core.AWSPager DescribeDataSharesForProducer where
           rq
             Prelude.& describeDataSharesForProducer_marker
               Lens..~ rs
-              Lens.^? describeDataSharesForProducerResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDataSharesForProducerResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

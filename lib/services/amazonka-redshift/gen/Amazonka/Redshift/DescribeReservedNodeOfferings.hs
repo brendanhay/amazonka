@@ -154,13 +154,13 @@ instance Core.AWSPager DescribeReservedNodeOfferings where
     | Core.stop
         ( rs
             Lens.^? describeReservedNodeOfferingsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedNodeOfferingsResponse_reservedNodeOfferings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -168,8 +168,8 @@ instance Core.AWSPager DescribeReservedNodeOfferings where
           rq
             Prelude.& describeReservedNodeOfferings_marker
               Lens..~ rs
-              Lens.^? describeReservedNodeOfferingsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeReservedNodeOfferingsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -186,8 +186,7 @@ instance
       ( \s h x ->
           DescribeReservedNodeOfferingsResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "ReservedNodeOfferings"
+            Prelude.<*> ( x Data..@? "ReservedNodeOfferings"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "ReservedNodeOffering")
                         )

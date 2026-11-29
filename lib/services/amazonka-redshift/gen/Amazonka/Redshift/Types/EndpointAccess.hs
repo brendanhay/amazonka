@@ -151,8 +151,7 @@ instance Data.FromXML EndpointAccess where
       Prelude.<*> (x Data..@? "ResourceOwner")
       Prelude.<*> (x Data..@? "SubnetGroupName")
       Prelude.<*> (x Data..@? "VpcEndpoint")
-      Prelude.<*> ( x
-                      Data..@? "VpcSecurityGroups"
+      Prelude.<*> ( x Data..@? "VpcSecurityGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "VpcSecurityGroup")
                   )

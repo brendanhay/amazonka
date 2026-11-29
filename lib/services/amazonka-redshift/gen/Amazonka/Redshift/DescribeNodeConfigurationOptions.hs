@@ -231,13 +231,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeNodeConfigurationOptionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeNodeConfigurationOptionsResponse_nodeConfigurationOptionList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -245,8 +245,8 @@ instance
           rq
             Prelude.& describeNodeConfigurationOptions_marker
               Lens..~ rs
-              Lens.^? describeNodeConfigurationOptionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeNodeConfigurationOptionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -263,8 +263,7 @@ instance
       ( \s h x ->
           DescribeNodeConfigurationOptionsResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "NodeConfigurationOptionList"
+            Prelude.<*> ( x Data..@? "NodeConfigurationOptionList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               (Data.parseXMLList "NodeConfigurationOption")

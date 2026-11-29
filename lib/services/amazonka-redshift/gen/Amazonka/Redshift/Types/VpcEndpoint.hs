@@ -83,8 +83,7 @@ vpcEndpoint_vpcId = Lens.lens (\VpcEndpoint' {vpcId} -> vpcId) (\s@VpcEndpoint' 
 instance Data.FromXML VpcEndpoint where
   parseXML x =
     VpcEndpoint'
-      Prelude.<$> ( x
-                      Data..@? "NetworkInterfaces"
+      Prelude.<$> ( x Data..@? "NetworkInterfaces"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "NetworkInterface")
                   )

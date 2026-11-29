@@ -482,8 +482,7 @@ snapshot_vpcId = Lens.lens (\Snapshot' {vpcId} -> vpcId) (\s@Snapshot' {} a -> s
 instance Data.FromXML Snapshot where
   parseXML x =
     Snapshot'
-      Prelude.<$> ( x
-                      Data..@? "AccountsWithRestoreAccess"
+      Prelude.<$> ( x Data..@? "AccountsWithRestoreAccess"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "AccountWithRestoreAccess")
@@ -511,8 +510,7 @@ instance Data.FromXML Snapshot where
       Prelude.<*> (x Data..@? "NumberOfNodes")
       Prelude.<*> (x Data..@? "OwnerAccount")
       Prelude.<*> (x Data..@? "Port")
-      Prelude.<*> ( x
-                      Data..@? "RestorableNodeTypes"
+      Prelude.<*> ( x Data..@? "RestorableNodeTypes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "NodeType")
                   )

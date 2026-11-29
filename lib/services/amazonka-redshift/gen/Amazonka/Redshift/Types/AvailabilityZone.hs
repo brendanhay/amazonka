@@ -66,8 +66,7 @@ instance Data.FromXML AvailabilityZone where
   parseXML x =
     AvailabilityZone'
       Prelude.<$> (x Data..@? "Name")
-      Prelude.<*> ( x
-                      Data..@? "SupportedPlatforms"
+      Prelude.<*> ( x Data..@? "SupportedPlatforms"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "SupportedPlatform")
                   )

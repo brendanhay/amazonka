@@ -99,13 +99,13 @@ instance Core.AWSPager ListEnvironments where
     | Core.stop
         ( rs
             Lens.^? listEnvironmentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEnvironmentsResponse_environmentSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +113,8 @@ instance Core.AWSPager ListEnvironments where
           rq
             Prelude.& listEnvironments_nextToken
               Lens..~ rs
-              Lens.^? listEnvironmentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEnvironmentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEnvironments where
   type
@@ -126,8 +126,7 @@ instance Core.AWSRequest ListEnvironments where
     Response.receiveJSON
       ( \s h x ->
           ListEnvironmentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "EnvironmentSummaryList"
+            Prelude.<$> ( x Data..?> "EnvironmentSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -138,8 +138,7 @@ instance Core.AWSRequest GetRoute where
             Prelude.<*> (x Data..?> "LastUpdatedTime")
             Prelude.<*> (x Data..?> "Methods" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "OwnerAccountId")
-            Prelude.<*> ( x
-                            Data..?> "PathResourceToId"
+            Prelude.<*> ( x Data..?> "PathResourceToId"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "RouteId")

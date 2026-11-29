@@ -565,13 +565,13 @@ instance Core.AWSPager DescribeScheduledActions where
     | Core.stop
         ( rs
             Lens.^? describeScheduledActionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeScheduledActionsResponse_scheduledActions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -579,8 +579,8 @@ instance Core.AWSPager DescribeScheduledActions where
           rq
             Prelude.& describeScheduledActions_nextToken
               Lens..~ rs
-              Lens.^? describeScheduledActionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeScheduledActionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeScheduledActions where
   type
@@ -593,8 +593,7 @@ instance Core.AWSRequest DescribeScheduledActions where
       ( \s h x ->
           DescribeScheduledActionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ScheduledActions"
+            Prelude.<*> ( x Data..?> "ScheduledActions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

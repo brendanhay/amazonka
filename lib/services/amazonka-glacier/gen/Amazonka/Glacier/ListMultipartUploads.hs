@@ -181,13 +181,13 @@ instance Core.AWSPager ListMultipartUploads where
     | Core.stop
         ( rs
             Lens.^? listMultipartUploadsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMultipartUploadsResponse_uploadsList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -195,8 +195,8 @@ instance Core.AWSPager ListMultipartUploads where
           rq
             Prelude.& listMultipartUploads_marker
               Lens..~ rs
-              Lens.^? listMultipartUploadsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listMultipartUploadsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMultipartUploads where
   type

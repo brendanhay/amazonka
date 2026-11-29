@@ -207,14 +207,12 @@ instance Core.AWSPager ListJobs where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listJobsResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listJobsResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listJobsResponse_jobList
-            Prelude.. Lens._Just
+            Lens.^? listJobsResponse_jobList Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -222,8 +220,7 @@ instance Core.AWSPager ListJobs where
           rq
             Prelude.& listJobs_marker
               Lens..~ rs
-              Lens.^? listJobsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listJobsResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListJobs where
   type AWSResponse ListJobs = ListJobsResponse

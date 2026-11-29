@@ -112,8 +112,7 @@ instance Core.AWSRequest ListTrustStoreCertificates where
     Response.receiveJSON
       ( \s h x ->
           ListTrustStoreCertificatesResponse'
-            Prelude.<$> ( x
-                            Data..?> "certificateList"
+            Prelude.<$> ( x Data..?> "certificateList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

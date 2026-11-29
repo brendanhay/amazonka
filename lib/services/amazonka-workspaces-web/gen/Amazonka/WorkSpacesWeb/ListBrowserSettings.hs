@@ -98,8 +98,7 @@ instance Core.AWSRequest ListBrowserSettings where
     Response.receiveJSON
       ( \s h x ->
           ListBrowserSettingsResponse'
-            Prelude.<$> ( x
-                            Data..?> "browserSettings"
+            Prelude.<$> ( x Data..?> "browserSettings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

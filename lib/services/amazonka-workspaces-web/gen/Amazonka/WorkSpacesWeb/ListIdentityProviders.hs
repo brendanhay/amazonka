@@ -111,8 +111,7 @@ instance Core.AWSRequest ListIdentityProviders where
     Response.receiveJSON
       ( \s h x ->
           ListIdentityProvidersResponse'
-            Prelude.<$> ( x
-                            Data..?> "identityProviders"
+            Prelude.<$> ( x Data..?> "identityProviders"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

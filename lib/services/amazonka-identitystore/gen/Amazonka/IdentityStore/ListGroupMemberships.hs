@@ -136,7 +136,7 @@ instance Core.AWSPager ListGroupMemberships where
     | Core.stop
         ( rs
             Lens.^? listGroupMembershipsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -149,8 +149,8 @@ instance Core.AWSPager ListGroupMemberships where
           rq
             Prelude.& listGroupMemberships_nextToken
               Lens..~ rs
-              Lens.^? listGroupMembershipsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGroupMembershipsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGroupMemberships where
   type
@@ -164,8 +164,7 @@ instance Core.AWSRequest ListGroupMemberships where
           ListGroupMembershipsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "GroupMemberships"
+            Prelude.<*> ( x Data..?> "GroupMemberships"
                             Core..!@ Prelude.mempty
                         )
       )

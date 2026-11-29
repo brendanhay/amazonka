@@ -162,13 +162,13 @@ instance Core.AWSPager DescribeImageTags where
     | Core.stop
         ( rs
             Lens.^? describeImageTagsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeImageTagsResponse_imageTagDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -176,8 +176,8 @@ instance Core.AWSPager DescribeImageTags where
           rq
             Prelude.& describeImageTags_nextToken
               Lens..~ rs
-              Lens.^? describeImageTagsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeImageTagsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeImageTags where
   type
@@ -189,8 +189,7 @@ instance Core.AWSRequest DescribeImageTags where
     Response.receiveJSON
       ( \s h x ->
           DescribeImageTagsResponse'
-            Prelude.<$> ( x
-                            Data..?> "imageTagDetails"
+            Prelude.<$> ( x Data..?> "imageTagDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

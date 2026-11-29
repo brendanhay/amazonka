@@ -145,14 +145,12 @@ instance Core.AWSPager ListAddons where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listAddonsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listAddonsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listAddonsResponse_addons
-            Prelude.. Lens._Just
+            Lens.^? listAddonsResponse_addons Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -160,8 +158,7 @@ instance Core.AWSPager ListAddons where
           rq
             Prelude.& listAddons_nextToken
               Lens..~ rs
-              Lens.^? listAddonsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAddonsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAddons where
   type AWSResponse ListAddons = ListAddonsResponse

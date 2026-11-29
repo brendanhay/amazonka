@@ -138,13 +138,13 @@ instance Core.AWSPager ListFargateProfiles where
     | Core.stop
         ( rs
             Lens.^? listFargateProfilesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFargateProfilesResponse_fargateProfileNames
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +152,8 @@ instance Core.AWSPager ListFargateProfiles where
           rq
             Prelude.& listFargateProfiles_nextToken
               Lens..~ rs
-              Lens.^? listFargateProfilesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFargateProfilesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFargateProfiles where
   type
@@ -165,8 +165,7 @@ instance Core.AWSRequest ListFargateProfiles where
     Response.receiveJSON
       ( \s h x ->
           ListFargateProfilesResponse'
-            Prelude.<$> ( x
-                            Data..?> "fargateProfileNames"
+            Prelude.<$> ( x Data..?> "fargateProfileNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

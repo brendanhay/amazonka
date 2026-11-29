@@ -180,13 +180,13 @@ instance Core.AWSPager DescribeAddonVersions where
     | Core.stop
         ( rs
             Lens.^? describeAddonVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAddonVersionsResponse_addons
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -194,8 +194,8 @@ instance Core.AWSPager DescribeAddonVersions where
           rq
             Prelude.& describeAddonVersions_nextToken
               Lens..~ rs
-              Lens.^? describeAddonVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAddonVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAddonVersions where
   type

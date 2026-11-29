@@ -141,13 +141,13 @@ instance Core.AWSPager ListIdentityProviderConfigs where
     | Core.stop
         ( rs
             Lens.^? listIdentityProviderConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listIdentityProviderConfigsResponse_identityProviderConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -155,8 +155,8 @@ instance Core.AWSPager ListIdentityProviderConfigs where
           rq
             Prelude.& listIdentityProviderConfigs_nextToken
               Lens..~ rs
-              Lens.^? listIdentityProviderConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listIdentityProviderConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListIdentityProviderConfigs where
   type
@@ -168,8 +168,7 @@ instance Core.AWSRequest ListIdentityProviderConfigs where
     Response.receiveJSON
       ( \s h x ->
           ListIdentityProviderConfigsResponse'
-            Prelude.<$> ( x
-                            Data..?> "identityProviderConfigs"
+            Prelude.<$> ( x Data..?> "identityProviderConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

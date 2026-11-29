@@ -106,14 +106,12 @@ instance Core.AWSPager GetStages where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getStagesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getStagesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getStagesResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getStagesResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +119,7 @@ instance Core.AWSPager GetStages where
           rq
             Prelude.& getStages_nextToken
               Lens..~ rs
-              Lens.^? getStagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getStagesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetStages where
   type AWSResponse GetStages = GetStagesResponse

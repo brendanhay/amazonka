@@ -111,13 +111,13 @@ instance Core.AWSPager GetReplicationRuns where
     | Core.stop
         ( rs
             Lens.^? getReplicationRunsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getReplicationRunsResponse_replicationRunList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +125,8 @@ instance Core.AWSPager GetReplicationRuns where
           rq
             Prelude.& getReplicationRuns_nextToken
               Lens..~ rs
-              Lens.^? getReplicationRunsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getReplicationRunsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetReplicationRuns where
   type
@@ -140,8 +140,7 @@ instance Core.AWSRequest GetReplicationRuns where
           GetReplicationRunsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (x Data..?> "replicationJob")
-            Prelude.<*> ( x
-                            Data..?> "replicationRunList"
+            Prelude.<*> ( x Data..?> "replicationRunList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -98,13 +98,13 @@ instance Core.AWSPager GetClientCertificates where
     | Core.stop
         ( rs
             Lens.^? getClientCertificatesResponse_position
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getClientCertificatesResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +112,8 @@ instance Core.AWSPager GetClientCertificates where
           rq
             Prelude.& getClientCertificates_position
               Lens..~ rs
-              Lens.^? getClientCertificatesResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getClientCertificatesResponse_position
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetClientCertificates where
   type

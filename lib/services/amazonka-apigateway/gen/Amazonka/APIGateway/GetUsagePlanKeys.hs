@@ -127,13 +127,12 @@ instance Core.AWSPager GetUsagePlanKeys where
     | Core.stop
         ( rs
             Lens.^? getUsagePlanKeysResponse_position
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getUsagePlanKeysResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getUsagePlanKeysResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +140,8 @@ instance Core.AWSPager GetUsagePlanKeys where
           rq
             Prelude.& getUsagePlanKeys_position
               Lens..~ rs
-              Lens.^? getUsagePlanKeysResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getUsagePlanKeysResponse_position
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetUsagePlanKeys where
   type

@@ -153,9 +153,7 @@ instance Core.AWSPager GetUsage where
         Prelude.Just Prelude.$
           rq
             Prelude.& getUsage_position
-              Lens..~ rs
-              Lens.^? usage_position
-              Prelude.. Lens._Just
+              Lens..~ rs Lens.^? usage_position Prelude.. Lens._Just
 
 instance Core.AWSRequest GetUsage where
   type AWSResponse GetUsage = Usage

@@ -98,14 +98,12 @@ instance Core.AWSPager GetVpcLinks where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getVpcLinksResponse_position
-            Prelude.. Lens._Just
+            Lens.^? getVpcLinksResponse_position Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getVpcLinksResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getVpcLinksResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +111,7 @@ instance Core.AWSPager GetVpcLinks where
           rq
             Prelude.& getVpcLinks_position
               Lens..~ rs
-              Lens.^? getVpcLinksResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getVpcLinksResponse_position Prelude.. Lens._Just
 
 instance Core.AWSRequest GetVpcLinks where
   type AWSResponse GetVpcLinks = GetVpcLinksResponse

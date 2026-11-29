@@ -108,14 +108,12 @@ instance Core.AWSPager GetModels where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getModelsResponse_position
-            Prelude.. Lens._Just
+            Lens.^? getModelsResponse_position Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getModelsResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getModelsResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -123,8 +121,7 @@ instance Core.AWSPager GetModels where
           rq
             Prelude.& getModels_position
               Lens..~ rs
-              Lens.^? getModelsResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getModelsResponse_position Prelude.. Lens._Just
 
 instance Core.AWSRequest GetModels where
   type AWSResponse GetModels = GetModelsResponse

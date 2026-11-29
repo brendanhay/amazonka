@@ -110,13 +110,13 @@ instance Core.AWSPager GetBasePathMappings where
     | Core.stop
         ( rs
             Lens.^? getBasePathMappingsResponse_position
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getBasePathMappingsResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance Core.AWSPager GetBasePathMappings where
           rq
             Prelude.& getBasePathMappings_position
               Lens..~ rs
-              Lens.^? getBasePathMappingsResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getBasePathMappingsResponse_position
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetBasePathMappings where
   type

@@ -109,13 +109,13 @@ instance Core.AWSPager GetDocumentationVersions where
     | Core.stop
         ( rs
             Lens.^? getDocumentationVersionsResponse_position
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getDocumentationVersionsResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -123,8 +123,8 @@ instance Core.AWSPager GetDocumentationVersions where
           rq
             Prelude.& getDocumentationVersions_position
               Lens..~ rs
-              Lens.^? getDocumentationVersionsResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getDocumentationVersionsResponse_position
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDocumentationVersions where
   type

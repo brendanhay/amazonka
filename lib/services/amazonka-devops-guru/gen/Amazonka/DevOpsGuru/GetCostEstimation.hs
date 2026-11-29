@@ -91,13 +91,12 @@ instance Core.AWSPager GetCostEstimation where
     | Core.stop
         ( rs
             Lens.^? getCostEstimationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getCostEstimationResponse_costs
-            Prelude.. Lens._Just
+            Lens.^? getCostEstimationResponse_costs Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -105,8 +104,8 @@ instance Core.AWSPager GetCostEstimation where
           rq
             Prelude.& getCostEstimation_nextToken
               Lens..~ rs
-              Lens.^? getCostEstimationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getCostEstimationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetCostEstimation where
   type

@@ -115,7 +115,7 @@ instance Core.AWSPager ListAnomalousLogGroups where
     | Core.stop
         ( rs
             Lens.^? listAnomalousLogGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -128,8 +128,8 @@ instance Core.AWSPager ListAnomalousLogGroups where
           rq
             Prelude.& listAnomalousLogGroups_nextToken
               Lens..~ rs
-              Lens.^? listAnomalousLogGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAnomalousLogGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAnomalousLogGroups where
   type
@@ -144,8 +144,7 @@ instance Core.AWSRequest ListAnomalousLogGroups where
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
             Prelude.<*> (x Data..:> "InsightId")
-            Prelude.<*> ( x
-                            Data..?> "AnomalousLogGroups"
+            Prelude.<*> ( x Data..?> "AnomalousLogGroups"
                             Core..!@ Prelude.mempty
                         )
       )

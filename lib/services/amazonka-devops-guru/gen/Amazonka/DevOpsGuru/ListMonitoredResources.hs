@@ -115,7 +115,7 @@ instance Core.AWSPager ListMonitoredResources where
     | Core.stop
         ( rs
             Lens.^? listMonitoredResourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -128,8 +128,8 @@ instance Core.AWSPager ListMonitoredResources where
           rq
             Prelude.& listMonitoredResources_nextToken
               Lens..~ rs
-              Lens.^? listMonitoredResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMonitoredResourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMonitoredResources where
   type
@@ -143,8 +143,7 @@ instance Core.AWSRequest ListMonitoredResources where
           ListMonitoredResourcesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "MonitoredResourceIdentifiers"
+            Prelude.<*> ( x Data..?> "MonitoredResourceIdentifiers"
                             Core..!@ Prelude.mempty
                         )
       )

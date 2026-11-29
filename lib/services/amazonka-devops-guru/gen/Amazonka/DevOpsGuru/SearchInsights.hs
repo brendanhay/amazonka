@@ -149,19 +149,19 @@ instance Core.AWSPager SearchInsights where
     | Core.stop
         ( rs
             Lens.^? searchInsightsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchInsightsResponse_proactiveInsights
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchInsightsResponse_reactiveInsights
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -169,8 +169,7 @@ instance Core.AWSPager SearchInsights where
           rq
             Prelude.& searchInsights_nextToken
               Lens..~ rs
-              Lens.^? searchInsightsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchInsightsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchInsights where
   type
@@ -183,12 +182,10 @@ instance Core.AWSRequest SearchInsights where
       ( \s h x ->
           SearchInsightsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ProactiveInsights"
+            Prelude.<*> ( x Data..?> "ProactiveInsights"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "ReactiveInsights"
+            Prelude.<*> ( x Data..?> "ReactiveInsights"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

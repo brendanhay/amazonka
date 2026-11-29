@@ -159,8 +159,7 @@ instance Core.AWSRequest GetInsightSummaries where
     Response.receiveJSON
       ( \s h x ->
           GetInsightSummariesResponse'
-            Prelude.<$> ( x
-                            Data..?> "InsightSummaries"
+            Prelude.<$> ( x Data..?> "InsightSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

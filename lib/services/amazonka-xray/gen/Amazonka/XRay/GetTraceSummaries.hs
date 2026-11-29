@@ -180,13 +180,13 @@ instance Core.AWSPager GetTraceSummaries where
     | Core.stop
         ( rs
             Lens.^? getTraceSummariesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getTraceSummariesResponse_traceSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -194,8 +194,8 @@ instance Core.AWSPager GetTraceSummaries where
           rq
             Prelude.& getTraceSummaries_nextToken
               Lens..~ rs
-              Lens.^? getTraceSummariesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getTraceSummariesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetTraceSummaries where
   type

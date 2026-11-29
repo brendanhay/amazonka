@@ -91,14 +91,12 @@ instance Core.AWSPager GetTraceGraph where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getTraceGraphResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getTraceGraphResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getTraceGraphResponse_services
-            Prelude.. Lens._Just
+            Lens.^? getTraceGraphResponse_services Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -106,8 +104,7 @@ instance Core.AWSPager GetTraceGraph where
           rq
             Prelude.& getTraceGraph_nextToken
               Lens..~ rs
-              Lens.^? getTraceGraphResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getTraceGraphResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetTraceGraph where
   type

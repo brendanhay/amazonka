@@ -138,13 +138,13 @@ instance Core.AWSPager GetServiceGraph where
     | Core.stop
         ( rs
             Lens.^? getServiceGraphResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getServiceGraphResponse_services
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +152,8 @@ instance Core.AWSPager GetServiceGraph where
           rq
             Prelude.& getServiceGraph_nextToken
               Lens..~ rs
-              Lens.^? getServiceGraphResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getServiceGraphResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetServiceGraph where
   type

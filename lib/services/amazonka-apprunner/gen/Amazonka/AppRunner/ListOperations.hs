@@ -142,8 +142,7 @@ instance Core.AWSRequest ListOperations where
       ( \s h x ->
           ListOperationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "OperationSummaryList"
+            Prelude.<*> ( x Data..?> "OperationSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

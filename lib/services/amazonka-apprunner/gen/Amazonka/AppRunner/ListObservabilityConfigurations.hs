@@ -184,8 +184,7 @@ instance
           ListObservabilityConfigurationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ObservabilityConfigurationSummaryList"
+            Prelude.<*> ( x Data..?> "ObservabilityConfigurationSummaryList"
                             Core..!@ Prelude.mempty
                         )
       )

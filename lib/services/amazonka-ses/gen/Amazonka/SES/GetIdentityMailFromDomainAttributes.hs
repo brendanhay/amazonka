@@ -99,8 +99,7 @@ instance
       ( \s h x ->
           GetIdentityMailFromDomainAttributesResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "MailFromDomainAttributes"
+            Prelude.<*> ( x Data..@? "MailFromDomainAttributes"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLMap "entry" "key" "value"
                         )

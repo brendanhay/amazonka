@@ -158,8 +158,7 @@ instance Data.FromXML EventDestination where
       Prelude.<*> (x Data..@? "KinesisFirehoseDestination")
       Prelude.<*> (x Data..@? "SNSDestination")
       Prelude.<*> (x Data..@ "Name")
-      Prelude.<*> ( x
-                      Data..@? "MatchingEventTypes"
+      Prelude.<*> ( x Data..@? "MatchingEventTypes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Data.parseXMLList "member"
                   )

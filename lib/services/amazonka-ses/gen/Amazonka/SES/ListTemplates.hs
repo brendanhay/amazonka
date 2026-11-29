@@ -106,14 +106,13 @@ instance Core.AWSPager ListTemplates where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listTemplatesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTemplatesResponse_templatesMetadata
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +120,7 @@ instance Core.AWSPager ListTemplates where
           rq
             Prelude.& listTemplates_nextToken
               Lens..~ rs
-              Lens.^? listTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTemplatesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTemplates where
   type
@@ -136,8 +134,7 @@ instance Core.AWSRequest ListTemplates where
       ( \s h x ->
           ListTemplatesResponse'
             Prelude.<$> (x Data..@? "NextToken")
-            Prelude.<*> ( x
-                            Data..@? "TemplatesMetadata"
+            Prelude.<*> ( x Data..@? "TemplatesMetadata"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

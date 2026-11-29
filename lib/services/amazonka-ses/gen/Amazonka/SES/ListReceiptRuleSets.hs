@@ -96,13 +96,13 @@ instance Core.AWSPager ListReceiptRuleSets where
     | Core.stop
         ( rs
             Lens.^? listReceiptRuleSetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listReceiptRuleSetsResponse_ruleSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -110,8 +110,8 @@ instance Core.AWSPager ListReceiptRuleSets where
           rq
             Prelude.& listReceiptRuleSets_nextToken
               Lens..~ rs
-              Lens.^? listReceiptRuleSetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listReceiptRuleSetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListReceiptRuleSets where
   type

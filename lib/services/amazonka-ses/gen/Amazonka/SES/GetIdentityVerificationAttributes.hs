@@ -118,8 +118,7 @@ instance
       ( \s h x ->
           GetIdentityVerificationAttributesResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "VerificationAttributes"
+            Prelude.<*> ( x Data..@? "VerificationAttributes"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLMap "entry" "key" "value"
                         )

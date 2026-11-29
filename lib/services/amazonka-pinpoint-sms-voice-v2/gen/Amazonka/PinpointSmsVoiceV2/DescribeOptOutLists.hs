@@ -117,13 +117,13 @@ instance Core.AWSPager DescribeOptOutLists where
     | Core.stop
         ( rs
             Lens.^? describeOptOutListsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOptOutListsResponse_optOutLists
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager DescribeOptOutLists where
           rq
             Prelude.& describeOptOutLists_nextToken
               Lens..~ rs
-              Lens.^? describeOptOutListsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeOptOutListsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeOptOutLists where
   type

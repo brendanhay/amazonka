@@ -130,14 +130,12 @@ instance Core.AWSPager DescribePools where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describePoolsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? describePoolsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describePoolsResponse_pools
-            Prelude.. Lens._Just
+            Lens.^? describePoolsResponse_pools Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +143,7 @@ instance Core.AWSPager DescribePools where
           rq
             Prelude.& describePools_nextToken
               Lens..~ rs
-              Lens.^? describePoolsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describePoolsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribePools where
   type

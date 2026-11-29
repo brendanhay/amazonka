@@ -129,13 +129,13 @@ instance Core.AWSPager ListPoolOriginationIdentities where
     | Core.stop
         ( rs
             Lens.^? listPoolOriginationIdentitiesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPoolOriginationIdentitiesResponse_originationIdentities
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -143,8 +143,8 @@ instance Core.AWSPager ListPoolOriginationIdentities where
           rq
             Prelude.& listPoolOriginationIdentities_nextToken
               Lens..~ rs
-              Lens.^? listPoolOriginationIdentitiesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPoolOriginationIdentitiesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -160,8 +160,7 @@ instance
       ( \s h x ->
           ListPoolOriginationIdentitiesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "OriginationIdentities"
+            Prelude.<*> ( x Data..?> "OriginationIdentities"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "PoolArn")

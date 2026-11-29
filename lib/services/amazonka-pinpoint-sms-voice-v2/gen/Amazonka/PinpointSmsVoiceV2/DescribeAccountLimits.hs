@@ -105,13 +105,13 @@ instance Core.AWSPager DescribeAccountLimits where
     | Core.stop
         ( rs
             Lens.^? describeAccountLimitsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAccountLimitsResponse_accountLimits
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +119,8 @@ instance Core.AWSPager DescribeAccountLimits where
           rq
             Prelude.& describeAccountLimits_nextToken
               Lens..~ rs
-              Lens.^? describeAccountLimitsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAccountLimitsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAccountLimits where
   type

@@ -147,13 +147,13 @@ instance Core.AWSPager DescribeKeywords where
     | Core.stop
         ( rs
             Lens.^? describeKeywordsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeKeywordsResponse_keywords
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -161,8 +161,8 @@ instance Core.AWSPager DescribeKeywords where
           rq
             Prelude.& describeKeywords_nextToken
               Lens..~ rs
-              Lens.^? describeKeywordsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeKeywordsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeKeywords where
   type

@@ -128,13 +128,13 @@ instance Core.AWSPager DescribeConfigurationSets where
     | Core.stop
         ( rs
             Lens.^? describeConfigurationSetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeConfigurationSetsResponse_configurationSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +142,8 @@ instance Core.AWSPager DescribeConfigurationSets where
           rq
             Prelude.& describeConfigurationSets_nextToken
               Lens..~ rs
-              Lens.^? describeConfigurationSetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeConfigurationSetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeConfigurationSets where
   type
@@ -155,8 +155,7 @@ instance Core.AWSRequest DescribeConfigurationSets where
     Response.receiveJSON
       ( \s h x ->
           DescribeConfigurationSetsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ConfigurationSets"
+            Prelude.<$> ( x Data..?> "ConfigurationSets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

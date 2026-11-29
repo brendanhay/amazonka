@@ -146,13 +146,13 @@ instance Core.AWSPager DescribeOptedOutNumbers where
     | Core.stop
         ( rs
             Lens.^? describeOptedOutNumbersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOptedOutNumbersResponse_optedOutNumbers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -160,8 +160,8 @@ instance Core.AWSPager DescribeOptedOutNumbers where
           rq
             Prelude.& describeOptedOutNumbers_nextToken
               Lens..~ rs
-              Lens.^? describeOptedOutNumbersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeOptedOutNumbersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeOptedOutNumbers where
   type
@@ -176,8 +176,7 @@ instance Core.AWSRequest DescribeOptedOutNumbers where
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "OptOutListArn")
             Prelude.<*> (x Data..?> "OptOutListName")
-            Prelude.<*> ( x
-                            Data..?> "OptedOutNumbers"
+            Prelude.<*> ( x Data..?> "OptedOutNumbers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

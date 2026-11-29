@@ -175,13 +175,13 @@ instance Core.AWSPager DescribeEnvironmentMemberships where
     | Core.stop
         ( rs
             Lens.^? describeEnvironmentMembershipsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEnvironmentMembershipsResponse_memberships
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -189,8 +189,8 @@ instance Core.AWSPager DescribeEnvironmentMemberships where
           rq
             Prelude.& describeEnvironmentMemberships_nextToken
               Lens..~ rs
-              Lens.^? describeEnvironmentMembershipsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEnvironmentMembershipsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

@@ -125,8 +125,7 @@ instance Core.AWSRequest DescribeConnectorEntity where
       ( \s h x ->
           DescribeConnectorEntityResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "connectorEntityFields"
+            Prelude.<*> ( x Data..?> "connectorEntityFields"
                             Core..!@ Prelude.mempty
                         )
       )

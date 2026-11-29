@@ -147,8 +147,7 @@ instance Core.AWSRequest DescribeConnectorProfiles where
     Response.receiveJSON
       ( \s h x ->
           DescribeConnectorProfilesResponse'
-            Prelude.<$> ( x
-                            Data..?> "connectorProfileDetails"
+            Prelude.<$> ( x Data..?> "connectorProfileDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

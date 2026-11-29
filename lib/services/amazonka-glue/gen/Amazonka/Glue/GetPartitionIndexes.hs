@@ -122,13 +122,13 @@ instance Core.AWSPager GetPartitionIndexes where
     | Core.stop
         ( rs
             Lens.^? getPartitionIndexesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getPartitionIndexesResponse_partitionIndexDescriptorList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance Core.AWSPager GetPartitionIndexes where
           rq
             Prelude.& getPartitionIndexes_nextToken
               Lens..~ rs
-              Lens.^? getPartitionIndexesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getPartitionIndexesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetPartitionIndexes where
   type
@@ -150,8 +150,7 @@ instance Core.AWSRequest GetPartitionIndexes where
       ( \s h x ->
           GetPartitionIndexesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PartitionIndexDescriptorList"
+            Prelude.<*> ( x Data..?> "PartitionIndexDescriptorList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

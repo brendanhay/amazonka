@@ -103,8 +103,7 @@ instance Core.AWSRequest BatchStopJobRun where
       ( \s h x ->
           BatchStopJobRunResponse'
             Prelude.<$> (x Data..?> "Errors" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "SuccessfulSubmissions"
+            Prelude.<*> ( x Data..?> "SuccessfulSubmissions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

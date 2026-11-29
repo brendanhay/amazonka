@@ -98,13 +98,13 @@ instance Core.AWSPager ListRegistries where
     | Core.stop
         ( rs
             Lens.^? listRegistriesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRegistriesResponse_registries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +112,7 @@ instance Core.AWSPager ListRegistries where
           rq
             Prelude.& listRegistries_nextToken
               Lens..~ rs
-              Lens.^? listRegistriesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRegistriesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRegistries where
   type

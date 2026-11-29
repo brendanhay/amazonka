@@ -146,8 +146,7 @@ instance Core.AWSRequest QuerySchemaVersionMetadata where
     Response.receiveJSON
       ( \s h x ->
           QuerySchemaVersionMetadataResponse'
-            Prelude.<$> ( x
-                            Data..?> "MetadataInfoMap"
+            Prelude.<$> ( x Data..?> "MetadataInfoMap"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -103,13 +103,13 @@ instance Core.AWSPager GetCrawlerMetrics where
     | Core.stop
         ( rs
             Lens.^? getCrawlerMetricsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getCrawlerMetricsResponse_crawlerMetricsList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -117,8 +117,8 @@ instance Core.AWSPager GetCrawlerMetrics where
           rq
             Prelude.& getCrawlerMetrics_nextToken
               Lens..~ rs
-              Lens.^? getCrawlerMetricsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getCrawlerMetricsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetCrawlerMetrics where
   type
@@ -130,8 +130,7 @@ instance Core.AWSRequest GetCrawlerMetrics where
     Response.receiveJSON
       ( \s h x ->
           GetCrawlerMetricsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CrawlerMetricsList"
+            Prelude.<$> ( x Data..?> "CrawlerMetricsList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

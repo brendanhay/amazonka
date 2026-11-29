@@ -438,8 +438,7 @@ instance Core.AWSRequest CreateDevEndpoint where
             Prelude.<*> (x Data..?> "NumberOfWorkers")
             Prelude.<*> (x Data..?> "RoleArn")
             Prelude.<*> (x Data..?> "SecurityConfiguration")
-            Prelude.<*> ( x
-                            Data..?> "SecurityGroupIds"
+            Prelude.<*> ( x Data..?> "SecurityGroupIds"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Status")

@@ -135,8 +135,7 @@ instance Core.AWSPager GetDatabases where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getDatabasesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getDatabasesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -147,8 +146,7 @@ instance Core.AWSPager GetDatabases where
           rq
             Prelude.& getDatabases_nextToken
               Lens..~ rs
-              Lens.^? getDatabasesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getDatabasesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDatabases where
   type AWSResponse GetDatabases = GetDatabasesResponse

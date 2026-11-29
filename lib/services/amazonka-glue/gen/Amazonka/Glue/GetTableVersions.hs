@@ -136,13 +136,13 @@ instance Core.AWSPager GetTableVersions where
     | Core.stop
         ( rs
             Lens.^? getTableVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getTableVersionsResponse_tableVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +150,8 @@ instance Core.AWSPager GetTableVersions where
           rq
             Prelude.& getTableVersions_nextToken
               Lens..~ rs
-              Lens.^? getTableVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getTableVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetTableVersions where
   type

@@ -175,8 +175,7 @@ instance
       ( \s h x ->
           GetUnfilteredPartitionsMetadataResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "UnfilteredPartitions"
+            Prelude.<*> ( x Data..?> "UnfilteredPartitions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

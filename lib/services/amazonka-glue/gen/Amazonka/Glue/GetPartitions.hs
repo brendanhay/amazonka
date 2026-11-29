@@ -436,14 +436,13 @@ instance Core.AWSPager GetPartitions where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getPartitionsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getPartitionsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getPartitionsResponse_partitions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -451,8 +450,7 @@ instance Core.AWSPager GetPartitions where
           rq
             Prelude.& getPartitions_nextToken
               Lens..~ rs
-              Lens.^? getPartitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getPartitionsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetPartitions where
   type

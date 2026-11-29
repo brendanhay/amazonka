@@ -128,8 +128,7 @@ instance Core.AWSRequest GetColumnStatisticsForTable where
     Response.receiveJSON
       ( \s h x ->
           GetColumnStatisticsForTableResponse'
-            Prelude.<$> ( x
-                            Data..?> "ColumnStatisticsList"
+            Prelude.<$> ( x Data..?> "ColumnStatisticsList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Errors" Core..!@ Prelude.mempty)

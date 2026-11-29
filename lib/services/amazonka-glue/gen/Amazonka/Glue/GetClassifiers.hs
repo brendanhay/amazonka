@@ -92,13 +92,13 @@ instance Core.AWSPager GetClassifiers where
     | Core.stop
         ( rs
             Lens.^? getClassifiersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getClassifiersResponse_classifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -106,8 +106,7 @@ instance Core.AWSPager GetClassifiers where
           rq
             Prelude.& getClassifiers_nextToken
               Lens..~ rs
-              Lens.^? getClassifiersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getClassifiersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetClassifiers where
   type

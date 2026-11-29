@@ -112,8 +112,7 @@ instance Core.AWSRequest BatchGetBlueprints where
       ( \s h x ->
           BatchGetBlueprintsResponse'
             Prelude.<$> (x Data..?> "Blueprints" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "MissingBlueprints"
+            Prelude.<*> ( x Data..?> "MissingBlueprints"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

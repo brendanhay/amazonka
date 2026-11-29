@@ -131,8 +131,7 @@ instance Core.AWSRequest DeleteSchemaVersions where
     Response.receiveJSON
       ( \s h x ->
           DeleteSchemaVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "SchemaVersionErrors"
+            Prelude.<$> ( x Data..?> "SchemaVersionErrors"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

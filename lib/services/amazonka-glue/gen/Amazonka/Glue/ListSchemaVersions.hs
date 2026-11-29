@@ -134,13 +134,13 @@ instance Core.AWSPager ListSchemaVersions where
     | Core.stop
         ( rs
             Lens.^? listSchemaVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSchemaVersionsResponse_schemas
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -148,8 +148,8 @@ instance Core.AWSPager ListSchemaVersions where
           rq
             Prelude.& listSchemaVersions_nextToken
               Lens..~ rs
-              Lens.^? listSchemaVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSchemaVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSchemaVersions where
   type

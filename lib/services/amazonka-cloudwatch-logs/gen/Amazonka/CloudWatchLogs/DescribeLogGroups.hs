@@ -223,13 +223,13 @@ instance Core.AWSPager DescribeLogGroups where
     | Core.stop
         ( rs
             Lens.^? describeLogGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLogGroupsResponse_logGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -237,8 +237,8 @@ instance Core.AWSPager DescribeLogGroups where
           rq
             Prelude.& describeLogGroups_nextToken
               Lens..~ rs
-              Lens.^? describeLogGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLogGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeLogGroups where
   type

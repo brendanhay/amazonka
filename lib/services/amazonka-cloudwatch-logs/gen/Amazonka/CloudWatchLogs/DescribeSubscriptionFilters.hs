@@ -126,13 +126,13 @@ instance Core.AWSPager DescribeSubscriptionFilters where
     | Core.stop
         ( rs
             Lens.^? describeSubscriptionFiltersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSubscriptionFiltersResponse_subscriptionFilters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +140,8 @@ instance Core.AWSPager DescribeSubscriptionFilters where
           rq
             Prelude.& describeSubscriptionFilters_nextToken
               Lens..~ rs
-              Lens.^? describeSubscriptionFiltersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSubscriptionFiltersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSubscriptionFilters where
   type
@@ -154,8 +154,7 @@ instance Core.AWSRequest DescribeSubscriptionFilters where
       ( \s h x ->
           DescribeSubscriptionFiltersResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "subscriptionFilters"
+            Prelude.<*> ( x Data..?> "subscriptionFilters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

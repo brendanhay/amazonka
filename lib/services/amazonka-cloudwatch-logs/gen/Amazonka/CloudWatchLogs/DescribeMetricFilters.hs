@@ -156,13 +156,13 @@ instance Core.AWSPager DescribeMetricFilters where
     | Core.stop
         ( rs
             Lens.^? describeMetricFiltersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeMetricFiltersResponse_metricFilters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -170,8 +170,8 @@ instance Core.AWSPager DescribeMetricFilters where
           rq
             Prelude.& describeMetricFilters_nextToken
               Lens..~ rs
-              Lens.^? describeMetricFiltersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeMetricFiltersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeMetricFilters where
   type

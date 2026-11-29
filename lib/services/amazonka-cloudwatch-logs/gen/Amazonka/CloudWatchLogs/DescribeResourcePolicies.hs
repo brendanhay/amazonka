@@ -94,13 +94,13 @@ instance Core.AWSPager DescribeResourcePolicies where
     | Core.stop
         ( rs
             Lens.^? describeResourcePoliciesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeResourcePoliciesResponse_resourcePolicies
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -108,8 +108,8 @@ instance Core.AWSPager DescribeResourcePolicies where
           rq
             Prelude.& describeResourcePolicies_nextToken
               Lens..~ rs
-              Lens.^? describeResourcePoliciesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeResourcePoliciesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeResourcePolicies where
   type
@@ -122,8 +122,7 @@ instance Core.AWSRequest DescribeResourcePolicies where
       ( \s h x ->
           DescribeResourcePoliciesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "resourcePolicies"
+            Prelude.<*> ( x Data..?> "resourcePolicies"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

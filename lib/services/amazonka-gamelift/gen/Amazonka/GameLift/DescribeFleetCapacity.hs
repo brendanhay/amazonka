@@ -157,13 +157,13 @@ instance Core.AWSPager DescribeFleetCapacity where
     | Core.stop
         ( rs
             Lens.^? describeFleetCapacityResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFleetCapacityResponse_fleetCapacity
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -171,8 +171,8 @@ instance Core.AWSPager DescribeFleetCapacity where
           rq
             Prelude.& describeFleetCapacity_nextToken
               Lens..~ rs
-              Lens.^? describeFleetCapacityResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeFleetCapacityResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeFleetCapacity where
   type

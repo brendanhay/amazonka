@@ -211,13 +211,13 @@ instance Core.AWSPager DescribeGameSessions where
     | Core.stop
         ( rs
             Lens.^? describeGameSessionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeGameSessionsResponse_gameSessions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -225,8 +225,8 @@ instance Core.AWSPager DescribeGameSessions where
           rq
             Prelude.& describeGameSessions_nextToken
               Lens..~ rs
-              Lens.^? describeGameSessionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeGameSessionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeGameSessions where
   type

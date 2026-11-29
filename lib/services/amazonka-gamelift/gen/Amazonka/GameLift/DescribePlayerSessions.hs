@@ -228,13 +228,13 @@ instance Core.AWSPager DescribePlayerSessions where
     | Core.stop
         ( rs
             Lens.^? describePlayerSessionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describePlayerSessionsResponse_playerSessions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -242,8 +242,8 @@ instance Core.AWSPager DescribePlayerSessions where
           rq
             Prelude.& describePlayerSessions_nextToken
               Lens..~ rs
-              Lens.^? describePlayerSessionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describePlayerSessionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribePlayerSessions where
   type

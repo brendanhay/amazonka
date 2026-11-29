@@ -148,13 +148,13 @@ instance Core.AWSPager ListGameServers where
     | Core.stop
         ( rs
             Lens.^? listGameServersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listGameServersResponse_gameServers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance Core.AWSPager ListGameServers where
           rq
             Prelude.& listGameServers_nextToken
               Lens..~ rs
-              Lens.^? listGameServersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGameServersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGameServers where
   type

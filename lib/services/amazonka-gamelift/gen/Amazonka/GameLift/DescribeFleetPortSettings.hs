@@ -131,8 +131,7 @@ instance Core.AWSRequest DescribeFleetPortSettings where
           DescribeFleetPortSettingsResponse'
             Prelude.<$> (x Data..?> "FleetArn")
             Prelude.<*> (x Data..?> "FleetId")
-            Prelude.<*> ( x
-                            Data..?> "InboundPermissions"
+            Prelude.<*> ( x Data..?> "InboundPermissions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Location")

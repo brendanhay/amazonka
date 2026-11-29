@@ -149,13 +149,13 @@ instance Core.AWSPager DescribeFleetAttributes where
     | Core.stop
         ( rs
             Lens.^? describeFleetAttributesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFleetAttributesResponse_fleetAttributes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -163,8 +163,8 @@ instance Core.AWSPager DescribeFleetAttributes where
           rq
             Prelude.& describeFleetAttributes_nextToken
               Lens..~ rs
-              Lens.^? describeFleetAttributesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeFleetAttributesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeFleetAttributes where
   type
@@ -176,8 +176,7 @@ instance Core.AWSRequest DescribeFleetAttributes where
     Response.receiveJSON
       ( \s h x ->
           DescribeFleetAttributesResponse'
-            Prelude.<$> ( x
-                            Data..?> "FleetAttributes"
+            Prelude.<$> ( x Data..?> "FleetAttributes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

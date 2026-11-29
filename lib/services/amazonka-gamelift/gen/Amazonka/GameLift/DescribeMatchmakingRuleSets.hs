@@ -129,7 +129,7 @@ instance Core.AWSPager DescribeMatchmakingRuleSets where
     | Core.stop
         ( rs
             Lens.^? describeMatchmakingRuleSetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -142,8 +142,8 @@ instance Core.AWSPager DescribeMatchmakingRuleSets where
           rq
             Prelude.& describeMatchmakingRuleSets_nextToken
               Lens..~ rs
-              Lens.^? describeMatchmakingRuleSetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeMatchmakingRuleSetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeMatchmakingRuleSets where
   type

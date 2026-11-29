@@ -95,13 +95,13 @@ instance Core.AWSPager ListGameServerGroups where
     | Core.stop
         ( rs
             Lens.^? listGameServerGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listGameServerGroupsResponse_gameServerGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -109,8 +109,8 @@ instance Core.AWSPager ListGameServerGroups where
           rq
             Prelude.& listGameServerGroups_nextToken
               Lens..~ rs
-              Lens.^? listGameServerGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGameServerGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGameServerGroups where
   type
@@ -122,8 +122,7 @@ instance Core.AWSRequest ListGameServerGroups where
     Response.receiveJSON
       ( \s h x ->
           ListGameServerGroupsResponse'
-            Prelude.<$> ( x
-                            Data..?> "GameServerGroups"
+            Prelude.<$> ( x Data..?> "GameServerGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

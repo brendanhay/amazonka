@@ -167,13 +167,13 @@ instance Core.AWSPager DescribeFleetEvents where
     | Core.stop
         ( rs
             Lens.^? describeFleetEventsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFleetEventsResponse_events
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -181,8 +181,8 @@ instance Core.AWSPager DescribeFleetEvents where
           rq
             Prelude.& describeFleetEvents_nextToken
               Lens..~ rs
-              Lens.^? describeFleetEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeFleetEventsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeFleetEvents where
   type

@@ -423,13 +423,13 @@ instance Core.AWSPager SearchGameSessions where
     | Core.stop
         ( rs
             Lens.^? searchGameSessionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchGameSessionsResponse_gameSessions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -437,8 +437,8 @@ instance Core.AWSPager SearchGameSessions where
           rq
             Prelude.& searchGameSessions_nextToken
               Lens..~ rs
-              Lens.^? searchGameSessionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchGameSessionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchGameSessions where
   type

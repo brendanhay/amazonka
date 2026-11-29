@@ -104,8 +104,7 @@ instance Core.AWSRequest ListPackageImportJobs where
           ListPackageImportJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "PackageImportJobs"
+            Prelude.<*> ( x Data..?> "PackageImportJobs"
                             Core..!@ Prelude.mempty
                         )
       )

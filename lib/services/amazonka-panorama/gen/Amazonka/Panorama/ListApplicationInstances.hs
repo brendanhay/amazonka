@@ -122,8 +122,7 @@ instance Core.AWSRequest ListApplicationInstances where
     Response.receiveJSON
       ( \s h x ->
           ListApplicationInstancesResponse'
-            Prelude.<$> ( x
-                            Data..?> "ApplicationInstances"
+            Prelude.<$> ( x Data..?> "ApplicationInstances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

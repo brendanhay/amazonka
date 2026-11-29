@@ -127,14 +127,12 @@ instance Core.AWSPager ListVolumes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listVolumesResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listVolumesResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listVolumesResponse_volumeInfos
-            Prelude.. Lens._Just
+            Lens.^? listVolumesResponse_volumeInfos Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +140,7 @@ instance Core.AWSPager ListVolumes where
           rq
             Prelude.& listVolumes_marker
               Lens..~ rs
-              Lens.^? listVolumesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listVolumesResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVolumes where
   type AWSResponse ListVolumes = ListVolumesResponse

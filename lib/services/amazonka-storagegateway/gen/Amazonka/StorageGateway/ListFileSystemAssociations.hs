@@ -120,13 +120,13 @@ instance Core.AWSPager ListFileSystemAssociations where
     | Core.stop
         ( rs
             Lens.^? listFileSystemAssociationsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFileSystemAssociationsResponse_fileSystemAssociationSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,8 @@ instance Core.AWSPager ListFileSystemAssociations where
           rq
             Prelude.& listFileSystemAssociations_marker
               Lens..~ rs
-              Lens.^? listFileSystemAssociationsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listFileSystemAssociationsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFileSystemAssociations where
   type
@@ -147,8 +147,7 @@ instance Core.AWSRequest ListFileSystemAssociations where
     Response.receiveJSON
       ( \s h x ->
           ListFileSystemAssociationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "FileSystemAssociationSummaryList"
+            Prelude.<$> ( x Data..?> "FileSystemAssociationSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Marker")

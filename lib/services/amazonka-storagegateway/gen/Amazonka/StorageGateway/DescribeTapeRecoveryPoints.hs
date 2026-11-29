@@ -119,13 +119,13 @@ instance Core.AWSPager DescribeTapeRecoveryPoints where
     | Core.stop
         ( rs
             Lens.^? describeTapeRecoveryPointsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeTapeRecoveryPointsResponse_tapeRecoveryPointInfos
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +133,8 @@ instance Core.AWSPager DescribeTapeRecoveryPoints where
           rq
             Prelude.& describeTapeRecoveryPoints_marker
               Lens..~ rs
-              Lens.^? describeTapeRecoveryPointsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeTapeRecoveryPointsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTapeRecoveryPoints where
   type
@@ -148,8 +148,7 @@ instance Core.AWSRequest DescribeTapeRecoveryPoints where
           DescribeTapeRecoveryPointsResponse'
             Prelude.<$> (x Data..?> "GatewayARN")
             Prelude.<*> (x Data..?> "Marker")
-            Prelude.<*> ( x
-                            Data..?> "TapeRecoveryPointInfos"
+            Prelude.<*> ( x Data..?> "TapeRecoveryPointInfos"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

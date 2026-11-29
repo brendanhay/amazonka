@@ -141,13 +141,13 @@ instance Core.AWSPager DescribeVTLDevices where
     | Core.stop
         ( rs
             Lens.^? describeVTLDevicesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVTLDevicesResponse_vTLDevices
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -155,8 +155,8 @@ instance Core.AWSPager DescribeVTLDevices where
           rq
             Prelude.& describeVTLDevices_marker
               Lens..~ rs
-              Lens.^? describeVTLDevicesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeVTLDevicesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeVTLDevices where
   type

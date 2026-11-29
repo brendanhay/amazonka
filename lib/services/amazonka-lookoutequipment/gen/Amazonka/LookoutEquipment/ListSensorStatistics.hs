@@ -133,8 +133,7 @@ instance Core.AWSRequest ListSensorStatistics where
       ( \s h x ->
           ListSensorStatisticsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SensorStatisticsSummaries"
+            Prelude.<*> ( x Data..?> "SensorStatisticsSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

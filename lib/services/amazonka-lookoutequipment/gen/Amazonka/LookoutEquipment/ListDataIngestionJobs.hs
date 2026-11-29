@@ -120,8 +120,7 @@ instance Core.AWSRequest ListDataIngestionJobs where
     Response.receiveJSON
       ( \s h x ->
           ListDataIngestionJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DataIngestionJobSummaries"
+            Prelude.<$> ( x Data..?> "DataIngestionJobSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -148,8 +148,7 @@ instance Core.AWSRequest ListInferenceExecutions where
     Response.receiveJSON
       ( \s h x ->
           ListInferenceExecutionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "InferenceExecutionSummaries"
+            Prelude.<$> ( x Data..?> "InferenceExecutionSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

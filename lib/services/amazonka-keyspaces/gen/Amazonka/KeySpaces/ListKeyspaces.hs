@@ -103,8 +103,7 @@ instance Core.AWSPager ListKeyspaces where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listKeyspacesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listKeyspacesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -115,8 +114,7 @@ instance Core.AWSPager ListKeyspaces where
           rq
             Prelude.& listKeyspaces_nextToken
               Lens..~ rs
-              Lens.^? listKeyspacesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listKeyspacesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListKeyspaces where
   type

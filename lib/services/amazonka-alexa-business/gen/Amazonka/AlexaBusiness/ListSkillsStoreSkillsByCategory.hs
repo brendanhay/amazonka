@@ -111,13 +111,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listSkillsStoreSkillsByCategoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSkillsStoreSkillsByCategoryResponse_skillsStoreSkills
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +125,8 @@ instance
           rq
             Prelude.& listSkillsStoreSkillsByCategory_nextToken
               Lens..~ rs
-              Lens.^? listSkillsStoreSkillsByCategoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSkillsStoreSkillsByCategoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -142,8 +142,7 @@ instance
       ( \s h x ->
           ListSkillsStoreSkillsByCategoryResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SkillsStoreSkills"
+            Prelude.<*> ( x Data..?> "SkillsStoreSkills"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

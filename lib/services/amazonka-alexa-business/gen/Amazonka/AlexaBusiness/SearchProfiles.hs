@@ -135,13 +135,12 @@ instance Core.AWSPager SearchProfiles where
     | Core.stop
         ( rs
             Lens.^? searchProfilesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? searchProfilesResponse_profiles
-            Prelude.. Lens._Just
+            Lens.^? searchProfilesResponse_profiles Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -149,8 +148,7 @@ instance Core.AWSPager SearchProfiles where
           rq
             Prelude.& searchProfiles_nextToken
               Lens..~ rs
-              Lens.^? searchProfilesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchProfilesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchProfiles where
   type

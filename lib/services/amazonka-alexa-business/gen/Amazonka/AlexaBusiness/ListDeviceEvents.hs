@@ -145,13 +145,13 @@ instance Core.AWSPager ListDeviceEvents where
     | Core.stop
         ( rs
             Lens.^? listDeviceEventsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDeviceEventsResponse_deviceEvents
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +159,8 @@ instance Core.AWSPager ListDeviceEvents where
           rq
             Prelude.& listDeviceEvents_nextToken
               Lens..~ rs
-              Lens.^? listDeviceEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDeviceEventsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDeviceEvents where
   type

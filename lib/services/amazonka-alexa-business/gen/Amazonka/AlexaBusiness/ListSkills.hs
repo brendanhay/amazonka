@@ -136,14 +136,13 @@ instance Core.AWSPager ListSkills where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listSkillsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listSkillsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSkillsResponse_skillSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +150,7 @@ instance Core.AWSPager ListSkills where
           rq
             Prelude.& listSkills_nextToken
               Lens..~ rs
-              Lens.^? listSkillsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSkillsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSkills where
   type AWSResponse ListSkills = ListSkillsResponse

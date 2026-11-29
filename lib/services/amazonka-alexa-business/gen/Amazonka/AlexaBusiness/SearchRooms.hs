@@ -134,14 +134,12 @@ instance Core.AWSPager SearchRooms where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? searchRoomsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? searchRoomsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? searchRoomsResponse_rooms
-            Prelude.. Lens._Just
+            Lens.^? searchRoomsResponse_rooms Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -149,8 +147,7 @@ instance Core.AWSPager SearchRooms where
           rq
             Prelude.& searchRooms_nextToken
               Lens..~ rs
-              Lens.^? searchRoomsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchRoomsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchRooms where
   type AWSResponse SearchRooms = SearchRoomsResponse

@@ -138,8 +138,7 @@ instance Core.AWSRequest SearchNetworkProfiles where
     Response.receiveJSON
       ( \s h x ->
           SearchNetworkProfilesResponse'
-            Prelude.<$> ( x
-                            Data..?> "NetworkProfiles"
+            Prelude.<$> ( x Data..?> "NetworkProfiles"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

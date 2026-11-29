@@ -109,8 +109,7 @@ instance Core.AWSRequest ResolveRoom where
           ResolveRoomResponse'
             Prelude.<$> (x Data..?> "RoomArn")
             Prelude.<*> (x Data..?> "RoomName")
-            Prelude.<*> ( x
-                            Data..?> "RoomSkillParameters"
+            Prelude.<*> ( x Data..?> "RoomSkillParameters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

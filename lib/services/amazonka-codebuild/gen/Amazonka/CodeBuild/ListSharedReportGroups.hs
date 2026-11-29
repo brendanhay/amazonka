@@ -168,14 +168,14 @@ instance Core.AWSPager ListSharedReportGroups where
     | Core.stop
         ( rs
             Lens.^? listSharedReportGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSharedReportGroupsResponse_reportGroups
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -183,8 +183,8 @@ instance Core.AWSPager ListSharedReportGroups where
           rq
             Prelude.& listSharedReportGroups_nextToken
               Lens..~ rs
-              Lens.^? listSharedReportGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSharedReportGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSharedReportGroups where
   type

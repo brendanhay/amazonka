@@ -107,14 +107,12 @@ instance Core.AWSPager ListFeatures where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listFeaturesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listFeaturesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listFeaturesResponse_features
-            Prelude.. Lens._Just
+            Lens.^? listFeaturesResponse_features Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +120,7 @@ instance Core.AWSPager ListFeatures where
           rq
             Prelude.& listFeatures_nextToken
               Lens..~ rs
-              Lens.^? listFeaturesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFeaturesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFeatures where
   type AWSResponse ListFeatures = ListFeaturesResponse

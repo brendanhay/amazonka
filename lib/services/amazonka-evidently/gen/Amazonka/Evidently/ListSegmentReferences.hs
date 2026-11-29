@@ -127,13 +127,13 @@ instance Core.AWSPager ListSegmentReferences where
     | Core.stop
         ( rs
             Lens.^? listSegmentReferencesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSegmentReferencesResponse_referencedBy
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +141,8 @@ instance Core.AWSPager ListSegmentReferences where
           rq
             Prelude.& listSegmentReferences_nextToken
               Lens..~ rs
-              Lens.^? listSegmentReferencesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSegmentReferencesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSegmentReferences where
   type

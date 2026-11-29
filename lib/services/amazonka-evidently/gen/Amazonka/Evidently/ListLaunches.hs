@@ -120,14 +120,12 @@ instance Core.AWSPager ListLaunches where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listLaunchesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listLaunchesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listLaunchesResponse_launches
-            Prelude.. Lens._Just
+            Lens.^? listLaunchesResponse_launches Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -135,8 +133,7 @@ instance Core.AWSPager ListLaunches where
           rq
             Prelude.& listLaunches_nextToken
               Lens..~ rs
-              Lens.^? listLaunchesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLaunchesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLaunches where
   type AWSResponse ListLaunches = ListLaunchesResponse

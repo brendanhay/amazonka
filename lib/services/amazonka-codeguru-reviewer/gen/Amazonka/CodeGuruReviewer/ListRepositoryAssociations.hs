@@ -288,13 +288,13 @@ instance Core.AWSPager ListRepositoryAssociations where
     | Core.stop
         ( rs
             Lens.^? listRepositoryAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRepositoryAssociationsResponse_repositoryAssociationSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -302,8 +302,8 @@ instance Core.AWSPager ListRepositoryAssociations where
           rq
             Prelude.& listRepositoryAssociations_nextToken
               Lens..~ rs
-              Lens.^? listRepositoryAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRepositoryAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRepositoryAssociations where
   type
@@ -316,8 +316,7 @@ instance Core.AWSRequest ListRepositoryAssociations where
       ( \s h x ->
           ListRepositoryAssociationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RepositoryAssociationSummaries"
+            Prelude.<*> ( x Data..?> "RepositoryAssociationSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

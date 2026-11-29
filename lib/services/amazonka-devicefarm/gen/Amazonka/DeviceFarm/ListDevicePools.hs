@@ -136,13 +136,13 @@ instance Core.AWSPager ListDevicePools where
     | Core.stop
         ( rs
             Lens.^? listDevicePoolsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDevicePoolsResponse_devicePools
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +150,8 @@ instance Core.AWSPager ListDevicePools where
           rq
             Prelude.& listDevicePools_nextToken
               Lens..~ rs
-              Lens.^? listDevicePoolsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDevicePoolsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDevicePools where
   type

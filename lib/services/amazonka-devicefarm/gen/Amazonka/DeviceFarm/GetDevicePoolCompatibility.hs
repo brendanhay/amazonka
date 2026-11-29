@@ -250,12 +250,10 @@ instance Core.AWSRequest GetDevicePoolCompatibility where
     Response.receiveJSON
       ( \s h x ->
           GetDevicePoolCompatibilityResponse'
-            Prelude.<$> ( x
-                            Data..?> "compatibleDevices"
+            Prelude.<$> ( x Data..?> "compatibleDevices"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "incompatibleDevices"
+            Prelude.<*> ( x Data..?> "incompatibleDevices"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

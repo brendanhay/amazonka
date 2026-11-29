@@ -109,13 +109,13 @@ instance Core.AWSPager ListUniqueProblems where
     | Core.stop
         ( rs
             Lens.^? listUniqueProblemsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listUniqueProblemsResponse_uniqueProblems
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -123,8 +123,8 @@ instance Core.AWSPager ListUniqueProblems where
           rq
             Prelude.& listUniqueProblems_nextToken
               Lens..~ rs
-              Lens.^? listUniqueProblemsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listUniqueProblemsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUniqueProblems where
   type

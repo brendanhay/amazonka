@@ -101,14 +101,12 @@ instance Core.AWSPager ListSamples where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listSamplesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listSamplesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listSamplesResponse_samples
-            Prelude.. Lens._Just
+            Lens.^? listSamplesResponse_samples Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -116,8 +114,7 @@ instance Core.AWSPager ListSamples where
           rq
             Prelude.& listSamples_nextToken
               Lens..~ rs
-              Lens.^? listSamplesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSamplesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSamples where
   type AWSResponse ListSamples = ListSamplesResponse

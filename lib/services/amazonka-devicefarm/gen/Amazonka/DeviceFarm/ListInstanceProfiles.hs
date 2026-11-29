@@ -101,13 +101,13 @@ instance Core.AWSPager ListInstanceProfiles where
     | Core.stop
         ( rs
             Lens.^? listInstanceProfilesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInstanceProfilesResponse_instanceProfiles
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -115,8 +115,8 @@ instance Core.AWSPager ListInstanceProfiles where
           rq
             Prelude.& listInstanceProfiles_nextToken
               Lens..~ rs
-              Lens.^? listInstanceProfilesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listInstanceProfilesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInstanceProfiles where
   type
@@ -128,8 +128,7 @@ instance Core.AWSRequest ListInstanceProfiles where
     Response.receiveJSON
       ( \s h x ->
           ListInstanceProfilesResponse'
-            Prelude.<$> ( x
-                            Data..?> "instanceProfiles"
+            Prelude.<$> ( x Data..?> "instanceProfiles"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

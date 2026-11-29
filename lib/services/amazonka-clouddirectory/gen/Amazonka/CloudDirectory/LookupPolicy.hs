@@ -128,14 +128,13 @@ instance Core.AWSPager LookupPolicy where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? lookupPolicyResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? lookupPolicyResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? lookupPolicyResponse_policyToPathList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -143,8 +142,7 @@ instance Core.AWSPager LookupPolicy where
           rq
             Prelude.& lookupPolicy_nextToken
               Lens..~ rs
-              Lens.^? lookupPolicyResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? lookupPolicyResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest LookupPolicy where
   type AWSResponse LookupPolicy = LookupPolicyResponse
@@ -155,8 +153,7 @@ instance Core.AWSRequest LookupPolicy where
       ( \s h x ->
           LookupPolicyResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PolicyToPathList"
+            Prelude.<*> ( x Data..?> "PolicyToPathList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

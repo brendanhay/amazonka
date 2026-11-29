@@ -105,7 +105,7 @@ instance Core.AWSPager ListDirectories where
     | Core.stop
         ( rs
             Lens.^? listDirectoriesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -116,8 +116,8 @@ instance Core.AWSPager ListDirectories where
           rq
             Prelude.& listDirectories_nextToken
               Lens..~ rs
-              Lens.^? listDirectoriesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDirectoriesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDirectories where
   type

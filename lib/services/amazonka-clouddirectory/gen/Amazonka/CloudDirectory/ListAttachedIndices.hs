@@ -129,13 +129,13 @@ instance Core.AWSPager ListAttachedIndices where
     | Core.stop
         ( rs
             Lens.^? listAttachedIndicesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAttachedIndicesResponse_indexAttachments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -143,8 +143,8 @@ instance Core.AWSPager ListAttachedIndices where
           rq
             Prelude.& listAttachedIndices_nextToken
               Lens..~ rs
-              Lens.^? listAttachedIndicesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAttachedIndicesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAttachedIndices where
   type
@@ -156,8 +156,7 @@ instance Core.AWSRequest ListAttachedIndices where
     Response.receiveJSON
       ( \s h x ->
           ListAttachedIndicesResponse'
-            Prelude.<$> ( x
-                            Data..?> "IndexAttachments"
+            Prelude.<$> ( x Data..?> "IndexAttachments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

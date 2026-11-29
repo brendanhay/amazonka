@@ -94,13 +94,13 @@ instance Core.AWSPager ListDevelopmentSchemaArns where
     | Core.stop
         ( rs
             Lens.^? listDevelopmentSchemaArnsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDevelopmentSchemaArnsResponse_schemaArns
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -108,8 +108,8 @@ instance Core.AWSPager ListDevelopmentSchemaArns where
           rq
             Prelude.& listDevelopmentSchemaArns_nextToken
               Lens..~ rs
-              Lens.^? listDevelopmentSchemaArnsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDevelopmentSchemaArnsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDevelopmentSchemaArns where
   type

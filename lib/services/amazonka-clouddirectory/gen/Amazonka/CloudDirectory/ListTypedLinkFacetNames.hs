@@ -110,13 +110,13 @@ instance Core.AWSPager ListTypedLinkFacetNames where
     | Core.stop
         ( rs
             Lens.^? listTypedLinkFacetNamesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTypedLinkFacetNamesResponse_facetNames
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance Core.AWSPager ListTypedLinkFacetNames where
           rq
             Prelude.& listTypedLinkFacetNames_nextToken
               Lens..~ rs
-              Lens.^? listTypedLinkFacetNamesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTypedLinkFacetNamesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTypedLinkFacetNames where
   type

@@ -136,8 +136,7 @@ instance Core.AWSRequest ListVocabularyFilters where
       ( \s h x ->
           ListVocabularyFiltersResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "VocabularyFilters"
+            Prelude.<*> ( x Data..?> "VocabularyFilters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

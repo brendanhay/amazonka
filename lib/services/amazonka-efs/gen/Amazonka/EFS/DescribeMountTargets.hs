@@ -173,13 +173,13 @@ instance Core.AWSPager DescribeMountTargets where
     | Core.stop
         ( rs
             Lens.^? describeMountTargetsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeMountTargetsResponse_mountTargets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -187,8 +187,8 @@ instance Core.AWSPager DescribeMountTargets where
           rq
             Prelude.& describeMountTargets_marker
               Lens..~ rs
-              Lens.^? describeMountTargetsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? describeMountTargetsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeMountTargets where
   type

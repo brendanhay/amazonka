@@ -127,8 +127,7 @@ instance Core.AWSPager ListStreams where
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listStreamsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listStreamsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +135,7 @@ instance Core.AWSPager ListStreams where
           rq
             Prelude.& listStreams_nextToken
               Lens..~ rs
-              Lens.^? listStreamsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStreamsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStreams where
   type AWSResponse ListStreams = ListStreamsResponse
@@ -148,8 +146,7 @@ instance Core.AWSRequest ListStreams where
       ( \s h x ->
           ListStreamsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "StreamSummaries"
+            Prelude.<*> ( x Data..?> "StreamSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -171,15 +171,15 @@ instance Core.AWSPager DescribeStream where
     | Core.stop
         ( rs
             Lens.^. describeStreamResponse_streamDescription
-            Prelude.. streamDescription_hasMoreShards
+              Prelude.. streamDescription_hasMoreShards
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? describeStreamResponse_streamDescription
-            Prelude.. streamDescription_shards
-            Prelude.. Lens._last
-            Prelude.. shard_shardId
+              Prelude.. streamDescription_shards
+              Prelude.. Lens._last
+              Prelude.. shard_shardId
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -187,10 +187,10 @@ instance Core.AWSPager DescribeStream where
           rq
             Prelude.& describeStream_exclusiveStartShardId
               Lens..~ rs
-              Lens.^? describeStreamResponse_streamDescription
-              Prelude.. streamDescription_shards
-              Prelude.. Lens._last
-              Prelude.. shard_shardId
+                Lens.^? describeStreamResponse_streamDescription
+                  Prelude.. streamDescription_shards
+                  Prelude.. Lens._last
+                  Prelude.. shard_shardId
 
 instance Core.AWSRequest DescribeStream where
   type

@@ -81,8 +81,7 @@ instance Data.FromXML PolicyTypeDescription where
   parseXML x =
     PolicyTypeDescription'
       Prelude.<$> (x Data..@? "Description")
-      Prelude.<*> ( x
-                      Data..@? "PolicyAttributeTypeDescriptions"
+      Prelude.<*> ( x Data..@? "PolicyAttributeTypeDescriptions"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

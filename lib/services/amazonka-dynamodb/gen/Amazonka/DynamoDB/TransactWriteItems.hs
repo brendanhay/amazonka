@@ -253,12 +253,10 @@ instance Core.AWSRequest TransactWriteItems where
     Response.receiveJSON
       ( \s h x ->
           TransactWriteItemsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ConsumedCapacity"
+            Prelude.<$> ( x Data..?> "ConsumedCapacity"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "ItemCollectionMetrics"
+            Prelude.<*> ( x Data..?> "ItemCollectionMetrics"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

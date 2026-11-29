@@ -108,13 +108,12 @@ instance Core.AWSPager ListTagsOfResource where
     | Core.stop
         ( rs
             Lens.^? listTagsOfResourceResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listTagsOfResourceResponse_tags
-            Prelude.. Lens._Just
+            Lens.^? listTagsOfResourceResponse_tags Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +121,8 @@ instance Core.AWSPager ListTagsOfResource where
           rq
             Prelude.& listTagsOfResource_nextToken
               Lens..~ rs
-              Lens.^? listTagsOfResourceResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTagsOfResourceResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTagsOfResource where
   type

@@ -112,8 +112,7 @@ instance Core.AWSRequest ListImports where
     Response.receiveJSON
       ( \s h x ->
           ListImportsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ImportSummaryList"
+            Prelude.<$> ( x Data..?> "ImportSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

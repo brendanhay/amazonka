@@ -103,8 +103,7 @@ instance Core.AWSRequest DescribeContributorInsights where
     Response.receiveJSON
       ( \s h x ->
           DescribeContributorInsightsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ContributorInsightsRuleList"
+            Prelude.<$> ( x Data..?> "ContributorInsightsRuleList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "ContributorInsightsStatus")

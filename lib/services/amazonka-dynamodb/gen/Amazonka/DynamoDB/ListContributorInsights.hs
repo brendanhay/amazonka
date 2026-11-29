@@ -107,8 +107,7 @@ instance Core.AWSRequest ListContributorInsights where
     Response.receiveJSON
       ( \s h x ->
           ListContributorInsightsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ContributorInsightsSummaries"
+            Prelude.<$> ( x Data..?> "ContributorInsightsSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

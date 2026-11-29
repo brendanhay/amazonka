@@ -1040,8 +1040,7 @@ instance Core.AWSPager Query where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? queryResponse_lastEvaluatedKey
-            Prelude.. Lens._Just
+            Lens.^? queryResponse_lastEvaluatedKey Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -1049,8 +1048,7 @@ instance Core.AWSPager Query where
           rq
             Prelude.& query_exclusiveStartKey
               Lens..~ rs
-              Lens.^? queryResponse_lastEvaluatedKey
-              Prelude.. Lens._Just
+                Lens.^? queryResponse_lastEvaluatedKey Prelude.. Lens._Just
 
 instance Core.AWSRequest Query where
   type AWSResponse Query = QueryResponse
@@ -1062,8 +1060,7 @@ instance Core.AWSRequest Query where
           QueryResponse'
             Prelude.<$> (x Data..?> "ConsumedCapacity")
             Prelude.<*> (x Data..?> "Count")
-            Prelude.<*> ( x
-                            Data..?> "LastEvaluatedKey"
+            Prelude.<*> ( x Data..?> "LastEvaluatedKey"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "ScannedCount")

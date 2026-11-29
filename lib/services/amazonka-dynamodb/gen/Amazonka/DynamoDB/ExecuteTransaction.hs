@@ -135,8 +135,7 @@ instance Core.AWSRequest ExecuteTransaction where
     Response.receiveJSON
       ( \s h x ->
           ExecuteTransactionResponse'
-            Prelude.<$> ( x
-                            Data..?> "ConsumedCapacity"
+            Prelude.<$> ( x Data..?> "ConsumedCapacity"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Responses")

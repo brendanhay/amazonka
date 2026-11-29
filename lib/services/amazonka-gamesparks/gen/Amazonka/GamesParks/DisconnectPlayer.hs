@@ -114,12 +114,10 @@ instance Core.AWSRequest DisconnectPlayer where
     Response.receiveJSON
       ( \s h x ->
           DisconnectPlayerResponse'
-            Prelude.<$> ( x
-                            Data..?> "DisconnectFailures"
+            Prelude.<$> ( x Data..?> "DisconnectFailures"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "DisconnectSuccesses"
+            Prelude.<*> ( x Data..?> "DisconnectSuccesses"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -112,14 +112,12 @@ instance Core.AWSPager ListGames where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listGamesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listGamesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listGamesResponse_games
-            Prelude.. Lens._Just
+            Lens.^? listGamesResponse_games Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,8 +125,7 @@ instance Core.AWSPager ListGames where
           rq
             Prelude.& listGames_nextToken
               Lens..~ rs
-              Lens.^? listGamesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGamesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGames where
   type AWSResponse ListGames = ListGamesResponse

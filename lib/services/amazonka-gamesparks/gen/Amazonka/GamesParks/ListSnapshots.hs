@@ -124,14 +124,12 @@ instance Core.AWSPager ListSnapshots where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listSnapshotsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listSnapshotsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listSnapshotsResponse_snapshots
-            Prelude.. Lens._Just
+            Lens.^? listSnapshotsResponse_snapshots Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +137,7 @@ instance Core.AWSPager ListSnapshots where
           rq
             Prelude.& listSnapshots_nextToken
               Lens..~ rs
-              Lens.^? listSnapshotsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSnapshotsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSnapshots where
   type

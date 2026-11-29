@@ -137,13 +137,13 @@ instance Core.AWSPager ListProtocolsLists where
     | Core.stop
         ( rs
             Lens.^? listProtocolsListsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listProtocolsListsResponse_protocolsLists
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance Core.AWSPager ListProtocolsLists where
           rq
             Prelude.& listProtocolsLists_nextToken
               Lens..~ rs
-              Lens.^? listProtocolsListsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listProtocolsListsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListProtocolsLists where
   type

@@ -157,8 +157,7 @@ instance Core.AWSRequest GetExpenseAnalysis where
           GetExpenseAnalysisResponse'
             Prelude.<$> (x Data..?> "AnalyzeExpenseModelVersion")
             Prelude.<*> (x Data..?> "DocumentMetadata")
-            Prelude.<*> ( x
-                            Data..?> "ExpenseDocuments"
+            Prelude.<*> ( x Data..?> "ExpenseDocuments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "JobStatus")

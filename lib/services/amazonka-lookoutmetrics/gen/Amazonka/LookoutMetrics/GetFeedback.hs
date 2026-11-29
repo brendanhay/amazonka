@@ -123,8 +123,7 @@ instance Core.AWSRequest GetFeedback where
     Response.receiveJSON
       ( \s h x ->
           GetFeedbackResponse'
-            Prelude.<$> ( x
-                            Data..?> "AnomalyGroupTimeSeriesFeedback"
+            Prelude.<$> ( x Data..?> "AnomalyGroupTimeSeriesFeedback"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

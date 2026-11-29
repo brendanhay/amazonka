@@ -114,8 +114,7 @@ instance Core.AWSRequest ListAlerts where
     Response.receiveJSON
       ( \s h x ->
           ListAlertsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AlertSummaryList"
+            Prelude.<$> ( x Data..?> "AlertSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

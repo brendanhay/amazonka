@@ -145,8 +145,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAnomalyGroupRelatedMetricsResponse'
-            Prelude.<$> ( x
-                            Data..?> "InterMetricImpactList"
+            Prelude.<$> ( x Data..?> "InterMetricImpactList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

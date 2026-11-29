@@ -113,8 +113,7 @@ instance Core.AWSRequest DescribeBrokerEngineTypes where
     Response.receiveJSON
       ( \s h x ->
           DescribeBrokerEngineTypesResponse'
-            Prelude.<$> ( x
-                            Data..?> "brokerEngineTypes"
+            Prelude.<$> ( x Data..?> "brokerEngineTypes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "maxResults")

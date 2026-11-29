@@ -107,13 +107,12 @@ instance Core.AWSPager ListPipelines where
     | Core.stop
         ( rs
             Lens.^? listPipelinesResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listPipelinesResponse_pipelines
-            Prelude.. Lens._Just
+            Lens.^? listPipelinesResponse_pipelines Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +120,8 @@ instance Core.AWSPager ListPipelines where
           rq
             Prelude.& listPipelines_pageToken
               Lens..~ rs
-              Lens.^? listPipelinesResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listPipelinesResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPipelines where
   type

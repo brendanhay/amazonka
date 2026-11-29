@@ -123,13 +123,12 @@ instance Core.AWSPager ListJobsByPipeline where
     | Core.stop
         ( rs
             Lens.^? listJobsByPipelineResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listJobsByPipelineResponse_jobs
-            Prelude.. Lens._Just
+            Lens.^? listJobsByPipelineResponse_jobs Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +136,8 @@ instance Core.AWSPager ListJobsByPipeline where
           rq
             Prelude.& listJobsByPipeline_pageToken
               Lens..~ rs
-              Lens.^? listJobsByPipelineResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listJobsByPipelineResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListJobsByPipeline where
   type

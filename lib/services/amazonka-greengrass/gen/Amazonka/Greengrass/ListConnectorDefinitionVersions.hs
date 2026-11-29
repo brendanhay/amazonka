@@ -116,13 +116,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listConnectorDefinitionVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listConnectorDefinitionVersionsResponse_versions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance
           rq
             Prelude.& listConnectorDefinitionVersions_nextToken
               Lens..~ rs
-              Lens.^? listConnectorDefinitionVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listConnectorDefinitionVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

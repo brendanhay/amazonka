@@ -96,13 +96,13 @@ instance Core.AWSPager ListResourceDefinitions where
     | Core.stop
         ( rs
             Lens.^? listResourceDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResourceDefinitionsResponse_definitions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -110,8 +110,8 @@ instance Core.AWSPager ListResourceDefinitions where
           rq
             Prelude.& listResourceDefinitions_nextToken
               Lens..~ rs
-              Lens.^? listResourceDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResourceDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResourceDefinitions where
   type

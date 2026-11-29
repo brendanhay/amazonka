@@ -127,8 +127,7 @@ instance Core.AWSRequest ListApplicationVersions where
     Response.receiveJSON
       ( \s h x ->
           ListApplicationVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ApplicationVersionSummaries"
+            Prelude.<$> ( x Data..?> "ApplicationVersionSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

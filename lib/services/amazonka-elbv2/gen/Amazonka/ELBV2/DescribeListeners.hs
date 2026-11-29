@@ -118,13 +118,13 @@ instance Core.AWSPager DescribeListeners where
     | Core.stop
         ( rs
             Lens.^? describeListenersResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeListenersResponse_listeners
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -132,8 +132,8 @@ instance Core.AWSPager DescribeListeners where
           rq
             Prelude.& describeListeners_marker
               Lens..~ rs
-              Lens.^? describeListenersResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? describeListenersResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeListeners where
   type

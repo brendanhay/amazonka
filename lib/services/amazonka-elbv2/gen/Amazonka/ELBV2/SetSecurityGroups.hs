@@ -103,8 +103,7 @@ instance Core.AWSRequest SetSecurityGroups where
       "SetSecurityGroupsResult"
       ( \s h x ->
           SetSecurityGroupsResponse'
-            Prelude.<$> ( x
-                            Data..@? "SecurityGroupIds"
+            Prelude.<$> ( x Data..@? "SecurityGroupIds"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

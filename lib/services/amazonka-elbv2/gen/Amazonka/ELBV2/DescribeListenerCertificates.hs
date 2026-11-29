@@ -119,13 +119,13 @@ instance Core.AWSPager DescribeListenerCertificates where
     | Core.stop
         ( rs
             Lens.^? describeListenerCertificatesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeListenerCertificatesResponse_certificates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +133,8 @@ instance Core.AWSPager DescribeListenerCertificates where
           rq
             Prelude.& describeListenerCertificates_marker
               Lens..~ rs
-              Lens.^? describeListenerCertificatesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? describeListenerCertificatesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeListenerCertificates where
   type

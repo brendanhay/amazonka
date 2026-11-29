@@ -243,8 +243,7 @@ authenticateOidcActionConfig_clientId = Lens.lens (\AuthenticateOidcActionConfig
 instance Data.FromXML AuthenticateOidcActionConfig where
   parseXML x =
     AuthenticateOidcActionConfig'
-      Prelude.<$> ( x
-                      Data..@? "AuthenticationRequestExtraParams"
+      Prelude.<$> ( x Data..@? "AuthenticationRequestExtraParams"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLMap "entry" "key" "value")
                   )

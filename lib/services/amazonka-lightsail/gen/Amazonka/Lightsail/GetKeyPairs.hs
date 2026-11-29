@@ -108,13 +108,12 @@ instance Core.AWSPager GetKeyPairs where
     | Core.stop
         ( rs
             Lens.^? getKeyPairsResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getKeyPairsResponse_keyPairs
-            Prelude.. Lens._Just
+            Lens.^? getKeyPairsResponse_keyPairs Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +121,8 @@ instance Core.AWSPager GetKeyPairs where
           rq
             Prelude.& getKeyPairs_pageToken
               Lens..~ rs
-              Lens.^? getKeyPairsResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getKeyPairsResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetKeyPairs where
   type AWSResponse GetKeyPairs = GetKeyPairsResponse

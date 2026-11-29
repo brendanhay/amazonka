@@ -92,13 +92,13 @@ instance Core.AWSPager GetActiveNames where
     | Core.stop
         ( rs
             Lens.^? getActiveNamesResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getActiveNamesResponse_activeNames
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -106,8 +106,8 @@ instance Core.AWSPager GetActiveNames where
           rq
             Prelude.& getActiveNames_pageToken
               Lens..~ rs
-              Lens.^? getActiveNamesResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getActiveNamesResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetActiveNames where
   type

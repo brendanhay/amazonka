@@ -93,13 +93,13 @@ instance Core.AWSPager GetDiskSnapshots where
     | Core.stop
         ( rs
             Lens.^? getDiskSnapshotsResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getDiskSnapshotsResponse_diskSnapshots
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -107,8 +107,8 @@ instance Core.AWSPager GetDiskSnapshots where
           rq
             Prelude.& getDiskSnapshots_pageToken
               Lens..~ rs
-              Lens.^? getDiskSnapshotsResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getDiskSnapshotsResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDiskSnapshots where
   type

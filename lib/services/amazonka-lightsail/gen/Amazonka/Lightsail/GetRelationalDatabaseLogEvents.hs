@@ -245,8 +245,7 @@ instance
           GetRelationalDatabaseLogEventsResponse'
             Prelude.<$> (x Data..?> "nextBackwardToken")
             Prelude.<*> (x Data..?> "nextForwardToken")
-            Prelude.<*> ( x
-                            Data..?> "resourceLogEvents"
+            Prelude.<*> ( x Data..?> "resourceLogEvents"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

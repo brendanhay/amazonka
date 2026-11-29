@@ -114,13 +114,12 @@ instance Core.AWSPager GetBundles where
     | Core.stop
         ( rs
             Lens.^? getBundlesResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getBundlesResponse_bundles
-            Prelude.. Lens._Just
+            Lens.^? getBundlesResponse_bundles Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -128,8 +127,7 @@ instance Core.AWSPager GetBundles where
           rq
             Prelude.& getBundles_pageToken
               Lens..~ rs
-              Lens.^? getBundlesResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getBundlesResponse_nextPageToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetBundles where
   type AWSResponse GetBundles = GetBundlesResponse

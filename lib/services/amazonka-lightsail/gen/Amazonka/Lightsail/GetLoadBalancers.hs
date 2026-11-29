@@ -92,13 +92,13 @@ instance Core.AWSPager GetLoadBalancers where
     | Core.stop
         ( rs
             Lens.^? getLoadBalancersResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getLoadBalancersResponse_loadBalancers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -106,8 +106,8 @@ instance Core.AWSPager GetLoadBalancers where
           rq
             Prelude.& getLoadBalancers_pageToken
               Lens..~ rs
-              Lens.^? getLoadBalancersResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getLoadBalancersResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetLoadBalancers where
   type

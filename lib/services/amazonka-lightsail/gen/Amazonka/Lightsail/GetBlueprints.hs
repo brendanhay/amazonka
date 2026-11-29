@@ -117,13 +117,13 @@ instance Core.AWSPager GetBlueprints where
     | Core.stop
         ( rs
             Lens.^? getBlueprintsResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getBlueprintsResponse_blueprints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager GetBlueprints where
           rq
             Prelude.& getBlueprints_pageToken
               Lens..~ rs
-              Lens.^? getBlueprintsResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getBlueprintsResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetBlueprints where
   type

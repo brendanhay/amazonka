@@ -192,8 +192,7 @@ instance Core.AWSRequest GetDomainSuggestions where
     Response.receiveJSON
       ( \s h x ->
           GetDomainSuggestionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "SuggestionsList"
+            Prelude.<$> ( x Data..?> "SuggestionsList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

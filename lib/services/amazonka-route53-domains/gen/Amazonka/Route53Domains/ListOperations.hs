@@ -178,13 +178,13 @@ instance Core.AWSPager ListOperations where
     | Core.stop
         ( rs
             Lens.^? listOperationsResponse_nextPageMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOperationsResponse_operations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -192,8 +192,8 @@ instance Core.AWSPager ListOperations where
           rq
             Prelude.& listOperations_marker
               Lens..~ rs
-              Lens.^? listOperationsResponse_nextPageMarker
-              Prelude.. Lens._Just
+                Lens.^? listOperationsResponse_nextPageMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOperations where
   type

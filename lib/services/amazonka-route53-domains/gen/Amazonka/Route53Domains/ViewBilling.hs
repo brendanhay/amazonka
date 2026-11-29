@@ -160,13 +160,13 @@ instance Core.AWSPager ViewBilling where
     | Core.stop
         ( rs
             Lens.^? viewBillingResponse_nextPageMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? viewBillingResponse_billingRecords
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -174,8 +174,8 @@ instance Core.AWSPager ViewBilling where
           rq
             Prelude.& viewBilling_marker
               Lens..~ rs
-              Lens.^? viewBillingResponse_nextPageMarker
-              Prelude.. Lens._Just
+                Lens.^? viewBillingResponse_nextPageMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ViewBilling where
   type AWSResponse ViewBilling = ViewBillingResponse

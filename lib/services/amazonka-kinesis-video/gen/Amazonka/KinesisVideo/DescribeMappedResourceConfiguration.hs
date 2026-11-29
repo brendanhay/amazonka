@@ -123,13 +123,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeMappedResourceConfigurationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeMappedResourceConfigurationResponse_mappedResourceConfigurationList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +137,8 @@ instance
           rq
             Prelude.& describeMappedResourceConfiguration_nextToken
               Lens..~ rs
-              Lens.^? describeMappedResourceConfigurationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeMappedResourceConfigurationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -153,8 +153,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeMappedResourceConfigurationResponse'
-            Prelude.<$> ( x
-                            Data..?> "MappedResourceConfigurationList"
+            Prelude.<$> ( x Data..?> "MappedResourceConfigurationList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

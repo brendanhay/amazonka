@@ -207,8 +207,7 @@ instance Core.AWSRequest SearchProvisionedProducts where
       ( \s h x ->
           SearchProvisionedProductsResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "ProvisionedProducts"
+            Prelude.<*> ( x Data..?> "ProvisionedProducts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "TotalResultsCount")

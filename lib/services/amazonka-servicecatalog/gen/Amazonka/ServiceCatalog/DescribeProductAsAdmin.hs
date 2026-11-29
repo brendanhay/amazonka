@@ -161,8 +161,7 @@ instance Core.AWSRequest DescribeProductAsAdmin where
           DescribeProductAsAdminResponse'
             Prelude.<$> (x Data..?> "Budgets" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "ProductViewDetail")
-            Prelude.<*> ( x
-                            Data..?> "ProvisioningArtifactSummaries"
+            Prelude.<*> ( x Data..?> "ProvisioningArtifactSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "TagOptions" Core..!@ Prelude.mempty)

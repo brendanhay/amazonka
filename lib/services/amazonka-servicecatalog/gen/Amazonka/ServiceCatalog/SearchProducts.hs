@@ -161,12 +161,10 @@ instance Core.AWSRequest SearchProducts where
       ( \s h x ->
           SearchProductsResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "ProductViewAggregations"
+            Prelude.<*> ( x Data..?> "ProductViewAggregations"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "ProductViewSummaries"
+            Prelude.<*> ( x Data..?> "ProductViewSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

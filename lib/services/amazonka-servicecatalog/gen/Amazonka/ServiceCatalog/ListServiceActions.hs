@@ -124,13 +124,13 @@ instance Core.AWSPager ListServiceActions where
     | Core.stop
         ( rs
             Lens.^? listServiceActionsResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listServiceActionsResponse_serviceActionSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager ListServiceActions where
           rq
             Prelude.& listServiceActions_pageToken
               Lens..~ rs
-              Lens.^? listServiceActionsResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listServiceActionsResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListServiceActions where
   type
@@ -152,8 +152,7 @@ instance Core.AWSRequest ListServiceActions where
       ( \s h x ->
           ListServiceActionsResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "ServiceActionSummaries"
+            Prelude.<*> ( x Data..?> "ServiceActionSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

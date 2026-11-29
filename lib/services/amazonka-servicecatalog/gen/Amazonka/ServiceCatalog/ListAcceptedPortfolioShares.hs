@@ -167,13 +167,13 @@ instance Core.AWSPager ListAcceptedPortfolioShares where
     | Core.stop
         ( rs
             Lens.^? listAcceptedPortfolioSharesResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAcceptedPortfolioSharesResponse_portfolioDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -181,8 +181,8 @@ instance Core.AWSPager ListAcceptedPortfolioShares where
           rq
             Prelude.& listAcceptedPortfolioShares_pageToken
               Lens..~ rs
-              Lens.^? listAcceptedPortfolioSharesResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listAcceptedPortfolioSharesResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAcceptedPortfolioShares where
   type
@@ -195,8 +195,7 @@ instance Core.AWSRequest ListAcceptedPortfolioShares where
       ( \s h x ->
           ListAcceptedPortfolioSharesResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "PortfolioDetails"
+            Prelude.<*> ( x Data..?> "PortfolioDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

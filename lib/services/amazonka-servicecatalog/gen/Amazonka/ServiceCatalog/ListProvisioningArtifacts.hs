@@ -118,8 +118,7 @@ instance Core.AWSRequest ListProvisioningArtifacts where
       ( \s h x ->
           ListProvisioningArtifactsResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "ProvisioningArtifactDetails"
+            Prelude.<*> ( x Data..?> "ProvisioningArtifactDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

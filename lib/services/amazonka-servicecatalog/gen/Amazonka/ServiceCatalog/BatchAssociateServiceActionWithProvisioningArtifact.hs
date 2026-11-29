@@ -125,8 +125,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           BatchAssociateServiceActionWithProvisioningArtifactResponse'
-            Prelude.<$> ( x
-                            Data..?> "FailedServiceActionAssociations"
+            Prelude.<$> ( x Data..?> "FailedServiceActionAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

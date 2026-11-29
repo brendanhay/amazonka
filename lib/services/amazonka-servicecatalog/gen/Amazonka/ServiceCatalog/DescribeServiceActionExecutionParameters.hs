@@ -137,8 +137,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeServiceActionExecutionParametersResponse'
-            Prelude.<$> ( x
-                            Data..?> "ServiceActionParameters"
+            Prelude.<$> ( x Data..?> "ServiceActionParameters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

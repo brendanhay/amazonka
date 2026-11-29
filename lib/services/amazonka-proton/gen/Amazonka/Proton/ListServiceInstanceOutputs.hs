@@ -112,7 +112,7 @@ instance Core.AWSPager ListServiceInstanceOutputs where
     | Core.stop
         ( rs
             Lens.^? listServiceInstanceOutputsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -125,8 +125,8 @@ instance Core.AWSPager ListServiceInstanceOutputs where
           rq
             Prelude.& listServiceInstanceOutputs_nextToken
               Lens..~ rs
-              Lens.^? listServiceInstanceOutputsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listServiceInstanceOutputsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListServiceInstanceOutputs where
   type

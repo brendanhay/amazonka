@@ -99,7 +99,7 @@ instance Core.AWSPager ListEnvironmentTemplates where
     | Core.stop
         ( rs
             Lens.^? listEnvironmentTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -112,8 +112,8 @@ instance Core.AWSPager ListEnvironmentTemplates where
           rq
             Prelude.& listEnvironmentTemplates_nextToken
               Lens..~ rs
-              Lens.^? listEnvironmentTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEnvironmentTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEnvironmentTemplates where
   type

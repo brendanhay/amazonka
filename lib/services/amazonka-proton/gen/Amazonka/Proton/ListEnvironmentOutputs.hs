@@ -101,7 +101,7 @@ instance Core.AWSPager ListEnvironmentOutputs where
     | Core.stop
         ( rs
             Lens.^? listEnvironmentOutputsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -112,8 +112,8 @@ instance Core.AWSPager ListEnvironmentOutputs where
           rq
             Prelude.& listEnvironmentOutputs_nextToken
               Lens..~ rs
-              Lens.^? listEnvironmentOutputsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEnvironmentOutputsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEnvironmentOutputs where
   type

@@ -94,8 +94,7 @@ instance Core.AWSPager ListServices where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listServicesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listServicesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -106,8 +105,7 @@ instance Core.AWSPager ListServices where
           rq
             Prelude.& listServices_nextToken
               Lens..~ rs
-              Lens.^? listServicesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listServicesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListServices where
   type AWSResponse ListServices = ListServicesResponse

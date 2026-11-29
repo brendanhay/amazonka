@@ -128,7 +128,7 @@ instance Core.AWSPager ListRepositorySyncDefinitions where
     | Core.stop
         ( rs
             Lens.^? listRepositorySyncDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -141,8 +141,8 @@ instance Core.AWSPager ListRepositorySyncDefinitions where
           rq
             Prelude.& listRepositorySyncDefinitions_nextToken
               Lens..~ rs
-              Lens.^? listRepositorySyncDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRepositorySyncDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -159,8 +159,7 @@ instance
           ListRepositorySyncDefinitionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "syncDefinitions"
+            Prelude.<*> ( x Data..?> "syncDefinitions"
                             Core..!@ Prelude.mempty
                         )
       )

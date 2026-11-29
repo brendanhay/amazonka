@@ -138,13 +138,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listRequestedServiceQuotaChangeHistoryByQuotaResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRequestedServiceQuotaChangeHistoryByQuotaResponse_requestedQuotas
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +152,8 @@ instance
           rq
             Prelude.& listRequestedServiceQuotaChangeHistoryByQuota_nextToken
               Lens..~ rs
-              Lens.^? listRequestedServiceQuotaChangeHistoryByQuotaResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRequestedServiceQuotaChangeHistoryByQuotaResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -170,8 +170,7 @@ instance
       ( \s h x ->
           ListRequestedServiceQuotaChangeHistoryByQuotaResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RequestedQuotas"
+            Prelude.<*> ( x Data..?> "RequestedQuotas"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

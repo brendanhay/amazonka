@@ -123,13 +123,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listServiceQuotaIncreaseRequestsInTemplateResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listServiceQuotaIncreaseRequestsInTemplateResponse_serviceQuotaIncreaseRequestInTemplateList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +137,8 @@ instance
           rq
             Prelude.& listServiceQuotaIncreaseRequestsInTemplate_nextToken
               Lens..~ rs
-              Lens.^? listServiceQuotaIncreaseRequestsInTemplateResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listServiceQuotaIncreaseRequestsInTemplateResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

@@ -112,13 +112,13 @@ instance Core.AWSPager ListServiceQuotas where
     | Core.stop
         ( rs
             Lens.^? listServiceQuotasResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listServiceQuotasResponse_quotas
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance Core.AWSPager ListServiceQuotas where
           rq
             Prelude.& listServiceQuotas_nextToken
               Lens..~ rs
-              Lens.^? listServiceQuotasResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listServiceQuotasResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListServiceQuotas where
   type

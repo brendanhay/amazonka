@@ -101,8 +101,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DisassociatePhoneNumbersFromVoiceConnectorGroupResponse'
-            Prelude.<$> ( x
-                            Data..?> "PhoneNumberErrors"
+            Prelude.<$> ( x Data..?> "PhoneNumberErrors"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

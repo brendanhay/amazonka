@@ -120,13 +120,13 @@ instance Core.AWSPager DescribeUpdateDirectory where
     | Core.stop
         ( rs
             Lens.^? describeUpdateDirectoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeUpdateDirectoryResponse_updateActivities
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,8 @@ instance Core.AWSPager DescribeUpdateDirectory where
           rq
             Prelude.& describeUpdateDirectory_nextToken
               Lens..~ rs
-              Lens.^? describeUpdateDirectoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeUpdateDirectoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeUpdateDirectory where
   type
@@ -148,8 +148,7 @@ instance Core.AWSRequest DescribeUpdateDirectory where
       ( \s h x ->
           DescribeUpdateDirectoryResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "UpdateActivities"
+            Prelude.<*> ( x Data..?> "UpdateActivities"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

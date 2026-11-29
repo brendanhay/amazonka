@@ -114,8 +114,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeConditionalForwardersResponse'
-            Prelude.<$> ( x
-                            Data..?> "ConditionalForwarders"
+            Prelude.<$> ( x Data..?> "ConditionalForwarders"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

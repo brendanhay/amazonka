@@ -142,13 +142,12 @@ instance Core.AWSPager ListZonalShifts where
     | Core.stop
         ( rs
             Lens.^? listZonalShiftsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listZonalShiftsResponse_items
-            Prelude.. Lens._Just
+            Lens.^? listZonalShiftsResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -156,8 +155,8 @@ instance Core.AWSPager ListZonalShifts where
           rq
             Prelude.& listZonalShifts_nextToken
               Lens..~ rs
-              Lens.^? listZonalShiftsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listZonalShiftsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListZonalShifts where
   type

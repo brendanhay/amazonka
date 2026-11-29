@@ -98,13 +98,13 @@ instance Core.AWSPager ListCustomPlugins where
     | Core.stop
         ( rs
             Lens.^? listCustomPluginsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCustomPluginsResponse_customPlugins
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +112,8 @@ instance Core.AWSPager ListCustomPlugins where
           rq
             Prelude.& listCustomPlugins_nextToken
               Lens..~ rs
-              Lens.^? listCustomPluginsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCustomPluginsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCustomPlugins where
   type

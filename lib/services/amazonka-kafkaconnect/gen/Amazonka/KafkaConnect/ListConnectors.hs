@@ -112,13 +112,13 @@ instance Core.AWSPager ListConnectors where
     | Core.stop
         ( rs
             Lens.^? listConnectorsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listConnectorsResponse_connectors
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,7 @@ instance Core.AWSPager ListConnectors where
           rq
             Prelude.& listConnectors_nextToken
               Lens..~ rs
-              Lens.^? listConnectorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listConnectorsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListConnectors where
   type

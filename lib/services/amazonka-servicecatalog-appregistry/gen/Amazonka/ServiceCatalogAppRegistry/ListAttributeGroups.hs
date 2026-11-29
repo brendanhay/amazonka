@@ -99,13 +99,13 @@ instance Core.AWSPager ListAttributeGroups where
     | Core.stop
         ( rs
             Lens.^? listAttributeGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAttributeGroupsResponse_attributeGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +113,8 @@ instance Core.AWSPager ListAttributeGroups where
           rq
             Prelude.& listAttributeGroups_nextToken
               Lens..~ rs
-              Lens.^? listAttributeGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAttributeGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAttributeGroups where
   type
@@ -126,8 +126,7 @@ instance Core.AWSRequest ListAttributeGroups where
     Response.receiveJSON
       ( \s h x ->
           ListAttributeGroupsResponse'
-            Prelude.<$> ( x
-                            Data..?> "attributeGroups"
+            Prelude.<$> ( x Data..?> "attributeGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

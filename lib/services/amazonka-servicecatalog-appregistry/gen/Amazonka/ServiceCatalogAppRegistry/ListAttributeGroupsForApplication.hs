@@ -115,13 +115,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listAttributeGroupsForApplicationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAttributeGroupsForApplicationResponse_attributeGroupsDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance
           rq
             Prelude.& listAttributeGroupsForApplication_nextToken
               Lens..~ rs
-              Lens.^? listAttributeGroupsForApplicationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAttributeGroupsForApplicationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -145,8 +145,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAttributeGroupsForApplicationResponse'
-            Prelude.<$> ( x
-                            Data..?> "attributeGroupsDetails"
+            Prelude.<$> ( x Data..?> "attributeGroupsDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

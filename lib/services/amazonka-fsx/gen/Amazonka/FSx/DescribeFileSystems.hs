@@ -152,13 +152,13 @@ instance Core.AWSPager DescribeFileSystems where
     | Core.stop
         ( rs
             Lens.^? describeFileSystemsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFileSystemsResponse_fileSystems
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -166,8 +166,8 @@ instance Core.AWSPager DescribeFileSystems where
           rq
             Prelude.& describeFileSystems_nextToken
               Lens..~ rs
-              Lens.^? describeFileSystemsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeFileSystemsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeFileSystems where
   type

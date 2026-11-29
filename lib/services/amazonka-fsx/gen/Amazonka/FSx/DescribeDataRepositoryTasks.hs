@@ -137,8 +137,7 @@ instance Core.AWSRequest DescribeDataRepositoryTasks where
     Response.receiveJSON
       ( \s h x ->
           DescribeDataRepositoryTasksResponse'
-            Prelude.<$> ( x
-                            Data..?> "DataRepositoryTasks"
+            Prelude.<$> ( x Data..?> "DataRepositoryTasks"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

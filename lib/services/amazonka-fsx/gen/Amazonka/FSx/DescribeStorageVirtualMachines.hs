@@ -112,13 +112,13 @@ instance Core.AWSPager DescribeStorageVirtualMachines where
     | Core.stop
         ( rs
             Lens.^? describeStorageVirtualMachinesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeStorageVirtualMachinesResponse_storageVirtualMachines
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance Core.AWSPager DescribeStorageVirtualMachines where
           rq
             Prelude.& describeStorageVirtualMachines_nextToken
               Lens..~ rs
-              Lens.^? describeStorageVirtualMachinesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeStorageVirtualMachinesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -143,8 +143,7 @@ instance
       ( \s h x ->
           DescribeStorageVirtualMachinesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "StorageVirtualMachines"
+            Prelude.<*> ( x Data..?> "StorageVirtualMachines"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

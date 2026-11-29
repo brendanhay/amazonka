@@ -162,13 +162,12 @@ instance Core.AWSPager DescribeBackups where
     | Core.stop
         ( rs
             Lens.^? describeBackupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeBackupsResponse_backups
-            Prelude.. Lens._Just
+            Lens.^? describeBackupsResponse_backups Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -176,8 +175,8 @@ instance Core.AWSPager DescribeBackups where
           rq
             Prelude.& describeBackups_nextToken
               Lens..~ rs
-              Lens.^? describeBackupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeBackupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeBackups where
   type

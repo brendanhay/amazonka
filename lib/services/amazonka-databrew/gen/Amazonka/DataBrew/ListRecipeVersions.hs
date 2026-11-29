@@ -108,7 +108,7 @@ instance Core.AWSPager ListRecipeVersions where
     | Core.stop
         ( rs
             Lens.^? listRecipeVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -119,8 +119,8 @@ instance Core.AWSPager ListRecipeVersions where
           rq
             Prelude.& listRecipeVersions_nextToken
               Lens..~ rs
-              Lens.^? listRecipeVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRecipeVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRecipeVersions where
   type

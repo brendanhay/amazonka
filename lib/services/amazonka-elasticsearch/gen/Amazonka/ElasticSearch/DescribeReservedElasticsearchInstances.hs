@@ -122,13 +122,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeReservedElasticsearchInstancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedElasticsearchInstancesResponse_reservedElasticsearchInstances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance
           rq
             Prelude.& describeReservedElasticsearchInstances_nextToken
               Lens..~ rs
-              Lens.^? describeReservedElasticsearchInstancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeReservedElasticsearchInstancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -154,8 +154,7 @@ instance
       ( \s h x ->
           DescribeReservedElasticsearchInstancesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ReservedElasticsearchInstances"
+            Prelude.<*> ( x Data..?> "ReservedElasticsearchInstances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

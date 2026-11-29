@@ -92,8 +92,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetCompatibleElasticsearchVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CompatibleElasticsearchVersions"
+            Prelude.<$> ( x Data..?> "CompatibleElasticsearchVersions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

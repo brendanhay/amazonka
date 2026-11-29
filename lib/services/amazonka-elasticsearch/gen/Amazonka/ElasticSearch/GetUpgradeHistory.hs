@@ -104,13 +104,13 @@ instance Core.AWSPager GetUpgradeHistory where
     | Core.stop
         ( rs
             Lens.^? getUpgradeHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getUpgradeHistoryResponse_upgradeHistories
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -118,8 +118,8 @@ instance Core.AWSPager GetUpgradeHistory where
           rq
             Prelude.& getUpgradeHistory_nextToken
               Lens..~ rs
-              Lens.^? getUpgradeHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getUpgradeHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetUpgradeHistory where
   type
@@ -132,8 +132,7 @@ instance Core.AWSRequest GetUpgradeHistory where
       ( \s h x ->
           GetUpgradeHistoryResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "UpgradeHistories"
+            Prelude.<*> ( x Data..?> "UpgradeHistories"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

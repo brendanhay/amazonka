@@ -108,12 +108,10 @@ instance Core.AWSRequest GetContact where
             Prelude.<*> (x Data..?> "CreatedTimestamp")
             Prelude.<*> (x Data..?> "EmailAddress")
             Prelude.<*> (x Data..?> "LastUpdatedTimestamp")
-            Prelude.<*> ( x
-                            Data..?> "TopicDefaultPreferences"
+            Prelude.<*> ( x Data..?> "TopicDefaultPreferences"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "TopicPreferences"
+            Prelude.<*> ( x Data..?> "TopicPreferences"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "UnsubscribeAll")

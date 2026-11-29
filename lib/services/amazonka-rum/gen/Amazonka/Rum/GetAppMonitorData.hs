@@ -140,13 +140,13 @@ instance Core.AWSPager GetAppMonitorData where
     | Core.stop
         ( rs
             Lens.^? getAppMonitorDataResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getAppMonitorDataResponse_events
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -154,8 +154,8 @@ instance Core.AWSPager GetAppMonitorData where
           rq
             Prelude.& getAppMonitorData_nextToken
               Lens..~ rs
-              Lens.^? getAppMonitorDataResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getAppMonitorDataResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetAppMonitorData where
   type

@@ -164,8 +164,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           BatchDeleteRumMetricDefinitionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "MetricDefinitionIds"
+            Prelude.<$> ( x Data..?> "MetricDefinitionIds"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

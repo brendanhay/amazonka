@@ -107,7 +107,7 @@ instance Core.AWSPager ListPlacements where
     | Core.stop
         ( rs
             Lens.^? listPlacementsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +118,7 @@ instance Core.AWSPager ListPlacements where
           rq
             Prelude.& listPlacements_nextToken
               Lens..~ rs
-              Lens.^? listPlacementsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPlacementsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPlacements where
   type

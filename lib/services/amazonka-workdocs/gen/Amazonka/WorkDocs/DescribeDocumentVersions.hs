@@ -149,13 +149,13 @@ instance Core.AWSPager DescribeDocumentVersions where
     | Core.stop
         ( rs
             Lens.^? describeDocumentVersionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDocumentVersionsResponse_documentVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -163,8 +163,8 @@ instance Core.AWSPager DescribeDocumentVersions where
           rq
             Prelude.& describeDocumentVersions_marker
               Lens..~ rs
-              Lens.^? describeDocumentVersionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDocumentVersionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDocumentVersions where
   type
@@ -176,8 +176,7 @@ instance Core.AWSRequest DescribeDocumentVersions where
     Response.receiveJSON
       ( \s h x ->
           DescribeDocumentVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DocumentVersions"
+            Prelude.<$> ( x Data..?> "DocumentVersions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Marker")

@@ -132,14 +132,13 @@ instance Core.AWSPager DescribeComments where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeCommentsResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? describeCommentsResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeCommentsResponse_comments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -147,8 +146,7 @@ instance Core.AWSPager DescribeComments where
           rq
             Prelude.& describeComments_marker
               Lens..~ rs
-              Lens.^? describeCommentsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeCommentsResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeComments where
   type

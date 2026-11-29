@@ -98,13 +98,13 @@ instance Core.AWSPager ListIdentityPools where
     | Core.stop
         ( rs
             Lens.^? listIdentityPoolsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listIdentityPoolsResponse_identityPools
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +112,8 @@ instance Core.AWSPager ListIdentityPools where
           rq
             Prelude.& listIdentityPools_nextToken
               Lens..~ rs
-              Lens.^? listIdentityPoolsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listIdentityPoolsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListIdentityPools where
   type

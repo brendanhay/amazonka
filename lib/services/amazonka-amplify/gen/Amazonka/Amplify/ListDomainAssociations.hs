@@ -113,7 +113,7 @@ instance Core.AWSPager ListDomainAssociations where
     | Core.stop
         ( rs
             Lens.^? listDomainAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -126,8 +126,8 @@ instance Core.AWSPager ListDomainAssociations where
           rq
             Prelude.& listDomainAssociations_nextToken
               Lens..~ rs
-              Lens.^? listDomainAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDomainAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDomainAssociations where
   type
@@ -141,8 +141,7 @@ instance Core.AWSRequest ListDomainAssociations where
           ListDomainAssociationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "domainAssociations"
+            Prelude.<*> ( x Data..?> "domainAssociations"
                             Core..!@ Prelude.mempty
                         )
       )

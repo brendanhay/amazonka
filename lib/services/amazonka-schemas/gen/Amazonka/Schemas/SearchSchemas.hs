@@ -123,14 +123,12 @@ instance Core.AWSPager SearchSchemas where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? searchSchemasResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? searchSchemasResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? searchSchemasResponse_schemas
-            Prelude.. Lens._Just
+            Lens.^? searchSchemasResponse_schemas Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +136,7 @@ instance Core.AWSPager SearchSchemas where
           rq
             Prelude.& searchSchemas_nextToken
               Lens..~ rs
-              Lens.^? searchSchemasResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchSchemasResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchSchemas where
   type

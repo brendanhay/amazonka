@@ -123,14 +123,12 @@ instance Core.AWSPager DescribeTags where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeTagsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? describeTagsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeTagsResponse_tags
-            Prelude.. Lens._Just
+            Lens.^? describeTagsResponse_tags Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +136,7 @@ instance Core.AWSPager DescribeTags where
           rq
             Prelude.& describeTags_nextToken
               Lens..~ rs
-              Lens.^? describeTagsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeTagsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTags where
   type AWSResponse DescribeTags = DescribeTagsResponse

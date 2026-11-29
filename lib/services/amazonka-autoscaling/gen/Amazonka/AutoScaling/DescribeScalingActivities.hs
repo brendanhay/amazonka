@@ -160,7 +160,7 @@ instance Core.AWSPager DescribeScalingActivities where
     | Core.stop
         ( rs
             Lens.^? describeScalingActivitiesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -173,8 +173,8 @@ instance Core.AWSPager DescribeScalingActivities where
           rq
             Prelude.& describeScalingActivities_nextToken
               Lens..~ rs
-              Lens.^? describeScalingActivitiesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeScalingActivitiesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeScalingActivities where
   type

@@ -113,7 +113,7 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeNotificationConfigurationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -126,8 +126,8 @@ instance
           rq
             Prelude.& describeNotificationConfigurations_nextToken
               Lens..~ rs
-              Lens.^? describeNotificationConfigurationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeNotificationConfigurationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -145,8 +145,7 @@ instance
           DescribeNotificationConfigurationsResponse'
             Prelude.<$> (x Data..@? "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "NotificationConfigurations"
+            Prelude.<*> ( x Data..@? "NotificationConfigurations"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "member"
                         )

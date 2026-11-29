@@ -142,7 +142,7 @@ instance Core.AWSPager DescribeAutoScalingGroups where
     | Core.stop
         ( rs
             Lens.^? describeAutoScalingGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -155,8 +155,8 @@ instance Core.AWSPager DescribeAutoScalingGroups where
           rq
             Prelude.& describeAutoScalingGroups_nextToken
               Lens..~ rs
-              Lens.^? describeAutoScalingGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAutoScalingGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAutoScalingGroups where
   type
@@ -171,8 +171,7 @@ instance Core.AWSRequest DescribeAutoScalingGroups where
           DescribeAutoScalingGroupsResponse'
             Prelude.<$> (x Data..@? "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "AutoScalingGroups"
+            Prelude.<*> ( x Data..@? "AutoScalingGroups"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "member"
                         )

@@ -145,13 +145,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeLoadBalancerTargetGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLoadBalancerTargetGroupsResponse_loadBalancerTargetGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +159,8 @@ instance
           rq
             Prelude.& describeLoadBalancerTargetGroups_nextToken
               Lens..~ rs
-              Lens.^? describeLoadBalancerTargetGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLoadBalancerTargetGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -176,8 +176,7 @@ instance
       "DescribeLoadBalancerTargetGroupsResult"
       ( \s h x ->
           DescribeLoadBalancerTargetGroupsResponse'
-            Prelude.<$> ( x
-                            Data..@? "LoadBalancerTargetGroups"
+            Prelude.<$> ( x Data..@? "LoadBalancerTargetGroups"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

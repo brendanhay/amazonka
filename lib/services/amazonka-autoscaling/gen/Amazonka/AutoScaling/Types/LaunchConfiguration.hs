@@ -412,14 +412,12 @@ instance Data.FromXML LaunchConfiguration where
   parseXML x =
     LaunchConfiguration'
       Prelude.<$> (x Data..@? "AssociatePublicIpAddress")
-      Prelude.<*> ( x
-                      Data..@? "BlockDeviceMappings"
+      Prelude.<*> ( x Data..@? "BlockDeviceMappings"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
       Prelude.<*> (x Data..@? "ClassicLinkVPCId")
-      Prelude.<*> ( x
-                      Data..@? "ClassicLinkVPCSecurityGroups"
+      Prelude.<*> ( x Data..@? "ClassicLinkVPCSecurityGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

@@ -154,7 +154,7 @@ instance Core.AWSPager ListHumanLoops where
     | Core.stop
         ( rs
             Lens.^? listHumanLoopsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -167,8 +167,7 @@ instance Core.AWSPager ListHumanLoops where
           rq
             Prelude.& listHumanLoops_nextToken
               Lens..~ rs
-              Lens.^? listHumanLoopsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listHumanLoopsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListHumanLoops where
   type
@@ -182,8 +181,7 @@ instance Core.AWSRequest ListHumanLoops where
           ListHumanLoopsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "HumanLoopSummaries"
+            Prelude.<*> ( x Data..?> "HumanLoopSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

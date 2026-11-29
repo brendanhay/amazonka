@@ -218,13 +218,13 @@ instance Core.AWSPager DescribeCustomKeyStores where
     | Core.stop
         ( rs
             Lens.^? describeCustomKeyStoresResponse_truncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? describeCustomKeyStoresResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -232,8 +232,8 @@ instance Core.AWSPager DescribeCustomKeyStores where
           rq
             Prelude.& describeCustomKeyStores_marker
               Lens..~ rs
-              Lens.^? describeCustomKeyStoresResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? describeCustomKeyStoresResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeCustomKeyStores where
   type
@@ -245,8 +245,7 @@ instance Core.AWSRequest DescribeCustomKeyStores where
     Response.receiveJSON
       ( \s h x ->
           DescribeCustomKeyStoresResponse'
-            Prelude.<$> ( x
-                            Data..?> "CustomKeyStores"
+            Prelude.<$> ( x Data..?> "CustomKeyStores"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextMarker")

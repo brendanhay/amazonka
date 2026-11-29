@@ -184,13 +184,13 @@ instance Core.AWSPager ListKeyPolicies where
     | Core.stop
         ( rs
             Lens.^? listKeyPoliciesResponse_truncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listKeyPoliciesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -198,8 +198,8 @@ instance Core.AWSPager ListKeyPolicies where
           rq
             Prelude.& listKeyPolicies_marker
               Lens..~ rs
-              Lens.^? listKeyPoliciesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listKeyPoliciesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListKeyPolicies where
   type

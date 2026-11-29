@@ -190,14 +190,12 @@ instance Core.AWSPager ListRetirableGrants where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listGrantsResponse_truncated
-            Prelude.. Lens._Just
+            Lens.^? listGrantsResponse_truncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listGrantsResponse_nextMarker
-            Prelude.. Lens._Just
+            Lens.^? listGrantsResponse_nextMarker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -205,8 +203,7 @@ instance Core.AWSPager ListRetirableGrants where
           rq
             Prelude.& listRetirableGrants_marker
               Lens..~ rs
-              Lens.^? listGrantsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listGrantsResponse_nextMarker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRetirableGrants where
   type

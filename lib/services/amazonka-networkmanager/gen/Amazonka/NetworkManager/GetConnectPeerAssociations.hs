@@ -115,13 +115,13 @@ instance Core.AWSPager GetConnectPeerAssociations where
     | Core.stop
         ( rs
             Lens.^? getConnectPeerAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getConnectPeerAssociationsResponse_connectPeerAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager GetConnectPeerAssociations where
           rq
             Prelude.& getConnectPeerAssociations_nextToken
               Lens..~ rs
-              Lens.^? getConnectPeerAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getConnectPeerAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetConnectPeerAssociations where
   type
@@ -142,8 +142,7 @@ instance Core.AWSRequest GetConnectPeerAssociations where
     Response.receiveJSON
       ( \s h x ->
           GetConnectPeerAssociationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ConnectPeerAssociations"
+            Prelude.<$> ( x Data..?> "ConnectPeerAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

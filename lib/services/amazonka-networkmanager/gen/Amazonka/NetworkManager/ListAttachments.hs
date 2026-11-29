@@ -132,13 +132,13 @@ instance Core.AWSPager ListAttachments where
     | Core.stop
         ( rs
             Lens.^? listAttachmentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAttachmentsResponse_attachments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance Core.AWSPager ListAttachments where
           rq
             Prelude.& listAttachments_nextToken
               Lens..~ rs
-              Lens.^? listAttachmentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAttachmentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAttachments where
   type

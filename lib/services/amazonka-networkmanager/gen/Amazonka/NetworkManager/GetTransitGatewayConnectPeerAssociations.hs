@@ -122,13 +122,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getTransitGatewayConnectPeerAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getTransitGatewayConnectPeerAssociationsResponse_transitGatewayConnectPeerAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance
           rq
             Prelude.& getTransitGatewayConnectPeerAssociations_nextToken
               Lens..~ rs
-              Lens.^? getTransitGatewayConnectPeerAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getTransitGatewayConnectPeerAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -154,8 +154,7 @@ instance
       ( \s h x ->
           GetTransitGatewayConnectPeerAssociationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TransitGatewayConnectPeerAssociations"
+            Prelude.<*> ( x Data..?> "TransitGatewayConnectPeerAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

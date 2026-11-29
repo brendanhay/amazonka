@@ -147,14 +147,12 @@ instance Core.AWSPager GetLinks where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getLinksResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getLinksResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getLinksResponse_links
-            Prelude.. Lens._Just
+            Lens.^? getLinksResponse_links Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +160,7 @@ instance Core.AWSPager GetLinks where
           rq
             Prelude.& getLinks_nextToken
               Lens..~ rs
-              Lens.^? getLinksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getLinksResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetLinks where
   type AWSResponse GetLinks = GetLinksResponse

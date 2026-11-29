@@ -119,13 +119,13 @@ instance Core.AWSPager GetTransitGatewayRegistrations where
     | Core.stop
         ( rs
             Lens.^? getTransitGatewayRegistrationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getTransitGatewayRegistrationsResponse_transitGatewayRegistrations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +133,8 @@ instance Core.AWSPager GetTransitGatewayRegistrations where
           rq
             Prelude.& getTransitGatewayRegistrations_nextToken
               Lens..~ rs
-              Lens.^? getTransitGatewayRegistrationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getTransitGatewayRegistrationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -150,8 +150,7 @@ instance
       ( \s h x ->
           GetTransitGatewayRegistrationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TransitGatewayRegistrations"
+            Prelude.<*> ( x Data..?> "TransitGatewayRegistrations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -133,8 +133,7 @@ instance Core.AWSRequest ListMobileSdkReleases where
       ( \s h x ->
           ListMobileSdkReleasesResponse'
             Prelude.<$> (x Data..?> "NextMarker")
-            Prelude.<*> ( x
-                            Data..?> "ReleaseSummaries"
+            Prelude.<*> ( x Data..?> "ReleaseSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

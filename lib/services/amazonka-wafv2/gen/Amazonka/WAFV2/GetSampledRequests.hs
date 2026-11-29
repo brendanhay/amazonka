@@ -222,8 +222,7 @@ instance Core.AWSRequest GetSampledRequests where
       ( \s h x ->
           GetSampledRequestsResponse'
             Prelude.<$> (x Data..?> "PopulationSize")
-            Prelude.<*> ( x
-                            Data..?> "SampledRequests"
+            Prelude.<*> ( x Data..?> "SampledRequests"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "TimeWindow")

@@ -165,8 +165,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAvailableManagedRuleGroupsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ManagedRuleGroups"
+            Prelude.<$> ( x Data..?> "ManagedRuleGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextMarker")

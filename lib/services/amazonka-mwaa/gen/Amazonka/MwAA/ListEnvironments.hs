@@ -96,7 +96,7 @@ instance Core.AWSPager ListEnvironments where
     | Core.stop
         ( rs
             Lens.^? listEnvironmentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -107,8 +107,8 @@ instance Core.AWSPager ListEnvironments where
           rq
             Prelude.& listEnvironments_nextToken
               Lens..~ rs
-              Lens.^? listEnvironmentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEnvironmentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEnvironments where
   type

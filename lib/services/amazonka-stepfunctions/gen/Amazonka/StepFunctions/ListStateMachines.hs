@@ -132,7 +132,7 @@ instance Core.AWSPager ListStateMachines where
     | Core.stop
         ( rs
             Lens.^? listStateMachinesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -143,8 +143,8 @@ instance Core.AWSPager ListStateMachines where
           rq
             Prelude.& listStateMachines_nextToken
               Lens..~ rs
-              Lens.^? listStateMachinesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStateMachinesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStateMachines where
   type

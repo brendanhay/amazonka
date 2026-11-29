@@ -113,8 +113,7 @@ instance Core.AWSRequest ListTunnels where
       ( \s h x ->
           ListTunnelsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "tunnelSummaries"
+            Prelude.<*> ( x Data..?> "tunnelSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

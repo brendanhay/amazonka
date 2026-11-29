@@ -326,12 +326,10 @@ newCalculateRoute
         waypointPositions = Prelude.Nothing,
         calculatorName = pCalculatorName_,
         departurePosition =
-          Data._Sensitive
-            Prelude.. Lens.coerced
+          Data._Sensitive Prelude.. Lens.coerced
             Lens.# pDeparturePosition_,
         destinationPosition =
-          Data._Sensitive
-            Prelude.. Lens.coerced
+          Data._Sensitive Prelude.. Lens.coerced
             Lens.# pDestinationPosition_
       }
 

@@ -106,8 +106,7 @@ instance Core.AWSPager ListMaps where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listMapsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listMapsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. listMapsResponse_entries) =
@@ -117,8 +116,7 @@ instance Core.AWSPager ListMaps where
           rq
             Prelude.& listMaps_nextToken
               Lens..~ rs
-              Lens.^? listMapsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMapsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMaps where
   type AWSResponse ListMaps = ListMapsResponse

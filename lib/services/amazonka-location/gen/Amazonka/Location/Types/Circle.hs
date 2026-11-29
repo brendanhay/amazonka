@@ -61,8 +61,7 @@ newCircle ::
 newCircle pCenter_ pRadius_ =
   Circle'
     { center =
-        Data._Sensitive
-          Prelude.. Lens.coerced
+        Data._Sensitive Prelude.. Lens.coerced
           Lens.# pCenter_,
       radius = pRadius_
     }

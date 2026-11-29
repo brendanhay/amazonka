@@ -110,7 +110,7 @@ instance Core.AWSPager ListPlaceIndexes where
     | Core.stop
         ( rs
             Lens.^? listPlaceIndexesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -121,8 +121,8 @@ instance Core.AWSPager ListPlaceIndexes where
           rq
             Prelude.& listPlaceIndexes_nextToken
               Lens..~ rs
-              Lens.^? listPlaceIndexesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPlaceIndexesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPlaceIndexes where
   type

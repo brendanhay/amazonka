@@ -99,12 +99,10 @@ newStep
         distance = pDistance_,
         durationSeconds = pDurationSeconds_,
         endPosition =
-          Data._Sensitive
-            Prelude.. Lens.coerced
+          Data._Sensitive Prelude.. Lens.coerced
             Lens.# pEndPosition_,
         startPosition =
-          Data._Sensitive
-            Prelude.. Lens.coerced
+          Data._Sensitive Prelude.. Lens.coerced
             Lens.# pStartPosition_
       }
 

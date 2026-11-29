@@ -106,8 +106,7 @@ instance Core.AWSPager ListTrackers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTrackersResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listTrackersResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. listTrackersResponse_entries) =
@@ -117,8 +116,7 @@ instance Core.AWSPager ListTrackers where
           rq
             Prelude.& listTrackers_nextToken
               Lens..~ rs
-              Lens.^? listTrackersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTrackersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTrackers where
   type AWSResponse ListTrackers = ListTrackersResponse

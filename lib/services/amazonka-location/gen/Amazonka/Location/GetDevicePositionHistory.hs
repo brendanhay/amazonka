@@ -209,7 +209,7 @@ instance Core.AWSPager GetDevicePositionHistory where
     | Core.stop
         ( rs
             Lens.^? getDevicePositionHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -222,8 +222,8 @@ instance Core.AWSPager GetDevicePositionHistory where
           rq
             Prelude.& getDevicePositionHistory_nextToken
               Lens..~ rs
-              Lens.^? getDevicePositionHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getDevicePositionHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDevicePositionHistory where
   type
@@ -237,8 +237,7 @@ instance Core.AWSRequest GetDevicePositionHistory where
           GetDevicePositionHistoryResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "DevicePositions"
+            Prelude.<*> ( x Data..?> "DevicePositions"
                             Core..!@ Prelude.mempty
                         )
       )

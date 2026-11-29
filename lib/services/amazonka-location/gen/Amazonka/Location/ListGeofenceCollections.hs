@@ -108,7 +108,7 @@ instance Core.AWSPager ListGeofenceCollections where
     | Core.stop
         ( rs
             Lens.^? listGeofenceCollectionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -119,8 +119,8 @@ instance Core.AWSPager ListGeofenceCollections where
           rq
             Prelude.& listGeofenceCollections_nextToken
               Lens..~ rs
-              Lens.^? listGeofenceCollectionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGeofenceCollectionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGeofenceCollections where
   type

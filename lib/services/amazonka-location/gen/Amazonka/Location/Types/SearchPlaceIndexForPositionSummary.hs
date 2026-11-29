@@ -97,8 +97,7 @@ newSearchPlaceIndexForPositionSummary
         maxResults = Prelude.Nothing,
         dataSource = pDataSource_,
         position =
-          Data._Sensitive
-            Prelude.. Lens.coerced
+          Data._Sensitive Prelude.. Lens.coerced
             Lens.# pPosition_
       }
 

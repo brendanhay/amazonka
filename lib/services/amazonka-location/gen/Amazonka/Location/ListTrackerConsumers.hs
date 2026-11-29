@@ -123,7 +123,7 @@ instance Core.AWSPager ListTrackerConsumers where
     | Core.stop
         ( rs
             Lens.^? listTrackerConsumersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -136,8 +136,8 @@ instance Core.AWSPager ListTrackerConsumers where
           rq
             Prelude.& listTrackerConsumers_nextToken
               Lens..~ rs
-              Lens.^? listTrackerConsumersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTrackerConsumersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTrackerConsumers where
   type

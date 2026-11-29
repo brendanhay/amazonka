@@ -107,7 +107,7 @@ instance Core.AWSPager ListRouteCalculators where
     | Core.stop
         ( rs
             Lens.^? listRouteCalculatorsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +118,8 @@ instance Core.AWSPager ListRouteCalculators where
           rq
             Prelude.& listRouteCalculators_nextToken
               Lens..~ rs
-              Lens.^? listRouteCalculatorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRouteCalculatorsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRouteCalculators where
   type

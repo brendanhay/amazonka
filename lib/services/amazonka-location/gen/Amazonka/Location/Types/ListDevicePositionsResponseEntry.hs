@@ -81,8 +81,7 @@ newListDevicePositionsResponseEntry
         positionProperties = Prelude.Nothing,
         deviceId = pDeviceId_,
         position =
-          Data._Sensitive
-            Prelude.. Lens.coerced
+          Data._Sensitive Prelude.. Lens.coerced
             Lens.# pPosition_,
         sampleTime =
           Data._Time Lens.# pSampleTime_

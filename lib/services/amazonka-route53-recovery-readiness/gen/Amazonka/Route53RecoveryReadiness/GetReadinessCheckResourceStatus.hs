@@ -132,13 +132,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getReadinessCheckResourceStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getReadinessCheckResourceStatusResponse_rules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance
           rq
             Prelude.& getReadinessCheckResourceStatus_nextToken
               Lens..~ rs
-              Lens.^? getReadinessCheckResourceStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getReadinessCheckResourceStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

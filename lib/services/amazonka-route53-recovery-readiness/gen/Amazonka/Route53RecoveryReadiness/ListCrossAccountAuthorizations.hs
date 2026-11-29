@@ -94,13 +94,13 @@ instance Core.AWSPager ListCrossAccountAuthorizations where
     | Core.stop
         ( rs
             Lens.^? listCrossAccountAuthorizationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCrossAccountAuthorizationsResponse_crossAccountAuthorizations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -108,8 +108,8 @@ instance Core.AWSPager ListCrossAccountAuthorizations where
           rq
             Prelude.& listCrossAccountAuthorizations_nextToken
               Lens..~ rs
-              Lens.^? listCrossAccountAuthorizationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCrossAccountAuthorizationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -124,8 +124,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListCrossAccountAuthorizationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "crossAccountAuthorizations"
+            Prelude.<$> ( x Data..?> "crossAccountAuthorizations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

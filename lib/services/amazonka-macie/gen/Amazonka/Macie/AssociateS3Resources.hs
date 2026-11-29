@@ -106,8 +106,7 @@ instance Core.AWSRequest AssociateS3Resources where
     Response.receiveJSON
       ( \s h x ->
           AssociateS3ResourcesResponse'
-            Prelude.<$> ( x
-                            Data..?> "failedS3Resources"
+            Prelude.<$> ( x Data..?> "failedS3Resources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

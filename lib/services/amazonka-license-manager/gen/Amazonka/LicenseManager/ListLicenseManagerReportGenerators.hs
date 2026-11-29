@@ -116,8 +116,7 @@ instance
       ( \s h x ->
           ListLicenseManagerReportGeneratorsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ReportGenerators"
+            Prelude.<*> ( x Data..?> "ReportGenerators"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

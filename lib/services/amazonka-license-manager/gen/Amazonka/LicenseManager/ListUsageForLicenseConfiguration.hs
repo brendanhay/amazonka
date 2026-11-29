@@ -156,13 +156,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listUsageForLicenseConfigurationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listUsageForLicenseConfigurationResponse_licenseConfigurationUsageList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -170,8 +170,8 @@ instance
           rq
             Prelude.& listUsageForLicenseConfiguration_nextToken
               Lens..~ rs
-              Lens.^? listUsageForLicenseConfigurationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listUsageForLicenseConfigurationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -186,8 +186,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListUsageForLicenseConfigurationResponse'
-            Prelude.<$> ( x
-                            Data..?> "LicenseConfigurationUsageList"
+            Prelude.<$> ( x Data..?> "LicenseConfigurationUsageList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

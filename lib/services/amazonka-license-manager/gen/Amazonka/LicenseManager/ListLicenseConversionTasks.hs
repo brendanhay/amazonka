@@ -109,8 +109,7 @@ instance Core.AWSRequest ListLicenseConversionTasks where
     Response.receiveJSON
       ( \s h x ->
           ListLicenseConversionTasksResponse'
-            Prelude.<$> ( x
-                            Data..?> "LicenseConversionTasks"
+            Prelude.<$> ( x Data..?> "LicenseConversionTasks"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

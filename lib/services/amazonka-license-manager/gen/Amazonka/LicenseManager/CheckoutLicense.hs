@@ -170,8 +170,7 @@ instance Core.AWSRequest CheckoutLicense where
       ( \s h x ->
           CheckoutLicenseResponse'
             Prelude.<$> (x Data..?> "CheckoutType")
-            Prelude.<*> ( x
-                            Data..?> "EntitlementsAllowed"
+            Prelude.<*> ( x Data..?> "EntitlementsAllowed"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Expiration")

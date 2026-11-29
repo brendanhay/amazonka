@@ -152,13 +152,13 @@ instance Core.AWSPager ListLicenseConfigurations where
     | Core.stop
         ( rs
             Lens.^? listLicenseConfigurationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLicenseConfigurationsResponse_licenseConfigurations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -166,8 +166,8 @@ instance Core.AWSPager ListLicenseConfigurations where
           rq
             Prelude.& listLicenseConfigurations_nextToken
               Lens..~ rs
-              Lens.^? listLicenseConfigurationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLicenseConfigurationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLicenseConfigurations where
   type
@@ -179,8 +179,7 @@ instance Core.AWSRequest ListLicenseConfigurations where
     Response.receiveJSON
       ( \s h x ->
           ListLicenseConfigurationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "LicenseConfigurations"
+            Prelude.<$> ( x Data..?> "LicenseConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

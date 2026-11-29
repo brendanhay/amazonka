@@ -146,13 +146,13 @@ instance Core.AWSPager GetCommentsForComparedCommit where
     | Core.stop
         ( rs
             Lens.^? getCommentsForComparedCommitResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getCommentsForComparedCommitResponse_commentsForComparedCommitData
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -160,8 +160,8 @@ instance Core.AWSPager GetCommentsForComparedCommit where
           rq
             Prelude.& getCommentsForComparedCommit_nextToken
               Lens..~ rs
-              Lens.^? getCommentsForComparedCommitResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getCommentsForComparedCommitResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetCommentsForComparedCommit where
   type
@@ -173,8 +173,7 @@ instance Core.AWSRequest GetCommentsForComparedCommit where
     Response.receiveJSON
       ( \s h x ->
           GetCommentsForComparedCommitResponse'
-            Prelude.<$> ( x
-                            Data..?> "commentsForComparedCommitData"
+            Prelude.<$> ( x Data..?> "commentsForComparedCommitData"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

@@ -210,8 +210,7 @@ instance Core.AWSRequest GetMergeConflicts where
             Prelude.<*> (x Data..:> "mergeable")
             Prelude.<*> (x Data..:> "destinationCommitId")
             Prelude.<*> (x Data..:> "sourceCommitId")
-            Prelude.<*> ( x
-                            Data..?> "conflictMetadataList"
+            Prelude.<*> ( x Data..?> "conflictMetadataList"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -129,8 +129,7 @@ instance Core.AWSRequest GetCommentReactions where
           GetCommentReactionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "reactionsForComment"
+            Prelude.<*> ( x Data..?> "reactionsForComment"
                             Core..!@ Prelude.mempty
                         )
       )

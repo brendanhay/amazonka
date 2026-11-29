@@ -104,8 +104,7 @@ instance Core.AWSRequest ListApprovalRuleTemplates where
     Response.receiveJSON
       ( \s h x ->
           ListApprovalRuleTemplatesResponse'
-            Prelude.<$> ( x
-                            Data..?> "approvalRuleTemplateNames"
+            Prelude.<$> ( x Data..?> "approvalRuleTemplateNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

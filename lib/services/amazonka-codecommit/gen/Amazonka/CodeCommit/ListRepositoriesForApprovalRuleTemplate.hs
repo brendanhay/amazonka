@@ -125,8 +125,7 @@ instance
       ( \s h x ->
           ListRepositoriesForApprovalRuleTemplateResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "repositoryNames"
+            Prelude.<*> ( x Data..?> "repositoryNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -140,7 +140,7 @@ instance Core.AWSPager ListPullRequests where
     | Core.stop
         ( rs
             Lens.^? listPullRequestsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -151,8 +151,8 @@ instance Core.AWSPager ListPullRequests where
           rq
             Prelude.& listPullRequests_nextToken
               Lens..~ rs
-              Lens.^? listPullRequestsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPullRequestsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPullRequests where
   type
@@ -166,8 +166,7 @@ instance Core.AWSRequest ListPullRequests where
           ListPullRequestsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "pullRequestIds"
+            Prelude.<*> ( x Data..?> "pullRequestIds"
                             Core..!@ Prelude.mempty
                         )
       )

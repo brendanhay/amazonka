@@ -157,13 +157,13 @@ instance Core.AWSPager GetCommentsForPullRequest where
     | Core.stop
         ( rs
             Lens.^? getCommentsForPullRequestResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getCommentsForPullRequestResponse_commentsForPullRequestData
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -171,8 +171,8 @@ instance Core.AWSPager GetCommentsForPullRequest where
           rq
             Prelude.& getCommentsForPullRequest_nextToken
               Lens..~ rs
-              Lens.^? getCommentsForPullRequestResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getCommentsForPullRequestResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetCommentsForPullRequest where
   type
@@ -184,8 +184,7 @@ instance Core.AWSRequest GetCommentsForPullRequest where
     Response.receiveJSON
       ( \s h x ->
           GetCommentsForPullRequestResponse'
-            Prelude.<$> ( x
-                            Data..?> "commentsForPullRequestData"
+            Prelude.<$> ( x Data..?> "commentsForPullRequestData"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

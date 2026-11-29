@@ -100,13 +100,13 @@ instance Core.AWSPager ListPhoneNumbersOptedOut where
     | Core.stop
         ( rs
             Lens.^? listPhoneNumbersOptedOutResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPhoneNumbersOptedOutResponse_phoneNumbers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -114,8 +114,8 @@ instance Core.AWSPager ListPhoneNumbersOptedOut where
           rq
             Prelude.& listPhoneNumbersOptedOut_nextToken
               Lens..~ rs
-              Lens.^? listPhoneNumbersOptedOutResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPhoneNumbersOptedOutResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPhoneNumbersOptedOut where
   type

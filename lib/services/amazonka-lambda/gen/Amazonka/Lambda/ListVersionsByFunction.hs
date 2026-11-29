@@ -152,13 +152,13 @@ instance Core.AWSPager ListVersionsByFunction where
     | Core.stop
         ( rs
             Lens.^? listVersionsByFunctionResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listVersionsByFunctionResponse_versions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -166,8 +166,8 @@ instance Core.AWSPager ListVersionsByFunction where
           rq
             Prelude.& listVersionsByFunction_marker
               Lens..~ rs
-              Lens.^? listVersionsByFunctionResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listVersionsByFunctionResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVersionsByFunction where
   type

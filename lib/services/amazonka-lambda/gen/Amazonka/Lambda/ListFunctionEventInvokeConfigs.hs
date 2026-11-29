@@ -148,13 +148,13 @@ instance Core.AWSPager ListFunctionEventInvokeConfigs where
     | Core.stop
         ( rs
             Lens.^? listFunctionEventInvokeConfigsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFunctionEventInvokeConfigsResponse_functionEventInvokeConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance Core.AWSPager ListFunctionEventInvokeConfigs where
           rq
             Prelude.& listFunctionEventInvokeConfigs_marker
               Lens..~ rs
-              Lens.^? listFunctionEventInvokeConfigsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listFunctionEventInvokeConfigsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -178,8 +178,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListFunctionEventInvokeConfigsResponse'
-            Prelude.<$> ( x
-                            Data..?> "FunctionEventInvokeConfigs"
+            Prelude.<$> ( x Data..?> "FunctionEventInvokeConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextMarker")

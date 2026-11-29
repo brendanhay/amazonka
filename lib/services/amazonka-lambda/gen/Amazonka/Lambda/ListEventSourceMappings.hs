@@ -201,13 +201,13 @@ instance Core.AWSPager ListEventSourceMappings where
     | Core.stop
         ( rs
             Lens.^? listEventSourceMappingsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEventSourceMappingsResponse_eventSourceMappings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -215,8 +215,8 @@ instance Core.AWSPager ListEventSourceMappings where
           rq
             Prelude.& listEventSourceMappings_marker
               Lens..~ rs
-              Lens.^? listEventSourceMappingsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listEventSourceMappingsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEventSourceMappings where
   type
@@ -228,8 +228,7 @@ instance Core.AWSRequest ListEventSourceMappings where
     Response.receiveJSON
       ( \s h x ->
           ListEventSourceMappingsResponse'
-            Prelude.<$> ( x
-                            Data..?> "EventSourceMappings"
+            Prelude.<$> ( x Data..?> "EventSourceMappings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextMarker")

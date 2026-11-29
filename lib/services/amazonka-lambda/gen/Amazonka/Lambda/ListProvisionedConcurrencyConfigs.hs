@@ -148,13 +148,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listProvisionedConcurrencyConfigsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listProvisionedConcurrencyConfigsResponse_provisionedConcurrencyConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance
           rq
             Prelude.& listProvisionedConcurrencyConfigs_marker
               Lens..~ rs
-              Lens.^? listProvisionedConcurrencyConfigsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listProvisionedConcurrencyConfigsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -179,8 +179,7 @@ instance
       ( \s h x ->
           ListProvisionedConcurrencyConfigsResponse'
             Prelude.<$> (x Data..?> "NextMarker")
-            Prelude.<*> ( x
-                            Data..?> "ProvisionedConcurrencyConfigs"
+            Prelude.<*> ( x Data..?> "ProvisionedConcurrencyConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

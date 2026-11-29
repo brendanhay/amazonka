@@ -208,13 +208,13 @@ instance Core.AWSPager ListAttachedUserPolicies where
     | Core.stop
         ( rs
             Lens.^? listAttachedUserPoliciesResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listAttachedUserPoliciesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -222,8 +222,8 @@ instance Core.AWSPager ListAttachedUserPolicies where
           rq
             Prelude.& listAttachedUserPolicies_marker
               Lens..~ rs
-              Lens.^? listAttachedUserPoliciesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listAttachedUserPoliciesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAttachedUserPolicies where
   type
@@ -236,8 +236,7 @@ instance Core.AWSRequest ListAttachedUserPolicies where
       "ListAttachedUserPoliciesResult"
       ( \s h x ->
           ListAttachedUserPoliciesResponse'
-            Prelude.<$> ( x
-                            Data..@? "AttachedPolicies"
+            Prelude.<$> ( x Data..@? "AttachedPolicies"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

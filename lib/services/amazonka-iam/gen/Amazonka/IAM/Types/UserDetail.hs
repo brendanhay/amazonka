@@ -187,8 +187,7 @@ instance Data.FromXML UserDetail where
   parseXML x =
     UserDetail'
       Prelude.<$> (x Data..@? "Arn")
-      Prelude.<*> ( x
-                      Data..@? "AttachedManagedPolicies"
+      Prelude.<*> ( x Data..@? "AttachedManagedPolicies"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

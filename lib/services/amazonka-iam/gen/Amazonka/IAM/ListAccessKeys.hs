@@ -168,13 +168,12 @@ instance Core.AWSPager ListAccessKeys where
     | Core.stop
         ( rs
             Lens.^? listAccessKeysResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listAccessKeysResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listAccessKeysResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -182,8 +181,7 @@ instance Core.AWSPager ListAccessKeys where
           rq
             Prelude.& listAccessKeys_marker
               Lens..~ rs
-              Lens.^? listAccessKeysResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listAccessKeysResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAccessKeys where
   type
@@ -199,8 +197,7 @@ instance Core.AWSRequest ListAccessKeys where
             Prelude.<$> (x Data..@? "IsTruncated")
             Prelude.<*> (x Data..@? "Marker")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "AccessKeyMetadata"
+            Prelude.<*> ( x Data..@? "AccessKeyMetadata"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "member"
                         )

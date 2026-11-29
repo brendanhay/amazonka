@@ -723,13 +723,12 @@ instance Core.AWSPager SimulatePrincipalPolicy where
     | Core.stop
         ( rs
             Lens.^? simulatePolicyResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? simulatePolicyResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? simulatePolicyResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -737,8 +736,7 @@ instance Core.AWSPager SimulatePrincipalPolicy where
           rq
             Prelude.& simulatePrincipalPolicy_marker
               Lens..~ rs
-              Lens.^? simulatePolicyResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? simulatePolicyResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest SimulatePrincipalPolicy where
   type

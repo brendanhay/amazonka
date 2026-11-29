@@ -130,13 +130,13 @@ instance Core.AWSPager ListAccountAliases where
     | Core.stop
         ( rs
             Lens.^? listAccountAliasesResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listAccountAliasesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance Core.AWSPager ListAccountAliases where
           rq
             Prelude.& listAccountAliases_marker
               Lens..~ rs
-              Lens.^? listAccountAliasesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listAccountAliasesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAccountAliases where
   type

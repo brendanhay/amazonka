@@ -235,14 +235,12 @@ instance Data.FromXML RoleDetail where
     RoleDetail'
       Prelude.<$> (x Data..@? "Arn")
       Prelude.<*> (x Data..@? "AssumeRolePolicyDocument")
-      Prelude.<*> ( x
-                      Data..@? "AttachedManagedPolicies"
+      Prelude.<*> ( x Data..@? "AttachedManagedPolicies"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
       Prelude.<*> (x Data..@? "CreateDate")
-      Prelude.<*> ( x
-                      Data..@? "InstanceProfileList"
+      Prelude.<*> ( x Data..@? "InstanceProfileList"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

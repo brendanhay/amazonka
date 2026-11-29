@@ -180,13 +180,13 @@ instance Core.AWSPager ListInstanceProfiles where
     | Core.stop
         ( rs
             Lens.^? listInstanceProfilesResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listInstanceProfilesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -194,8 +194,8 @@ instance Core.AWSPager ListInstanceProfiles where
           rq
             Prelude.& listInstanceProfiles_marker
               Lens..~ rs
-              Lens.^? listInstanceProfilesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listInstanceProfilesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInstanceProfiles where
   type
@@ -211,8 +211,7 @@ instance Core.AWSRequest ListInstanceProfiles where
             Prelude.<$> (x Data..@? "IsTruncated")
             Prelude.<*> (x Data..@? "Marker")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "InstanceProfiles"
+            Prelude.<*> ( x Data..@? "InstanceProfiles"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "member"
                         )

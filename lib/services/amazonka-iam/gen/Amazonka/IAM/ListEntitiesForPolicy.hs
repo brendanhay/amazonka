@@ -267,13 +267,13 @@ instance Core.AWSPager ListEntitiesForPolicy where
     | Core.stop
         ( rs
             Lens.^? listEntitiesForPolicyResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listEntitiesForPolicyResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -281,8 +281,8 @@ instance Core.AWSPager ListEntitiesForPolicy where
           rq
             Prelude.& listEntitiesForPolicy_marker
               Lens..~ rs
-              Lens.^? listEntitiesForPolicyResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listEntitiesForPolicyResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEntitiesForPolicy where
   type

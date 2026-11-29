@@ -168,13 +168,13 @@ instance Core.AWSPager ListSSHPublicKeys where
     | Core.stop
         ( rs
             Lens.^? listSSHPublicKeysResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listSSHPublicKeysResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -182,8 +182,7 @@ instance Core.AWSPager ListSSHPublicKeys where
           rq
             Prelude.& listSSHPublicKeys_marker
               Lens..~ rs
-              Lens.^? listSSHPublicKeysResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listSSHPublicKeysResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSSHPublicKeys where
   type

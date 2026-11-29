@@ -231,8 +231,7 @@ instance
             Prelude.<*> (x Data..@ "JobStatus")
             Prelude.<*> (x Data..@ "JobCreationDate")
             Prelude.<*> (x Data..@ "JobCompletionDate")
-            Prelude.<*> ( x
-                            Data..@? "EntityDetailsList"
+            Prelude.<*> ( x Data..@? "EntityDetailsList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "member"
                         )

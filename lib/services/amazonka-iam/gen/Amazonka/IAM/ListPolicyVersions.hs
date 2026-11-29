@@ -159,13 +159,13 @@ instance Core.AWSPager ListPolicyVersions where
     | Core.stop
         ( rs
             Lens.^? listPolicyVersionsResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listPolicyVersionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -173,8 +173,8 @@ instance Core.AWSPager ListPolicyVersions where
           rq
             Prelude.& listPolicyVersions_marker
               Lens..~ rs
-              Lens.^? listPolicyVersionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listPolicyVersionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPolicyVersions where
   type

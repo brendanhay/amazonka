@@ -172,13 +172,13 @@ instance Core.AWSPager GetAccountAuthorizationDetails where
     | Core.stop
         ( rs
             Lens.^? getAccountAuthorizationDetailsResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? getAccountAuthorizationDetailsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -186,8 +186,8 @@ instance Core.AWSPager GetAccountAuthorizationDetails where
           rq
             Prelude.& getAccountAuthorizationDetails_marker
               Lens..~ rs
-              Lens.^? getAccountAuthorizationDetailsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? getAccountAuthorizationDetailsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

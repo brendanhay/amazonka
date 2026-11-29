@@ -157,13 +157,12 @@ instance Core.AWSPager ListUserTags where
     | Core.stop
         ( rs
             Lens.^? listUserTagsResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listUserTagsResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listUserTagsResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -171,8 +170,7 @@ instance Core.AWSPager ListUserTags where
           rq
             Prelude.& listUserTags_marker
               Lens..~ rs
-              Lens.^? listUserTagsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listUserTagsResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUserTags where
   type AWSResponse ListUserTags = ListUserTagsResponse

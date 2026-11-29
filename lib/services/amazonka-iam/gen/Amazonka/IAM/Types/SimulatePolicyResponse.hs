@@ -101,8 +101,7 @@ simulatePolicyResponse_marker = Lens.lens (\SimulatePolicyResponse' {marker} -> 
 instance Data.FromXML SimulatePolicyResponse where
   parseXML x =
     SimulatePolicyResponse'
-      Prelude.<$> ( x
-                      Data..@? "EvaluationResults"
+      Prelude.<$> ( x Data..@? "EvaluationResults"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

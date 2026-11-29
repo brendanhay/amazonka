@@ -261,8 +261,7 @@ instance Data.FromXML ManagedPolicyDetail where
       Prelude.<*> (x Data..@? "PermissionsBoundaryUsageCount")
       Prelude.<*> (x Data..@? "PolicyId")
       Prelude.<*> (x Data..@? "PolicyName")
-      Prelude.<*> ( x
-                      Data..@? "PolicyVersionList"
+      Prelude.<*> ( x Data..@? "PolicyVersionList"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

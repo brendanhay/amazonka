@@ -156,13 +156,13 @@ instance Core.AWSPager ListGroupsForUser where
     | Core.stop
         ( rs
             Lens.^? listGroupsForUserResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listGroupsForUserResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -170,8 +170,7 @@ instance Core.AWSPager ListGroupsForUser where
           rq
             Prelude.& listGroupsForUser_marker
               Lens..~ rs
-              Lens.^? listGroupsForUserResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listGroupsForUserResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGroupsForUser where
   type

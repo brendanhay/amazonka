@@ -122,8 +122,7 @@ instance Core.AWSRequest ListPartnerEventSources where
       ( \s h x ->
           ListPartnerEventSourcesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PartnerEventSources"
+            Prelude.<*> ( x Data..?> "PartnerEventSources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

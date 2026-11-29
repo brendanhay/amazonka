@@ -104,13 +104,13 @@ instance Core.AWSPager ListChangeSets where
     | Core.stop
         ( rs
             Lens.^? listChangeSetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listChangeSetsResponse_summaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -118,8 +118,7 @@ instance Core.AWSPager ListChangeSets where
           rq
             Prelude.& listChangeSets_nextToken
               Lens..~ rs
-              Lens.^? listChangeSetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listChangeSetsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListChangeSets where
   type

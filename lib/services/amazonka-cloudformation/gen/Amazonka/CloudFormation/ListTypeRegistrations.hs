@@ -186,8 +186,7 @@ instance Core.AWSRequest ListTypeRegistrations where
       ( \s h x ->
           ListTypeRegistrationsResponse'
             Prelude.<$> (x Data..@? "NextToken")
-            Prelude.<*> ( x
-                            Data..@? "RegistrationTokenList"
+            Prelude.<*> ( x Data..@? "RegistrationTokenList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

@@ -181,8 +181,7 @@ instance Core.AWSRequest DescribeStackResourceDrifts where
           DescribeStackResourceDriftsResponse'
             Prelude.<$> (x Data..@? "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "StackResourceDrifts"
+            Prelude.<*> ( x Data..@? "StackResourceDrifts"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "member"
                         )

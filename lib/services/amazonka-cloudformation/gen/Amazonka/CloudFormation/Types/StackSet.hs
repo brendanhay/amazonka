@@ -325,8 +325,7 @@ instance Data.FromXML StackSet where
       Prelude.<*> (x Data..@? "Description")
       Prelude.<*> (x Data..@? "ExecutionRoleName")
       Prelude.<*> (x Data..@? "ManagedExecution")
-      Prelude.<*> ( x
-                      Data..@? "OrganizationalUnitIds"
+      Prelude.<*> ( x Data..@? "OrganizationalUnitIds"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

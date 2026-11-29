@@ -198,14 +198,12 @@ instance Core.AWSPager ListStackSets where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listStackSetsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listStackSetsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listStackSetsResponse_summaries
-            Prelude.. Lens._Just
+            Lens.^? listStackSetsResponse_summaries Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -213,8 +211,7 @@ instance Core.AWSPager ListStackSets where
           rq
             Prelude.& listStackSets_nextToken
               Lens..~ rs
-              Lens.^? listStackSetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStackSetsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStackSets where
   type

@@ -147,8 +147,7 @@ instance Core.AWSRequest ValidateTemplate where
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )
             Prelude.<*> (x Data..@? "CapabilitiesReason")
-            Prelude.<*> ( x
-                            Data..@? "DeclaredTransforms"
+            Prelude.<*> ( x Data..@? "DeclaredTransforms"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

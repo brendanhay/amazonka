@@ -125,14 +125,12 @@ instance Core.AWSPager ListFlows where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listFlowsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listFlowsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listFlowsResponse_flows
-            Prelude.. Lens._Just
+            Lens.^? listFlowsResponse_flows Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +138,7 @@ instance Core.AWSPager ListFlows where
           rq
             Prelude.& listFlows_nextToken
               Lens..~ rs
-              Lens.^? listFlowsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFlowsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFlows where
   type AWSResponse ListFlows = ListFlowsResponse

@@ -107,8 +107,7 @@ instance Core.AWSRequest RemoveFlowVpcInterface where
       ( \s h x ->
           RemoveFlowVpcInterfaceResponse'
             Prelude.<$> (x Data..?> "flowArn")
-            Prelude.<*> ( x
-                            Data..?> "nonDeletedNetworkInterfaceIds"
+            Prelude.<*> ( x Data..?> "nonDeletedNetworkInterfaceIds"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "vpcInterfaceName")

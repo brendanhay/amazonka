@@ -127,13 +127,13 @@ instance Core.AWSPager ListReservations where
     | Core.stop
         ( rs
             Lens.^? listReservationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listReservationsResponse_reservations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +141,8 @@ instance Core.AWSPager ListReservations where
           rq
             Prelude.& listReservations_nextToken
               Lens..~ rs
-              Lens.^? listReservationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listReservationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListReservations where
   type

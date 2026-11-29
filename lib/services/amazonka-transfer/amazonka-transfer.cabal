@@ -1,6 +1,6 @@
 cabal-version:      2.2
 name:               amazonka-transfer
-version:            2.0
+version:            2.1
 synopsis:           Amazon Transfer Family SDK.
 homepage:           https://github.com/brendanhay/amazonka
 bug-reports:        https://github.com/brendanhay/amazonka/issues
@@ -13,6 +13,7 @@ maintainer:
 copyright:          Copyright (c) 2013-2023 Brendan Hay
 category:           AWS
 build-type:         Simple
+tested-with:        GHC ^>=9.6 || ^>=9.10 || ^>=9.14
 extra-source-files:
   fixture/*.proto
   fixture/*.yaml
@@ -183,8 +184,8 @@ library
     Amazonka.Transfer.Waiters
 
   build-depends:
-    , amazonka-core  >=2.0  && <2.1
-    , base           >=4.12 && <5
+    , amazonka-core  >=2.1  && <2.2
+    , base           >=4.18 && <5
 
 test-suite amazonka-transfer-test
   type:             exitcode-stdio-1.0
@@ -202,8 +203,8 @@ test-suite amazonka-transfer-test
     Test.Amazonka.Transfer.Internal
 
   build-depends:
-    , amazonka-core         >=2.0 && <2.1
-    , amazonka-test         >=2.0 && <2.1
+    , amazonka-core         >=2.1 && <2.2
+    , amazonka-test         >=2.1 && <2.2
     , amazonka-transfer
     , base
     , bytestring

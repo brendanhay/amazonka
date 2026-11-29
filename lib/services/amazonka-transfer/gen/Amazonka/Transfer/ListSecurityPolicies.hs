@@ -105,7 +105,7 @@ instance Core.AWSPager ListSecurityPolicies where
     | Core.stop
         ( rs
             Lens.^? listSecurityPoliciesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +118,8 @@ instance Core.AWSPager ListSecurityPolicies where
           rq
             Prelude.& listSecurityPolicies_nextToken
               Lens..~ rs
-              Lens.^? listSecurityPoliciesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSecurityPoliciesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSecurityPolicies where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListSecurityPolicies where
           ListSecurityPoliciesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "SecurityPolicyNames"
+            Prelude.<*> ( x Data..?> "SecurityPolicyNames"
                             Core..!@ Prelude.mempty
                         )
       )

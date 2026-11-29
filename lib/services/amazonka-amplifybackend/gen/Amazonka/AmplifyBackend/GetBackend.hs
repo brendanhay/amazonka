@@ -107,8 +107,7 @@ instance Core.AWSRequest GetBackend where
             Prelude.<*> (x Data..?> "amplifyMetaConfig")
             Prelude.<*> (x Data..?> "appId")
             Prelude.<*> (x Data..?> "appName")
-            Prelude.<*> ( x
-                            Data..?> "backendEnvironmentList"
+            Prelude.<*> ( x Data..?> "backendEnvironmentList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "backendEnvironmentName")

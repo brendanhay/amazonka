@@ -184,8 +184,7 @@ instance Core.AWSRequest BatchDeleteTableRows where
     Response.receiveJSON
       ( \s h x ->
           BatchDeleteTableRowsResponse'
-            Prelude.<$> ( x
-                            Data..?> "failedBatchItems"
+            Prelude.<$> ( x Data..?> "failedBatchItems"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -168,8 +168,7 @@ instance Core.AWSPager ListTableRows where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTableRowsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listTableRowsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. listTableRowsResponse_rows) =
@@ -179,8 +178,7 @@ instance Core.AWSPager ListTableRows where
           rq
             Prelude.& listTableRows_nextToken
               Lens..~ rs
-              Lens.^? listTableRowsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTableRowsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTableRows where
   type

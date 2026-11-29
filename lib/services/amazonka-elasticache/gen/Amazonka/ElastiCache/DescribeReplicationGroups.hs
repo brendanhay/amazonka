@@ -148,13 +148,13 @@ instance Core.AWSPager DescribeReplicationGroups where
     | Core.stop
         ( rs
             Lens.^? describeReplicationGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReplicationGroupsResponse_replicationGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance Core.AWSPager DescribeReplicationGroups where
           rq
             Prelude.& describeReplicationGroups_marker
               Lens..~ rs
-              Lens.^? describeReplicationGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeReplicationGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeReplicationGroups where
   type
@@ -177,8 +177,7 @@ instance Core.AWSRequest DescribeReplicationGroups where
       ( \s h x ->
           DescribeReplicationGroupsResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "ReplicationGroups"
+            Prelude.<*> ( x Data..@? "ReplicationGroups"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "ReplicationGroup")
                         )

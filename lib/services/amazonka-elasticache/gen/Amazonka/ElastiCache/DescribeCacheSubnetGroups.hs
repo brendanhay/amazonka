@@ -135,13 +135,13 @@ instance Core.AWSPager DescribeCacheSubnetGroups where
     | Core.stop
         ( rs
             Lens.^? describeCacheSubnetGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeCacheSubnetGroupsResponse_cacheSubnetGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -149,8 +149,8 @@ instance Core.AWSPager DescribeCacheSubnetGroups where
           rq
             Prelude.& describeCacheSubnetGroups_marker
               Lens..~ rs
-              Lens.^? describeCacheSubnetGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeCacheSubnetGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeCacheSubnetGroups where
   type
@@ -163,8 +163,7 @@ instance Core.AWSRequest DescribeCacheSubnetGroups where
       "DescribeCacheSubnetGroupsResult"
       ( \s h x ->
           DescribeCacheSubnetGroupsResponse'
-            Prelude.<$> ( x
-                            Data..@? "CacheSubnetGroups"
+            Prelude.<$> ( x Data..@? "CacheSubnetGroups"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "CacheSubnetGroup")
                         )

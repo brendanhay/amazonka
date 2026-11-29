@@ -100,8 +100,7 @@ instance Data.FromXML Subnet where
       Prelude.<$> (x Data..@? "SubnetAvailabilityZone")
       Prelude.<*> (x Data..@? "SubnetIdentifier")
       Prelude.<*> (x Data..@? "SubnetOutpost")
-      Prelude.<*> ( x
-                      Data..@? "SupportedNetworkTypes"
+      Prelude.<*> ( x Data..@? "SupportedNetworkTypes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

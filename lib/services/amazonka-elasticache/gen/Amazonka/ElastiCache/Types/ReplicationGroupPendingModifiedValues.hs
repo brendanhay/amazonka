@@ -148,8 +148,7 @@ instance
     ReplicationGroupPendingModifiedValues'
       Prelude.<$> (x Data..@? "AuthTokenStatus")
       Prelude.<*> (x Data..@? "AutomaticFailoverStatus")
-      Prelude.<*> ( x
-                      Data..@? "LogDeliveryConfigurations"
+      Prelude.<*> ( x Data..@? "LogDeliveryConfigurations"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

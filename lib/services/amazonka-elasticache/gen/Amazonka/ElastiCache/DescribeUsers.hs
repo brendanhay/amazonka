@@ -136,14 +136,12 @@ instance Core.AWSPager DescribeUsers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeUsersResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? describeUsersResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeUsersResponse_users
-            Prelude.. Lens._Just
+            Lens.^? describeUsersResponse_users Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +149,7 @@ instance Core.AWSPager DescribeUsers where
           rq
             Prelude.& describeUsers_marker
               Lens..~ rs
-              Lens.^? describeUsersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeUsersResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeUsers where
   type

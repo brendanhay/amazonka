@@ -134,13 +134,13 @@ instance Core.AWSPager DescribeCacheSecurityGroups where
     | Core.stop
         ( rs
             Lens.^? describeCacheSecurityGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeCacheSecurityGroupsResponse_cacheSecurityGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -148,8 +148,8 @@ instance Core.AWSPager DescribeCacheSecurityGroups where
           rq
             Prelude.& describeCacheSecurityGroups_marker
               Lens..~ rs
-              Lens.^? describeCacheSecurityGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeCacheSecurityGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeCacheSecurityGroups where
   type
@@ -162,8 +162,7 @@ instance Core.AWSRequest DescribeCacheSecurityGroups where
       "DescribeCacheSecurityGroupsResult"
       ( \s h x ->
           DescribeCacheSecurityGroupsResponse'
-            Prelude.<$> ( x
-                            Data..@? "CacheSecurityGroups"
+            Prelude.<$> ( x Data..@? "CacheSecurityGroups"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "CacheSecurityGroup")
                         )

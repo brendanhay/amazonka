@@ -157,8 +157,7 @@ instance Data.FromXML CacheNodeTypeSpecificParameter where
   parseXML x =
     CacheNodeTypeSpecificParameter'
       Prelude.<$> (x Data..@? "AllowedValues")
-      Prelude.<*> ( x
-                      Data..@? "CacheNodeTypeSpecificValues"
+      Prelude.<*> ( x Data..@? "CacheNodeTypeSpecificValues"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "CacheNodeTypeSpecificValue")

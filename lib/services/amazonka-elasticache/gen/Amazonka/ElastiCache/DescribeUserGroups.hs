@@ -117,13 +117,13 @@ instance Core.AWSPager DescribeUserGroups where
     | Core.stop
         ( rs
             Lens.^? describeUserGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeUserGroupsResponse_userGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager DescribeUserGroups where
           rq
             Prelude.& describeUserGroups_marker
               Lens..~ rs
-              Lens.^? describeUserGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeUserGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeUserGroups where
   type

@@ -140,14 +140,12 @@ instance Data.FromXML NodeGroupConfiguration where
       Prelude.<$> (x Data..@? "NodeGroupId")
       Prelude.<*> (x Data..@? "PrimaryAvailabilityZone")
       Prelude.<*> (x Data..@? "PrimaryOutpostArn")
-      Prelude.<*> ( x
-                      Data..@? "ReplicaAvailabilityZones"
+      Prelude.<*> ( x Data..@? "ReplicaAvailabilityZones"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "AvailabilityZone")
                   )
       Prelude.<*> (x Data..@? "ReplicaCount")
-      Prelude.<*> ( x
-                      Data..@? "ReplicaOutpostArns"
+      Prelude.<*> ( x Data..@? "ReplicaOutpostArns"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "OutpostArn")
                   )

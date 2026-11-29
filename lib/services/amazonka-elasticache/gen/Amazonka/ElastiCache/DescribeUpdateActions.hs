@@ -188,13 +188,13 @@ instance Core.AWSPager DescribeUpdateActions where
     | Core.stop
         ( rs
             Lens.^? describeUpdateActionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeUpdateActionsResponse_updateActions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -202,8 +202,8 @@ instance Core.AWSPager DescribeUpdateActions where
           rq
             Prelude.& describeUpdateActions_marker
               Lens..~ rs
-              Lens.^? describeUpdateActionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeUpdateActionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeUpdateActions where
   type

@@ -127,13 +127,13 @@ instance Core.AWSPager ListMailboxPermissions where
     | Core.stop
         ( rs
             Lens.^? listMailboxPermissionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMailboxPermissionsResponse_permissions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +141,8 @@ instance Core.AWSPager ListMailboxPermissions where
           rq
             Prelude.& listMailboxPermissions_nextToken
               Lens..~ rs
-              Lens.^? listMailboxPermissionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMailboxPermissionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMailboxPermissions where
   type

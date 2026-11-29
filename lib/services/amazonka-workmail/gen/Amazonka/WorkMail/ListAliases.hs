@@ -119,14 +119,12 @@ instance Core.AWSPager ListAliases where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listAliasesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listAliasesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listAliasesResponse_aliases
-            Prelude.. Lens._Just
+            Lens.^? listAliasesResponse_aliases Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +132,7 @@ instance Core.AWSPager ListAliases where
           rq
             Prelude.& listAliases_nextToken
               Lens..~ rs
-              Lens.^? listAliasesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAliasesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAliases where
   type AWSResponse ListAliases = ListAliasesResponse

@@ -123,8 +123,7 @@ instance Core.AWSRequest CancelSteps where
     Response.receiveJSON
       ( \s h x ->
           CancelStepsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CancelStepsInfoList"
+            Prelude.<$> ( x Data..?> "CancelStepsInfoList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

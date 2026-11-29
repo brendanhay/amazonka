@@ -97,13 +97,13 @@ instance Core.AWSPager ListInstanceFleets where
     | Core.stop
         ( rs
             Lens.^? listInstanceFleetsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInstanceFleetsResponse_instanceFleets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +111,8 @@ instance Core.AWSPager ListInstanceFleets where
           rq
             Prelude.& listInstanceFleets_marker
               Lens..~ rs
-              Lens.^? listInstanceFleetsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listInstanceFleetsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInstanceFleets where
   type

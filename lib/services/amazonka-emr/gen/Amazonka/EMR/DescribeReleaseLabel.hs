@@ -111,8 +111,7 @@ instance Core.AWSRequest DescribeReleaseLabel where
       ( \s h x ->
           DescribeReleaseLabelResponse'
             Prelude.<$> (x Data..?> "Applications" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "AvailableOSReleases"
+            Prelude.<*> ( x Data..?> "AvailableOSReleases"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

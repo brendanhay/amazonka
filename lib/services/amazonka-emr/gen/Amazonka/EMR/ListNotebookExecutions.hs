@@ -219,13 +219,13 @@ instance Core.AWSPager ListNotebookExecutions where
     | Core.stop
         ( rs
             Lens.^? listNotebookExecutionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listNotebookExecutionsResponse_notebookExecutions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -233,8 +233,8 @@ instance Core.AWSPager ListNotebookExecutions where
           rq
             Prelude.& listNotebookExecutions_marker
               Lens..~ rs
-              Lens.^? listNotebookExecutionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listNotebookExecutionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListNotebookExecutions where
   type
@@ -247,8 +247,7 @@ instance Core.AWSRequest ListNotebookExecutions where
       ( \s h x ->
           ListNotebookExecutionsResponse'
             Prelude.<$> (x Data..?> "Marker")
-            Prelude.<*> ( x
-                            Data..?> "NotebookExecutions"
+            Prelude.<*> ( x Data..?> "NotebookExecutions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

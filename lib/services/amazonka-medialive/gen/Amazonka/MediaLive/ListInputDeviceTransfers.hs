@@ -106,13 +106,13 @@ instance Core.AWSPager ListInputDeviceTransfers where
     | Core.stop
         ( rs
             Lens.^? listInputDeviceTransfersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInputDeviceTransfersResponse_inputDeviceTransfers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -120,8 +120,8 @@ instance Core.AWSPager ListInputDeviceTransfers where
           rq
             Prelude.& listInputDeviceTransfers_nextToken
               Lens..~ rs
-              Lens.^? listInputDeviceTransfersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listInputDeviceTransfersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInputDeviceTransfers where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListInputDeviceTransfers where
     Response.receiveJSON
       ( \s h x ->
           ListInputDeviceTransfersResponse'
-            Prelude.<$> ( x
-                            Data..?> "inputDeviceTransfers"
+            Prelude.<$> ( x Data..?> "inputDeviceTransfers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

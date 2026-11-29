@@ -91,14 +91,12 @@ instance Core.AWSPager ListChannels where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listChannelsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listChannelsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listChannelsResponse_channels
-            Prelude.. Lens._Just
+            Lens.^? listChannelsResponse_channels Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -106,8 +104,7 @@ instance Core.AWSPager ListChannels where
           rq
             Prelude.& listChannels_nextToken
               Lens..~ rs
-              Lens.^? listChannelsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listChannelsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListChannels where
   type AWSResponse ListChannels = ListChannelsResponse

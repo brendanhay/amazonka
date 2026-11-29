@@ -94,13 +94,13 @@ instance Core.AWSPager ListMultiplexes where
     | Core.stop
         ( rs
             Lens.^? listMultiplexesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMultiplexesResponse_multiplexes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -108,8 +108,8 @@ instance Core.AWSPager ListMultiplexes where
           rq
             Prelude.& listMultiplexes_nextToken
               Lens..~ rs
-              Lens.^? listMultiplexesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMultiplexesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMultiplexes where
   type

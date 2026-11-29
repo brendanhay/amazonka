@@ -200,8 +200,7 @@ instance Core.AWSRequest TranslateText where
       ( \s h x ->
           TranslateTextResponse'
             Prelude.<$> (x Data..?> "AppliedSettings")
-            Prelude.<*> ( x
-                            Data..?> "AppliedTerminologies"
+            Prelude.<*> ( x Data..?> "AppliedTerminologies"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

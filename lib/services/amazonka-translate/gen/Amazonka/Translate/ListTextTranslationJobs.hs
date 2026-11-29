@@ -115,8 +115,7 @@ instance Core.AWSRequest ListTextTranslationJobs where
       ( \s h x ->
           ListTextTranslationJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TextTranslationJobPropertiesList"
+            Prelude.<*> ( x Data..?> "TextTranslationJobPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

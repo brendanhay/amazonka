@@ -126,8 +126,7 @@ instance Core.AWSRequest ListComponentBuildVersions where
     Response.receiveJSON
       ( \s h x ->
           ListComponentBuildVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "componentSummaryList"
+            Prelude.<$> ( x Data..?> "componentSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

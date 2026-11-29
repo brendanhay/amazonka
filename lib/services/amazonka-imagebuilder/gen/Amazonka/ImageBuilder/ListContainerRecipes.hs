@@ -152,8 +152,7 @@ instance Core.AWSRequest ListContainerRecipes where
     Response.receiveJSON
       ( \s h x ->
           ListContainerRecipesResponse'
-            Prelude.<$> ( x
-                            Data..?> "containerRecipeSummaryList"
+            Prelude.<$> ( x Data..?> "containerRecipeSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

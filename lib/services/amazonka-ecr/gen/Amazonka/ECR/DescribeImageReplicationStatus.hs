@@ -119,8 +119,7 @@ instance
       ( \s h x ->
           DescribeImageReplicationStatusResponse'
             Prelude.<$> (x Data..?> "imageId")
-            Prelude.<*> ( x
-                            Data..?> "replicationStatuses"
+            Prelude.<*> ( x Data..?> "replicationStatuses"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "repositoryName")

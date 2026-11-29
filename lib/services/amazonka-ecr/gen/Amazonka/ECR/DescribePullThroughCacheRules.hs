@@ -164,13 +164,13 @@ instance Core.AWSPager DescribePullThroughCacheRules where
     | Core.stop
         ( rs
             Lens.^? describePullThroughCacheRulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describePullThroughCacheRulesResponse_pullThroughCacheRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -178,8 +178,8 @@ instance Core.AWSPager DescribePullThroughCacheRules where
           rq
             Prelude.& describePullThroughCacheRules_nextToken
               Lens..~ rs
-              Lens.^? describePullThroughCacheRulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describePullThroughCacheRulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -195,8 +195,7 @@ instance
       ( \s h x ->
           DescribePullThroughCacheRulesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "pullThroughCacheRules"
+            Prelude.<*> ( x Data..?> "pullThroughCacheRules"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

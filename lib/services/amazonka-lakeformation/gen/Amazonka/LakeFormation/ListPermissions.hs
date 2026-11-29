@@ -179,8 +179,7 @@ instance Core.AWSRequest ListPermissions where
       ( \s h x ->
           ListPermissionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PrincipalResourcePermissions"
+            Prelude.<*> ( x Data..?> "PrincipalResourcePermissions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

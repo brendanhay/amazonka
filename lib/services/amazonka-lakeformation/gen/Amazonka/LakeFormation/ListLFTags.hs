@@ -135,15 +135,14 @@ instance Core.AWSPager ListLFTags where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listLFTagsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listLFTagsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLFTagsResponse_lFTags
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +150,7 @@ instance Core.AWSPager ListLFTags where
           rq
             Prelude.& listLFTags_nextToken
               Lens..~ rs
-              Lens.^? listLFTagsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLFTagsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLFTags where
   type AWSResponse ListLFTags = ListLFTagsResponse

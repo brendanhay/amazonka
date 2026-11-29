@@ -114,8 +114,7 @@ instance Core.AWSRequest ResolveComponentCandidates where
     Response.receiveJSON
       ( \s h x ->
           ResolveComponentCandidatesResponse'
-            Prelude.<$> ( x
-                            Data..?> "resolvedComponentVersions"
+            Prelude.<$> ( x Data..?> "resolvedComponentVersions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

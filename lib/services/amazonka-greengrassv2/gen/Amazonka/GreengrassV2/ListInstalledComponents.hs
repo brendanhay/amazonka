@@ -174,13 +174,13 @@ instance Core.AWSPager ListInstalledComponents where
     | Core.stop
         ( rs
             Lens.^? listInstalledComponentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInstalledComponentsResponse_installedComponents
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -188,8 +188,8 @@ instance Core.AWSPager ListInstalledComponents where
           rq
             Prelude.& listInstalledComponents_nextToken
               Lens..~ rs
-              Lens.^? listInstalledComponentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listInstalledComponentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInstalledComponents where
   type
@@ -201,8 +201,7 @@ instance Core.AWSRequest ListInstalledComponents where
     Response.receiveJSON
       ( \s h x ->
           ListInstalledComponentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "installedComponents"
+            Prelude.<$> ( x Data..?> "installedComponents"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

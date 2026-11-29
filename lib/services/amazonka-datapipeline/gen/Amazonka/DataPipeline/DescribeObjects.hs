@@ -138,13 +138,12 @@ instance Core.AWSPager DescribeObjects where
     | Core.stop
         ( rs
             Lens.^? describeObjectsResponse_hasMoreResults
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? describeObjectsResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? describeObjectsResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +151,7 @@ instance Core.AWSPager DescribeObjects where
           rq
             Prelude.& describeObjects_marker
               Lens..~ rs
-              Lens.^? describeObjectsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeObjectsResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeObjects where
   type
@@ -168,8 +166,7 @@ instance Core.AWSRequest DescribeObjects where
             Prelude.<$> (x Data..?> "hasMoreResults")
             Prelude.<*> (x Data..?> "marker")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "pipelineObjects"
+            Prelude.<*> ( x Data..?> "pipelineObjects"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -154,13 +154,12 @@ instance Core.AWSPager QueryObjects where
     | Core.stop
         ( rs
             Lens.^? queryObjectsResponse_hasMoreResults
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? queryObjectsResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? queryObjectsResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -168,8 +167,7 @@ instance Core.AWSPager QueryObjects where
           rq
             Prelude.& queryObjects_marker
               Lens..~ rs
-              Lens.^? queryObjectsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? queryObjectsResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest QueryObjects where
   type AWSResponse QueryObjects = QueryObjectsResponse

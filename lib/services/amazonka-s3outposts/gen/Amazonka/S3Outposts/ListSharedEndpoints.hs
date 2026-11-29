@@ -114,13 +114,13 @@ instance Core.AWSPager ListSharedEndpoints where
     | Core.stop
         ( rs
             Lens.^? listSharedEndpointsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSharedEndpointsResponse_endpoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -128,8 +128,8 @@ instance Core.AWSPager ListSharedEndpoints where
           rq
             Prelude.& listSharedEndpoints_nextToken
               Lens..~ rs
-              Lens.^? listSharedEndpointsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSharedEndpointsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSharedEndpoints where
   type

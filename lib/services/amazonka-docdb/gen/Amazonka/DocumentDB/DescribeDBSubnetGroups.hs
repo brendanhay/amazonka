@@ -144,13 +144,13 @@ instance Core.AWSPager DescribeDBSubnetGroups where
     | Core.stop
         ( rs
             Lens.^? describeDBSubnetGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBSubnetGroupsResponse_dbSubnetGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -158,8 +158,8 @@ instance Core.AWSPager DescribeDBSubnetGroups where
           rq
             Prelude.& describeDBSubnetGroups_marker
               Lens..~ rs
-              Lens.^? describeDBSubnetGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBSubnetGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBSubnetGroups where
   type

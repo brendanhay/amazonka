@@ -151,13 +151,13 @@ instance Core.AWSPager DescribeEventSubscriptions where
     | Core.stop
         ( rs
             Lens.^? describeEventSubscriptionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEventSubscriptionsResponse_eventSubscriptionsList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -165,8 +165,8 @@ instance Core.AWSPager DescribeEventSubscriptions where
           rq
             Prelude.& describeEventSubscriptions_marker
               Lens..~ rs
-              Lens.^? describeEventSubscriptionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeEventSubscriptionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeEventSubscriptions where
   type
@@ -179,8 +179,7 @@ instance Core.AWSRequest DescribeEventSubscriptions where
       "DescribeEventSubscriptionsResult"
       ( \s h x ->
           DescribeEventSubscriptionsResponse'
-            Prelude.<$> ( x
-                            Data..@? "EventSubscriptionsList"
+            Prelude.<$> ( x Data..@? "EventSubscriptionsList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "EventSubscription")
                         )

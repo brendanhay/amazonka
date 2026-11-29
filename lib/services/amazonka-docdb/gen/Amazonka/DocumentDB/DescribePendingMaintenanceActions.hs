@@ -179,13 +179,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describePendingMaintenanceActionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describePendingMaintenanceActionsResponse_pendingMaintenanceActions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -193,8 +193,8 @@ instance
           rq
             Prelude.& describePendingMaintenanceActions_marker
               Lens..~ rs
-              Lens.^? describePendingMaintenanceActionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describePendingMaintenanceActionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -211,8 +211,7 @@ instance
       ( \s h x ->
           DescribePendingMaintenanceActionsResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "PendingMaintenanceActions"
+            Prelude.<*> ( x Data..@? "PendingMaintenanceActions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               ( Data.parseXMLList

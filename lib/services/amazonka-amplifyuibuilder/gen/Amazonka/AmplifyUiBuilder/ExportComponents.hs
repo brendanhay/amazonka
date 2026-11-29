@@ -107,7 +107,7 @@ instance Core.AWSPager ExportComponents where
     | Core.stop
         ( rs
             Lens.^? exportComponentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +118,8 @@ instance Core.AWSPager ExportComponents where
           rq
             Prelude.& exportComponents_nextToken
               Lens..~ rs
-              Lens.^? exportComponentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? exportComponentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ExportComponents where
   type

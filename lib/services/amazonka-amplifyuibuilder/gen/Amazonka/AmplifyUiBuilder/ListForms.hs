@@ -116,8 +116,7 @@ instance Core.AWSPager ListForms where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listFormsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listFormsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. listFormsResponse_entities) =
@@ -127,8 +126,7 @@ instance Core.AWSPager ListForms where
           rq
             Prelude.& listForms_nextToken
               Lens..~ rs
-              Lens.^? listFormsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFormsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListForms where
   type AWSResponse ListForms = ListFormsResponse

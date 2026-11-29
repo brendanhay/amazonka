@@ -136,13 +136,13 @@ instance Core.AWSPager ListSupportedResourceTypes where
     | Core.stop
         ( rs
             Lens.^? listSupportedResourceTypesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSupportedResourceTypesResponse_resourceTypes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +150,8 @@ instance Core.AWSPager ListSupportedResourceTypes where
           rq
             Prelude.& listSupportedResourceTypes_nextToken
               Lens..~ rs
-              Lens.^? listSupportedResourceTypesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSupportedResourceTypesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSupportedResourceTypes where
   type

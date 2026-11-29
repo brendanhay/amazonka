@@ -95,13 +95,12 @@ instance Core.AWSPager GetTagKeys where
     | Core.stop
         ( rs
             Lens.^? getTagKeysResponse_paginationToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getTagKeysResponse_tagKeys
-            Prelude.. Lens._Just
+            Lens.^? getTagKeysResponse_tagKeys Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -109,8 +108,8 @@ instance Core.AWSPager GetTagKeys where
           rq
             Prelude.& getTagKeys_paginationToken
               Lens..~ rs
-              Lens.^? getTagKeysResponse_paginationToken
-              Prelude.. Lens._Just
+                Lens.^? getTagKeysResponse_paginationToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetTagKeys where
   type AWSResponse GetTagKeys = GetTagKeysResponse

@@ -107,8 +107,7 @@ instance Core.AWSRequest ListMilestones where
     Response.receiveJSON
       ( \s h x ->
           ListMilestonesResponse'
-            Prelude.<$> ( x
-                            Data..?> "MilestoneSummaries"
+            Prelude.<$> ( x Data..?> "MilestoneSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

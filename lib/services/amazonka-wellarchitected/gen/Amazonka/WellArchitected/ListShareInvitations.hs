@@ -130,8 +130,7 @@ instance Core.AWSRequest ListShareInvitations where
       ( \s h x ->
           ListShareInvitationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ShareInvitationSummaries"
+            Prelude.<*> ( x Data..?> "ShareInvitationSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

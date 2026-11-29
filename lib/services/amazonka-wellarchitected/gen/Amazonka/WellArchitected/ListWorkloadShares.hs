@@ -132,8 +132,7 @@ instance Core.AWSRequest ListWorkloadShares where
           ListWorkloadSharesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "WorkloadId")
-            Prelude.<*> ( x
-                            Data..?> "WorkloadShareSummaries"
+            Prelude.<*> ( x Data..?> "WorkloadShareSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -106,8 +106,7 @@ instance Core.AWSRequest ListWorkloads where
       ( \s h x ->
           ListWorkloadsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "WorkloadSummaries"
+            Prelude.<*> ( x Data..?> "WorkloadSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

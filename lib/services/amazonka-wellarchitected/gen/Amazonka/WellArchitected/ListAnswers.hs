@@ -138,8 +138,7 @@ instance Core.AWSRequest ListAnswers where
     Response.receiveJSON
       ( \s h x ->
           ListAnswersResponse'
-            Prelude.<$> ( x
-                            Data..?> "AnswerSummaries"
+            Prelude.<$> ( x Data..?> "AnswerSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "LensAlias")

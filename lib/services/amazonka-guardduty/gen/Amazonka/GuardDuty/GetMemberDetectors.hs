@@ -102,8 +102,7 @@ instance Core.AWSRequest GetMemberDetectors where
           GetMemberDetectorsResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
             Prelude.<*> (x Data..:> "members")
-            Prelude.<*> ( x
-                            Data..?> "unprocessedAccounts"
+            Prelude.<*> ( x Data..?> "unprocessedAccounts"
                             Core..!@ Prelude.mempty
                         )
       )

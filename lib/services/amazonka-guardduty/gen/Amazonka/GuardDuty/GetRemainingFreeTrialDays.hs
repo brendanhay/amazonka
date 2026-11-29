@@ -100,8 +100,7 @@ instance Core.AWSRequest GetRemainingFreeTrialDays where
       ( \s h x ->
           GetRemainingFreeTrialDaysResponse'
             Prelude.<$> (x Data..?> "accounts" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "unprocessedAccounts"
+            Prelude.<*> ( x Data..?> "unprocessedAccounts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

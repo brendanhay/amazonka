@@ -115,8 +115,7 @@ instance Core.AWSRequest GetDetectorVersion where
             Prelude.<*> (x Data..?> "description")
             Prelude.<*> (x Data..?> "detectorId")
             Prelude.<*> (x Data..?> "detectorVersionId")
-            Prelude.<*> ( x
-                            Data..?> "externalModelEndpoints"
+            Prelude.<*> ( x Data..?> "externalModelEndpoints"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "lastUpdatedTime")

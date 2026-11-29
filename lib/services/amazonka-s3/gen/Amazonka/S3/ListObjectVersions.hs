@@ -238,18 +238,18 @@ instance Core.AWSPager ListObjectVersions where
     | Core.stop
         ( rs
             Lens.^? listObjectVersionsResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listObjectVersionsResponse_nextKeyMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         )
         Prelude.&& Prelude.isNothing
           ( rs
               Lens.^? listObjectVersionsResponse_nextVersionIdMarker
-              Prelude.. Lens._Just
+                Prelude.. Lens._Just
           ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -257,12 +257,12 @@ instance Core.AWSPager ListObjectVersions where
           rq
             Prelude.& listObjectVersions_keyMarker
               Lens..~ rs
-              Lens.^? listObjectVersionsResponse_nextKeyMarker
-              Prelude.. Lens._Just
+                Lens.^? listObjectVersionsResponse_nextKeyMarker
+                  Prelude.. Lens._Just
             Prelude.& listObjectVersions_versionIdMarker
               Lens..~ rs
-              Lens.^? listObjectVersionsResponse_nextVersionIdMarker
-              Prelude.. Lens._Just
+                Lens.^? listObjectVersionsResponse_nextVersionIdMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListObjectVersions where
   type

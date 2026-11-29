@@ -188,8 +188,7 @@ instance Core.AWSRequest GetPropertyValue where
           GetPropertyValueResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (x Data..?> "propertyValues" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "tabularPropertyValues"
+            Prelude.<*> ( x Data..?> "tabularPropertyValues"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

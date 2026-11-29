@@ -112,8 +112,7 @@ instance Core.AWSRequest ListSyncJobs where
       ( \s h x ->
           ListSyncJobsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "syncJobSummaries"
+            Prelude.<*> ( x Data..?> "syncJobSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

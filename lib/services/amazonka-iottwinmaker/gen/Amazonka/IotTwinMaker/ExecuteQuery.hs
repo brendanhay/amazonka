@@ -125,8 +125,7 @@ instance Core.AWSRequest ExecuteQuery where
     Response.receiveJSON
       ( \s h x ->
           ExecuteQueryResponse'
-            Prelude.<$> ( x
-                            Data..?> "columnDescriptions"
+            Prelude.<$> ( x Data..?> "columnDescriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

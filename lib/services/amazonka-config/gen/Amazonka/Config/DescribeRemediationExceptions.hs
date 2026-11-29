@@ -148,8 +148,7 @@ instance
       ( \s h x ->
           DescribeRemediationExceptionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RemediationExceptions"
+            Prelude.<*> ( x Data..?> "RemediationExceptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -203,8 +203,7 @@ instance
           ListConformancePackComplianceScoresResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ConformancePackComplianceScores"
+            Prelude.<*> ( x Data..?> "ConformancePackComplianceScores"
                             Core..!@ Prelude.mempty
                         )
       )

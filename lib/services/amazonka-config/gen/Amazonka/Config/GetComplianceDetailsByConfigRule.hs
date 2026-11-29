@@ -141,13 +141,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getComplianceDetailsByConfigRuleResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getComplianceDetailsByConfigRuleResponse_evaluationResults
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -155,8 +155,8 @@ instance
           rq
             Prelude.& getComplianceDetailsByConfigRule_nextToken
               Lens..~ rs
-              Lens.^? getComplianceDetailsByConfigRuleResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getComplianceDetailsByConfigRuleResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -171,8 +171,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetComplianceDetailsByConfigRuleResponse'
-            Prelude.<$> ( x
-                            Data..?> "EvaluationResults"
+            Prelude.<$> ( x Data..?> "EvaluationResults"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

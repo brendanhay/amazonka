@@ -141,13 +141,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeConfigRuleEvaluationStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeConfigRuleEvaluationStatusResponse_configRulesEvaluationStatus
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -155,8 +155,8 @@ instance
           rq
             Prelude.& describeConfigRuleEvaluationStatus_nextToken
               Lens..~ rs
-              Lens.^? describeConfigRuleEvaluationStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeConfigRuleEvaluationStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -171,8 +171,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeConfigRuleEvaluationStatusResponse'
-            Prelude.<$> ( x
-                            Data..?> "ConfigRulesEvaluationStatus"
+            Prelude.<$> ( x Data..?> "ConfigRulesEvaluationStatus"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

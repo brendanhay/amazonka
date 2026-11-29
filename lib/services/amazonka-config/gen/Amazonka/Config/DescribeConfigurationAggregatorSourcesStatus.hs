@@ -148,13 +148,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeConfigurationAggregatorSourcesStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeConfigurationAggregatorSourcesStatusResponse_aggregatedSourceStatusList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance
           rq
             Prelude.& describeConfigurationAggregatorSourcesStatus_nextToken
               Lens..~ rs
-              Lens.^? describeConfigurationAggregatorSourcesStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeConfigurationAggregatorSourcesStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -179,8 +179,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeConfigurationAggregatorSourcesStatusResponse'
-            Prelude.<$> ( x
-                            Data..?> "AggregatedSourceStatusList"
+            Prelude.<$> ( x Data..?> "AggregatedSourceStatusList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

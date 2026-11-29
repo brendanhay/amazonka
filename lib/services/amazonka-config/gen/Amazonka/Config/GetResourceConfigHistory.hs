@@ -188,13 +188,13 @@ instance Core.AWSPager GetResourceConfigHistory where
     | Core.stop
         ( rs
             Lens.^? getResourceConfigHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getResourceConfigHistoryResponse_configurationItems
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -202,8 +202,8 @@ instance Core.AWSPager GetResourceConfigHistory where
           rq
             Prelude.& getResourceConfigHistory_nextToken
               Lens..~ rs
-              Lens.^? getResourceConfigHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getResourceConfigHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetResourceConfigHistory where
   type
@@ -215,8 +215,7 @@ instance Core.AWSRequest GetResourceConfigHistory where
     Response.receiveJSON
       ( \s h x ->
           GetResourceConfigHistoryResponse'
-            Prelude.<$> ( x
-                            Data..?> "configurationItems"
+            Prelude.<$> ( x Data..?> "configurationItems"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

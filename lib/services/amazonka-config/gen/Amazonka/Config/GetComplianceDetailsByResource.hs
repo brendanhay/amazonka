@@ -158,13 +158,13 @@ instance Core.AWSPager GetComplianceDetailsByResource where
     | Core.stop
         ( rs
             Lens.^? getComplianceDetailsByResourceResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getComplianceDetailsByResourceResponse_evaluationResults
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -172,8 +172,8 @@ instance Core.AWSPager GetComplianceDetailsByResource where
           rq
             Prelude.& getComplianceDetailsByResource_nextToken
               Lens..~ rs
-              Lens.^? getComplianceDetailsByResourceResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getComplianceDetailsByResourceResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -188,8 +188,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetComplianceDetailsByResourceResponse'
-            Prelude.<$> ( x
-                            Data..?> "EvaluationResults"
+            Prelude.<$> ( x Data..?> "EvaluationResults"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

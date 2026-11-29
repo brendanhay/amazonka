@@ -152,13 +152,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listAggregateDiscoveredResourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAggregateDiscoveredResourcesResponse_resourceIdentifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -166,8 +166,8 @@ instance
           rq
             Prelude.& listAggregateDiscoveredResources_nextToken
               Lens..~ rs
-              Lens.^? listAggregateDiscoveredResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAggregateDiscoveredResourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -183,8 +183,7 @@ instance
       ( \s h x ->
           ListAggregateDiscoveredResourcesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResourceIdentifiers"
+            Prelude.<*> ( x Data..?> "ResourceIdentifiers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

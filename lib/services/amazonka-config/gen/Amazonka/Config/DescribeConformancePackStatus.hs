@@ -108,13 +108,13 @@ instance Core.AWSPager DescribeConformancePackStatus where
     | Core.stop
         ( rs
             Lens.^? describeConformancePackStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeConformancePackStatusResponse_conformancePackStatusDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +122,8 @@ instance Core.AWSPager DescribeConformancePackStatus where
           rq
             Prelude.& describeConformancePackStatus_nextToken
               Lens..~ rs
-              Lens.^? describeConformancePackStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeConformancePackStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -138,8 +138,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeConformancePackStatusResponse'
-            Prelude.<$> ( x
-                            Data..?> "ConformancePackStatusDetails"
+            Prelude.<$> ( x Data..?> "ConformancePackStatusDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -163,8 +163,7 @@ instance Core.AWSPager ListRoutes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listRoutesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listRoutesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. listRoutesResponse_routes) =
@@ -174,8 +173,7 @@ instance Core.AWSPager ListRoutes where
           rq
             Prelude.& listRoutes_nextToken
               Lens..~ rs
-              Lens.^? listRoutesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRoutesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRoutes where
   type AWSResponse ListRoutes = ListRoutesResponse

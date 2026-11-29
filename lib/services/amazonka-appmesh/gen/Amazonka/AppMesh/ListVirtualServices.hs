@@ -155,7 +155,7 @@ instance Core.AWSPager ListVirtualServices where
     | Core.stop
         ( rs
             Lens.^? listVirtualServicesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -168,8 +168,8 @@ instance Core.AWSPager ListVirtualServices where
           rq
             Prelude.& listVirtualServices_nextToken
               Lens..~ rs
-              Lens.^? listVirtualServicesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVirtualServicesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVirtualServices where
   type
@@ -183,8 +183,7 @@ instance Core.AWSRequest ListVirtualServices where
           ListVirtualServicesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "virtualServices"
+            Prelude.<*> ( x Data..?> "virtualServices"
                             Core..!@ Prelude.mempty
                         )
       )

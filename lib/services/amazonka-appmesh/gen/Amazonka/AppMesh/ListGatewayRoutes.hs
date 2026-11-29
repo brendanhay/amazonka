@@ -166,7 +166,7 @@ instance Core.AWSPager ListGatewayRoutes where
     | Core.stop
         ( rs
             Lens.^? listGatewayRoutesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -177,8 +177,8 @@ instance Core.AWSPager ListGatewayRoutes where
           rq
             Prelude.& listGatewayRoutes_nextToken
               Lens..~ rs
-              Lens.^? listGatewayRoutesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGatewayRoutesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGatewayRoutes where
   type

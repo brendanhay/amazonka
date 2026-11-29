@@ -153,7 +153,7 @@ instance Core.AWSPager ListVirtualGateways where
     | Core.stop
         ( rs
             Lens.^? listVirtualGatewaysResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -166,8 +166,8 @@ instance Core.AWSPager ListVirtualGateways where
           rq
             Prelude.& listVirtualGateways_nextToken
               Lens..~ rs
-              Lens.^? listVirtualGatewaysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVirtualGatewaysResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVirtualGateways where
   type
@@ -181,8 +181,7 @@ instance Core.AWSRequest ListVirtualGateways where
           ListVirtualGatewaysResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "virtualGateways"
+            Prelude.<*> ( x Data..?> "virtualGateways"
                             Core..!@ Prelude.mempty
                         )
       )

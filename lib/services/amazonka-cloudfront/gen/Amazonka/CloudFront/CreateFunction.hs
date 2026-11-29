@@ -116,8 +116,7 @@ newCreateFunction
       { name = pName_,
         functionConfig = pFunctionConfig_,
         functionCode =
-          Data._Sensitive
-            Prelude.. Data._Base64
+          Data._Sensitive Prelude.. Data._Base64
             Lens.# pFunctionCode_
       }
 

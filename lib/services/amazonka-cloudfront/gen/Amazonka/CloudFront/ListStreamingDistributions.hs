@@ -94,14 +94,14 @@ instance Core.AWSPager ListStreamingDistributions where
     | Core.stop
         ( rs
             Lens.^. listStreamingDistributionsResponse_streamingDistributionList
-            Prelude.. streamingDistributionList_isTruncated
+              Prelude.. streamingDistributionList_isTruncated
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listStreamingDistributionsResponse_streamingDistributionList
-            Prelude.. streamingDistributionList_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. streamingDistributionList_nextMarker
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -109,9 +109,9 @@ instance Core.AWSPager ListStreamingDistributions where
           rq
             Prelude.& listStreamingDistributions_marker
               Lens..~ rs
-              Lens.^? listStreamingDistributionsResponse_streamingDistributionList
-              Prelude.. streamingDistributionList_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listStreamingDistributionsResponse_streamingDistributionList
+                  Prelude.. streamingDistributionList_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStreamingDistributions where
   type

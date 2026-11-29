@@ -117,8 +117,7 @@ newUpdateFunction
       { ifMatch = pIfMatch_,
         functionConfig = pFunctionConfig_,
         functionCode =
-          Data._Sensitive
-            Prelude.. Data._Base64
+          Data._Sensitive Prelude.. Data._Base64
             Lens.# pFunctionCode_,
         name = pName_
       }

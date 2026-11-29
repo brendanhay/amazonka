@@ -112,14 +112,14 @@ instance
     | Core.stop
         ( rs
             Lens.^. listCloudFrontOriginAccessIdentitiesResponse_cloudFrontOriginAccessIdentityList
-            Prelude.. cloudFrontOriginAccessIdentityList_isTruncated
+              Prelude.. cloudFrontOriginAccessIdentityList_isTruncated
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listCloudFrontOriginAccessIdentitiesResponse_cloudFrontOriginAccessIdentityList
-            Prelude.. cloudFrontOriginAccessIdentityList_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. cloudFrontOriginAccessIdentityList_nextMarker
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,9 +127,9 @@ instance
           rq
             Prelude.& listCloudFrontOriginAccessIdentities_marker
               Lens..~ rs
-              Lens.^? listCloudFrontOriginAccessIdentitiesResponse_cloudFrontOriginAccessIdentityList
-              Prelude.. cloudFrontOriginAccessIdentityList_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listCloudFrontOriginAccessIdentitiesResponse_cloudFrontOriginAccessIdentityList
+                  Prelude.. cloudFrontOriginAccessIdentityList_nextMarker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

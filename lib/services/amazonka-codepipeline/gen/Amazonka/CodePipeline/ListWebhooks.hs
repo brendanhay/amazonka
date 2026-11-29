@@ -102,14 +102,12 @@ instance Core.AWSPager ListWebhooks where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listWebhooksResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listWebhooksResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listWebhooksResponse_webhooks
-            Prelude.. Lens._Just
+            Lens.^? listWebhooksResponse_webhooks Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -117,8 +115,7 @@ instance Core.AWSPager ListWebhooks where
           rq
             Prelude.& listWebhooks_nextToken
               Lens..~ rs
-              Lens.^? listWebhooksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWebhooksResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWebhooks where
   type AWSResponse ListWebhooks = ListWebhooksResponse

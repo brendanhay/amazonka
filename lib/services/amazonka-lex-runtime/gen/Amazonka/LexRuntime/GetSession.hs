@@ -140,12 +140,10 @@ instance Core.AWSRequest GetSession where
           GetSessionResponse'
             Prelude.<$> (x Data..?> "activeContexts" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "dialogAction")
-            Prelude.<*> ( x
-                            Data..?> "recentIntentSummaryView"
+            Prelude.<*> ( x Data..?> "recentIntentSummaryView"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "sessionAttributes"
+            Prelude.<*> ( x Data..?> "sessionAttributes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "sessionId")

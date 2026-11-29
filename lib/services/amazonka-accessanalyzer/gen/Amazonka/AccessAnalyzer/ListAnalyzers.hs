@@ -103,8 +103,7 @@ instance Core.AWSPager ListAnalyzers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listAnalyzersResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listAnalyzersResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -115,8 +114,7 @@ instance Core.AWSPager ListAnalyzers where
           rq
             Prelude.& listAnalyzers_nextToken
               Lens..~ rs
-              Lens.^? listAnalyzersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAnalyzersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAnalyzers where
   type

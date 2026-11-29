@@ -106,7 +106,7 @@ instance Core.AWSPager ListArchiveRules where
     | Core.stop
         ( rs
             Lens.^? listArchiveRulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -117,8 +117,8 @@ instance Core.AWSPager ListArchiveRules where
           rq
             Prelude.& listArchiveRules_nextToken
               Lens..~ rs
-              Lens.^? listArchiveRulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listArchiveRulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListArchiveRules where
   type

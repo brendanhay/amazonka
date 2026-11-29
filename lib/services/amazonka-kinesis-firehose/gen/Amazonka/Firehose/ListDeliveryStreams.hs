@@ -152,8 +152,7 @@ instance Core.AWSRequest ListDeliveryStreams where
       ( \s h x ->
           ListDeliveryStreamsResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "DeliveryStreamNames"
+            Prelude.<*> ( x Data..?> "DeliveryStreamNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..:> "HasMoreDeliveryStreams")

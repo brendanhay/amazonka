@@ -127,13 +127,13 @@ instance Core.AWSPager ListSignalCatalogNodes where
     | Core.stop
         ( rs
             Lens.^? listSignalCatalogNodesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSignalCatalogNodesResponse_nodes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +141,8 @@ instance Core.AWSPager ListSignalCatalogNodes where
           rq
             Prelude.& listSignalCatalogNodes_nextToken
               Lens..~ rs
-              Lens.^? listSignalCatalogNodesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSignalCatalogNodesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSignalCatalogNodes where
   type

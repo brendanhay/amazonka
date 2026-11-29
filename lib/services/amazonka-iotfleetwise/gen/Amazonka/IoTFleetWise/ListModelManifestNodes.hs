@@ -127,13 +127,13 @@ instance Core.AWSPager ListModelManifestNodes where
     | Core.stop
         ( rs
             Lens.^? listModelManifestNodesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listModelManifestNodesResponse_nodes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +141,8 @@ instance Core.AWSPager ListModelManifestNodes where
           rq
             Prelude.& listModelManifestNodes_nextToken
               Lens..~ rs
-              Lens.^? listModelManifestNodesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listModelManifestNodesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListModelManifestNodes where
   type

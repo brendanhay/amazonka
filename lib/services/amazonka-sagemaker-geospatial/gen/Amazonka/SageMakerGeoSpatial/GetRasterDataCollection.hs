@@ -96,13 +96,11 @@ instance Core.AWSRequest GetRasterDataCollection where
             Prelude.<*> (x Data..:> "Arn")
             Prelude.<*> (x Data..:> "Description")
             Prelude.<*> (x Data..:> "DescriptionPageUrl")
-            Prelude.<*> ( x
-                            Data..?> "ImageSourceBands"
+            Prelude.<*> ( x Data..?> "ImageSourceBands"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..:> "Name")
-            Prelude.<*> ( x
-                            Data..?> "SupportedFilters"
+            Prelude.<*> ( x Data..?> "SupportedFilters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..:> "Type")

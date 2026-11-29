@@ -96,7 +96,7 @@ instance Core.AWSPager ListRasterDataCollections where
     | Core.stop
         ( rs
             Lens.^? listRasterDataCollectionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -109,8 +109,8 @@ instance Core.AWSPager ListRasterDataCollections where
           rq
             Prelude.& listRasterDataCollections_nextToken
               Lens..~ rs
-              Lens.^? listRasterDataCollectionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRasterDataCollectionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRasterDataCollections where
   type
@@ -124,8 +124,7 @@ instance Core.AWSRequest ListRasterDataCollections where
           ListRasterDataCollectionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "RasterDataCollectionSummaries"
+            Prelude.<*> ( x Data..?> "RasterDataCollectionSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -130,7 +130,7 @@ instance Core.AWSPager ListEarthObservationJobs where
     | Core.stop
         ( rs
             Lens.^? listEarthObservationJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -143,8 +143,8 @@ instance Core.AWSPager ListEarthObservationJobs where
           rq
             Prelude.& listEarthObservationJobs_nextToken
               Lens..~ rs
-              Lens.^? listEarthObservationJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEarthObservationJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEarthObservationJobs where
   type
@@ -158,8 +158,7 @@ instance Core.AWSRequest ListEarthObservationJobs where
           ListEarthObservationJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "EarthObservationJobSummaries"
+            Prelude.<*> ( x Data..?> "EarthObservationJobSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

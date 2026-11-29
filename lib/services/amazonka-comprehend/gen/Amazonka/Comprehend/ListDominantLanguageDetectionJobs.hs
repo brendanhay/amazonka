@@ -116,13 +116,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listDominantLanguageDetectionJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDominantLanguageDetectionJobsResponse_dominantLanguageDetectionJobPropertiesList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance
           rq
             Prelude.& listDominantLanguageDetectionJobs_nextToken
               Lens..~ rs
-              Lens.^? listDominantLanguageDetectionJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDominantLanguageDetectionJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

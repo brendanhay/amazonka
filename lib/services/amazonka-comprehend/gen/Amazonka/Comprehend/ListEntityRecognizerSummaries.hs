@@ -103,8 +103,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListEntityRecognizerSummariesResponse'
-            Prelude.<$> ( x
-                            Data..?> "EntityRecognizerSummariesList"
+            Prelude.<$> ( x Data..?> "EntityRecognizerSummariesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -113,13 +113,13 @@ instance Core.AWSPager ListDocumentClassificationJobs where
     | Core.stop
         ( rs
             Lens.^? listDocumentClassificationJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDocumentClassificationJobsResponse_documentClassificationJobPropertiesList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,8 +127,8 @@ instance Core.AWSPager ListDocumentClassificationJobs where
           rq
             Prelude.& listDocumentClassificationJobs_nextToken
               Lens..~ rs
-              Lens.^? listDocumentClassificationJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDocumentClassificationJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -143,8 +143,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListDocumentClassificationJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DocumentClassificationJobPropertiesList"
+            Prelude.<$> ( x Data..?> "DocumentClassificationJobPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

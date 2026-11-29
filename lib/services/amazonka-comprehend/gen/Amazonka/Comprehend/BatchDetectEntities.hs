@@ -89,8 +89,7 @@ newBatchDetectEntities ::
 newBatchDetectEntities pTextList_ pLanguageCode_ =
   BatchDetectEntities'
     { textList =
-        Data._Sensitive
-          Prelude.. Lens.coerced
+        Data._Sensitive Prelude.. Lens.coerced
           Lens.# pTextList_,
       languageCode = pLanguageCode_
     }

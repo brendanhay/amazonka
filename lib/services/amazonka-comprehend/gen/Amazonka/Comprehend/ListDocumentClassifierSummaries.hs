@@ -103,8 +103,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListDocumentClassifierSummariesResponse'
-            Prelude.<$> ( x
-                            Data..?> "DocumentClassifierSummariesList"
+            Prelude.<$> ( x Data..?> "DocumentClassifierSummariesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -118,13 +118,13 @@ instance Core.AWSPager ListEntityRecognizers where
     | Core.stop
         ( rs
             Lens.^? listEntityRecognizersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEntityRecognizersResponse_entityRecognizerPropertiesList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -132,8 +132,8 @@ instance Core.AWSPager ListEntityRecognizers where
           rq
             Prelude.& listEntityRecognizers_nextToken
               Lens..~ rs
-              Lens.^? listEntityRecognizersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEntityRecognizersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEntityRecognizers where
   type
@@ -145,8 +145,7 @@ instance Core.AWSRequest ListEntityRecognizers where
     Response.receiveJSON
       ( \s h x ->
           ListEntityRecognizersResponse'
-            Prelude.<$> ( x
-                            Data..?> "EntityRecognizerPropertiesList"
+            Prelude.<$> ( x Data..?> "EntityRecognizerPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

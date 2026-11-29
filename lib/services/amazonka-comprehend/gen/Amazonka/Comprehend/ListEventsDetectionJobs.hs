@@ -111,8 +111,7 @@ instance Core.AWSRequest ListEventsDetectionJobs where
     Response.receiveJSON
       ( \s h x ->
           ListEventsDetectionJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "EventsDetectionJobPropertiesList"
+            Prelude.<$> ( x Data..?> "EventsDetectionJobPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -126,13 +126,13 @@ instance Core.AWSPager DescribeProjects where
     | Core.stop
         ( rs
             Lens.^? describeProjectsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeProjectsResponse_projectDescriptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +140,8 @@ instance Core.AWSPager DescribeProjects where
           rq
             Prelude.& describeProjects_nextToken
               Lens..~ rs
-              Lens.^? describeProjectsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeProjectsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeProjects where
   type
@@ -154,8 +154,7 @@ instance Core.AWSRequest DescribeProjects where
       ( \s h x ->
           DescribeProjectsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ProjectDescriptions"
+            Prelude.<*> ( x Data..?> "ProjectDescriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

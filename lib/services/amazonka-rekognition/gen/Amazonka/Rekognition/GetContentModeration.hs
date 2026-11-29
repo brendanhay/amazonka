@@ -193,8 +193,7 @@ instance Core.AWSRequest GetContentModeration where
       ( \s h x ->
           GetContentModerationResponse'
             Prelude.<$> (x Data..?> "JobStatus")
-            Prelude.<*> ( x
-                            Data..?> "ModerationLabels"
+            Prelude.<*> ( x Data..?> "ModerationLabels"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "ModerationModelVersion")

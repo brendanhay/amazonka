@@ -154,13 +154,13 @@ instance Core.AWSPager DescribeProjectVersions where
     | Core.stop
         ( rs
             Lens.^? describeProjectVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeProjectVersionsResponse_projectVersionDescriptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -168,8 +168,8 @@ instance Core.AWSPager DescribeProjectVersions where
           rq
             Prelude.& describeProjectVersions_nextToken
               Lens..~ rs
-              Lens.^? describeProjectVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeProjectVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeProjectVersions where
   type
@@ -182,8 +182,7 @@ instance Core.AWSRequest DescribeProjectVersions where
       ( \s h x ->
           DescribeProjectVersionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ProjectVersionDescriptions"
+            Prelude.<*> ( x Data..?> "ProjectVersionDescriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -160,8 +160,7 @@ instance Core.AWSRequest DetectModerationLabels where
       ( \s h x ->
           DetectModerationLabelsResponse'
             Prelude.<$> (x Data..?> "HumanLoopActivationOutput")
-            Prelude.<*> ( x
-                            Data..?> "ModerationLabels"
+            Prelude.<*> ( x Data..?> "ModerationLabels"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "ModerationModelVersion")

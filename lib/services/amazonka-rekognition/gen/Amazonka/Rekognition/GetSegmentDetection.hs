@@ -165,8 +165,7 @@ instance Core.AWSRequest GetSegmentDetection where
             Prelude.<*> (x Data..?> "JobStatus")
             Prelude.<*> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "Segments" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "SelectedSegmentTypes"
+            Prelude.<*> ( x Data..?> "SelectedSegmentTypes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "StatusMessage")

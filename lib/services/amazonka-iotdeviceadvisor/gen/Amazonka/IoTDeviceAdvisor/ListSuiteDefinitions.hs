@@ -100,8 +100,7 @@ instance Core.AWSRequest ListSuiteDefinitions where
       ( \s h x ->
           ListSuiteDefinitionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "suiteDefinitionInformationList"
+            Prelude.<*> ( x Data..?> "suiteDefinitionInformationList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

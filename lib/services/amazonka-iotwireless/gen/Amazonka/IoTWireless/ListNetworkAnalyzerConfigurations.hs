@@ -104,8 +104,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListNetworkAnalyzerConfigurationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "NetworkAnalyzerConfigurationList"
+            Prelude.<$> ( x Data..?> "NetworkAnalyzerConfigurationList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

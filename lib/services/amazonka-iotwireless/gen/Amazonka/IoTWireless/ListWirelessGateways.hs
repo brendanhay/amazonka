@@ -102,8 +102,7 @@ instance Core.AWSRequest ListWirelessGateways where
       ( \s h x ->
           ListWirelessGatewaysResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "WirelessGatewayList"
+            Prelude.<*> ( x Data..?> "WirelessGatewayList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

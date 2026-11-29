@@ -120,8 +120,7 @@ instance
       ( \s h x ->
           ListWirelessGatewayTaskDefinitionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TaskDefinitions"
+            Prelude.<*> ( x Data..?> "TaskDefinitions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -101,8 +101,7 @@ instance Core.AWSRequest BatchDisassociateScramSecret where
       ( \s h x ->
           BatchDisassociateScramSecretResponse'
             Prelude.<$> (x Data..?> "clusterArn")
-            Prelude.<*> ( x
-                            Data..?> "unprocessedScramSecrets"
+            Prelude.<*> ( x Data..?> "unprocessedScramSecrets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

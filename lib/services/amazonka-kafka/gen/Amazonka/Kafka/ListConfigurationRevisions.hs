@@ -117,13 +117,13 @@ instance Core.AWSPager ListConfigurationRevisions where
     | Core.stop
         ( rs
             Lens.^? listConfigurationRevisionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listConfigurationRevisionsResponse_revisions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager ListConfigurationRevisions where
           rq
             Prelude.& listConfigurationRevisions_nextToken
               Lens..~ rs
-              Lens.^? listConfigurationRevisionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listConfigurationRevisionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListConfigurationRevisions where
   type

@@ -115,13 +115,13 @@ instance Core.AWSPager ListClusterOperations where
     | Core.stop
         ( rs
             Lens.^? listClusterOperationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listClusterOperationsResponse_clusterOperationInfoList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager ListClusterOperations where
           rq
             Prelude.& listClusterOperations_nextToken
               Lens..~ rs
-              Lens.^? listClusterOperationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listClusterOperationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListClusterOperations where
   type
@@ -142,8 +142,7 @@ instance Core.AWSRequest ListClusterOperations where
     Response.receiveJSON
       ( \s h x ->
           ListClusterOperationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "clusterOperationInfoList"
+            Prelude.<$> ( x Data..?> "clusterOperationInfoList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

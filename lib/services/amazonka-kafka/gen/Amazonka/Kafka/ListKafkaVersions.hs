@@ -101,13 +101,13 @@ instance Core.AWSPager ListKafkaVersions where
     | Core.stop
         ( rs
             Lens.^? listKafkaVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listKafkaVersionsResponse_kafkaVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -115,8 +115,8 @@ instance Core.AWSPager ListKafkaVersions where
           rq
             Prelude.& listKafkaVersions_nextToken
               Lens..~ rs
-              Lens.^? listKafkaVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listKafkaVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListKafkaVersions where
   type

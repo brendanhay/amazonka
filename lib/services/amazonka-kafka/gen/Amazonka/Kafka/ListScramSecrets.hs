@@ -105,13 +105,13 @@ instance Core.AWSPager ListScramSecrets where
     | Core.stop
         ( rs
             Lens.^? listScramSecretsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listScramSecretsResponse_secretArnList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +119,8 @@ instance Core.AWSPager ListScramSecrets where
           rq
             Prelude.& listScramSecrets_nextToken
               Lens..~ rs
-              Lens.^? listScramSecretsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listScramSecretsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListScramSecrets where
   type

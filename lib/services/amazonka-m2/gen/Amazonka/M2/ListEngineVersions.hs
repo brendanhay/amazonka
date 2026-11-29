@@ -108,7 +108,7 @@ instance Core.AWSPager ListEngineVersions where
     | Core.stop
         ( rs
             Lens.^? listEngineVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -121,8 +121,8 @@ instance Core.AWSPager ListEngineVersions where
           rq
             Prelude.& listEngineVersions_nextToken
               Lens..~ rs
-              Lens.^? listEngineVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEngineVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEngineVersions where
   type
@@ -136,8 +136,7 @@ instance Core.AWSRequest ListEngineVersions where
           ListEngineVersionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "engineVersions"
+            Prelude.<*> ( x Data..?> "engineVersions"
                             Core..!@ Prelude.mempty
                         )
       )

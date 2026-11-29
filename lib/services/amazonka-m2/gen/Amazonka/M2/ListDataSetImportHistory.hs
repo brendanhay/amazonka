@@ -111,7 +111,7 @@ instance Core.AWSPager ListDataSetImportHistory where
     | Core.stop
         ( rs
             Lens.^? listDataSetImportHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -124,8 +124,8 @@ instance Core.AWSPager ListDataSetImportHistory where
           rq
             Prelude.& listDataSetImportHistory_nextToken
               Lens..~ rs
-              Lens.^? listDataSetImportHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDataSetImportHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDataSetImportHistory where
   type
@@ -139,8 +139,7 @@ instance Core.AWSRequest ListDataSetImportHistory where
           ListDataSetImportHistoryResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "dataSetImportTasks"
+            Prelude.<*> ( x Data..?> "dataSetImportTasks"
                             Core..!@ Prelude.mempty
                         )
       )

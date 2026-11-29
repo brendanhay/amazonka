@@ -350,8 +350,7 @@ instance Core.AWSRequest Query where
             Prelude.<$> (x Data..?> "FacetResults" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "QueryId")
             Prelude.<*> (x Data..?> "ResultItems" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "SpellCorrectedQueries"
+            Prelude.<*> ( x Data..?> "SpellCorrectedQueries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "TotalNumberOfResults")

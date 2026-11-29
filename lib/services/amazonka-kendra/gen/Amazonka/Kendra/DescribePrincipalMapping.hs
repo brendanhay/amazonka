@@ -131,8 +131,7 @@ instance Core.AWSRequest DescribePrincipalMapping where
           DescribePrincipalMappingResponse'
             Prelude.<$> (x Data..?> "DataSourceId")
             Prelude.<*> (x Data..?> "GroupId")
-            Prelude.<*> ( x
-                            Data..?> "GroupOrderingIdSummaries"
+            Prelude.<*> ( x Data..?> "GroupOrderingIdSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "IndexId")

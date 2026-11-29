@@ -125,8 +125,7 @@ instance
           ListAccessControlConfigurationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "AccessControlConfigurations"
+            Prelude.<*> ( x Data..?> "AccessControlConfigurations"
                             Core..!@ Prelude.mempty
                         )
       )

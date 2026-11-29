@@ -217,8 +217,7 @@ instance Core.AWSRequest GetSnapshots where
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "SnapShotTimeFilter")
             Prelude.<*> (x Data..?> "SnapshotsData" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "SnapshotsDataHeader"
+            Prelude.<*> ( x Data..?> "SnapshotsDataHeader"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

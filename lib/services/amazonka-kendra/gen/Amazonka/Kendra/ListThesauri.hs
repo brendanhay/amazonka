@@ -115,8 +115,7 @@ instance Core.AWSRequest ListThesauri where
       ( \s h x ->
           ListThesauriResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ThesaurusSummaryItems"
+            Prelude.<*> ( x Data..?> "ThesaurusSummaryItems"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

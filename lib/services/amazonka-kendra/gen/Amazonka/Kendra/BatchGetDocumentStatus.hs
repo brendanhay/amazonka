@@ -130,8 +130,7 @@ instance Core.AWSRequest BatchGetDocumentStatus where
     Response.receiveJSON
       ( \s h x ->
           BatchGetDocumentStatusResponse'
-            Prelude.<$> ( x
-                            Data..?> "DocumentStatusList"
+            Prelude.<$> ( x Data..?> "DocumentStatusList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Errors" Core..!@ Prelude.mempty)

@@ -203,13 +203,13 @@ instance Core.AWSPager ListTaskDefinitions where
     | Core.stop
         ( rs
             Lens.^? listTaskDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTaskDefinitionsResponse_taskDefinitionArns
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -217,8 +217,8 @@ instance Core.AWSPager ListTaskDefinitions where
           rq
             Prelude.& listTaskDefinitions_nextToken
               Lens..~ rs
-              Lens.^? listTaskDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTaskDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTaskDefinitions where
   type
@@ -231,8 +231,7 @@ instance Core.AWSRequest ListTaskDefinitions where
       ( \s h x ->
           ListTaskDefinitionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "taskDefinitionArns"
+            Prelude.<*> ( x Data..?> "taskDefinitionArns"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

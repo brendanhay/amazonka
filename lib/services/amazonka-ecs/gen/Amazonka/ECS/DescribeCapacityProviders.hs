@@ -177,8 +177,7 @@ instance Core.AWSRequest DescribeCapacityProviders where
     Response.receiveJSON
       ( \s h x ->
           DescribeCapacityProvidersResponse'
-            Prelude.<$> ( x
-                            Data..?> "capacityProviders"
+            Prelude.<$> ( x Data..?> "capacityProviders"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "failures" Core..!@ Prelude.mempty)

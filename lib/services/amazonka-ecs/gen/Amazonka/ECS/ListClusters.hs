@@ -133,14 +133,13 @@ instance Core.AWSPager ListClusters where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listClustersResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listClustersResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listClustersResponse_clusterArns
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -148,8 +147,7 @@ instance Core.AWSPager ListClusters where
           rq
             Prelude.& listClusters_nextToken
               Lens..~ rs
-              Lens.^? listClustersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listClustersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListClusters where
   type AWSResponse ListClusters = ListClustersResponse

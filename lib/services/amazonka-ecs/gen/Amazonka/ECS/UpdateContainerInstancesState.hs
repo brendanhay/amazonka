@@ -184,8 +184,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           UpdateContainerInstancesStateResponse'
-            Prelude.<$> ( x
-                            Data..?> "containerInstances"
+            Prelude.<$> ( x Data..?> "containerInstances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "failures" Core..!@ Prelude.mempty)

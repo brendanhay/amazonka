@@ -114,8 +114,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetDetectorModelAnalysisResultsResponse'
-            Prelude.<$> ( x
-                            Data..?> "analysisResults"
+            Prelude.<$> ( x Data..?> "analysisResults"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

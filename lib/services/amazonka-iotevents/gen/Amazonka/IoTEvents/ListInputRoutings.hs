@@ -108,8 +108,7 @@ instance Core.AWSRequest ListInputRoutings where
       ( \s h x ->
           ListInputRoutingsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "routedResources"
+            Prelude.<*> ( x Data..?> "routedResources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

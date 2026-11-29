@@ -96,8 +96,7 @@ instance Core.AWSRequest ListAlarmModels where
     Response.receiveJSON
       ( \s h x ->
           ListAlarmModelsResponse'
-            Prelude.<$> ( x
-                            Data..?> "alarmModelSummaries"
+            Prelude.<$> ( x Data..?> "alarmModelSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

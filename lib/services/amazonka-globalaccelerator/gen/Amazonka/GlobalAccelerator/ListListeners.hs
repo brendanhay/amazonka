@@ -112,14 +112,12 @@ instance Core.AWSPager ListListeners where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listListenersResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listListenersResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listListenersResponse_listeners
-            Prelude.. Lens._Just
+            Lens.^? listListenersResponse_listeners Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,8 +125,7 @@ instance Core.AWSPager ListListeners where
           rq
             Prelude.& listListeners_nextToken
               Lens..~ rs
-              Lens.^? listListenersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listListenersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListListeners where
   type

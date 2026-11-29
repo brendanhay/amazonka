@@ -131,14 +131,13 @@ instance Core.AWSPager ListWorlds where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listWorldsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listWorldsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listWorldsResponse_worldSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +145,7 @@ instance Core.AWSPager ListWorlds where
           rq
             Prelude.& listWorlds_nextToken
               Lens..~ rs
-              Lens.^? listWorldsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorldsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorlds where
   type AWSResponse ListWorlds = ListWorldsResponse

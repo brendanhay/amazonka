@@ -141,7 +141,7 @@ instance Core.AWSPager ListWorldGenerationJobs where
     | Core.stop
         ( rs
             Lens.^? listWorldGenerationJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -154,8 +154,8 @@ instance Core.AWSPager ListWorldGenerationJobs where
           rq
             Prelude.& listWorldGenerationJobs_nextToken
               Lens..~ rs
-              Lens.^? listWorldGenerationJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorldGenerationJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorldGenerationJobs where
   type
@@ -169,8 +169,7 @@ instance Core.AWSRequest ListWorldGenerationJobs where
           ListWorldGenerationJobsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "worldGenerationJobSummaries"
+            Prelude.<*> ( x Data..?> "worldGenerationJobSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

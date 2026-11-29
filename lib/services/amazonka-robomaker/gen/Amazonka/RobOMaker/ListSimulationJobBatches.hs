@@ -131,13 +131,13 @@ instance Core.AWSPager ListSimulationJobBatches where
     | Core.stop
         ( rs
             Lens.^? listSimulationJobBatchesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSimulationJobBatchesResponse_simulationJobBatchSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListSimulationJobBatches where
           rq
             Prelude.& listSimulationJobBatches_nextToken
               Lens..~ rs
-              Lens.^? listSimulationJobBatchesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSimulationJobBatchesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSimulationJobBatches where
   type
@@ -159,8 +159,7 @@ instance Core.AWSRequest ListSimulationJobBatches where
       ( \s h x ->
           ListSimulationJobBatchesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "simulationJobBatchSummaries"
+            Prelude.<*> ( x Data..?> "simulationJobBatchSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

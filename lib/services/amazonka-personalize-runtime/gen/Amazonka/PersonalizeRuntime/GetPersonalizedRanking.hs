@@ -213,8 +213,7 @@ instance Core.AWSRequest GetPersonalizedRanking where
     Response.receiveJSON
       ( \s h x ->
           GetPersonalizedRankingResponse'
-            Prelude.<$> ( x
-                            Data..?> "personalizedRanking"
+            Prelude.<$> ( x Data..?> "personalizedRanking"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "recommendationId")

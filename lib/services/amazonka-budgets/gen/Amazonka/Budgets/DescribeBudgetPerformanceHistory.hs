@@ -132,13 +132,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeBudgetPerformanceHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeBudgetPerformanceHistoryResponse_budgetPerformanceHistory
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance
           rq
             Prelude.& describeBudgetPerformanceHistory_nextToken
               Lens..~ rs
-              Lens.^? describeBudgetPerformanceHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeBudgetPerformanceHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

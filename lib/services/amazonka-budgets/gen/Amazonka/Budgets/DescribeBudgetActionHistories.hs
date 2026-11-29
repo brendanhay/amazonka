@@ -137,7 +137,7 @@ instance Core.AWSPager DescribeBudgetActionHistories where
     | Core.stop
         ( rs
             Lens.^? describeBudgetActionHistoriesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -150,8 +150,8 @@ instance Core.AWSPager DescribeBudgetActionHistories where
           rq
             Prelude.& describeBudgetActionHistories_nextToken
               Lens..~ rs
-              Lens.^? describeBudgetActionHistoriesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeBudgetActionHistoriesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -168,8 +168,7 @@ instance
           DescribeBudgetActionHistoriesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ActionHistories"
+            Prelude.<*> ( x Data..?> "ActionHistories"
                             Core..!@ Prelude.mempty
                         )
       )

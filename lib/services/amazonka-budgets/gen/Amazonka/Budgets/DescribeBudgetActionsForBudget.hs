@@ -115,7 +115,7 @@ instance Core.AWSPager DescribeBudgetActionsForBudget where
     | Core.stop
         ( rs
             Lens.^? describeBudgetActionsForBudgetResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -128,8 +128,8 @@ instance Core.AWSPager DescribeBudgetActionsForBudget where
           rq
             Prelude.& describeBudgetActionsForBudget_nextToken
               Lens..~ rs
-              Lens.^? describeBudgetActionsForBudgetResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeBudgetActionsForBudgetResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

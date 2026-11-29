@@ -165,8 +165,7 @@ instance Core.AWSRequest BatchPutMessage where
     Response.receiveJSON
       ( \s h x ->
           BatchPutMessageResponse'
-            Prelude.<$> ( x
-                            Data..?> "batchPutMessageErrorEntries"
+            Prelude.<$> ( x Data..?> "batchPutMessageErrorEntries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

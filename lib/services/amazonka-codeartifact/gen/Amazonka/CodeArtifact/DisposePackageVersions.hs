@@ -229,8 +229,7 @@ instance Core.AWSRequest DisposePackageVersions where
       ( \s h x ->
           DisposePackageVersionsResponse'
             Prelude.<$> (x Data..?> "failedVersions" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "successfulVersions"
+            Prelude.<*> ( x Data..?> "successfulVersions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

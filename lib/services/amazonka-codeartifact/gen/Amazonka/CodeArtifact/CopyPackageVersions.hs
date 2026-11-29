@@ -293,8 +293,7 @@ instance Core.AWSRequest CopyPackageVersions where
       ( \s h x ->
           CopyPackageVersionsResponse'
             Prelude.<$> (x Data..?> "failedVersions" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "successfulVersions"
+            Prelude.<*> ( x Data..?> "successfulVersions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -154,13 +154,13 @@ instance Core.AWSPager ListRepositoriesInDomain where
     | Core.stop
         ( rs
             Lens.^? listRepositoriesInDomainResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRepositoriesInDomainResponse_repositories
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -168,8 +168,8 @@ instance Core.AWSPager ListRepositoriesInDomain where
           rq
             Prelude.& listRepositoriesInDomain_nextToken
               Lens..~ rs
-              Lens.^? listRepositoriesInDomainResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRepositoriesInDomainResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRepositoriesInDomain where
   type

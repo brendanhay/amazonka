@@ -243,13 +243,13 @@ instance Core.AWSPager ListPackageVersions where
     | Core.stop
         ( rs
             Lens.^? listPackageVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPackageVersionsResponse_versions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -257,8 +257,8 @@ instance Core.AWSPager ListPackageVersions where
           rq
             Prelude.& listPackageVersions_nextToken
               Lens..~ rs
-              Lens.^? listPackageVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPackageVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPackageVersions where
   type

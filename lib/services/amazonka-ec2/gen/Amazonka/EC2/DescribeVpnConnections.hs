@@ -245,8 +245,7 @@ instance Core.AWSRequest DescribeVpnConnections where
     Response.receiveXML
       ( \s h x ->
           DescribeVpnConnectionsResponse'
-            Prelude.<$> ( x
-                            Data..@? "vpnConnectionSet"
+            Prelude.<$> ( x Data..@? "vpnConnectionSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

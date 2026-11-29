@@ -264,8 +264,7 @@ instance Core.AWSRequest DescribeAvailabilityZones where
     Response.receiveXML
       ( \s h x ->
           DescribeAvailabilityZonesResponse'
-            Prelude.<$> ( x
-                            Data..@? "availabilityZoneInfo"
+            Prelude.<$> ( x Data..@? "availabilityZoneInfo"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

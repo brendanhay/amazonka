@@ -87,8 +87,7 @@ accessScopeAnalysisFinding_networkInsightsAccessScopeId = Lens.lens (\AccessScop
 instance Data.FromXML AccessScopeAnalysisFinding where
   parseXML x =
     AccessScopeAnalysisFinding'
-      Prelude.<$> ( x
-                      Data..@? "findingComponentSet"
+      Prelude.<$> ( x Data..@? "findingComponentSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

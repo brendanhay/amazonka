@@ -188,13 +188,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeInstanceCreditSpecificationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInstanceCreditSpecificationsResponse_instanceCreditSpecifications
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -202,8 +202,8 @@ instance
           rq
             Prelude.& describeInstanceCreditSpecifications_nextToken
               Lens..~ rs
-              Lens.^? describeInstanceCreditSpecificationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInstanceCreditSpecificationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -218,8 +218,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeInstanceCreditSpecificationsResponse'
-            Prelude.<$> ( x
-                            Data..@? "instanceCreditSpecificationSet"
+            Prelude.<$> ( x Data..@? "instanceCreditSpecificationSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

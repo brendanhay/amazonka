@@ -174,13 +174,13 @@ instance Core.AWSPager DescribeVpcEndpointConnections where
     | Core.stop
         ( rs
             Lens.^? describeVpcEndpointConnectionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVpcEndpointConnectionsResponse_vpcEndpointConnections
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -188,8 +188,8 @@ instance Core.AWSPager DescribeVpcEndpointConnections where
           rq
             Prelude.& describeVpcEndpointConnections_nextToken
               Lens..~ rs
-              Lens.^? describeVpcEndpointConnectionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVpcEndpointConnectionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -205,8 +205,7 @@ instance
       ( \s h x ->
           DescribeVpcEndpointConnectionsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "vpcEndpointConnectionSet"
+            Prelude.<*> ( x Data..@? "vpcEndpointConnectionSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

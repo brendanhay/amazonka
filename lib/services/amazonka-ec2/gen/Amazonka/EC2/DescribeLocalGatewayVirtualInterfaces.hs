@@ -199,13 +199,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewayVirtualInterfacesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewayVirtualInterfacesResponse_localGatewayVirtualInterfaces
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -213,8 +213,8 @@ instance
           rq
             Prelude.& describeLocalGatewayVirtualInterfaces_nextToken
               Lens..~ rs
-              Lens.^? describeLocalGatewayVirtualInterfacesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLocalGatewayVirtualInterfacesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -230,8 +230,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeLocalGatewayVirtualInterfacesResponse'
-            Prelude.<$> ( x
-                            Data..@? "localGatewayVirtualInterfaceSet"
+            Prelude.<$> ( x Data..@? "localGatewayVirtualInterfaceSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

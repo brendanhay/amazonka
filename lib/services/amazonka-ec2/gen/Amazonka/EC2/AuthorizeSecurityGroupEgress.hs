@@ -218,8 +218,7 @@ instance Core.AWSRequest AuthorizeSecurityGroupEgress where
       ( \s h x ->
           AuthorizeSecurityGroupEgressResponse'
             Prelude.<$> (x Data..@? "return")
-            Prelude.<*> ( x
-                            Data..@? "securityGroupRuleSet"
+            Prelude.<*> ( x Data..@? "securityGroupRuleSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

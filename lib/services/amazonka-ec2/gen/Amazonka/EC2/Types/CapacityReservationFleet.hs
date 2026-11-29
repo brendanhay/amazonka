@@ -339,8 +339,7 @@ instance Data.FromXML CapacityReservationFleet where
       Prelude.<*> (x Data..@? "createTime")
       Prelude.<*> (x Data..@? "endDate")
       Prelude.<*> (x Data..@? "instanceMatchCriteria")
-      Prelude.<*> ( x
-                      Data..@? "instanceTypeSpecificationSet"
+      Prelude.<*> ( x Data..@? "instanceTypeSpecificationSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

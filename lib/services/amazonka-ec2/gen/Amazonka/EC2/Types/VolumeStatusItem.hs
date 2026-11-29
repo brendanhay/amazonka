@@ -118,8 +118,7 @@ instance Data.FromXML VolumeStatusItem where
       Prelude.<$> ( x Data..@? "actionsSet" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "attachmentStatuses"
+      Prelude.<*> ( x Data..@? "attachmentStatuses"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

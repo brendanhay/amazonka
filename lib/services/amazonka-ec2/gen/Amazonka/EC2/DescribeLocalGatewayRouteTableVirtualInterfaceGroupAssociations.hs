@@ -203,13 +203,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResponse_localGatewayRouteTableVirtualInterfaceGroupAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -217,8 +217,8 @@ instance
           rq
             Prelude.& describeLocalGatewayRouteTableVirtualInterfaceGroupAssociations_nextToken
               Lens..~ rs
-              Lens.^? describeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

@@ -137,13 +137,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeIamInstanceProfileAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeIamInstanceProfileAssociationsResponse_iamInstanceProfileAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance
           rq
             Prelude.& describeIamInstanceProfileAssociations_nextToken
               Lens..~ rs
-              Lens.^? describeIamInstanceProfileAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeIamInstanceProfileAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -168,8 +168,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeIamInstanceProfileAssociationsResponse'
-            Prelude.<$> ( x
-                            Data..@? "iamInstanceProfileAssociationSet"
+            Prelude.<$> ( x Data..@? "iamInstanceProfileAssociationSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

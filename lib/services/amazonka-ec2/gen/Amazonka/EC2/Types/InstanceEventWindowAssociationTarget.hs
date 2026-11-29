@@ -83,8 +83,7 @@ instance
   where
   parseXML x =
     InstanceEventWindowAssociationTarget'
-      Prelude.<$> ( x
-                      Data..@? "dedicatedHostIdSet"
+      Prelude.<$> ( x Data..@? "dedicatedHostIdSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

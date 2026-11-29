@@ -140,14 +140,12 @@ instance Core.AWSPager DescribeIpams where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeIpamsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? describeIpamsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeIpamsResponse_ipams
-            Prelude.. Lens._Just
+            Lens.^? describeIpamsResponse_ipams Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -155,8 +153,7 @@ instance Core.AWSPager DescribeIpams where
           rq
             Prelude.& describeIpams_nextToken
               Lens..~ rs
-              Lens.^? describeIpamsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeIpamsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeIpams where
   type

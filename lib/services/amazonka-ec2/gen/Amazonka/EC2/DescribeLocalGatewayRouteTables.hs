@@ -189,13 +189,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewayRouteTablesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewayRouteTablesResponse_localGatewayRouteTables
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -203,8 +203,8 @@ instance
           rq
             Prelude.& describeLocalGatewayRouteTables_nextToken
               Lens..~ rs
-              Lens.^? describeLocalGatewayRouteTablesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLocalGatewayRouteTablesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -219,8 +219,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeLocalGatewayRouteTablesResponse'
-            Prelude.<$> ( x
-                            Data..@? "localGatewayRouteTableSet"
+            Prelude.<$> ( x Data..@? "localGatewayRouteTableSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

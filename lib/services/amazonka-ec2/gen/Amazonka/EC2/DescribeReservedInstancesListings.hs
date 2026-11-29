@@ -164,8 +164,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeReservedInstancesListingsResponse'
-            Prelude.<$> ( x
-                            Data..@? "reservedInstancesListingsSet"
+            Prelude.<$> ( x Data..@? "reservedInstancesListingsSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

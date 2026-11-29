@@ -141,8 +141,7 @@ instance
       ( \s h x ->
           TerminateClientVpnConnectionsResponse'
             Prelude.<$> (x Data..@? "clientVpnEndpointId")
-            Prelude.<*> ( x
-                            Data..@? "connectionStatuses"
+            Prelude.<*> ( x Data..@? "connectionStatuses"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

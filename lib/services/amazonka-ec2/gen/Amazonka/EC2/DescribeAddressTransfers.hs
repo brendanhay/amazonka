@@ -130,13 +130,13 @@ instance Core.AWSPager DescribeAddressTransfers where
     | Core.stop
         ( rs
             Lens.^? describeAddressTransfersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAddressTransfersResponse_addressTransfers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance Core.AWSPager DescribeAddressTransfers where
           rq
             Prelude.& describeAddressTransfers_nextToken
               Lens..~ rs
-              Lens.^? describeAddressTransfersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAddressTransfersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAddressTransfers where
   type
@@ -157,8 +157,7 @@ instance Core.AWSRequest DescribeAddressTransfers where
     Response.receiveXML
       ( \s h x ->
           DescribeAddressTransfersResponse'
-            Prelude.<$> ( x
-                            Data..@? "addressTransferSet"
+            Prelude.<$> ( x Data..@? "addressTransferSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

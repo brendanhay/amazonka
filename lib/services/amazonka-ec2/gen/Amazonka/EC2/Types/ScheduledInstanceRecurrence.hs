@@ -108,8 +108,7 @@ instance Data.FromXML ScheduledInstanceRecurrence where
     ScheduledInstanceRecurrence'
       Prelude.<$> (x Data..@? "frequency")
       Prelude.<*> (x Data..@? "interval")
-      Prelude.<*> ( x
-                      Data..@? "occurrenceDaySet"
+      Prelude.<*> ( x Data..@? "occurrenceDaySet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

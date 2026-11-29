@@ -156,8 +156,7 @@ instance Core.AWSRequest GetCapacityReservationUsage where
             Prelude.<$> (x Data..@? "availableInstanceCount")
             Prelude.<*> (x Data..@? "capacityReservationId")
             Prelude.<*> (x Data..@? "instanceType")
-            Prelude.<*> ( x
-                            Data..@? "instanceUsageSet"
+            Prelude.<*> ( x Data..@? "instanceUsageSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

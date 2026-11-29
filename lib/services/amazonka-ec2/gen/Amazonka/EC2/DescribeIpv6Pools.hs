@@ -167,13 +167,13 @@ instance Core.AWSPager DescribeIpv6Pools where
     | Core.stop
         ( rs
             Lens.^? describeIpv6PoolsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeIpv6PoolsResponse_ipv6Pools
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -181,8 +181,8 @@ instance Core.AWSPager DescribeIpv6Pools where
           rq
             Prelude.& describeIpv6Pools_nextToken
               Lens..~ rs
-              Lens.^? describeIpv6PoolsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeIpv6PoolsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeIpv6Pools where
   type

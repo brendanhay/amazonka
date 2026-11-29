@@ -150,13 +150,13 @@ instance Core.AWSPager DescribeClientVpnEndpoints where
     | Core.stop
         ( rs
             Lens.^? describeClientVpnEndpointsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClientVpnEndpointsResponse_clientVpnEndpoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -164,8 +164,8 @@ instance Core.AWSPager DescribeClientVpnEndpoints where
           rq
             Prelude.& describeClientVpnEndpoints_nextToken
               Lens..~ rs
-              Lens.^? describeClientVpnEndpointsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeClientVpnEndpointsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClientVpnEndpoints where
   type
@@ -177,8 +177,7 @@ instance Core.AWSRequest DescribeClientVpnEndpoints where
     Response.receiveXML
       ( \s h x ->
           DescribeClientVpnEndpointsResponse'
-            Prelude.<$> ( x
-                            Data..@? "clientVpnEndpoint"
+            Prelude.<$> ( x Data..@? "clientVpnEndpoint"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

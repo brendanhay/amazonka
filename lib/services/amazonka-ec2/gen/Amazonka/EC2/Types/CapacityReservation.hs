@@ -455,8 +455,7 @@ instance Data.FromXML CapacityReservation where
       Prelude.<$> (x Data..@? "availabilityZone")
       Prelude.<*> (x Data..@? "availabilityZoneId")
       Prelude.<*> (x Data..@? "availableInstanceCount")
-      Prelude.<*> ( x
-                      Data..@? "capacityAllocationSet"
+      Prelude.<*> ( x Data..@? "capacityAllocationSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

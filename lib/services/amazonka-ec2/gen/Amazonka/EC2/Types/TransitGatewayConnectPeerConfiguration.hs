@@ -100,13 +100,11 @@ instance
   where
   parseXML x =
     TransitGatewayConnectPeerConfiguration'
-      Prelude.<$> ( x
-                      Data..@? "bgpConfigurations"
+      Prelude.<$> ( x Data..@? "bgpConfigurations"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "insideCidrBlocks"
+      Prelude.<*> ( x Data..@? "insideCidrBlocks"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

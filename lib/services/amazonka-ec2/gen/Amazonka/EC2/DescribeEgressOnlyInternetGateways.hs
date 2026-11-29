@@ -172,13 +172,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeEgressOnlyInternetGatewaysResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEgressOnlyInternetGatewaysResponse_egressOnlyInternetGateways
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -186,8 +186,8 @@ instance
           rq
             Prelude.& describeEgressOnlyInternetGateways_nextToken
               Lens..~ rs
-              Lens.^? describeEgressOnlyInternetGatewaysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEgressOnlyInternetGatewaysResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -202,8 +202,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeEgressOnlyInternetGatewaysResponse'
-            Prelude.<$> ( x
-                            Data..@? "egressOnlyInternetGatewaySet"
+            Prelude.<$> ( x Data..@? "egressOnlyInternetGatewaySet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

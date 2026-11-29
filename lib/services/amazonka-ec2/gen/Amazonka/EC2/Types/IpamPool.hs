@@ -401,8 +401,7 @@ instance Data.FromXML IpamPool where
       Prelude.<*> (x Data..@? "allocationDefaultNetmaskLength")
       Prelude.<*> (x Data..@? "allocationMaxNetmaskLength")
       Prelude.<*> (x Data..@? "allocationMinNetmaskLength")
-      Prelude.<*> ( x
-                      Data..@? "allocationResourceTagSet"
+      Prelude.<*> ( x Data..@? "allocationResourceTagSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

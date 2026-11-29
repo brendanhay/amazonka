@@ -204,8 +204,7 @@ instance Core.AWSRequest DescribePlacementGroups where
     Response.receiveXML
       ( \s h x ->
           DescribePlacementGroupsResponse'
-            Prelude.<$> ( x
-                            Data..@? "placementGroupSet"
+            Prelude.<$> ( x Data..@? "placementGroupSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

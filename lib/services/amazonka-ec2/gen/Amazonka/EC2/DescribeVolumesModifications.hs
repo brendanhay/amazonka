@@ -228,13 +228,13 @@ instance Core.AWSPager DescribeVolumesModifications where
     | Core.stop
         ( rs
             Lens.^? describeVolumesModificationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVolumesModificationsResponse_volumesModifications
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -242,8 +242,8 @@ instance Core.AWSPager DescribeVolumesModifications where
           rq
             Prelude.& describeVolumesModifications_nextToken
               Lens..~ rs
-              Lens.^? describeVolumesModificationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVolumesModificationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeVolumesModifications where
   type
@@ -256,8 +256,7 @@ instance Core.AWSRequest DescribeVolumesModifications where
       ( \s h x ->
           DescribeVolumesModificationsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "volumeModificationSet"
+            Prelude.<*> ( x Data..@? "volumeModificationSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

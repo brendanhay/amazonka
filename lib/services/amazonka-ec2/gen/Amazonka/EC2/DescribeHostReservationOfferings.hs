@@ -197,13 +197,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeHostReservationOfferingsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeHostReservationOfferingsResponse_offeringSet
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -211,8 +211,8 @@ instance
           rq
             Prelude.& describeHostReservationOfferings_nextToken
               Lens..~ rs
-              Lens.^? describeHostReservationOfferingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeHostReservationOfferingsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

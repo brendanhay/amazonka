@@ -137,8 +137,7 @@ instance Core.AWSRequest PurchaseScheduledInstances where
     Response.receiveXML
       ( \s h x ->
           PurchaseScheduledInstancesResponse'
-            Prelude.<$> ( x
-                            Data..@? "scheduledInstanceSet"
+            Prelude.<$> ( x Data..@? "scheduledInstanceSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

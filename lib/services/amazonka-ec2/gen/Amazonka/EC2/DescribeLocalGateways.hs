@@ -165,13 +165,13 @@ instance Core.AWSPager DescribeLocalGateways where
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewaysResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewaysResponse_localGateways
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -179,8 +179,8 @@ instance Core.AWSPager DescribeLocalGateways where
           rq
             Prelude.& describeLocalGateways_nextToken
               Lens..~ rs
-              Lens.^? describeLocalGatewaysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLocalGatewaysResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeLocalGateways where
   type

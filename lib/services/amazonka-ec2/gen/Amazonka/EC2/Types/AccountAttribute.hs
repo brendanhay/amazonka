@@ -68,8 +68,7 @@ instance Data.FromXML AccountAttribute where
   parseXML x =
     AccountAttribute'
       Prelude.<$> (x Data..@? "attributeName")
-      Prelude.<*> ( x
-                      Data..@? "attributeValueSet"
+      Prelude.<*> ( x Data..@? "attributeValueSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

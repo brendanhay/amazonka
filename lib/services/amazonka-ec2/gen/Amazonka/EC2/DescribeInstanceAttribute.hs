@@ -145,8 +145,7 @@ instance Core.AWSRequest DescribeInstanceAttribute where
     Response.receiveXML
       ( \s h x ->
           DescribeInstanceAttributeResponse'
-            Prelude.<$> ( x
-                            Data..@? "blockDeviceMapping"
+            Prelude.<$> ( x Data..@? "blockDeviceMapping"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

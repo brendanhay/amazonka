@@ -317,8 +317,7 @@ instance Core.AWSRequest DescribeReservedInstances where
     Response.receiveXML
       ( \s h x ->
           DescribeReservedInstancesResponse'
-            Prelude.<$> ( x
-                            Data..@? "reservedInstancesSet"
+            Prelude.<$> ( x Data..@? "reservedInstancesSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

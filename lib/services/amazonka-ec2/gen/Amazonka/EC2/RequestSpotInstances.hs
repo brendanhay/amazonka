@@ -408,8 +408,7 @@ instance Core.AWSRequest RequestSpotInstances where
     Response.receiveXML
       ( \s h x ->
           RequestSpotInstancesResponse'
-            Prelude.<$> ( x
-                            Data..@? "spotInstanceRequestSet"
+            Prelude.<$> ( x Data..@? "spotInstanceRequestSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

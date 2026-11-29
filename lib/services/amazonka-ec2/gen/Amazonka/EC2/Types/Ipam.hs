@@ -202,8 +202,7 @@ instance Data.FromXML Ipam where
       Prelude.<*> (x Data..@? "ipamArn")
       Prelude.<*> (x Data..@? "ipamId")
       Prelude.<*> (x Data..@? "ipamRegion")
-      Prelude.<*> ( x
-                      Data..@? "operatingRegionSet"
+      Prelude.<*> ( x Data..@? "operatingRegionSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

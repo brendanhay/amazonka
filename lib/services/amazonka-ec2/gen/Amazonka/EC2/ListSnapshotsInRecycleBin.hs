@@ -131,13 +131,13 @@ instance Core.AWSPager ListSnapshotsInRecycleBin where
     | Core.stop
         ( rs
             Lens.^? listSnapshotsInRecycleBinResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSnapshotsInRecycleBinResponse_snapshots
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListSnapshotsInRecycleBin where
           rq
             Prelude.& listSnapshotsInRecycleBin_nextToken
               Lens..~ rs
-              Lens.^? listSnapshotsInRecycleBinResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSnapshotsInRecycleBinResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSnapshotsInRecycleBin where
   type

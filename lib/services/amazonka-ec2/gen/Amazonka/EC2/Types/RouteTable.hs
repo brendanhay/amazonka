@@ -122,8 +122,7 @@ instance Data.FromXML RouteTable where
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
       Prelude.<*> (x Data..@? "ownerId")
-      Prelude.<*> ( x
-                      Data..@? "propagatingVgwSet"
+      Prelude.<*> ( x Data..@? "propagatingVgwSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

@@ -168,13 +168,13 @@ instance Core.AWSPager DescribeFastLaunchImages where
     | Core.stop
         ( rs
             Lens.^? describeFastLaunchImagesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFastLaunchImagesResponse_fastLaunchImages
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -182,8 +182,8 @@ instance Core.AWSPager DescribeFastLaunchImages where
           rq
             Prelude.& describeFastLaunchImages_nextToken
               Lens..~ rs
-              Lens.^? describeFastLaunchImagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeFastLaunchImagesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeFastLaunchImages where
   type
@@ -195,8 +195,7 @@ instance Core.AWSRequest DescribeFastLaunchImages where
     Response.receiveXML
       ( \s h x ->
           DescribeFastLaunchImagesResponse'
-            Prelude.<$> ( x
-                            Data..@? "fastLaunchImageSet"
+            Prelude.<$> ( x Data..@? "fastLaunchImageSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

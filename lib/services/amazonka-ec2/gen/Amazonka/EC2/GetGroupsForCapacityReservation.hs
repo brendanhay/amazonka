@@ -139,13 +139,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getGroupsForCapacityReservationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getGroupsForCapacityReservationResponse_capacityReservationGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -153,8 +153,8 @@ instance
           rq
             Prelude.& getGroupsForCapacityReservation_nextToken
               Lens..~ rs
-              Lens.^? getGroupsForCapacityReservationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getGroupsForCapacityReservationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -169,8 +169,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           GetGroupsForCapacityReservationResponse'
-            Prelude.<$> ( x
-                            Data..@? "capacityReservationGroupSet"
+            Prelude.<$> ( x Data..@? "capacityReservationGroupSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

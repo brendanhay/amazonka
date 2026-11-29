@@ -87,8 +87,7 @@ instance Data.FromXML Ipv6Pool where
   parseXML x =
     Ipv6Pool'
       Prelude.<$> (x Data..@? "description")
-      Prelude.<*> ( x
-                      Data..@? "poolCidrBlockSet"
+      Prelude.<*> ( x Data..@? "poolCidrBlockSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

@@ -129,13 +129,11 @@ instance Core.AWSRequest CancelSpotFleetRequests where
     Response.receiveXML
       ( \s h x ->
           CancelSpotFleetRequestsResponse'
-            Prelude.<$> ( x
-                            Data..@? "successfulFleetRequestSet"
+            Prelude.<$> ( x Data..@? "successfulFleetRequestSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )
-            Prelude.<*> ( x
-                            Data..@? "unsuccessfulFleetRequestSet"
+            Prelude.<*> ( x Data..@? "unsuccessfulFleetRequestSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -145,13 +145,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getTransitGatewayPolicyTableAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getTransitGatewayPolicyTableAssociationsResponse_associations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +159,8 @@ instance
           rq
             Prelude.& getTransitGatewayPolicyTableAssociations_nextToken
               Lens..~ rs
-              Lens.^? getTransitGatewayPolicyTableAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getTransitGatewayPolicyTableAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

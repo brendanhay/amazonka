@@ -212,13 +212,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? searchTransitGatewayMulticastGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchTransitGatewayMulticastGroupsResponse_multicastGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -226,8 +226,8 @@ instance
           rq
             Prelude.& searchTransitGatewayMulticastGroups_nextToken
               Lens..~ rs
-              Lens.^? searchTransitGatewayMulticastGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchTransitGatewayMulticastGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

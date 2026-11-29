@@ -122,8 +122,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DeprovisionPublicIpv4PoolCidrResponse'
-            Prelude.<$> ( x
-                            Data..@? "deprovisionedAddressSet"
+            Prelude.<$> ( x Data..@? "deprovisionedAddressSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

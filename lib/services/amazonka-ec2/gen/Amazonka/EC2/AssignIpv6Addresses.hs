@@ -172,13 +172,11 @@ instance Core.AWSRequest AssignIpv6Addresses where
     Response.receiveXML
       ( \s h x ->
           AssignIpv6AddressesResponse'
-            Prelude.<$> ( x
-                            Data..@? "assignedIpv6Addresses"
+            Prelude.<$> ( x Data..@? "assignedIpv6Addresses"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )
-            Prelude.<*> ( x
-                            Data..@? "assignedIpv6PrefixSet"
+            Prelude.<*> ( x Data..@? "assignedIpv6PrefixSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

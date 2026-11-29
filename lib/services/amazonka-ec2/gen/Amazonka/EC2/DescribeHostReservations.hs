@@ -177,13 +177,13 @@ instance Core.AWSPager DescribeHostReservations where
     | Core.stop
         ( rs
             Lens.^? describeHostReservationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeHostReservationsResponse_hostReservationSet
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -191,8 +191,8 @@ instance Core.AWSPager DescribeHostReservations where
           rq
             Prelude.& describeHostReservations_nextToken
               Lens..~ rs
-              Lens.^? describeHostReservationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeHostReservationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeHostReservations where
   type
@@ -204,8 +204,7 @@ instance Core.AWSRequest DescribeHostReservations where
     Response.receiveXML
       ( \s h x ->
           DescribeHostReservationsResponse'
-            Prelude.<$> ( x
-                            Data..@? "hostReservationSet"
+            Prelude.<$> ( x Data..@? "hostReservationSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -259,13 +259,13 @@ instance Core.AWSPager DescribeSpotPriceHistory where
     | Core.stop
         ( rs
             Lens.^? describeSpotPriceHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSpotPriceHistoryResponse_spotPriceHistory
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -273,8 +273,8 @@ instance Core.AWSPager DescribeSpotPriceHistory where
           rq
             Prelude.& describeSpotPriceHistory_nextToken
               Lens..~ rs
-              Lens.^? describeSpotPriceHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSpotPriceHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSpotPriceHistory where
   type
@@ -287,8 +287,7 @@ instance Core.AWSRequest DescribeSpotPriceHistory where
       ( \s h x ->
           DescribeSpotPriceHistoryResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "spotPriceHistorySet"
+            Prelude.<*> ( x Data..@? "spotPriceHistorySet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

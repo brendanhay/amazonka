@@ -344,8 +344,7 @@ instance
       ( \s h x ->
           AuthorizeSecurityGroupIngressResponse'
             Prelude.<$> (x Data..@? "return")
-            Prelude.<*> ( x
-                            Data..@? "securityGroupRuleSet"
+            Prelude.<*> ( x Data..@? "securityGroupRuleSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -332,8 +332,7 @@ instance Data.FromXML NetworkInterface where
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
       Prelude.<*> (x Data..@? "ipv6Address")
-      Prelude.<*> ( x
-                      Data..@? "ipv6AddressesSet"
+      Prelude.<*> ( x Data..@? "ipv6AddressesSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
@@ -347,8 +346,7 @@ instance Data.FromXML NetworkInterface where
       Prelude.<*> (x Data..@? "ownerId")
       Prelude.<*> (x Data..@? "privateDnsName")
       Prelude.<*> (x Data..@? "privateIpAddress")
-      Prelude.<*> ( x
-                      Data..@? "privateIpAddressesSet"
+      Prelude.<*> ( x Data..@? "privateIpAddressesSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

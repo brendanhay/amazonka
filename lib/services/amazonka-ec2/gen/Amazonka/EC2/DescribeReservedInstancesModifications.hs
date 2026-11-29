@@ -224,13 +224,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeReservedInstancesModificationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedInstancesModificationsResponse_reservedInstancesModifications
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -238,8 +238,8 @@ instance
           rq
             Prelude.& describeReservedInstancesModifications_nextToken
               Lens..~ rs
-              Lens.^? describeReservedInstancesModificationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeReservedInstancesModificationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -256,8 +256,7 @@ instance
       ( \s h x ->
           DescribeReservedInstancesModificationsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "reservedInstancesModificationsSet"
+            Prelude.<*> ( x Data..@? "reservedInstancesModificationsSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

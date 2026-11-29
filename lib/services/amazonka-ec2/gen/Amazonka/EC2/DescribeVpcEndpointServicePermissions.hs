@@ -165,13 +165,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeVpcEndpointServicePermissionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVpcEndpointServicePermissionsResponse_allowedPrincipals
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -179,8 +179,8 @@ instance
           rq
             Prelude.& describeVpcEndpointServicePermissions_nextToken
               Lens..~ rs
-              Lens.^? describeVpcEndpointServicePermissionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVpcEndpointServicePermissionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -196,8 +196,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeVpcEndpointServicePermissionsResponse'
-            Prelude.<$> ( x
-                            Data..@? "allowedPrincipals"
+            Prelude.<$> ( x Data..@? "allowedPrincipals"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

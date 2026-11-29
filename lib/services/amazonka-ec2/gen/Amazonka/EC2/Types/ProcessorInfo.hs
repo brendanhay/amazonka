@@ -68,8 +68,7 @@ processorInfo_sustainedClockSpeedInGhz = Lens.lens (\ProcessorInfo' {sustainedCl
 instance Data.FromXML ProcessorInfo where
   parseXML x =
     ProcessorInfo'
-      Prelude.<$> ( x
-                      Data..@? "supportedArchitectures"
+      Prelude.<$> ( x Data..@? "supportedArchitectures"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

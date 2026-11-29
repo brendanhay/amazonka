@@ -312,13 +312,13 @@ instance Core.AWSPager DescribeNetworkAcls where
     | Core.stop
         ( rs
             Lens.^? describeNetworkAclsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeNetworkAclsResponse_networkAcls
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -326,8 +326,8 @@ instance Core.AWSPager DescribeNetworkAcls where
           rq
             Prelude.& describeNetworkAcls_nextToken
               Lens..~ rs
-              Lens.^? describeNetworkAclsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeNetworkAclsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeNetworkAcls where
   type

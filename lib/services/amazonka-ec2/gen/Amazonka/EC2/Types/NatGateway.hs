@@ -301,8 +301,7 @@ instance Data.FromXML NatGateway where
       Prelude.<*> (x Data..@? "deleteTime")
       Prelude.<*> (x Data..@? "failureCode")
       Prelude.<*> (x Data..@? "failureMessage")
-      Prelude.<*> ( x
-                      Data..@? "natGatewayAddressSet"
+      Prelude.<*> ( x Data..@? "natGatewayAddressSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

@@ -223,13 +223,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeTransitGatewayAttachmentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeTransitGatewayAttachmentsResponse_transitGatewayAttachments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -237,8 +237,8 @@ instance
           rq
             Prelude.& describeTransitGatewayAttachments_nextToken
               Lens..~ rs
-              Lens.^? describeTransitGatewayAttachmentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeTransitGatewayAttachmentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -254,8 +254,7 @@ instance
       ( \s h x ->
           DescribeTransitGatewayAttachmentsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "transitGatewayAttachments"
+            Prelude.<*> ( x Data..@? "transitGatewayAttachments"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

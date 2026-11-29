@@ -170,13 +170,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeNetworkInterfacePermissionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeNetworkInterfacePermissionsResponse_networkInterfacePermissions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -184,8 +184,8 @@ instance
           rq
             Prelude.& describeNetworkInterfacePermissions_nextToken
               Lens..~ rs
-              Lens.^? describeNetworkInterfacePermissionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeNetworkInterfacePermissionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -200,8 +200,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeNetworkInterfacePermissionsResponse'
-            Prelude.<$> ( x
-                            Data..@? "networkInterfacePermissions"
+            Prelude.<$> ( x Data..@? "networkInterfacePermissions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

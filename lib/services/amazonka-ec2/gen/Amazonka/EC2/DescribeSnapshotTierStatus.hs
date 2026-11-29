@@ -161,13 +161,13 @@ instance Core.AWSPager DescribeSnapshotTierStatus where
     | Core.stop
         ( rs
             Lens.^? describeSnapshotTierStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSnapshotTierStatusResponse_snapshotTierStatuses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -175,8 +175,8 @@ instance Core.AWSPager DescribeSnapshotTierStatus where
           rq
             Prelude.& describeSnapshotTierStatus_nextToken
               Lens..~ rs
-              Lens.^? describeSnapshotTierStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSnapshotTierStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSnapshotTierStatus where
   type
@@ -189,8 +189,7 @@ instance Core.AWSRequest DescribeSnapshotTierStatus where
       ( \s h x ->
           DescribeSnapshotTierStatusResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "snapshotTierStatusSet"
+            Prelude.<*> ( x Data..@? "snapshotTierStatusSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -162,13 +162,13 @@ instance Core.AWSPager DescribeNetworkInsightsPaths where
     | Core.stop
         ( rs
             Lens.^? describeNetworkInsightsPathsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeNetworkInsightsPathsResponse_networkInsightsPaths
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -176,8 +176,8 @@ instance Core.AWSPager DescribeNetworkInsightsPaths where
           rq
             Prelude.& describeNetworkInsightsPaths_nextToken
               Lens..~ rs
-              Lens.^? describeNetworkInsightsPathsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeNetworkInsightsPathsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeNetworkInsightsPaths where
   type
@@ -189,8 +189,7 @@ instance Core.AWSRequest DescribeNetworkInsightsPaths where
     Response.receiveXML
       ( \s h x ->
           DescribeNetworkInsightsPathsResponse'
-            Prelude.<$> ( x
-                            Data..@? "networkInsightsPathSet"
+            Prelude.<$> ( x Data..@? "networkInsightsPathSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

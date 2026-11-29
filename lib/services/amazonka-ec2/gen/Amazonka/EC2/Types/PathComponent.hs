@@ -210,8 +210,7 @@ instance Data.FromXML PathComponent where
   parseXML x =
     PathComponent'
       Prelude.<$> (x Data..@? "aclRule")
-      Prelude.<*> ( x
-                      Data..@? "additionalDetailSet"
+      Prelude.<*> ( x Data..@? "additionalDetailSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

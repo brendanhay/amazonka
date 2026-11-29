@@ -287,8 +287,7 @@ instance Core.AWSRequest RevokeSecurityGroupIngress where
       ( \s h x ->
           RevokeSecurityGroupIngressResponse'
             Prelude.<$> (x Data..@? "return")
-            Prelude.<*> ( x
-                            Data..@? "unknownIpPermissionSet"
+            Prelude.<*> ( x Data..@? "unknownIpPermissionSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -124,13 +124,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeVpcClassicLinkDnsSupportResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVpcClassicLinkDnsSupportResponse_vpcs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance
           rq
             Prelude.& describeVpcClassicLinkDnsSupport_nextToken
               Lens..~ rs
-              Lens.^? describeVpcClassicLinkDnsSupportResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVpcClassicLinkDnsSupportResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

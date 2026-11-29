@@ -219,13 +219,13 @@ instance Core.AWSPager DescribeFlowLogs where
     | Core.stop
         ( rs
             Lens.^? describeFlowLogsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFlowLogsResponse_flowLogs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -233,8 +233,8 @@ instance Core.AWSPager DescribeFlowLogs where
           rq
             Prelude.& describeFlowLogs_nextToken
               Lens..~ rs
-              Lens.^? describeFlowLogsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeFlowLogsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeFlowLogs where
   type

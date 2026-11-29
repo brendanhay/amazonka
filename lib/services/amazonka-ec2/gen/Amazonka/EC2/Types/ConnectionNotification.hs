@@ -118,8 +118,7 @@ connectionNotification_vpcEndpointId = Lens.lens (\ConnectionNotification' {vpcE
 instance Data.FromXML ConnectionNotification where
   parseXML x =
     ConnectionNotification'
-      Prelude.<$> ( x
-                      Data..@? "connectionEvents"
+      Prelude.<$> ( x Data..@? "connectionEvents"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

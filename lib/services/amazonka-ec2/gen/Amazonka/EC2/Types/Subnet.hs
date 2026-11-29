@@ -296,8 +296,7 @@ instance Data.FromXML Subnet where
       Prelude.<*> (x Data..@? "defaultForAz")
       Prelude.<*> (x Data..@? "enableDns64")
       Prelude.<*> (x Data..@? "enableLniAtDeviceIndex")
-      Prelude.<*> ( x
-                      Data..@? "ipv6CidrBlockAssociationSet"
+      Prelude.<*> ( x Data..@? "ipv6CidrBlockAssociationSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

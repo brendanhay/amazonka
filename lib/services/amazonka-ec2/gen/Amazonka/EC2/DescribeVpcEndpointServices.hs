@@ -224,19 +224,19 @@ instance Core.AWSPager DescribeVpcEndpointServices where
     | Core.stop
         ( rs
             Lens.^? describeVpcEndpointServicesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVpcEndpointServicesResponse_serviceDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVpcEndpointServicesResponse_serviceNames
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -244,8 +244,8 @@ instance Core.AWSPager DescribeVpcEndpointServices where
           rq
             Prelude.& describeVpcEndpointServices_nextToken
               Lens..~ rs
-              Lens.^? describeVpcEndpointServicesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVpcEndpointServicesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeVpcEndpointServices where
   type
@@ -258,8 +258,7 @@ instance Core.AWSRequest DescribeVpcEndpointServices where
       ( \s h x ->
           DescribeVpcEndpointServicesResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "serviceDetailSet"
+            Prelude.<*> ( x Data..@? "serviceDetailSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

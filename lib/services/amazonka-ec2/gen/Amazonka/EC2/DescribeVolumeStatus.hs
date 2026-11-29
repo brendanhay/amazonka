@@ -306,13 +306,13 @@ instance Core.AWSPager DescribeVolumeStatus where
     | Core.stop
         ( rs
             Lens.^? describeVolumeStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVolumeStatusResponse_volumeStatuses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -320,8 +320,8 @@ instance Core.AWSPager DescribeVolumeStatus where
           rq
             Prelude.& describeVolumeStatus_nextToken
               Lens..~ rs
-              Lens.^? describeVolumeStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVolumeStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeVolumeStatus where
   type

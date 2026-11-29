@@ -360,8 +360,7 @@ instance Data.FromXML SpotFleetLaunchSpecification where
   parseXML x =
     SpotFleetLaunchSpecification'
       Prelude.<$> (x Data..@? "addressingType")
-      Prelude.<*> ( x
-                      Data..@? "blockDeviceMapping"
+      Prelude.<*> ( x Data..@? "blockDeviceMapping"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
@@ -373,8 +372,7 @@ instance Data.FromXML SpotFleetLaunchSpecification where
       Prelude.<*> (x Data..@? "kernelId")
       Prelude.<*> (x Data..@? "keyName")
       Prelude.<*> (x Data..@? "monitoring")
-      Prelude.<*> ( x
-                      Data..@? "networkInterfaceSet"
+      Prelude.<*> ( x Data..@? "networkInterfaceSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
@@ -385,8 +383,7 @@ instance Data.FromXML SpotFleetLaunchSpecification where
                   )
       Prelude.<*> (x Data..@? "spotPrice")
       Prelude.<*> (x Data..@? "subnetId")
-      Prelude.<*> ( x
-                      Data..@? "tagSpecificationSet"
+      Prelude.<*> ( x Data..@? "tagSpecificationSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

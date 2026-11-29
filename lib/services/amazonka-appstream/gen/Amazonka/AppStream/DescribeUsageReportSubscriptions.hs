@@ -103,8 +103,7 @@ instance
       ( \s h x ->
           DescribeUsageReportSubscriptionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "UsageReportSubscriptions"
+            Prelude.<*> ( x Data..?> "UsageReportSubscriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

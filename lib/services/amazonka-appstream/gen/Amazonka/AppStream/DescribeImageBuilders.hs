@@ -108,13 +108,13 @@ instance Core.AWSPager DescribeImageBuilders where
     | Core.stop
         ( rs
             Lens.^? describeImageBuildersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeImageBuildersResponse_imageBuilders
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +122,8 @@ instance Core.AWSPager DescribeImageBuilders where
           rq
             Prelude.& describeImageBuilders_nextToken
               Lens..~ rs
-              Lens.^? describeImageBuildersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeImageBuildersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeImageBuilders where
   type

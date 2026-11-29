@@ -98,13 +98,13 @@ instance Core.AWSPager ListAssociatedStacks where
     | Core.stop
         ( rs
             Lens.^? listAssociatedStacksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAssociatedStacksResponse_names
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +112,8 @@ instance Core.AWSPager ListAssociatedStacks where
           rq
             Prelude.& listAssociatedStacks_nextToken
               Lens..~ rs
-              Lens.^? listAssociatedStacksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAssociatedStacksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAssociatedStacks where
   type

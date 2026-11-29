@@ -108,7 +108,7 @@ instance Core.AWSPager ListEnabledControls where
     | Core.stop
         ( rs
             Lens.^? listEnabledControlsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -121,8 +121,8 @@ instance Core.AWSPager ListEnabledControls where
           rq
             Prelude.& listEnabledControls_nextToken
               Lens..~ rs
-              Lens.^? listEnabledControlsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEnabledControlsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEnabledControls where
   type
@@ -136,8 +136,7 @@ instance Core.AWSRequest ListEnabledControls where
           ListEnabledControlsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "enabledControls"
+            Prelude.<*> ( x Data..?> "enabledControls"
                             Core..!@ Prelude.mempty
                         )
       )

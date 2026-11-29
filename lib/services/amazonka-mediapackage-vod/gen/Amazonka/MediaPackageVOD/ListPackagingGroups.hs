@@ -92,13 +92,13 @@ instance Core.AWSPager ListPackagingGroups where
     | Core.stop
         ( rs
             Lens.^? listPackagingGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPackagingGroupsResponse_packagingGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -106,8 +106,8 @@ instance Core.AWSPager ListPackagingGroups where
           rq
             Prelude.& listPackagingGroups_nextToken
               Lens..~ rs
-              Lens.^? listPackagingGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPackagingGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPackagingGroups where
   type
@@ -120,8 +120,7 @@ instance Core.AWSRequest ListPackagingGroups where
       ( \s h x ->
           ListPackagingGroupsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "packagingGroups"
+            Prelude.<*> ( x Data..?> "packagingGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

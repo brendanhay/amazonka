@@ -107,13 +107,13 @@ instance Core.AWSPager ListPackagingConfigurations where
     | Core.stop
         ( rs
             Lens.^? listPackagingConfigurationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPackagingConfigurationsResponse_packagingConfigurations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +121,8 @@ instance Core.AWSPager ListPackagingConfigurations where
           rq
             Prelude.& listPackagingConfigurations_nextToken
               Lens..~ rs
-              Lens.^? listPackagingConfigurationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPackagingConfigurationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPackagingConfigurations where
   type
@@ -135,8 +135,7 @@ instance Core.AWSRequest ListPackagingConfigurations where
       ( \s h x ->
           ListPackagingConfigurationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "packagingConfigurations"
+            Prelude.<*> ( x Data..?> "packagingConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

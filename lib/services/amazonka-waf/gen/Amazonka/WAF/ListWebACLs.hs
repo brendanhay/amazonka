@@ -124,14 +124,12 @@ instance Core.AWSPager ListWebACLs where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listWebACLsResponse_nextMarker
-            Prelude.. Lens._Just
+            Lens.^? listWebACLsResponse_nextMarker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listWebACLsResponse_webACLs
-            Prelude.. Lens._Just
+            Lens.^? listWebACLsResponse_webACLs Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +137,7 @@ instance Core.AWSPager ListWebACLs where
           rq
             Prelude.& listWebACLs_nextMarker
               Lens..~ rs
-              Lens.^? listWebACLsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listWebACLsResponse_nextMarker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWebACLs where
   type AWSResponse ListWebACLs = ListWebACLsResponse

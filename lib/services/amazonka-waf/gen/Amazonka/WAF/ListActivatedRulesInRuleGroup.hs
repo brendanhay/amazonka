@@ -139,13 +139,13 @@ instance Core.AWSPager ListActivatedRulesInRuleGroup where
     | Core.stop
         ( rs
             Lens.^? listActivatedRulesInRuleGroupResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listActivatedRulesInRuleGroupResponse_activatedRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -153,8 +153,8 @@ instance Core.AWSPager ListActivatedRulesInRuleGroup where
           rq
             Prelude.& listActivatedRulesInRuleGroup_nextMarker
               Lens..~ rs
-              Lens.^? listActivatedRulesInRuleGroupResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listActivatedRulesInRuleGroupResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

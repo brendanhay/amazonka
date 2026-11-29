@@ -131,13 +131,13 @@ instance Core.AWSPager ListRegexPatternSets where
     | Core.stop
         ( rs
             Lens.^? listRegexPatternSetsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRegexPatternSetsResponse_regexPatternSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListRegexPatternSets where
           rq
             Prelude.& listRegexPatternSets_nextMarker
               Lens..~ rs
-              Lens.^? listRegexPatternSetsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listRegexPatternSetsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRegexPatternSets where
   type
@@ -159,8 +159,7 @@ instance Core.AWSRequest ListRegexPatternSets where
       ( \s h x ->
           ListRegexPatternSetsResponse'
             Prelude.<$> (x Data..?> "NextMarker")
-            Prelude.<*> ( x
-                            Data..?> "RegexPatternSets"
+            Prelude.<*> ( x Data..?> "RegexPatternSets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

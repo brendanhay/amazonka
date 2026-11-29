@@ -128,13 +128,13 @@ instance Core.AWSPager ListXssMatchSets where
     | Core.stop
         ( rs
             Lens.^? listXssMatchSetsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listXssMatchSetsResponse_xssMatchSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +142,8 @@ instance Core.AWSPager ListXssMatchSets where
           rq
             Prelude.& listXssMatchSets_nextMarker
               Lens..~ rs
-              Lens.^? listXssMatchSetsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listXssMatchSetsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListXssMatchSets where
   type

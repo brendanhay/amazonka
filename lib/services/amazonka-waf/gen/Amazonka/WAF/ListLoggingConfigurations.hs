@@ -131,13 +131,13 @@ instance Core.AWSPager ListLoggingConfigurations where
     | Core.stop
         ( rs
             Lens.^? listLoggingConfigurationsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLoggingConfigurationsResponse_loggingConfigurations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListLoggingConfigurations where
           rq
             Prelude.& listLoggingConfigurations_nextMarker
               Lens..~ rs
-              Lens.^? listLoggingConfigurationsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listLoggingConfigurationsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLoggingConfigurations where
   type
@@ -158,8 +158,7 @@ instance Core.AWSRequest ListLoggingConfigurations where
     Response.receiveJSON
       ( \s h x ->
           ListLoggingConfigurationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "LoggingConfigurations"
+            Prelude.<$> ( x Data..?> "LoggingConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextMarker")

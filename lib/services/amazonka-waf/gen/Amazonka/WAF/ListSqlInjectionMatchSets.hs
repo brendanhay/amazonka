@@ -131,13 +131,13 @@ instance Core.AWSPager ListSqlInjectionMatchSets where
     | Core.stop
         ( rs
             Lens.^? listSqlInjectionMatchSetsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSqlInjectionMatchSetsResponse_sqlInjectionMatchSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListSqlInjectionMatchSets where
           rq
             Prelude.& listSqlInjectionMatchSets_nextMarker
               Lens..~ rs
-              Lens.^? listSqlInjectionMatchSetsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listSqlInjectionMatchSetsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSqlInjectionMatchSets where
   type
@@ -159,8 +159,7 @@ instance Core.AWSRequest ListSqlInjectionMatchSets where
       ( \s h x ->
           ListSqlInjectionMatchSetsResponse'
             Prelude.<$> (x Data..?> "NextMarker")
-            Prelude.<*> ( x
-                            Data..?> "SqlInjectionMatchSets"
+            Prelude.<*> ( x Data..?> "SqlInjectionMatchSets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

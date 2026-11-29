@@ -117,13 +117,13 @@ instance Core.AWSPager GetRateBasedRuleManagedKeys where
     | Core.stop
         ( rs
             Lens.^? getRateBasedRuleManagedKeysResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getRateBasedRuleManagedKeysResponse_managedKeys
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager GetRateBasedRuleManagedKeys where
           rq
             Prelude.& getRateBasedRuleManagedKeys_nextMarker
               Lens..~ rs
-              Lens.^? getRateBasedRuleManagedKeysResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? getRateBasedRuleManagedKeysResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetRateBasedRuleManagedKeys where
   type

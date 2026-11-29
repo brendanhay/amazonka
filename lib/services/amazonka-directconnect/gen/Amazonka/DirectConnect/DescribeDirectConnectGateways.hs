@@ -119,13 +119,13 @@ instance Core.AWSPager DescribeDirectConnectGateways where
     | Core.stop
         ( rs
             Lens.^? describeDirectConnectGatewaysResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDirectConnectGatewaysResponse_directConnectGateways
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +133,8 @@ instance Core.AWSPager DescribeDirectConnectGateways where
           rq
             Prelude.& describeDirectConnectGateways_nextToken
               Lens..~ rs
-              Lens.^? describeDirectConnectGatewaysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeDirectConnectGatewaysResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -149,8 +149,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeDirectConnectGatewaysResponse'
-            Prelude.<$> ( x
-                            Data..?> "directConnectGateways"
+            Prelude.<$> ( x Data..?> "directConnectGateways"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

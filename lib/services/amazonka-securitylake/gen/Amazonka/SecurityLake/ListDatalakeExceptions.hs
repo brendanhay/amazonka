@@ -125,7 +125,7 @@ instance Core.AWSPager ListDatalakeExceptions where
     | Core.stop
         ( rs
             Lens.^? listDatalakeExceptionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -138,8 +138,8 @@ instance Core.AWSPager ListDatalakeExceptions where
           rq
             Prelude.& listDatalakeExceptions_nextToken
               Lens..~ rs
-              Lens.^? listDatalakeExceptionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDatalakeExceptionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDatalakeExceptions where
   type
@@ -153,8 +153,7 @@ instance Core.AWSRequest ListDatalakeExceptions where
           ListDatalakeExceptionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "nonRetryableFailures"
+            Prelude.<*> ( x Data..?> "nonRetryableFailures"
                             Core..!@ Prelude.mempty
                         )
       )

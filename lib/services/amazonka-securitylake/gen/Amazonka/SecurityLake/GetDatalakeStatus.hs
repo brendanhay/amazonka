@@ -134,7 +134,7 @@ instance Core.AWSPager GetDatalakeStatus where
     | Core.stop
         ( rs
             Lens.^? getDatalakeStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -147,8 +147,8 @@ instance Core.AWSPager GetDatalakeStatus where
           rq
             Prelude.& getDatalakeStatus_nextToken
               Lens..~ rs
-              Lens.^? getDatalakeStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getDatalakeStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDatalakeStatus where
   type
@@ -162,8 +162,7 @@ instance Core.AWSRequest GetDatalakeStatus where
           GetDatalakeStatusResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "accountSourcesList"
+            Prelude.<*> ( x Data..?> "accountSourcesList"
                             Core..!@ Prelude.mempty
                         )
       )

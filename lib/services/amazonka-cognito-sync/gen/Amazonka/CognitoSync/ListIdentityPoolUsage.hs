@@ -105,8 +105,7 @@ instance Core.AWSRequest ListIdentityPoolUsage where
       ( \s h x ->
           ListIdentityPoolUsageResponse'
             Prelude.<$> (x Data..?> "Count")
-            Prelude.<*> ( x
-                            Data..?> "IdentityPoolUsages"
+            Prelude.<*> ( x Data..?> "IdentityPoolUsages"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "MaxResults")

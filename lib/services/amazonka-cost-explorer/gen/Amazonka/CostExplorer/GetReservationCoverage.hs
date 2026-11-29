@@ -507,8 +507,7 @@ instance Core.AWSRequest GetReservationCoverage where
             Prelude.<$> (x Data..?> "NextPageToken")
             Prelude.<*> (x Data..?> "Total")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "CoveragesByTime"
+            Prelude.<*> ( x Data..?> "CoveragesByTime"
                             Core..!@ Prelude.mempty
                         )
       )

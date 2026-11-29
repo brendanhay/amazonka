@@ -265,12 +265,10 @@ instance Core.AWSRequest GetCostCategories where
     Response.receiveJSON
       ( \s h x ->
           GetCostCategoriesResponse'
-            Prelude.<$> ( x
-                            Data..?> "CostCategoryNames"
+            Prelude.<$> ( x Data..?> "CostCategoryNames"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "CostCategoryValues"
+            Prelude.<*> ( x Data..?> "CostCategoryValues"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextPageToken")

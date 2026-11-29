@@ -151,8 +151,7 @@ instance Core.AWSRequest ListCostAllocationTags where
     Response.receiveJSON
       ( \s h x ->
           ListCostAllocationTagsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CostAllocationTags"
+            Prelude.<$> ( x Data..?> "CostAllocationTags"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -707,8 +707,7 @@ instance Core.AWSRequest GetDimensionValues where
           GetDimensionValuesResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "DimensionValues"
+            Prelude.<*> ( x Data..?> "DimensionValues"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..:> "ReturnSize")

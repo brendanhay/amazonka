@@ -115,13 +115,13 @@ instance Core.AWSPager ListApplicationDependencies where
     | Core.stop
         ( rs
             Lens.^? listApplicationDependenciesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listApplicationDependenciesResponse_dependencies
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager ListApplicationDependencies where
           rq
             Prelude.& listApplicationDependencies_nextToken
               Lens..~ rs
-              Lens.^? listApplicationDependenciesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listApplicationDependenciesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListApplicationDependencies where
   type

@@ -163,12 +163,10 @@ instance Core.AWSRequest CreateApplicationVersion where
           CreateApplicationVersionResponse'
             Prelude.<$> (x Data..?> "applicationId")
             Prelude.<*> (x Data..?> "creationTime")
-            Prelude.<*> ( x
-                            Data..?> "parameterDefinitions"
+            Prelude.<*> ( x Data..?> "parameterDefinitions"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "requiredCapabilities"
+            Prelude.<*> ( x Data..?> "requiredCapabilities"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "resourcesSupported")

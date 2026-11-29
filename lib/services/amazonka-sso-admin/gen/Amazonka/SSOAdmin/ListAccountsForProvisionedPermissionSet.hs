@@ -150,13 +150,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listAccountsForProvisionedPermissionSetResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAccountsForProvisionedPermissionSetResponse_accountIds
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -164,8 +164,8 @@ instance
           rq
             Prelude.& listAccountsForProvisionedPermissionSet_nextToken
               Lens..~ rs
-              Lens.^? listAccountsForProvisionedPermissionSetResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAccountsForProvisionedPermissionSetResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

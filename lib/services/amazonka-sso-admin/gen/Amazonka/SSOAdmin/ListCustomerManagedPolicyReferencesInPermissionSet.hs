@@ -132,13 +132,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listCustomerManagedPolicyReferencesInPermissionSetResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCustomerManagedPolicyReferencesInPermissionSetResponse_customerManagedPolicyReferences
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance
           rq
             Prelude.& listCustomerManagedPolicyReferencesInPermissionSet_nextToken
               Lens..~ rs
-              Lens.^? listCustomerManagedPolicyReferencesInPermissionSetResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCustomerManagedPolicyReferencesInPermissionSetResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -163,8 +163,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListCustomerManagedPolicyReferencesInPermissionSetResponse'
-            Prelude.<$> ( x
-                            Data..?> "CustomerManagedPolicyReferences"
+            Prelude.<$> ( x Data..?> "CustomerManagedPolicyReferences"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

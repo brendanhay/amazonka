@@ -287,8 +287,7 @@ instance
             Prelude.<*> (x Data..@? "TrafficPolicyInstanceNameMarker")
             Prelude.<*> (x Data..@? "TrafficPolicyInstanceTypeMarker")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "TrafficPolicyInstances"
+            Prelude.<*> ( x Data..@? "TrafficPolicyInstances"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "TrafficPolicyInstance"
                         )

@@ -207,8 +207,7 @@ instance Core.AWSRequest ListGeoLocations where
             Prelude.<*> (x Data..@? "NextCountryCode")
             Prelude.<*> (x Data..@? "NextSubdivisionCode")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "GeoLocationDetailsList"
+            Prelude.<*> ( x Data..@? "GeoLocationDetailsList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "GeoLocationDetails"
                         )

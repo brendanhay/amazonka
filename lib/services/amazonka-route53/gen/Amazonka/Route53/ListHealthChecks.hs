@@ -138,7 +138,7 @@ instance Core.AWSPager ListHealthChecks where
     | Prelude.isNothing
         ( rs
             Lens.^? listHealthChecksResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance Core.AWSPager ListHealthChecks where
           rq
             Prelude.& listHealthChecks_marker
               Lens..~ rs
-              Lens.^? listHealthChecksResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listHealthChecksResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListHealthChecks where
   type

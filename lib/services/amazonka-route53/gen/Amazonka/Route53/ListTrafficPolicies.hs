@@ -147,8 +147,7 @@ instance Core.AWSRequest ListTrafficPolicies where
       ( \s h x ->
           ListTrafficPoliciesResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "TrafficPolicySummaries"
+            Prelude.<*> ( x Data..@? "TrafficPolicySummaries"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "TrafficPolicySummary"
                         )

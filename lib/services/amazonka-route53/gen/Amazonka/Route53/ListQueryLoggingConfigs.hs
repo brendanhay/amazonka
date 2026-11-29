@@ -175,7 +175,7 @@ instance Core.AWSPager ListQueryLoggingConfigs where
     | Core.stop
         ( rs
             Lens.^? listQueryLoggingConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -188,8 +188,8 @@ instance Core.AWSPager ListQueryLoggingConfigs where
           rq
             Prelude.& listQueryLoggingConfigs_nextToken
               Lens..~ rs
-              Lens.^? listQueryLoggingConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listQueryLoggingConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListQueryLoggingConfigs where
   type
@@ -203,8 +203,7 @@ instance Core.AWSRequest ListQueryLoggingConfigs where
           ListQueryLoggingConfigsResponse'
             Prelude.<$> (x Data..@? "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "QueryLoggingConfigs"
+            Prelude.<*> ( x Data..@? "QueryLoggingConfigs"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "QueryLoggingConfig"
                         )

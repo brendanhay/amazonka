@@ -162,7 +162,7 @@ instance Core.AWSPager ListHostedZones where
     | Prelude.isNothing
         ( rs
             Lens.^? listHostedZonesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -170,8 +170,8 @@ instance Core.AWSPager ListHostedZones where
           rq
             Prelude.& listHostedZones_marker
               Lens..~ rs
-              Lens.^? listHostedZonesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listHostedZonesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListHostedZones where
   type

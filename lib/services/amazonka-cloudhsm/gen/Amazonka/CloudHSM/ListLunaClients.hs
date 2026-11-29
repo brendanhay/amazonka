@@ -102,7 +102,7 @@ instance Core.AWSPager ListLunaClients where
     | Core.stop
         ( rs
             Lens.^? listLunaClientsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -113,8 +113,8 @@ instance Core.AWSPager ListLunaClients where
           rq
             Prelude.& listLunaClients_nextToken
               Lens..~ rs
-              Lens.^? listLunaClientsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLunaClientsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLunaClients where
   type

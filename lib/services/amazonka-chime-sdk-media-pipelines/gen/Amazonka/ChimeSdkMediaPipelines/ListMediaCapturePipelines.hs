@@ -99,8 +99,7 @@ instance Core.AWSRequest ListMediaCapturePipelines where
     Response.receiveJSON
       ( \s h x ->
           ListMediaCapturePipelinesResponse'
-            Prelude.<$> ( x
-                            Data..?> "MediaCapturePipelines"
+            Prelude.<$> ( x Data..?> "MediaCapturePipelines"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

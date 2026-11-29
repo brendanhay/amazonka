@@ -124,13 +124,13 @@ instance Core.AWSPager ListResolverConfigs where
     | Core.stop
         ( rs
             Lens.^? listResolverConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResolverConfigsResponse_resolverConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager ListResolverConfigs where
           rq
             Prelude.& listResolverConfigs_nextToken
               Lens..~ rs
-              Lens.^? listResolverConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResolverConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResolverConfigs where
   type
@@ -152,8 +152,7 @@ instance Core.AWSRequest ListResolverConfigs where
       ( \s h x ->
           ListResolverConfigsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResolverConfigs"
+            Prelude.<*> ( x Data..?> "ResolverConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

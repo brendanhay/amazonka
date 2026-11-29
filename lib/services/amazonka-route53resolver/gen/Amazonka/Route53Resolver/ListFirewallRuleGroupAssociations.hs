@@ -200,13 +200,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listFirewallRuleGroupAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFirewallRuleGroupAssociationsResponse_firewallRuleGroupAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -214,8 +214,8 @@ instance
           rq
             Prelude.& listFirewallRuleGroupAssociations_nextToken
               Lens..~ rs
-              Lens.^? listFirewallRuleGroupAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFirewallRuleGroupAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -230,8 +230,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListFirewallRuleGroupAssociationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "FirewallRuleGroupAssociations"
+            Prelude.<$> ( x Data..?> "FirewallRuleGroupAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

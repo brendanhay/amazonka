@@ -137,13 +137,13 @@ instance Core.AWSPager ListResolverDnssecConfigs where
     | Core.stop
         ( rs
             Lens.^? listResolverDnssecConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResolverDnssecConfigsResponse_resolverDnssecConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance Core.AWSPager ListResolverDnssecConfigs where
           rq
             Prelude.& listResolverDnssecConfigs_nextToken
               Lens..~ rs
-              Lens.^? listResolverDnssecConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResolverDnssecConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResolverDnssecConfigs where
   type
@@ -165,8 +165,7 @@ instance Core.AWSRequest ListResolverDnssecConfigs where
       ( \s h x ->
           ListResolverDnssecConfigsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResolverDnssecConfigs"
+            Prelude.<*> ( x Data..?> "ResolverDnssecConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -133,13 +133,13 @@ instance Core.AWSPager ListFirewallConfigs where
     | Core.stop
         ( rs
             Lens.^? listFirewallConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFirewallConfigsResponse_firewallConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -147,8 +147,8 @@ instance Core.AWSPager ListFirewallConfigs where
           rq
             Prelude.& listFirewallConfigs_nextToken
               Lens..~ rs
-              Lens.^? listFirewallConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFirewallConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFirewallConfigs where
   type
@@ -160,8 +160,7 @@ instance Core.AWSRequest ListFirewallConfigs where
     Response.receiveJSON
       ( \s h x ->
           ListFirewallConfigsResponse'
-            Prelude.<$> ( x
-                            Data..?> "FirewallConfigs"
+            Prelude.<$> ( x Data..?> "FirewallConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

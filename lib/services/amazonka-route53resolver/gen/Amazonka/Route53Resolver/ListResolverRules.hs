@@ -140,13 +140,13 @@ instance Core.AWSPager ListResolverRules where
     | Core.stop
         ( rs
             Lens.^? listResolverRulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResolverRulesResponse_resolverRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -154,8 +154,8 @@ instance Core.AWSPager ListResolverRules where
           rq
             Prelude.& listResolverRules_nextToken
               Lens..~ rs
-              Lens.^? listResolverRulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResolverRulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResolverRules where
   type

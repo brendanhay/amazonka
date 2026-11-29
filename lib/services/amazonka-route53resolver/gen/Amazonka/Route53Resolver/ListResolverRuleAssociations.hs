@@ -144,13 +144,13 @@ instance Core.AWSPager ListResolverRuleAssociations where
     | Core.stop
         ( rs
             Lens.^? listResolverRuleAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResolverRuleAssociationsResponse_resolverRuleAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -158,8 +158,8 @@ instance Core.AWSPager ListResolverRuleAssociations where
           rq
             Prelude.& listResolverRuleAssociations_nextToken
               Lens..~ rs
-              Lens.^? listResolverRuleAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResolverRuleAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResolverRuleAssociations where
   type
@@ -173,8 +173,7 @@ instance Core.AWSRequest ListResolverRuleAssociations where
           ListResolverRuleAssociationsResponse'
             Prelude.<$> (x Data..?> "MaxResults")
             Prelude.<*> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResolverRuleAssociations"
+            Prelude.<*> ( x Data..?> "ResolverRuleAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

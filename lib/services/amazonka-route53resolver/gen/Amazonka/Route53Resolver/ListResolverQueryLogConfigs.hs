@@ -343,13 +343,13 @@ instance Core.AWSPager ListResolverQueryLogConfigs where
     | Core.stop
         ( rs
             Lens.^? listResolverQueryLogConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResolverQueryLogConfigsResponse_resolverQueryLogConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -357,8 +357,8 @@ instance Core.AWSPager ListResolverQueryLogConfigs where
           rq
             Prelude.& listResolverQueryLogConfigs_nextToken
               Lens..~ rs
-              Lens.^? listResolverQueryLogConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResolverQueryLogConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResolverQueryLogConfigs where
   type
@@ -371,8 +371,7 @@ instance Core.AWSRequest ListResolverQueryLogConfigs where
       ( \s h x ->
           ListResolverQueryLogConfigsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResolverQueryLogConfigs"
+            Prelude.<*> ( x Data..?> "ResolverQueryLogConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "TotalCount")

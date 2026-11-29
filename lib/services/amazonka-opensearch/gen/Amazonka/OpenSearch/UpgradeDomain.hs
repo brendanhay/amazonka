@@ -145,8 +145,7 @@ instance Core.AWSRequest UpgradeDomain where
     Response.receiveJSON
       ( \s h x ->
           UpgradeDomainResponse'
-            Prelude.<$> ( x
-                            Data..?> "AdvancedOptions"
+            Prelude.<$> ( x Data..?> "AdvancedOptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "ChangeProgressDetails")

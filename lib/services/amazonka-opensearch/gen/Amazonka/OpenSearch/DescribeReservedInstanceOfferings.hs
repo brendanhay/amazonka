@@ -134,8 +134,7 @@ instance
       ( \s h x ->
           DescribeReservedInstanceOfferingsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ReservedInstanceOfferings"
+            Prelude.<*> ( x Data..?> "ReservedInstanceOfferings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

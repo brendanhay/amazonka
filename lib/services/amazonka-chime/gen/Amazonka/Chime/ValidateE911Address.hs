@@ -174,8 +174,7 @@ instance Core.AWSRequest ValidateE911Address where
           ValidateE911AddressResponse'
             Prelude.<$> (x Data..?> "Address")
             Prelude.<*> (x Data..?> "AddressExternalId")
-            Prelude.<*> ( x
-                            Data..?> "CandidateAddressList"
+            Prelude.<*> ( x Data..?> "CandidateAddressList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "ValidationResult")

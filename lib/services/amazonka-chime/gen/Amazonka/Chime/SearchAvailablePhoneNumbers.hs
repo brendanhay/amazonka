@@ -172,8 +172,7 @@ instance Core.AWSRequest SearchAvailablePhoneNumbers where
     Response.receiveJSON
       ( \s h x ->
           SearchAvailablePhoneNumbersResponse'
-            Prelude.<$> ( x
-                            Data..?> "E164PhoneNumbers"
+            Prelude.<$> ( x Data..?> "E164PhoneNumbers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

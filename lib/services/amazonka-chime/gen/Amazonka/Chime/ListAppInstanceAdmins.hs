@@ -112,8 +112,7 @@ instance Core.AWSRequest ListAppInstanceAdmins where
     Response.receiveJSON
       ( \s h x ->
           ListAppInstanceAdminsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AppInstanceAdmins"
+            Prelude.<$> ( x Data..?> "AppInstanceAdmins"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "AppInstanceArn")

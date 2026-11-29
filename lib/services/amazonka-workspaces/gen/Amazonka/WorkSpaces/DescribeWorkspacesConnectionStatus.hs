@@ -99,13 +99,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeWorkspacesConnectionStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeWorkspacesConnectionStatusResponse_workspacesConnectionStatus
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +113,8 @@ instance
           rq
             Prelude.& describeWorkspacesConnectionStatus_nextToken
               Lens..~ rs
-              Lens.^? describeWorkspacesConnectionStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeWorkspacesConnectionStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -130,8 +130,7 @@ instance
       ( \s h x ->
           DescribeWorkspacesConnectionStatusResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "WorkspacesConnectionStatus"
+            Prelude.<*> ( x Data..?> "WorkspacesConnectionStatus"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

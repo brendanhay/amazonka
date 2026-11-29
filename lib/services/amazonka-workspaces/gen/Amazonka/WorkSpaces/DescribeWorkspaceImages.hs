@@ -118,13 +118,13 @@ instance Core.AWSPager DescribeWorkspaceImages where
     | Core.stop
         ( rs
             Lens.^? describeWorkspaceImagesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeWorkspaceImagesResponse_images
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -132,8 +132,8 @@ instance Core.AWSPager DescribeWorkspaceImages where
           rq
             Prelude.& describeWorkspaceImages_nextToken
               Lens..~ rs
-              Lens.^? describeWorkspaceImagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeWorkspaceImagesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeWorkspaceImages where
   type

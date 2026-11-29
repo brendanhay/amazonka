@@ -127,13 +127,13 @@ instance Core.AWSPager DescribeWorkspaceBundles where
     | Core.stop
         ( rs
             Lens.^? describeWorkspaceBundlesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeWorkspaceBundlesResponse_bundles
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +141,8 @@ instance Core.AWSPager DescribeWorkspaceBundles where
           rq
             Prelude.& describeWorkspaceBundles_nextToken
               Lens..~ rs
-              Lens.^? describeWorkspaceBundlesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeWorkspaceBundlesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeWorkspaceBundles where
   type

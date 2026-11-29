@@ -117,8 +117,7 @@ instance
       ( \s h x ->
           DescribeWorkspaceImagePermissionsResponse'
             Prelude.<$> (x Data..?> "ImageId")
-            Prelude.<*> ( x
-                            Data..?> "ImagePermissions"
+            Prelude.<*> ( x Data..?> "ImagePermissions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

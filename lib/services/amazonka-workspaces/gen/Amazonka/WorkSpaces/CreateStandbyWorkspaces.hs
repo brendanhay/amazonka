@@ -98,12 +98,10 @@ instance Core.AWSRequest CreateStandbyWorkspaces where
     Response.receiveJSON
       ( \s h x ->
           CreateStandbyWorkspacesResponse'
-            Prelude.<$> ( x
-                            Data..?> "FailedStandbyRequests"
+            Prelude.<$> ( x Data..?> "FailedStandbyRequests"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "PendingStandbyRequests"
+            Prelude.<*> ( x Data..?> "PendingStandbyRequests"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

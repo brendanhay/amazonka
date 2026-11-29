@@ -120,13 +120,13 @@ instance Core.AWSPager ListIngestions where
     | Core.stop
         ( rs
             Lens.^? listIngestionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listIngestionsResponse_ingestions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,7 @@ instance Core.AWSPager ListIngestions where
           rq
             Prelude.& listIngestions_nextToken
               Lens..~ rs
-              Lens.^? listIngestionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listIngestionsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListIngestions where
   type

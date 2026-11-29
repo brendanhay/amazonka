@@ -109,8 +109,7 @@ instance Core.AWSRequest ListFolders where
     Response.receiveJSON
       ( \s h x ->
           ListFoldersResponse'
-            Prelude.<$> ( x
-                            Data..?> "FolderSummaryList"
+            Prelude.<$> ( x Data..?> "FolderSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

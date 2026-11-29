@@ -144,8 +144,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListIAMPolicyAssignmentsForUserResponse'
-            Prelude.<$> ( x
-                            Data..?> "ActiveAssignments"
+            Prelude.<$> ( x Data..?> "ActiveAssignments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

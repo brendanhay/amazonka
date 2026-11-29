@@ -123,8 +123,7 @@ instance Core.AWSRequest ListFolderMembers where
     Response.receiveJSON
       ( \s h x ->
           ListFolderMembersResponse'
-            Prelude.<$> ( x
-                            Data..?> "FolderMemberList"
+            Prelude.<$> ( x Data..?> "FolderMemberList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

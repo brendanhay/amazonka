@@ -122,13 +122,13 @@ instance Core.AWSPager ListUserHierarchyGroups where
     | Core.stop
         ( rs
             Lens.^? listUserHierarchyGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listUserHierarchyGroupsResponse_userHierarchyGroupSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance Core.AWSPager ListUserHierarchyGroups where
           rq
             Prelude.& listUserHierarchyGroups_nextToken
               Lens..~ rs
-              Lens.^? listUserHierarchyGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listUserHierarchyGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUserHierarchyGroups where
   type
@@ -150,8 +150,7 @@ instance Core.AWSRequest ListUserHierarchyGroups where
       ( \s h x ->
           ListUserHierarchyGroupsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "UserHierarchyGroupSummaryList"
+            Prelude.<*> ( x Data..?> "UserHierarchyGroupSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

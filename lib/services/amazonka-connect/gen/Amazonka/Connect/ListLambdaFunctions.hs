@@ -117,13 +117,13 @@ instance Core.AWSPager ListLambdaFunctions where
     | Core.stop
         ( rs
             Lens.^? listLambdaFunctionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLambdaFunctionsResponse_lambdaFunctions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager ListLambdaFunctions where
           rq
             Prelude.& listLambdaFunctions_nextToken
               Lens..~ rs
-              Lens.^? listLambdaFunctionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLambdaFunctionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLambdaFunctions where
   type
@@ -144,8 +144,7 @@ instance Core.AWSRequest ListLambdaFunctions where
     Response.receiveJSON
       ( \s h x ->
           ListLambdaFunctionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "LambdaFunctions"
+            Prelude.<$> ( x Data..?> "LambdaFunctions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

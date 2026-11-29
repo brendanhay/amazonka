@@ -151,13 +151,13 @@ instance Core.AWSPager SearchRoutingProfiles where
     | Core.stop
         ( rs
             Lens.^? searchRoutingProfilesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchRoutingProfilesResponse_routingProfiles
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -165,8 +165,8 @@ instance Core.AWSPager SearchRoutingProfiles where
           rq
             Prelude.& searchRoutingProfiles_nextToken
               Lens..~ rs
-              Lens.^? searchRoutingProfilesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchRoutingProfilesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchRoutingProfiles where
   type
@@ -180,8 +180,7 @@ instance Core.AWSRequest SearchRoutingProfiles where
           SearchRoutingProfilesResponse'
             Prelude.<$> (x Data..?> "ApproximateTotalCount")
             Prelude.<*> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RoutingProfiles"
+            Prelude.<*> ( x Data..?> "RoutingProfiles"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

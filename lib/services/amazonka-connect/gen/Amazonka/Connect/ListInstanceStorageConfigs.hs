@@ -132,13 +132,13 @@ instance Core.AWSPager ListInstanceStorageConfigs where
     | Core.stop
         ( rs
             Lens.^? listInstanceStorageConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInstanceStorageConfigsResponse_storageConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance Core.AWSPager ListInstanceStorageConfigs where
           rq
             Prelude.& listInstanceStorageConfigs_nextToken
               Lens..~ rs
-              Lens.^? listInstanceStorageConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listInstanceStorageConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInstanceStorageConfigs where
   type

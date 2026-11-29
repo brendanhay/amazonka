@@ -131,13 +131,13 @@ instance Core.AWSPager ListRoutingProfileQueues where
     | Core.stop
         ( rs
             Lens.^? listRoutingProfileQueuesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRoutingProfileQueuesResponse_routingProfileQueueConfigSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListRoutingProfileQueues where
           rq
             Prelude.& listRoutingProfileQueues_nextToken
               Lens..~ rs
-              Lens.^? listRoutingProfileQueuesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRoutingProfileQueuesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRoutingProfileQueues where
   type
@@ -159,8 +159,7 @@ instance Core.AWSRequest ListRoutingProfileQueues where
       ( \s h x ->
           ListRoutingProfileQueuesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RoutingProfileQueueConfigSummaryList"
+            Prelude.<*> ( x Data..?> "RoutingProfileQueueConfigSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

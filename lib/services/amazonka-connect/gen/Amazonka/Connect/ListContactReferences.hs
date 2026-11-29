@@ -138,13 +138,13 @@ instance Core.AWSPager ListContactReferences where
     | Core.stop
         ( rs
             Lens.^? listContactReferencesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listContactReferencesResponse_referenceSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +152,8 @@ instance Core.AWSPager ListContactReferences where
           rq
             Prelude.& listContactReferences_nextToken
               Lens..~ rs
-              Lens.^? listContactReferencesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listContactReferencesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListContactReferences where
   type
@@ -166,8 +166,7 @@ instance Core.AWSRequest ListContactReferences where
       ( \s h x ->
           ListContactReferencesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ReferenceSummaryList"
+            Prelude.<*> ( x Data..?> "ReferenceSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

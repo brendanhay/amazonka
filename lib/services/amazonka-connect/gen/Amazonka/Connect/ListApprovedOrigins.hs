@@ -117,13 +117,13 @@ instance Core.AWSPager ListApprovedOrigins where
     | Core.stop
         ( rs
             Lens.^? listApprovedOriginsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listApprovedOriginsResponse_origins
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager ListApprovedOrigins where
           rq
             Prelude.& listApprovedOrigins_nextToken
               Lens..~ rs
-              Lens.^? listApprovedOriginsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listApprovedOriginsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListApprovedOrigins where
   type

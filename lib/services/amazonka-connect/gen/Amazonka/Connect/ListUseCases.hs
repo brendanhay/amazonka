@@ -130,14 +130,13 @@ instance Core.AWSPager ListUseCases where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listUseCasesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listUseCasesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listUseCasesResponse_useCaseSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +144,7 @@ instance Core.AWSPager ListUseCases where
           rq
             Prelude.& listUseCases_nextToken
               Lens..~ rs
-              Lens.^? listUseCasesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listUseCasesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUseCases where
   type AWSResponse ListUseCases = ListUseCasesResponse
@@ -157,8 +155,7 @@ instance Core.AWSRequest ListUseCases where
       ( \s h x ->
           ListUseCasesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "UseCaseSummaryList"
+            Prelude.<*> ( x Data..?> "UseCaseSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -131,13 +131,13 @@ instance Core.AWSPager ListSecurityProfilePermissions where
     | Core.stop
         ( rs
             Lens.^? listSecurityProfilePermissionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSecurityProfilePermissionsResponse_permissions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListSecurityProfilePermissions where
           rq
             Prelude.& listSecurityProfilePermissions_nextToken
               Lens..~ rs
-              Lens.^? listSecurityProfilePermissionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSecurityProfilePermissionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

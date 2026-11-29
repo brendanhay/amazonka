@@ -117,13 +117,13 @@ instance Core.AWSPager ListSecurityKeys where
     | Core.stop
         ( rs
             Lens.^? listSecurityKeysResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSecurityKeysResponse_securityKeys
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager ListSecurityKeys where
           rq
             Prelude.& listSecurityKeys_nextToken
               Lens..~ rs
-              Lens.^? listSecurityKeysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSecurityKeysResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSecurityKeys where
   type

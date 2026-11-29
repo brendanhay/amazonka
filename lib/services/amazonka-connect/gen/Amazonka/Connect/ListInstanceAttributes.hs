@@ -117,13 +117,13 @@ instance Core.AWSPager ListInstanceAttributes where
     | Core.stop
         ( rs
             Lens.^? listInstanceAttributesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInstanceAttributesResponse_attributes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager ListInstanceAttributes where
           rq
             Prelude.& listInstanceAttributes_nextToken
               Lens..~ rs
-              Lens.^? listInstanceAttributesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listInstanceAttributesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInstanceAttributes where
   type

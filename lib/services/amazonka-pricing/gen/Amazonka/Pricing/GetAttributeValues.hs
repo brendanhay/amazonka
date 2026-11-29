@@ -130,13 +130,13 @@ instance Core.AWSPager GetAttributeValues where
     | Core.stop
         ( rs
             Lens.^? getAttributeValuesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getAttributeValuesResponse_attributeValues
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance Core.AWSPager GetAttributeValues where
           rq
             Prelude.& getAttributeValues_nextToken
               Lens..~ rs
-              Lens.^? getAttributeValuesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getAttributeValuesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetAttributeValues where
   type
@@ -157,8 +157,7 @@ instance Core.AWSRequest GetAttributeValues where
     Response.receiveJSON
       ( \s h x ->
           GetAttributeValuesResponse'
-            Prelude.<$> ( x
-                            Data..?> "AttributeValues"
+            Prelude.<$> ( x Data..?> "AttributeValues"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

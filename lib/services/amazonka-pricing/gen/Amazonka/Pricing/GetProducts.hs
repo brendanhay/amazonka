@@ -136,14 +136,12 @@ instance Core.AWSPager GetProducts where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getProductsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getProductsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getProductsResponse_priceList
-            Prelude.. Lens._Just
+            Lens.^? getProductsResponse_priceList Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +149,7 @@ instance Core.AWSPager GetProducts where
           rq
             Prelude.& getProducts_nextToken
               Lens..~ rs
-              Lens.^? getProductsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getProductsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetProducts where
   type AWSResponse GetProducts = GetProductsResponse

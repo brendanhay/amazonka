@@ -151,13 +151,13 @@ instance Core.AWSPager ListVirtualClusters where
     | Core.stop
         ( rs
             Lens.^? listVirtualClustersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listVirtualClustersResponse_virtualClusters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -165,8 +165,8 @@ instance Core.AWSPager ListVirtualClusters where
           rq
             Prelude.& listVirtualClusters_nextToken
               Lens..~ rs
-              Lens.^? listVirtualClustersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVirtualClustersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVirtualClusters where
   type
@@ -179,8 +179,7 @@ instance Core.AWSRequest ListVirtualClusters where
       ( \s h x ->
           ListVirtualClustersResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "virtualClusters"
+            Prelude.<*> ( x Data..?> "virtualClusters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

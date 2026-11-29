@@ -140,13 +140,13 @@ instance Core.AWSPager ListNetworkSites where
     | Core.stop
         ( rs
             Lens.^? listNetworkSitesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listNetworkSitesResponse_networkSites
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -154,8 +154,8 @@ instance Core.AWSPager ListNetworkSites where
           rq
             Prelude.& listNetworkSites_startToken
               Lens..~ rs
-              Lens.^? listNetworkSitesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listNetworkSitesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListNetworkSites where
   type

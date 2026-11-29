@@ -123,14 +123,12 @@ instance Core.AWSPager ListNetworks where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listNetworksResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listNetworksResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listNetworksResponse_networks
-            Prelude.. Lens._Just
+            Lens.^? listNetworksResponse_networks Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +136,7 @@ instance Core.AWSPager ListNetworks where
           rq
             Prelude.& listNetworks_startToken
               Lens..~ rs
-              Lens.^? listNetworksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listNetworksResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListNetworks where
   type AWSResponse ListNetworks = ListNetworksResponse

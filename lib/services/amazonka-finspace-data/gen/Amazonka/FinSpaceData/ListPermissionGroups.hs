@@ -94,13 +94,13 @@ instance Core.AWSPager ListPermissionGroups where
     | Core.stop
         ( rs
             Lens.^? listPermissionGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPermissionGroupsResponse_permissionGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -108,8 +108,8 @@ instance Core.AWSPager ListPermissionGroups where
           rq
             Prelude.& listPermissionGroups_nextToken
               Lens..~ rs
-              Lens.^? listPermissionGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPermissionGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPermissionGroups where
   type
@@ -122,8 +122,7 @@ instance Core.AWSRequest ListPermissionGroups where
       ( \s h x ->
           ListPermissionGroupsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "permissionGroups"
+            Prelude.<*> ( x Data..?> "permissionGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

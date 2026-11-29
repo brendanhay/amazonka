@@ -112,8 +112,7 @@ instance Core.AWSRequest ListPermissionGroupsByUser where
       ( \s h x ->
           ListPermissionGroupsByUserResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "permissionGroups"
+            Prelude.<*> ( x Data..?> "permissionGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

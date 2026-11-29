@@ -121,13 +121,13 @@ instance Core.AWSPager ListCustomLineItemVersions where
     | Core.stop
         ( rs
             Lens.^? listCustomLineItemVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCustomLineItemVersionsResponse_customLineItemVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -135,8 +135,8 @@ instance Core.AWSPager ListCustomLineItemVersions where
           rq
             Prelude.& listCustomLineItemVersions_nextToken
               Lens..~ rs
-              Lens.^? listCustomLineItemVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCustomLineItemVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCustomLineItemVersions where
   type
@@ -148,8 +148,7 @@ instance Core.AWSRequest ListCustomLineItemVersions where
     Response.receiveJSON
       ( \s h x ->
           ListCustomLineItemVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CustomLineItemVersions"
+            Prelude.<$> ( x Data..?> "CustomLineItemVersions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -120,13 +120,13 @@ instance Core.AWSPager ListPricingRules where
     | Core.stop
         ( rs
             Lens.^? listPricingRulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPricingRulesResponse_pricingRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,8 @@ instance Core.AWSPager ListPricingRules where
           rq
             Prelude.& listPricingRules_nextToken
               Lens..~ rs
-              Lens.^? listPricingRulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPricingRulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPricingRules where
   type

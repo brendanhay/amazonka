@@ -127,14 +127,14 @@ instance
     | Core.stop
         ( rs
             Lens.^? listPricingRulesAssociatedToPricingPlanResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPricingRulesAssociatedToPricingPlanResponse_pricingRuleArns
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +142,8 @@ instance
           rq
             Prelude.& listPricingRulesAssociatedToPricingPlan_nextToken
               Lens..~ rs
-              Lens.^? listPricingRulesAssociatedToPricingPlanResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPricingRulesAssociatedToPricingPlanResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

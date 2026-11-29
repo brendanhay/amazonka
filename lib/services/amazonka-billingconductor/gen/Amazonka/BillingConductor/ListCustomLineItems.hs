@@ -124,13 +124,13 @@ instance Core.AWSPager ListCustomLineItems where
     | Core.stop
         ( rs
             Lens.^? listCustomLineItemsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCustomLineItemsResponse_customLineItems
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager ListCustomLineItems where
           rq
             Prelude.& listCustomLineItems_nextToken
               Lens..~ rs
-              Lens.^? listCustomLineItemsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCustomLineItemsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCustomLineItems where
   type
@@ -151,8 +151,7 @@ instance Core.AWSRequest ListCustomLineItems where
     Response.receiveJSON
       ( \s h x ->
           ListCustomLineItemsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CustomLineItems"
+            Prelude.<$> ( x Data..?> "CustomLineItems"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

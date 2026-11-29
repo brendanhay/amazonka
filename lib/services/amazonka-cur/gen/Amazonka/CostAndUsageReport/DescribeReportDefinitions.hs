@@ -93,13 +93,13 @@ instance Core.AWSPager DescribeReportDefinitions where
     | Core.stop
         ( rs
             Lens.^? describeReportDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReportDefinitionsResponse_reportDefinitions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -107,8 +107,8 @@ instance Core.AWSPager DescribeReportDefinitions where
           rq
             Prelude.& describeReportDefinitions_nextToken
               Lens..~ rs
-              Lens.^? describeReportDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeReportDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeReportDefinitions where
   type
@@ -121,8 +121,7 @@ instance Core.AWSRequest DescribeReportDefinitions where
       ( \s h x ->
           DescribeReportDefinitionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ReportDefinitions"
+            Prelude.<*> ( x Data..?> "ReportDefinitions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

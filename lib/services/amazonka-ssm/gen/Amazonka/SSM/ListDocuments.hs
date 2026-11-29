@@ -153,14 +153,13 @@ instance Core.AWSPager ListDocuments where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listDocumentsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listDocumentsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDocumentsResponse_documentIdentifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -168,8 +167,7 @@ instance Core.AWSPager ListDocuments where
           rq
             Prelude.& listDocuments_nextToken
               Lens..~ rs
-              Lens.^? listDocumentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDocumentsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDocuments where
   type
@@ -181,8 +179,7 @@ instance Core.AWSRequest ListDocuments where
     Response.receiveJSON
       ( \s h x ->
           ListDocumentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DocumentIdentifiers"
+            Prelude.<$> ( x Data..?> "DocumentIdentifiers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -149,13 +149,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeAutomationStepExecutionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAutomationStepExecutionsResponse_stepExecutions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -163,8 +163,8 @@ instance
           rq
             Prelude.& describeAutomationStepExecutions_nextToken
               Lens..~ rs
-              Lens.^? describeAutomationStepExecutionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAutomationStepExecutionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

@@ -117,8 +117,7 @@ instance Core.AWSRequest GetParameters where
       ( \s h x ->
           GetParametersResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "InvalidParameters"
+            Prelude.<*> ( x Data..?> "InvalidParameters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Parameters" Core..!@ Prelude.mempty)

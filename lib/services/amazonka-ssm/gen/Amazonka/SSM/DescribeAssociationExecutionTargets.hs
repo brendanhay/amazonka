@@ -165,13 +165,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeAssociationExecutionTargetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAssociationExecutionTargetsResponse_associationExecutionTargets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -179,8 +179,8 @@ instance
           rq
             Prelude.& describeAssociationExecutionTargets_nextToken
               Lens..~ rs
-              Lens.^? describeAssociationExecutionTargetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAssociationExecutionTargetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -195,8 +195,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeAssociationExecutionTargetsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AssociationExecutionTargets"
+            Prelude.<$> ( x Data..?> "AssociationExecutionTargets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

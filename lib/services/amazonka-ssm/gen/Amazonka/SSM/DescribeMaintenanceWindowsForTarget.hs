@@ -131,13 +131,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeMaintenanceWindowsForTargetResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeMaintenanceWindowsForTargetResponse_windowIdentities
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance
           rq
             Prelude.& describeMaintenanceWindowsForTarget_nextToken
               Lens..~ rs
-              Lens.^? describeMaintenanceWindowsForTargetResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeMaintenanceWindowsForTargetResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -162,8 +162,7 @@ instance
       ( \s h x ->
           DescribeMaintenanceWindowsForTargetResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "WindowIdentities"
+            Prelude.<*> ( x Data..?> "WindowIdentities"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

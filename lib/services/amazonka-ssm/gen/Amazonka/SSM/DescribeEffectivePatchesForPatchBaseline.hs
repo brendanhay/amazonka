@@ -114,13 +114,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeEffectivePatchesForPatchBaselineResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEffectivePatchesForPatchBaselineResponse_effectivePatches
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -128,8 +128,8 @@ instance
           rq
             Prelude.& describeEffectivePatchesForPatchBaseline_nextToken
               Lens..~ rs
-              Lens.^? describeEffectivePatchesForPatchBaselineResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEffectivePatchesForPatchBaselineResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -145,8 +145,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeEffectivePatchesForPatchBaselineResponse'
-            Prelude.<$> ( x
-                            Data..?> "EffectivePatches"
+            Prelude.<$> ( x Data..?> "EffectivePatches"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

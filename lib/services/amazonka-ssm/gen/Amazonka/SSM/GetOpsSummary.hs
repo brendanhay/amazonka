@@ -148,14 +148,12 @@ instance Core.AWSPager GetOpsSummary where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getOpsSummaryResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getOpsSummaryResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getOpsSummaryResponse_entities
-            Prelude.. Lens._Just
+            Lens.^? getOpsSummaryResponse_entities Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -163,8 +161,7 @@ instance Core.AWSPager GetOpsSummary where
           rq
             Prelude.& getOpsSummary_nextToken
               Lens..~ rs
-              Lens.^? getOpsSummaryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getOpsSummaryResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetOpsSummary where
   type

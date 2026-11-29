@@ -116,13 +116,13 @@ instance Core.AWSPager GetResourcePolicies where
     | Core.stop
         ( rs
             Lens.^? getResourcePoliciesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getResourcePoliciesResponse_policies
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance Core.AWSPager GetResourcePolicies where
           rq
             Prelude.& getResourcePolicies_nextToken
               Lens..~ rs
-              Lens.^? getResourcePoliciesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getResourcePoliciesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetResourcePolicies where
   type

@@ -130,13 +130,13 @@ instance Core.AWSPager ListResourceDataSync where
     | Core.stop
         ( rs
             Lens.^? listResourceDataSyncResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResourceDataSyncResponse_resourceDataSyncItems
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance Core.AWSPager ListResourceDataSync where
           rq
             Prelude.& listResourceDataSync_nextToken
               Lens..~ rs
-              Lens.^? listResourceDataSyncResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResourceDataSyncResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResourceDataSync where
   type
@@ -158,8 +158,7 @@ instance Core.AWSRequest ListResourceDataSync where
       ( \s h x ->
           ListResourceDataSyncResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResourceDataSyncItems"
+            Prelude.<*> ( x Data..?> "ResourceDataSyncItems"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

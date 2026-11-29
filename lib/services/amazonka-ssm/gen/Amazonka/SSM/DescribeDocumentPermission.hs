@@ -138,8 +138,7 @@ instance Core.AWSRequest DescribeDocumentPermission where
       ( \s h x ->
           DescribeDocumentPermissionResponse'
             Prelude.<$> (x Data..?> "AccountIds" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "AccountSharingInfoList"
+            Prelude.<*> ( x Data..?> "AccountSharingInfoList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

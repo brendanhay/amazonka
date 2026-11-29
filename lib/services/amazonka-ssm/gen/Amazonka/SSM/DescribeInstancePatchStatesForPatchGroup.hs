@@ -144,14 +144,14 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeInstancePatchStatesForPatchGroupResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInstancePatchStatesForPatchGroupResponse_instancePatchStates
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +159,8 @@ instance
           rq
             Prelude.& describeInstancePatchStatesForPatchGroup_nextToken
               Lens..~ rs
-              Lens.^? describeInstancePatchStatesForPatchGroupResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInstancePatchStatesForPatchGroupResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

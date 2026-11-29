@@ -145,13 +145,13 @@ instance Core.AWSPager DescribeAssociationExecutions where
     | Core.stop
         ( rs
             Lens.^? describeAssociationExecutionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAssociationExecutionsResponse_associationExecutions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +159,8 @@ instance Core.AWSPager DescribeAssociationExecutions where
           rq
             Prelude.& describeAssociationExecutions_nextToken
               Lens..~ rs
-              Lens.^? describeAssociationExecutionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAssociationExecutionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -175,8 +175,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeAssociationExecutionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AssociationExecutions"
+            Prelude.<$> ( x Data..?> "AssociationExecutions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

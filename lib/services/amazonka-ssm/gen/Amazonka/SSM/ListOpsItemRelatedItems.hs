@@ -129,13 +129,13 @@ instance Core.AWSPager ListOpsItemRelatedItems where
     | Core.stop
         ( rs
             Lens.^? listOpsItemRelatedItemsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOpsItemRelatedItemsResponse_summaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -143,8 +143,8 @@ instance Core.AWSPager ListOpsItemRelatedItems where
           rq
             Prelude.& listOpsItemRelatedItems_nextToken
               Lens..~ rs
-              Lens.^? listOpsItemRelatedItemsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOpsItemRelatedItemsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOpsItemRelatedItems where
   type

@@ -158,13 +158,13 @@ instance Core.AWSPager DescribeInstanceInformation where
     | Core.stop
         ( rs
             Lens.^? describeInstanceInformationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInstanceInformationResponse_instanceInformationList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -172,8 +172,8 @@ instance Core.AWSPager DescribeInstanceInformation where
           rq
             Prelude.& describeInstanceInformation_nextToken
               Lens..~ rs
-              Lens.^? describeInstanceInformationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInstanceInformationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeInstanceInformation where
   type
@@ -185,8 +185,7 @@ instance Core.AWSRequest DescribeInstanceInformation where
     Response.receiveJSON
       ( \s h x ->
           DescribeInstanceInformationResponse'
-            Prelude.<$> ( x
-                            Data..?> "InstanceInformationList"
+            Prelude.<$> ( x Data..?> "InstanceInformationList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

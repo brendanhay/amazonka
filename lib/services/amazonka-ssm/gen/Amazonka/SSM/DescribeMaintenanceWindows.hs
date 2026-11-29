@@ -118,13 +118,13 @@ instance Core.AWSPager DescribeMaintenanceWindows where
     | Core.stop
         ( rs
             Lens.^? describeMaintenanceWindowsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeMaintenanceWindowsResponse_windowIdentities
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -132,8 +132,8 @@ instance Core.AWSPager DescribeMaintenanceWindows where
           rq
             Prelude.& describeMaintenanceWindows_nextToken
               Lens..~ rs
-              Lens.^? describeMaintenanceWindowsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeMaintenanceWindowsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeMaintenanceWindows where
   type
@@ -146,8 +146,7 @@ instance Core.AWSRequest DescribeMaintenanceWindows where
       ( \s h x ->
           DescribeMaintenanceWindowsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "WindowIdentities"
+            Prelude.<*> ( x Data..?> "WindowIdentities"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

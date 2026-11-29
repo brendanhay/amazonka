@@ -183,13 +183,13 @@ instance Core.AWSPager DescribePatchProperties where
     | Core.stop
         ( rs
             Lens.^? describePatchPropertiesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describePatchPropertiesResponse_properties
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -197,8 +197,8 @@ instance Core.AWSPager DescribePatchProperties where
           rq
             Prelude.& describePatchProperties_nextToken
               Lens..~ rs
-              Lens.^? describePatchPropertiesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describePatchPropertiesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribePatchProperties where
   type

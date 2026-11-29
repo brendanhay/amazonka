@@ -114,13 +114,13 @@ instance Core.AWSPager DescribeActivations where
     | Core.stop
         ( rs
             Lens.^? describeActivationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeActivationsResponse_activationList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -128,8 +128,8 @@ instance Core.AWSPager DescribeActivations where
           rq
             Prelude.& describeActivations_nextToken
               Lens..~ rs
-              Lens.^? describeActivationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeActivationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeActivations where
   type

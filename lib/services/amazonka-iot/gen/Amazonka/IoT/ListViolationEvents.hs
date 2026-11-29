@@ -177,13 +177,13 @@ instance Core.AWSPager ListViolationEvents where
     | Core.stop
         ( rs
             Lens.^? listViolationEventsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listViolationEventsResponse_violationEvents
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -191,8 +191,8 @@ instance Core.AWSPager ListViolationEvents where
           rq
             Prelude.& listViolationEvents_nextToken
               Lens..~ rs
-              Lens.^? listViolationEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listViolationEventsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListViolationEvents where
   type
@@ -205,8 +205,7 @@ instance Core.AWSRequest ListViolationEvents where
       ( \s h x ->
           ListViolationEventsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "violationEvents"
+            Prelude.<*> ( x Data..?> "violationEvents"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

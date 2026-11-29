@@ -120,8 +120,7 @@ instance Core.AWSRequest GetEffectivePolicies where
     Response.receiveJSON
       ( \s h x ->
           GetEffectivePoliciesResponse'
-            Prelude.<$> ( x
-                            Data..?> "effectivePolicies"
+            Prelude.<$> ( x Data..?> "effectivePolicies"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

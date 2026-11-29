@@ -99,13 +99,13 @@ instance Core.AWSPager ListFleetMetrics where
     | Core.stop
         ( rs
             Lens.^? listFleetMetricsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFleetMetricsResponse_fleetMetrics
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +113,8 @@ instance Core.AWSPager ListFleetMetrics where
           rq
             Prelude.& listFleetMetrics_nextToken
               Lens..~ rs
-              Lens.^? listFleetMetricsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFleetMetricsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFleetMetrics where
   type

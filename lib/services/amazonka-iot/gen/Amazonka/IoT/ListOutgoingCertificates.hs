@@ -112,13 +112,13 @@ instance Core.AWSPager ListOutgoingCertificates where
     | Core.stop
         ( rs
             Lens.^? listOutgoingCertificatesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOutgoingCertificatesResponse_outgoingCertificates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance Core.AWSPager ListOutgoingCertificates where
           rq
             Prelude.& listOutgoingCertificates_marker
               Lens..~ rs
-              Lens.^? listOutgoingCertificatesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listOutgoingCertificatesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOutgoingCertificates where
   type
@@ -140,8 +140,7 @@ instance Core.AWSRequest ListOutgoingCertificates where
       ( \s h x ->
           ListOutgoingCertificatesResponse'
             Prelude.<$> (x Data..?> "nextMarker")
-            Prelude.<*> ( x
-                            Data..?> "outgoingCertificates"
+            Prelude.<*> ( x Data..?> "outgoingCertificates"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

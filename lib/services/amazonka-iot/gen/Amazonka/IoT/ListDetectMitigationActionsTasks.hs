@@ -135,13 +135,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listDetectMitigationActionsTasksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDetectMitigationActionsTasksResponse_tasks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -149,8 +149,8 @@ instance
           rq
             Prelude.& listDetectMitigationActionsTasks_nextToken
               Lens..~ rs
-              Lens.^? listDetectMitigationActionsTasksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDetectMitigationActionsTasksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

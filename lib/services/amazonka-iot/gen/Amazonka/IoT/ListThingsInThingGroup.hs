@@ -128,13 +128,13 @@ instance Core.AWSPager ListThingsInThingGroup where
     | Core.stop
         ( rs
             Lens.^? listThingsInThingGroupResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listThingsInThingGroupResponse_things
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +142,8 @@ instance Core.AWSPager ListThingsInThingGroup where
           rq
             Prelude.& listThingsInThingGroup_nextToken
               Lens..~ rs
-              Lens.^? listThingsInThingGroupResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listThingsInThingGroupResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListThingsInThingGroup where
   type

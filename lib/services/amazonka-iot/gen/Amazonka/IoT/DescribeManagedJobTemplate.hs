@@ -108,8 +108,7 @@ instance Core.AWSRequest DescribeManagedJobTemplate where
           DescribeManagedJobTemplateResponse'
             Prelude.<$> (x Data..?> "description")
             Prelude.<*> (x Data..?> "document")
-            Prelude.<*> ( x
-                            Data..?> "documentParameters"
+            Prelude.<*> ( x Data..?> "documentParameters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "environments" Core..!@ Prelude.mempty)

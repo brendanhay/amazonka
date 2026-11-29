@@ -97,13 +97,13 @@ instance Core.AWSPager ListProvisioningTemplates where
     | Core.stop
         ( rs
             Lens.^? listProvisioningTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listProvisioningTemplatesResponse_templates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +111,8 @@ instance Core.AWSPager ListProvisioningTemplates where
           rq
             Prelude.& listProvisioningTemplates_nextToken
               Lens..~ rs
-              Lens.^? listProvisioningTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listProvisioningTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListProvisioningTemplates where
   type

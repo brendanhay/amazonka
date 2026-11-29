@@ -106,13 +106,13 @@ instance Core.AWSPager ListRoleAliases where
     | Core.stop
         ( rs
             Lens.^? listRoleAliasesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRoleAliasesResponse_roleAliases
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -120,8 +120,8 @@ instance Core.AWSPager ListRoleAliases where
           rq
             Prelude.& listRoleAliases_marker
               Lens..~ rs
-              Lens.^? listRoleAliasesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listRoleAliasesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRoleAliases where
   type

@@ -130,13 +130,13 @@ instance Core.AWSPager ListAttachedPolicies where
     | Core.stop
         ( rs
             Lens.^? listAttachedPoliciesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAttachedPoliciesResponse_policies
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance Core.AWSPager ListAttachedPolicies where
           rq
             Prelude.& listAttachedPolicies_marker
               Lens..~ rs
-              Lens.^? listAttachedPoliciesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listAttachedPoliciesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAttachedPolicies where
   type

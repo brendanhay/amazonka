@@ -142,13 +142,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listAuditMitigationActionsExecutionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAuditMitigationActionsExecutionsResponse_actionsExecutions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -156,8 +156,8 @@ instance
           rq
             Prelude.& listAuditMitigationActionsExecutions_nextToken
               Lens..~ rs
-              Lens.^? listAuditMitigationActionsExecutionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAuditMitigationActionsExecutionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -172,8 +172,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAuditMitigationActionsExecutionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "actionsExecutions"
+            Prelude.<$> ( x Data..?> "actionsExecutions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

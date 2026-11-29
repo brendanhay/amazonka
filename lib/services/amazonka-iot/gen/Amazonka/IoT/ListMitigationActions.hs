@@ -111,13 +111,13 @@ instance Core.AWSPager ListMitigationActions where
     | Core.stop
         ( rs
             Lens.^? listMitigationActionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMitigationActionsResponse_actionIdentifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +125,8 @@ instance Core.AWSPager ListMitigationActions where
           rq
             Prelude.& listMitigationActions_nextToken
               Lens..~ rs
-              Lens.^? listMitigationActionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMitigationActionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMitigationActions where
   type
@@ -138,8 +138,7 @@ instance Core.AWSRequest ListMitigationActions where
     Response.receiveJSON
       ( \s h x ->
           ListMitigationActionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "actionIdentifiers"
+            Prelude.<$> ( x Data..?> "actionIdentifiers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

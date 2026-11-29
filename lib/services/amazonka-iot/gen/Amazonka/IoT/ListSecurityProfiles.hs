@@ -123,13 +123,13 @@ instance Core.AWSPager ListSecurityProfiles where
     | Core.stop
         ( rs
             Lens.^? listSecurityProfilesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSecurityProfilesResponse_securityProfileIdentifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +137,8 @@ instance Core.AWSPager ListSecurityProfiles where
           rq
             Prelude.& listSecurityProfiles_nextToken
               Lens..~ rs
-              Lens.^? listSecurityProfilesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSecurityProfilesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSecurityProfiles where
   type
@@ -151,8 +151,7 @@ instance Core.AWSRequest ListSecurityProfiles where
       ( \s h x ->
           ListSecurityProfilesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "securityProfileIdentifiers"
+            Prelude.<*> ( x Data..?> "securityProfileIdentifiers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

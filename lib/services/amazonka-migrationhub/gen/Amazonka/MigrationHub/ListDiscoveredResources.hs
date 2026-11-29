@@ -128,13 +128,13 @@ instance Core.AWSPager ListDiscoveredResources where
     | Core.stop
         ( rs
             Lens.^? listDiscoveredResourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDiscoveredResourcesResponse_discoveredResourceList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +142,8 @@ instance Core.AWSPager ListDiscoveredResources where
           rq
             Prelude.& listDiscoveredResources_nextToken
               Lens..~ rs
-              Lens.^? listDiscoveredResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDiscoveredResourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDiscoveredResources where
   type
@@ -155,8 +155,7 @@ instance Core.AWSRequest ListDiscoveredResources where
     Response.receiveJSON
       ( \s h x ->
           ListDiscoveredResourcesResponse'
-            Prelude.<$> ( x
-                            Data..?> "DiscoveredResourceList"
+            Prelude.<$> ( x Data..?> "DiscoveredResourceList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -115,7 +115,7 @@ instance Core.AWSPager ListAttachedLinks where
     | Core.stop
         ( rs
             Lens.^? listAttachedLinksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -126,8 +126,8 @@ instance Core.AWSPager ListAttachedLinks where
           rq
             Prelude.& listAttachedLinks_nextToken
               Lens..~ rs
-              Lens.^? listAttachedLinksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAttachedLinksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAttachedLinks where
   type

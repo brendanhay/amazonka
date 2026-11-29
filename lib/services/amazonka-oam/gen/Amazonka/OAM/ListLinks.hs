@@ -99,8 +99,7 @@ instance Core.AWSPager ListLinks where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listLinksResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listLinksResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. listLinksResponse_items) =
@@ -110,8 +109,7 @@ instance Core.AWSPager ListLinks where
           rq
             Prelude.& listLinks_nextToken
               Lens..~ rs
-              Lens.^? listLinksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLinksResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLinks where
   type AWSResponse ListLinks = ListLinksResponse

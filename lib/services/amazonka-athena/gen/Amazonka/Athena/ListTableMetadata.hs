@@ -142,13 +142,13 @@ instance Core.AWSPager ListTableMetadata where
     | Core.stop
         ( rs
             Lens.^? listTableMetadataResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTableMetadataResponse_tableMetadataList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -156,8 +156,8 @@ instance Core.AWSPager ListTableMetadata where
           rq
             Prelude.& listTableMetadata_nextToken
               Lens..~ rs
-              Lens.^? listTableMetadataResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTableMetadataResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTableMetadata where
   type
@@ -170,8 +170,7 @@ instance Core.AWSRequest ListTableMetadata where
       ( \s h x ->
           ListTableMetadataResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TableMetadataList"
+            Prelude.<*> ( x Data..?> "TableMetadataList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

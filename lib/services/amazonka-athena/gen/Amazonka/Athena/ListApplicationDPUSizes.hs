@@ -100,8 +100,7 @@ instance Core.AWSRequest ListApplicationDPUSizes where
     Response.receiveJSON
       ( \s h x ->
           ListApplicationDPUSizesResponse'
-            Prelude.<$> ( x
-                            Data..?> "ApplicationDPUSizes"
+            Prelude.<$> ( x Data..?> "ApplicationDPUSizes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

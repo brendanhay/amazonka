@@ -118,8 +118,7 @@ instance Core.AWSRequest ListPreparedStatements where
       ( \s h x ->
           ListPreparedStatementsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PreparedStatements"
+            Prelude.<*> ( x Data..?> "PreparedStatements"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

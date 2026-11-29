@@ -123,8 +123,7 @@ instance Core.AWSRequest DeleteMembers where
       ( \s h x ->
           DeleteMembersResponse'
             Prelude.<$> (x Data..?> "AccountIds")
-            Prelude.<*> ( x
-                            Data..?> "UnprocessedAccounts"
+            Prelude.<*> ( x Data..?> "UnprocessedAccounts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -97,14 +97,13 @@ instance Core.AWSPager ListPortals where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listPortalsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listPortalsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPortalsResponse_portalSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +111,7 @@ instance Core.AWSPager ListPortals where
           rq
             Prelude.& listPortals_nextToken
               Lens..~ rs
-              Lens.^? listPortalsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPortalsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPortals where
   type AWSResponse ListPortals = ListPortalsResponse
@@ -124,8 +122,7 @@ instance Core.AWSRequest ListPortals where
       ( \s h x ->
           ListPortalsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "portalSummaries"
+            Prelude.<*> ( x Data..?> "portalSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

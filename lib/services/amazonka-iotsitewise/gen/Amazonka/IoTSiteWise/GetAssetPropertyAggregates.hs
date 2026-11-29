@@ -240,7 +240,7 @@ instance Core.AWSPager GetAssetPropertyAggregates where
     | Core.stop
         ( rs
             Lens.^? getAssetPropertyAggregatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -253,8 +253,8 @@ instance Core.AWSPager GetAssetPropertyAggregates where
           rq
             Prelude.& getAssetPropertyAggregates_nextToken
               Lens..~ rs
-              Lens.^? getAssetPropertyAggregatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getAssetPropertyAggregatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetAssetPropertyAggregates where
   type
@@ -268,8 +268,7 @@ instance Core.AWSRequest GetAssetPropertyAggregates where
           GetAssetPropertyAggregatesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "aggregatedValues"
+            Prelude.<*> ( x Data..?> "aggregatedValues"
                             Core..!@ Prelude.mempty
                         )
       )

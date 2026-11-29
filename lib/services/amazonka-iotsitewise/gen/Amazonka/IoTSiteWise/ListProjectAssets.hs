@@ -111,7 +111,7 @@ instance Core.AWSPager ListProjectAssets where
     | Core.stop
         ( rs
             Lens.^? listProjectAssetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -122,8 +122,8 @@ instance Core.AWSPager ListProjectAssets where
           rq
             Prelude.& listProjectAssets_nextToken
               Lens..~ rs
-              Lens.^? listProjectAssetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listProjectAssetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListProjectAssets where
   type

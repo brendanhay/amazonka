@@ -208,7 +208,7 @@ instance Core.AWSPager GetAssetPropertyValueHistory where
     | Core.stop
         ( rs
             Lens.^? getAssetPropertyValueHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -221,8 +221,8 @@ instance Core.AWSPager GetAssetPropertyValueHistory where
           rq
             Prelude.& getAssetPropertyValueHistory_nextToken
               Lens..~ rs
-              Lens.^? getAssetPropertyValueHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getAssetPropertyValueHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetAssetPropertyValueHistory where
   type
@@ -236,8 +236,7 @@ instance Core.AWSRequest GetAssetPropertyValueHistory where
           GetAssetPropertyValueHistoryResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "assetPropertyValueHistory"
+            Prelude.<*> ( x Data..?> "assetPropertyValueHistory"
                             Core..!@ Prelude.mempty
                         )
       )

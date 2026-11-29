@@ -98,7 +98,7 @@ instance Core.AWSPager ListAssetModels where
     | Core.stop
         ( rs
             Lens.^? listAssetModelsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -111,8 +111,8 @@ instance Core.AWSPager ListAssetModels where
           rq
             Prelude.& listAssetModels_nextToken
               Lens..~ rs
-              Lens.^? listAssetModelsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAssetModelsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAssetModels where
   type
@@ -126,8 +126,7 @@ instance Core.AWSRequest ListAssetModels where
           ListAssetModelsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "assetModelSummaries"
+            Prelude.<*> ( x Data..?> "assetModelSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

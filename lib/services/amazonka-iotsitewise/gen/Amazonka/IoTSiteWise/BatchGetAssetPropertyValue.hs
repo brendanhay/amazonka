@@ -108,8 +108,7 @@ instance Core.AWSRequest BatchGetAssetPropertyValue where
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
             Prelude.<*> (x Data..?> "errorEntries" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "successEntries" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "skippedEntries"
+            Prelude.<*> ( x Data..?> "skippedEntries"
                             Core..!@ Prelude.mempty
                         )
       )

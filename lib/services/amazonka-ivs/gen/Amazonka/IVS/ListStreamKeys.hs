@@ -107,7 +107,7 @@ instance Core.AWSPager ListStreamKeys where
     | Core.stop
         ( rs
             Lens.^? listStreamKeysResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +118,7 @@ instance Core.AWSPager ListStreamKeys where
           rq
             Prelude.& listStreamKeys_nextToken
               Lens..~ rs
-              Lens.^? listStreamKeysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStreamKeysResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStreamKeys where
   type

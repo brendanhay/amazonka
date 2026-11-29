@@ -101,7 +101,7 @@ instance Core.AWSPager ListPlaybackKeyPairs where
     | Core.stop
         ( rs
             Lens.^? listPlaybackKeyPairsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -112,8 +112,8 @@ instance Core.AWSPager ListPlaybackKeyPairs where
           rq
             Prelude.& listPlaybackKeyPairs_nextToken
               Lens..~ rs
-              Lens.^? listPlaybackKeyPairsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPlaybackKeyPairsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPlaybackKeyPairs where
   type

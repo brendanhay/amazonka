@@ -142,8 +142,7 @@ instance Core.AWSRequest ListChangeSets where
     Response.receiveJSON
       ( \s h x ->
           ListChangeSetsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ChangeSetSummaryList"
+            Prelude.<$> ( x Data..?> "ChangeSetSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

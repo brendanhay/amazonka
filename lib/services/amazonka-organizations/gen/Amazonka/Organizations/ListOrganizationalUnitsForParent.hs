@@ -194,13 +194,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listOrganizationalUnitsForParentResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOrganizationalUnitsForParentResponse_organizationalUnits
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -208,8 +208,8 @@ instance
           rq
             Prelude.& listOrganizationalUnitsForParent_nextToken
               Lens..~ rs
-              Lens.^? listOrganizationalUnitsForParentResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOrganizationalUnitsForParentResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -225,8 +225,7 @@ instance
       ( \s h x ->
           ListOrganizationalUnitsForParentResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "OrganizationalUnits"
+            Prelude.<*> ( x Data..?> "OrganizationalUnits"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

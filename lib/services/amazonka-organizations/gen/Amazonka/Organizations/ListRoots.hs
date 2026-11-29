@@ -147,14 +147,12 @@ instance Core.AWSPager ListRoots where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listRootsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listRootsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listRootsResponse_roots
-            Prelude.. Lens._Just
+            Lens.^? listRootsResponse_roots Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +160,7 @@ instance Core.AWSPager ListRoots where
           rq
             Prelude.& listRoots_nextToken
               Lens..~ rs
-              Lens.^? listRootsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRootsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRoots where
   type AWSResponse ListRoots = ListRootsResponse

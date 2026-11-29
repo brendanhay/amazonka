@@ -190,14 +190,12 @@ instance Core.AWSPager ListParents where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listParentsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listParentsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listParentsResponse_parents
-            Prelude.. Lens._Just
+            Lens.^? listParentsResponse_parents Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -205,8 +203,7 @@ instance Core.AWSPager ListParents where
           rq
             Prelude.& listParents_nextToken
               Lens..~ rs
-              Lens.^? listParentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listParentsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListParents where
   type AWSResponse ListParents = ListParentsResponse

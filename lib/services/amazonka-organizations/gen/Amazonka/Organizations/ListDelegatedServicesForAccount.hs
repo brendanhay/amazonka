@@ -155,13 +155,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listDelegatedServicesForAccountResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDelegatedServicesForAccountResponse_delegatedServices
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -169,8 +169,8 @@ instance
           rq
             Prelude.& listDelegatedServicesForAccount_nextToken
               Lens..~ rs
-              Lens.^? listDelegatedServicesForAccountResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDelegatedServicesForAccountResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -185,8 +185,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListDelegatedServicesForAccountResponse'
-            Prelude.<$> ( x
-                            Data..?> "DelegatedServices"
+            Prelude.<$> ( x Data..?> "DelegatedServices"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

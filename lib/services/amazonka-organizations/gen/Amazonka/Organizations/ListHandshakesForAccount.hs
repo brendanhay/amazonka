@@ -173,13 +173,13 @@ instance Core.AWSPager ListHandshakesForAccount where
     | Core.stop
         ( rs
             Lens.^? listHandshakesForAccountResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listHandshakesForAccountResponse_handshakes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -187,8 +187,8 @@ instance Core.AWSPager ListHandshakesForAccount where
           rq
             Prelude.& listHandshakesForAccount_nextToken
               Lens..~ rs
-              Lens.^? listHandshakesForAccountResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listHandshakesForAccountResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListHandshakesForAccount where
   type

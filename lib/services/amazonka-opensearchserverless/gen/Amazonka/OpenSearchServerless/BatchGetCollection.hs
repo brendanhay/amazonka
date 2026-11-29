@@ -113,12 +113,10 @@ instance Core.AWSRequest BatchGetCollection where
     Response.receiveJSON
       ( \s h x ->
           BatchGetCollectionResponse'
-            Prelude.<$> ( x
-                            Data..?> "collectionDetails"
+            Prelude.<$> ( x Data..?> "collectionDetails"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "collectionErrorDetails"
+            Prelude.<*> ( x Data..?> "collectionErrorDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

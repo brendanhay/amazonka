@@ -125,8 +125,7 @@ instance Core.AWSRequest ListSecurityConfigs where
       ( \s h x ->
           ListSecurityConfigsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "securityConfigSummaries"
+            Prelude.<*> ( x Data..?> "securityConfigSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

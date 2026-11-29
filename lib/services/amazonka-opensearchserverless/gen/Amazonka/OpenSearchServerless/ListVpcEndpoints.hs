@@ -126,8 +126,7 @@ instance Core.AWSRequest ListVpcEndpoints where
       ( \s h x ->
           ListVpcEndpointsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "vpcEndpointSummaries"
+            Prelude.<*> ( x Data..?> "vpcEndpointSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

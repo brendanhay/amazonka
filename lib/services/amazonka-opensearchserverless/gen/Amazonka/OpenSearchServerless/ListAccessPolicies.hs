@@ -133,8 +133,7 @@ instance Core.AWSRequest ListAccessPolicies where
     Response.receiveJSON
       ( \s h x ->
           ListAccessPoliciesResponse'
-            Prelude.<$> ( x
-                            Data..?> "accessPolicySummaries"
+            Prelude.<$> ( x Data..?> "accessPolicySummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

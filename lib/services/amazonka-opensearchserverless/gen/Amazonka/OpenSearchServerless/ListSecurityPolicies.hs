@@ -137,8 +137,7 @@ instance Core.AWSRequest ListSecurityPolicies where
       ( \s h x ->
           ListSecurityPoliciesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "securityPolicySummaries"
+            Prelude.<*> ( x Data..?> "securityPolicySummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

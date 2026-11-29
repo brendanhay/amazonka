@@ -139,13 +139,13 @@ instance Core.AWSPager DescribeConnections where
     | Core.stop
         ( rs
             Lens.^? describeConnectionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeConnectionsResponse_connections
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -153,8 +153,8 @@ instance Core.AWSPager DescribeConnections where
           rq
             Prelude.& describeConnections_marker
               Lens..~ rs
-              Lens.^? describeConnectionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeConnectionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeConnections where
   type

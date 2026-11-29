@@ -135,14 +135,12 @@ instance Core.AWSPager DescribeSchemas where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeSchemasResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? describeSchemasResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeSchemasResponse_schemas
-            Prelude.. Lens._Just
+            Lens.^? describeSchemasResponse_schemas Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +148,7 @@ instance Core.AWSPager DescribeSchemas where
           rq
             Prelude.& describeSchemas_marker
               Lens..~ rs
-              Lens.^? describeSchemasResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeSchemasResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSchemas where
   type

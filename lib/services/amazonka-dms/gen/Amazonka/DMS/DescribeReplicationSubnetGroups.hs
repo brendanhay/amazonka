@@ -141,13 +141,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeReplicationSubnetGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReplicationSubnetGroupsResponse_replicationSubnetGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -155,8 +155,8 @@ instance
           rq
             Prelude.& describeReplicationSubnetGroups_marker
               Lens..~ rs
-              Lens.^? describeReplicationSubnetGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeReplicationSubnetGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -172,8 +172,7 @@ instance
       ( \s h x ->
           DescribeReplicationSubnetGroupsResponse'
             Prelude.<$> (x Data..?> "Marker")
-            Prelude.<*> ( x
-                            Data..?> "ReplicationSubnetGroups"
+            Prelude.<*> ( x Data..?> "ReplicationSubnetGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

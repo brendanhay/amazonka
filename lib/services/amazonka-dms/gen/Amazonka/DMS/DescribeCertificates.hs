@@ -126,13 +126,13 @@ instance Core.AWSPager DescribeCertificates where
     | Core.stop
         ( rs
             Lens.^? describeCertificatesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeCertificatesResponse_certificates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +140,8 @@ instance Core.AWSPager DescribeCertificates where
           rq
             Prelude.& describeCertificates_marker
               Lens..~ rs
-              Lens.^? describeCertificatesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeCertificatesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeCertificates where
   type

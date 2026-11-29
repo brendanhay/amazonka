@@ -106,8 +106,7 @@ instance Core.AWSRequest DescribeEventCategories where
     Response.receiveJSON
       ( \s h x ->
           DescribeEventCategoriesResponse'
-            Prelude.<$> ( x
-                            Data..?> "EventCategoryGroupList"
+            Prelude.<$> ( x Data..?> "EventCategoryGroupList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

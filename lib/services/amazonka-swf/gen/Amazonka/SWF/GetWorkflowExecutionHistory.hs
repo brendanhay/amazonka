@@ -185,7 +185,7 @@ instance Core.AWSPager GetWorkflowExecutionHistory where
     | Core.stop
         ( rs
             Lens.^? getWorkflowExecutionHistoryResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -198,8 +198,8 @@ instance Core.AWSPager GetWorkflowExecutionHistory where
           rq
             Prelude.& getWorkflowExecutionHistory_nextPageToken
               Lens..~ rs
-              Lens.^? getWorkflowExecutionHistoryResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getWorkflowExecutionHistoryResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetWorkflowExecutionHistory where
   type

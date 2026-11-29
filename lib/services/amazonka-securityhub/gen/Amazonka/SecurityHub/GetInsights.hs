@@ -122,8 +122,7 @@ instance Core.AWSPager GetInsights where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getInsightsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getInsightsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. getInsightsResponse_insights) =
@@ -133,8 +132,7 @@ instance Core.AWSPager GetInsights where
           rq
             Prelude.& getInsights_nextToken
               Lens..~ rs
-              Lens.^? getInsightsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getInsightsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetInsights where
   type AWSResponse GetInsights = GetInsightsResponse

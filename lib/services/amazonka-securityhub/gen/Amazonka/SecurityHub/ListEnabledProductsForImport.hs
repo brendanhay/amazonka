@@ -112,13 +112,13 @@ instance Core.AWSPager ListEnabledProductsForImport where
     | Core.stop
         ( rs
             Lens.^? listEnabledProductsForImportResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEnabledProductsForImportResponse_productSubscriptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance Core.AWSPager ListEnabledProductsForImport where
           rq
             Prelude.& listEnabledProductsForImport_nextToken
               Lens..~ rs
-              Lens.^? listEnabledProductsForImportResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEnabledProductsForImportResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEnabledProductsForImport where
   type
@@ -140,8 +140,7 @@ instance Core.AWSRequest ListEnabledProductsForImport where
       ( \s h x ->
           ListEnabledProductsForImportResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ProductSubscriptions"
+            Prelude.<*> ( x Data..?> "ProductSubscriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

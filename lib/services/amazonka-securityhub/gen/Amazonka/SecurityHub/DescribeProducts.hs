@@ -123,7 +123,7 @@ instance Core.AWSPager DescribeProducts where
     | Core.stop
         ( rs
             Lens.^? describeProductsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -134,8 +134,8 @@ instance Core.AWSPager DescribeProducts where
           rq
             Prelude.& describeProducts_nextToken
               Lens..~ rs
-              Lens.^? describeProductsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeProductsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeProducts where
   type

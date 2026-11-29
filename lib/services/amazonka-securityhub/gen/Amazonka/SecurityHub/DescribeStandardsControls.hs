@@ -134,13 +134,13 @@ instance Core.AWSPager DescribeStandardsControls where
     | Core.stop
         ( rs
             Lens.^? describeStandardsControlsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeStandardsControlsResponse_controls
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -148,8 +148,8 @@ instance Core.AWSPager DescribeStandardsControls where
           rq
             Prelude.& describeStandardsControls_nextToken
               Lens..~ rs
-              Lens.^? describeStandardsControlsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeStandardsControlsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeStandardsControls where
   type

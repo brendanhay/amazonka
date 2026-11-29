@@ -101,13 +101,13 @@ instance Core.AWSPager ListHypervisors where
     | Core.stop
         ( rs
             Lens.^? listHypervisorsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listHypervisorsResponse_hypervisors
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -115,8 +115,8 @@ instance Core.AWSPager ListHypervisors where
           rq
             Prelude.& listHypervisors_nextToken
               Lens..~ rs
-              Lens.^? listHypervisorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listHypervisorsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListHypervisors where
   type

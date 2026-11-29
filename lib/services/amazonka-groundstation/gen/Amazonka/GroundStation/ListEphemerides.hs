@@ -153,14 +153,14 @@ instance Core.AWSPager ListEphemerides where
     | Core.stop
         ( rs
             Lens.^? listEphemeridesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEphemeridesResponse_ephemerides
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -168,8 +168,8 @@ instance Core.AWSPager ListEphemerides where
           rq
             Prelude.& listEphemerides_nextToken
               Lens..~ rs
-              Lens.^? listEphemeridesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEphemeridesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEphemerides where
   type

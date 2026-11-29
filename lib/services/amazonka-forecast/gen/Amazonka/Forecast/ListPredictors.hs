@@ -174,13 +174,13 @@ instance Core.AWSPager ListPredictors where
     | Core.stop
         ( rs
             Lens.^? listPredictorsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPredictorsResponse_predictors
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -188,8 +188,7 @@ instance Core.AWSPager ListPredictors where
           rq
             Prelude.& listPredictors_nextToken
               Lens..~ rs
-              Lens.^? listPredictorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPredictorsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPredictors where
   type

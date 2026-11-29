@@ -167,13 +167,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listPredictorBacktestExportJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPredictorBacktestExportJobsResponse_predictorBacktestExportJobs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -181,8 +181,8 @@ instance
           rq
             Prelude.& listPredictorBacktestExportJobs_nextToken
               Lens..~ rs
-              Lens.^? listPredictorBacktestExportJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPredictorBacktestExportJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -198,8 +198,7 @@ instance
       ( \s h x ->
           ListPredictorBacktestExportJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PredictorBacktestExportJobs"
+            Prelude.<*> ( x Data..?> "PredictorBacktestExportJobs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

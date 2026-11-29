@@ -171,14 +171,12 @@ instance Core.AWSPager ListForecasts where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listForecastsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listForecastsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listForecastsResponse_forecasts
-            Prelude.. Lens._Just
+            Lens.^? listForecastsResponse_forecasts Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -186,8 +184,7 @@ instance Core.AWSPager ListForecasts where
           rq
             Prelude.& listForecasts_nextToken
               Lens..~ rs
-              Lens.^? listForecastsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listForecastsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListForecasts where
   type

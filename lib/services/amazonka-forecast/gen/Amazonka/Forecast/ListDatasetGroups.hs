@@ -105,13 +105,13 @@ instance Core.AWSPager ListDatasetGroups where
     | Core.stop
         ( rs
             Lens.^? listDatasetGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDatasetGroupsResponse_datasetGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +119,8 @@ instance Core.AWSPager ListDatasetGroups where
           rq
             Prelude.& listDatasetGroups_nextToken
               Lens..~ rs
-              Lens.^? listDatasetGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDatasetGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDatasetGroups where
   type

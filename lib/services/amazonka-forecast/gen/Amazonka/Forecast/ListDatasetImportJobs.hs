@@ -176,13 +176,13 @@ instance Core.AWSPager ListDatasetImportJobs where
     | Core.stop
         ( rs
             Lens.^? listDatasetImportJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDatasetImportJobsResponse_datasetImportJobs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -190,8 +190,8 @@ instance Core.AWSPager ListDatasetImportJobs where
           rq
             Prelude.& listDatasetImportJobs_nextToken
               Lens..~ rs
-              Lens.^? listDatasetImportJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDatasetImportJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDatasetImportJobs where
   type
@@ -203,8 +203,7 @@ instance Core.AWSRequest ListDatasetImportJobs where
     Response.receiveJSON
       ( \s h x ->
           ListDatasetImportJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DatasetImportJobs"
+            Prelude.<$> ( x Data..?> "DatasetImportJobs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

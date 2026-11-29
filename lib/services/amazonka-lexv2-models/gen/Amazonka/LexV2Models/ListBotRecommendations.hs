@@ -160,8 +160,7 @@ instance Core.AWSRequest ListBotRecommendations where
       ( \s h x ->
           ListBotRecommendationsResponse'
             Prelude.<$> (x Data..?> "botId")
-            Prelude.<*> ( x
-                            Data..?> "botRecommendationSummaries"
+            Prelude.<*> ( x Data..?> "botRecommendationSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "botVersion")

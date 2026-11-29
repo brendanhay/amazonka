@@ -166,8 +166,7 @@ instance Core.AWSRequest ListBotLocales where
       ( \s h x ->
           ListBotLocalesResponse'
             Prelude.<$> (x Data..?> "botId")
-            Prelude.<*> ( x
-                            Data..?> "botLocaleSummaries"
+            Prelude.<*> ( x Data..?> "botLocaleSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "botVersion")

@@ -207,8 +207,7 @@ instance Core.AWSRequest CreateBotAlias where
       ( \s h x ->
           CreateBotAliasResponse'
             Prelude.<$> (x Data..?> "botAliasId")
-            Prelude.<*> ( x
-                            Data..?> "botAliasLocaleSettings"
+            Prelude.<*> ( x Data..?> "botAliasLocaleSettings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "botAliasName")

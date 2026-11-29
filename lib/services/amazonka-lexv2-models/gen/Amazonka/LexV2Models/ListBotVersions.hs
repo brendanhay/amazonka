@@ -148,8 +148,7 @@ instance Core.AWSRequest ListBotVersions where
       ( \s h x ->
           ListBotVersionsResponse'
             Prelude.<$> (x Data..?> "botId")
-            Prelude.<*> ( x
-                            Data..?> "botVersionSummaries"
+            Prelude.<*> ( x Data..?> "botVersionSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

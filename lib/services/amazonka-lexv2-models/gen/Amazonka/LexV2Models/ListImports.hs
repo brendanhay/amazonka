@@ -191,8 +191,7 @@ instance Core.AWSRequest ListImports where
           ListImportsResponse'
             Prelude.<$> (x Data..?> "botId")
             Prelude.<*> (x Data..?> "botVersion")
-            Prelude.<*> ( x
-                            Data..?> "importSummaries"
+            Prelude.<*> ( x Data..?> "importSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "localeId")

@@ -123,8 +123,7 @@ instance Core.AWSRequest ListBotAliases where
     Response.receiveJSON
       ( \s h x ->
           ListBotAliasesResponse'
-            Prelude.<$> ( x
-                            Data..?> "botAliasSummaries"
+            Prelude.<$> ( x Data..?> "botAliasSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "botId")

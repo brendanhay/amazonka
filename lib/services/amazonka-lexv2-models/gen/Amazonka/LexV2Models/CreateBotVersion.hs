@@ -132,8 +132,7 @@ instance Core.AWSRequest CreateBotVersion where
             Prelude.<$> (x Data..?> "botId")
             Prelude.<*> (x Data..?> "botStatus")
             Prelude.<*> (x Data..?> "botVersion")
-            Prelude.<*> ( x
-                            Data..?> "botVersionLocaleSpecification"
+            Prelude.<*> ( x Data..?> "botVersionLocaleSpecification"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "creationDateTime")

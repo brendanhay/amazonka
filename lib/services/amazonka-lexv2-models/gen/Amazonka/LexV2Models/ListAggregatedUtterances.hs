@@ -248,8 +248,7 @@ instance Core.AWSRequest ListAggregatedUtterances where
     Response.receiveJSON
       ( \s h x ->
           ListAggregatedUtterancesResponse'
-            Prelude.<$> ( x
-                            Data..?> "aggregatedUtterancesSummaries"
+            Prelude.<$> ( x Data..?> "aggregatedUtterancesSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "aggregationDuration")

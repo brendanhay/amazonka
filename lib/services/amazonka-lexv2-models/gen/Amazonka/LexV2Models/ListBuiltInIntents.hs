@@ -154,8 +154,7 @@ instance Core.AWSRequest ListBuiltInIntents where
     Response.receiveJSON
       ( \s h x ->
           ListBuiltInIntentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "builtInIntentSummaries"
+            Prelude.<$> ( x Data..?> "builtInIntentSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "localeId")

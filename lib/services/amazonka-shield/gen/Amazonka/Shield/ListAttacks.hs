@@ -212,14 +212,13 @@ instance Core.AWSPager ListAttacks where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listAttacksResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listAttacksResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAttacksResponse_attackSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -227,8 +226,7 @@ instance Core.AWSPager ListAttacks where
           rq
             Prelude.& listAttacks_nextToken
               Lens..~ rs
-              Lens.^? listAttacksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAttacksResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAttacks where
   type AWSResponse ListAttacks = ListAttacksResponse
@@ -238,8 +236,7 @@ instance Core.AWSRequest ListAttacks where
     Response.receiveJSON
       ( \s h x ->
           ListAttacksResponse'
-            Prelude.<$> ( x
-                            Data..?> "AttackSummaries"
+            Prelude.<$> ( x Data..?> "AttackSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -185,8 +185,7 @@ instance Core.AWSRequest ListProtectionGroups where
           ListProtectionGroupsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ProtectionGroups"
+            Prelude.<*> ( x Data..?> "ProtectionGroups"
                             Core..!@ Prelude.mempty
                         )
       )

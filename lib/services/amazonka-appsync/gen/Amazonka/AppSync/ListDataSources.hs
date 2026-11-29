@@ -110,13 +110,13 @@ instance Core.AWSPager ListDataSources where
     | Core.stop
         ( rs
             Lens.^? listDataSourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDataSourcesResponse_dataSources
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance Core.AWSPager ListDataSources where
           rq
             Prelude.& listDataSources_nextToken
               Lens..~ rs
-              Lens.^? listDataSourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDataSourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDataSources where
   type

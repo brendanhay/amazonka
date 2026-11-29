@@ -123,13 +123,13 @@ instance Core.AWSPager ListResolversByFunction where
     | Core.stop
         ( rs
             Lens.^? listResolversByFunctionResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResolversByFunctionResponse_resolvers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +137,8 @@ instance Core.AWSPager ListResolversByFunction where
           rq
             Prelude.& listResolversByFunction_nextToken
               Lens..~ rs
-              Lens.^? listResolversByFunctionResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResolversByFunctionResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResolversByFunction where
   type

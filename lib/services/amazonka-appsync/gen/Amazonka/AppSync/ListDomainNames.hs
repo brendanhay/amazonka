@@ -95,8 +95,7 @@ instance Core.AWSRequest ListDomainNames where
     Response.receiveJSON
       ( \s h x ->
           ListDomainNamesResponse'
-            Prelude.<$> ( x
-                            Data..?> "domainNameConfigs"
+            Prelude.<$> ( x Data..?> "domainNameConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

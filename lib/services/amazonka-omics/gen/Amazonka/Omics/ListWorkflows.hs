@@ -114,14 +114,12 @@ instance Core.AWSPager ListWorkflows where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listWorkflowsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listWorkflowsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listWorkflowsResponse_items
-            Prelude.. Lens._Just
+            Lens.^? listWorkflowsResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +127,7 @@ instance Core.AWSPager ListWorkflows where
           rq
             Prelude.& listWorkflows_startingToken
               Lens..~ rs
-              Lens.^? listWorkflowsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorkflowsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorkflows where
   type

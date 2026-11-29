@@ -117,13 +117,13 @@ instance Core.AWSPager ListReadSetExportJobs where
     | Core.stop
         ( rs
             Lens.^? listReadSetExportJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listReadSetExportJobsResponse_exportJobs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager ListReadSetExportJobs where
           rq
             Prelude.& listReadSetExportJobs_nextToken
               Lens..~ rs
-              Lens.^? listReadSetExportJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listReadSetExportJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListReadSetExportJobs where
   type

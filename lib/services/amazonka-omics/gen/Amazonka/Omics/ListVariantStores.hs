@@ -115,13 +115,13 @@ instance Core.AWSPager ListVariantStores where
     | Core.stop
         ( rs
             Lens.^? listVariantStoresResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listVariantStoresResponse_variantStores
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager ListVariantStores where
           rq
             Prelude.& listVariantStores_nextToken
               Lens..~ rs
-              Lens.^? listVariantStoresResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVariantStoresResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVariantStores where
   type

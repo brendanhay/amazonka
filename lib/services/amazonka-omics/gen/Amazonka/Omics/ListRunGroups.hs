@@ -104,14 +104,12 @@ instance Core.AWSPager ListRunGroups where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listRunGroupsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listRunGroupsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listRunGroupsResponse_items
-            Prelude.. Lens._Just
+            Lens.^? listRunGroupsResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +117,7 @@ instance Core.AWSPager ListRunGroups where
           rq
             Prelude.& listRunGroups_startingToken
               Lens..~ rs
-              Lens.^? listRunGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRunGroupsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRunGroups where
   type

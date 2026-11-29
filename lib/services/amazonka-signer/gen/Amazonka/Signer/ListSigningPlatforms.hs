@@ -137,13 +137,13 @@ instance Core.AWSPager ListSigningPlatforms where
     | Core.stop
         ( rs
             Lens.^? listSigningPlatformsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSigningPlatformsResponse_platforms
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance Core.AWSPager ListSigningPlatforms where
           rq
             Prelude.& listSigningPlatforms_nextToken
               Lens..~ rs
-              Lens.^? listSigningPlatformsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSigningPlatformsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSigningPlatforms where
   type

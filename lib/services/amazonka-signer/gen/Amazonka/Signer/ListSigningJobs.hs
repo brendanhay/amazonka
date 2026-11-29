@@ -202,13 +202,12 @@ instance Core.AWSPager ListSigningJobs where
     | Core.stop
         ( rs
             Lens.^? listSigningJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listSigningJobsResponse_jobs
-            Prelude.. Lens._Just
+            Lens.^? listSigningJobsResponse_jobs Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -216,8 +215,8 @@ instance Core.AWSPager ListSigningJobs where
           rq
             Prelude.& listSigningJobs_nextToken
               Lens..~ rs
-              Lens.^? listSigningJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSigningJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSigningJobs where
   type

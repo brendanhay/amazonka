@@ -163,14 +163,12 @@ instance Core.AWSPager ListSecrets where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listSecretsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listSecretsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listSecretsResponse_secretList
-            Prelude.. Lens._Just
+            Lens.^? listSecretsResponse_secretList Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -178,8 +176,7 @@ instance Core.AWSPager ListSecrets where
           rq
             Prelude.& listSecrets_nextToken
               Lens..~ rs
-              Lens.^? listSecretsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSecretsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSecrets where
   type AWSResponse ListSecrets = ListSecretsResponse

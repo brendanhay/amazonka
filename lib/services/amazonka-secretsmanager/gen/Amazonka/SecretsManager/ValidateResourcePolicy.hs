@@ -132,8 +132,7 @@ instance Core.AWSRequest ValidateResourcePolicy where
       ( \s h x ->
           ValidateResourcePolicyResponse'
             Prelude.<$> (x Data..?> "PolicyValidationPassed")
-            Prelude.<*> ( x
-                            Data..?> "ValidationErrors"
+            Prelude.<*> ( x Data..?> "ValidationErrors"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

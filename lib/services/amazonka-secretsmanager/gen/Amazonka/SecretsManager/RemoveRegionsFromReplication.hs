@@ -116,8 +116,7 @@ instance Core.AWSRequest RemoveRegionsFromReplication where
       ( \s h x ->
           RemoveRegionsFromReplicationResponse'
             Prelude.<$> (x Data..?> "ARN")
-            Prelude.<*> ( x
-                            Data..?> "ReplicationStatus"
+            Prelude.<*> ( x Data..?> "ReplicationStatus"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -110,13 +110,13 @@ instance Core.AWSPager ListEventTrackers where
     | Core.stop
         ( rs
             Lens.^? listEventTrackersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEventTrackersResponse_eventTrackers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance Core.AWSPager ListEventTrackers where
           rq
             Prelude.& listEventTrackers_nextToken
               Lens..~ rs
-              Lens.^? listEventTrackersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEventTrackersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEventTrackers where
   type

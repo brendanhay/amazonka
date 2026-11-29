@@ -208,13 +208,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listRecoveryPointsByBackupVaultResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRecoveryPointsByBackupVaultResponse_recoveryPoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -222,8 +222,8 @@ instance
           rq
             Prelude.& listRecoveryPointsByBackupVault_nextToken
               Lens..~ rs
-              Lens.^? listRecoveryPointsByBackupVaultResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRecoveryPointsByBackupVaultResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

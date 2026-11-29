@@ -124,8 +124,7 @@ instance
           GetRecoveryPointRestoreMetadataResponse'
             Prelude.<$> (x Data..?> "BackupVaultArn")
             Prelude.<*> (x Data..?> "RecoveryPointArn")
-            Prelude.<*> ( x
-                            Data..?> "RestoreMetadata"
+            Prelude.<*> ( x Data..?> "RestoreMetadata"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

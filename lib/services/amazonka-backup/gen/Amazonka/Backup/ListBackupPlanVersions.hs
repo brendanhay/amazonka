@@ -116,13 +116,13 @@ instance Core.AWSPager ListBackupPlanVersions where
     | Core.stop
         ( rs
             Lens.^? listBackupPlanVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBackupPlanVersionsResponse_backupPlanVersionsList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance Core.AWSPager ListBackupPlanVersions where
           rq
             Prelude.& listBackupPlanVersions_nextToken
               Lens..~ rs
-              Lens.^? listBackupPlanVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBackupPlanVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBackupPlanVersions where
   type
@@ -143,8 +143,7 @@ instance Core.AWSRequest ListBackupPlanVersions where
     Response.receiveJSON
       ( \s h x ->
           ListBackupPlanVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "BackupPlanVersionsList"
+            Prelude.<$> ( x Data..?> "BackupPlanVersionsList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

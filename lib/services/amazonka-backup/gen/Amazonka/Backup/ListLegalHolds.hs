@@ -101,13 +101,13 @@ instance Core.AWSPager ListLegalHolds where
     | Core.stop
         ( rs
             Lens.^? listLegalHoldsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLegalHoldsResponse_legalHolds
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -115,8 +115,7 @@ instance Core.AWSPager ListLegalHolds where
           rq
             Prelude.& listLegalHolds_nextToken
               Lens..~ rs
-              Lens.^? listLegalHoldsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLegalHoldsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLegalHolds where
   type

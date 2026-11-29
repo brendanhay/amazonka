@@ -142,8 +142,7 @@ instance Core.AWSRequest CreateBackupPlan where
     Response.receiveJSON
       ( \s h x ->
           CreateBackupPlanResponse'
-            Prelude.<$> ( x
-                            Data..?> "AdvancedBackupSettings"
+            Prelude.<$> ( x Data..?> "AdvancedBackupSettings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "BackupPlanArn")

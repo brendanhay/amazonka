@@ -127,13 +127,12 @@ instance Core.AWSPager GetBotVersions where
     | Core.stop
         ( rs
             Lens.^? getBotVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getBotVersionsResponse_bots
-            Prelude.. Lens._Just
+            Lens.^? getBotVersionsResponse_bots Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +140,7 @@ instance Core.AWSPager GetBotVersions where
           rq
             Prelude.& getBotVersions_nextToken
               Lens..~ rs
-              Lens.^? getBotVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getBotVersionsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetBotVersions where
   type

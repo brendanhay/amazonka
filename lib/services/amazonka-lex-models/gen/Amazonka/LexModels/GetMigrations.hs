@@ -153,8 +153,7 @@ instance Core.AWSRequest GetMigrations where
     Response.receiveJSON
       ( \s h x ->
           GetMigrationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "migrationSummaries"
+            Prelude.<$> ( x Data..?> "migrationSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

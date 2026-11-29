@@ -132,8 +132,7 @@ instance Core.AWSRequest GetBotChannelAssociation where
       ( \s h x ->
           GetBotChannelAssociationResponse'
             Prelude.<$> (x Data..?> "botAlias")
-            Prelude.<*> ( x
-                            Data..?> "botConfiguration"
+            Prelude.<*> ( x Data..?> "botConfiguration"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "botName")

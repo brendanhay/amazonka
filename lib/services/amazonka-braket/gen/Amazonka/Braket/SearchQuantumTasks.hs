@@ -108,7 +108,7 @@ instance Core.AWSPager SearchQuantumTasks where
     | Core.stop
         ( rs
             Lens.^? searchQuantumTasksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -119,8 +119,8 @@ instance Core.AWSPager SearchQuantumTasks where
           rq
             Prelude.& searchQuantumTasks_nextToken
               Lens..~ rs
-              Lens.^? searchQuantumTasksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchQuantumTasksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchQuantumTasks where
   type

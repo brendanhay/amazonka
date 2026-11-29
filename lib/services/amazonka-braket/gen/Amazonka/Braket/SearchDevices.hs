@@ -107,8 +107,7 @@ instance Core.AWSPager SearchDevices where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? searchDevicesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? searchDevicesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -119,8 +118,7 @@ instance Core.AWSPager SearchDevices where
           rq
             Prelude.& searchDevices_nextToken
               Lens..~ rs
-              Lens.^? searchDevicesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchDevicesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchDevices where
   type

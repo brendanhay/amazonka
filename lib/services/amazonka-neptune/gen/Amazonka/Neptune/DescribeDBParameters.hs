@@ -178,13 +178,13 @@ instance Core.AWSPager DescribeDBParameters where
     | Core.stop
         ( rs
             Lens.^? describeDBParametersResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBParametersResponse_parameters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -192,8 +192,8 @@ instance Core.AWSPager DescribeDBParameters where
           rq
             Prelude.& describeDBParameters_marker
               Lens..~ rs
-              Lens.^? describeDBParametersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBParametersResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBParameters where
   type

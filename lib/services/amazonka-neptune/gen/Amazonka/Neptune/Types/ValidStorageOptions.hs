@@ -96,8 +96,7 @@ validStorageOptions_storageType = Lens.lens (\ValidStorageOptions' {storageType}
 instance Data.FromXML ValidStorageOptions where
   parseXML x =
     ValidStorageOptions'
-      Prelude.<$> ( x
-                      Data..@? "IopsToStorageRatio"
+      Prelude.<$> ( x Data..@? "IopsToStorageRatio"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "DoubleRange")
                   )

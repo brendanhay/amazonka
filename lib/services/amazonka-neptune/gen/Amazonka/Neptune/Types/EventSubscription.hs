@@ -175,8 +175,7 @@ instance Data.FromXML EventSubscription where
       Prelude.<$> (x Data..@? "CustSubscriptionId")
       Prelude.<*> (x Data..@? "CustomerAwsId")
       Prelude.<*> (x Data..@? "Enabled")
-      Prelude.<*> ( x
-                      Data..@? "EventCategoriesList"
+      Prelude.<*> ( x Data..@? "EventCategoriesList"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "EventCategory")
                   )

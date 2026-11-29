@@ -207,13 +207,13 @@ instance Core.AWSPager DescribeDBInstances where
     | Core.stop
         ( rs
             Lens.^? describeDBInstancesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBInstancesResponse_dbInstances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -221,8 +221,8 @@ instance Core.AWSPager DescribeDBInstances where
           rq
             Prelude.& describeDBInstances_marker
               Lens..~ rs
-              Lens.^? describeDBInstancesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBInstancesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBInstances where
   type

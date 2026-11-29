@@ -307,8 +307,7 @@ instance Data.FromXML DBClusterSnapshot where
   parseXML x =
     DBClusterSnapshot'
       Prelude.<$> (x Data..@? "AllocatedStorage")
-      Prelude.<*> ( x
-                      Data..@? "AvailabilityZones"
+      Prelude.<*> ( x Data..@? "AvailabilityZones"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "AvailabilityZone")
                   )

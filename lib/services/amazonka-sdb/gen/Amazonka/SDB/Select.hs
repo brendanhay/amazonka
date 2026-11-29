@@ -130,14 +130,12 @@ instance Core.AWSPager Select where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? selectResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? selectResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? selectResponse_items
-            Prelude.. Lens._Just
+            Lens.^? selectResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +143,7 @@ instance Core.AWSPager Select where
           rq
             Prelude.& select_nextToken
               Lens..~ rs
-              Lens.^? selectResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? selectResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest Select where
   type AWSResponse Select = SelectResponse

@@ -169,8 +169,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAvailableResourceDimensionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "MetricDimensions"
+            Prelude.<$> ( x Data..?> "MetricDimensions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

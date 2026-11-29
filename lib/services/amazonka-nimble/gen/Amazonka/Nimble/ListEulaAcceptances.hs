@@ -107,13 +107,13 @@ instance Core.AWSPager ListEulaAcceptances where
     | Core.stop
         ( rs
             Lens.^? listEulaAcceptancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEulaAcceptancesResponse_eulaAcceptances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +121,8 @@ instance Core.AWSPager ListEulaAcceptances where
           rq
             Prelude.& listEulaAcceptances_nextToken
               Lens..~ rs
-              Lens.^? listEulaAcceptancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEulaAcceptancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEulaAcceptances where
   type
@@ -134,8 +134,7 @@ instance Core.AWSRequest ListEulaAcceptances where
     Response.receiveJSON
       ( \s h x ->
           ListEulaAcceptancesResponse'
-            Prelude.<$> ( x
-                            Data..?> "eulaAcceptances"
+            Prelude.<$> ( x Data..?> "eulaAcceptances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

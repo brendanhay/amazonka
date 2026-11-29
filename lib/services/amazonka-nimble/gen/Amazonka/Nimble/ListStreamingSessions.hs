@@ -127,13 +127,13 @@ instance Core.AWSPager ListStreamingSessions where
     | Core.stop
         ( rs
             Lens.^? listStreamingSessionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listStreamingSessionsResponse_sessions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +141,8 @@ instance Core.AWSPager ListStreamingSessions where
           rq
             Prelude.& listStreamingSessions_nextToken
               Lens..~ rs
-              Lens.^? listStreamingSessionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStreamingSessionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStreamingSessions where
   type

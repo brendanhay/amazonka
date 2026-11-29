@@ -94,14 +94,12 @@ instance Core.AWSPager ListEulas where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listEulasResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listEulasResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listEulasResponse_eulas
-            Prelude.. Lens._Just
+            Lens.^? listEulasResponse_eulas Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -109,8 +107,7 @@ instance Core.AWSPager ListEulas where
           rq
             Prelude.& listEulas_nextToken
               Lens..~ rs
-              Lens.^? listEulasResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEulasResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEulas where
   type AWSResponse ListEulas = ListEulasResponse

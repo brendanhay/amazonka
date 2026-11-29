@@ -125,13 +125,13 @@ instance Core.AWSPager ListLaunchProfileMembers where
     | Core.stop
         ( rs
             Lens.^? listLaunchProfileMembersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLaunchProfileMembersResponse_members
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListLaunchProfileMembers where
           rq
             Prelude.& listLaunchProfileMembers_nextToken
               Lens..~ rs
-              Lens.^? listLaunchProfileMembersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLaunchProfileMembersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLaunchProfileMembers where
   type

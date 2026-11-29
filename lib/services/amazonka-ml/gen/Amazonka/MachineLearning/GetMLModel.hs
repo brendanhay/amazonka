@@ -149,8 +149,7 @@ instance Core.AWSRequest GetMLModel where
             Prelude.<*> (x Data..?> "StartedAt")
             Prelude.<*> (x Data..?> "Status")
             Prelude.<*> (x Data..?> "TrainingDataSourceId")
-            Prelude.<*> ( x
-                            Data..?> "TrainingParameters"
+            Prelude.<*> ( x Data..?> "TrainingParameters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

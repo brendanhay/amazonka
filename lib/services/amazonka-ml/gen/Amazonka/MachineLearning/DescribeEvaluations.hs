@@ -339,13 +339,13 @@ instance Core.AWSPager DescribeEvaluations where
     | Core.stop
         ( rs
             Lens.^? describeEvaluationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEvaluationsResponse_results
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -353,8 +353,8 @@ instance Core.AWSPager DescribeEvaluations where
           rq
             Prelude.& describeEvaluations_nextToken
               Lens..~ rs
-              Lens.^? describeEvaluationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEvaluationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeEvaluations where
   type

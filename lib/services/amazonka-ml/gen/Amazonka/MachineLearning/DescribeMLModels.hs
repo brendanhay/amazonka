@@ -348,13 +348,13 @@ instance Core.AWSPager DescribeMLModels where
     | Core.stop
         ( rs
             Lens.^? describeMLModelsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeMLModelsResponse_results
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -362,8 +362,8 @@ instance Core.AWSPager DescribeMLModels where
           rq
             Prelude.& describeMLModels_nextToken
               Lens..~ rs
-              Lens.^? describeMLModelsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeMLModelsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeMLModels where
   type

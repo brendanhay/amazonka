@@ -118,14 +118,13 @@ instance Core.AWSPager ListSpeakers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listSpeakersResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listSpeakersResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSpeakersResponse_speakerSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +132,7 @@ instance Core.AWSPager ListSpeakers where
           rq
             Prelude.& listSpeakers_nextToken
               Lens..~ rs
-              Lens.^? listSpeakersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSpeakersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSpeakers where
   type AWSResponse ListSpeakers = ListSpeakersResponse
@@ -145,8 +143,7 @@ instance Core.AWSRequest ListSpeakers where
       ( \s h x ->
           ListSpeakersResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SpeakerSummaries"
+            Prelude.<*> ( x Data..?> "SpeakerSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

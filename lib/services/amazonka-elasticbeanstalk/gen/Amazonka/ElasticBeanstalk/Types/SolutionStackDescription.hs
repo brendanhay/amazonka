@@ -66,8 +66,7 @@ solutionStackDescription_solutionStackName = Lens.lens (\SolutionStackDescriptio
 instance Data.FromXML SolutionStackDescription where
   parseXML x =
     SolutionStackDescription'
-      Prelude.<$> ( x
-                      Data..@? "PermittedFileTypes"
+      Prelude.<$> ( x Data..@? "PermittedFileTypes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

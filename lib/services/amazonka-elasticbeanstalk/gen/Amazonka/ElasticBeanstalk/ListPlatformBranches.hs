@@ -222,8 +222,7 @@ instance Core.AWSRequest ListPlatformBranches where
       ( \s h x ->
           ListPlatformBranchesResponse'
             Prelude.<$> (x Data..@? "NextToken")
-            Prelude.<*> ( x
-                            Data..@? "PlatformBranchSummaryList"
+            Prelude.<*> ( x Data..@? "PlatformBranchSummaryList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

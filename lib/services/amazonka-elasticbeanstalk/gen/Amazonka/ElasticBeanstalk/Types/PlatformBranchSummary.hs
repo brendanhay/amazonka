@@ -127,8 +127,7 @@ instance Data.FromXML PlatformBranchSummary where
       Prelude.<*> (x Data..@? "BranchOrder")
       Prelude.<*> (x Data..@? "LifecycleState")
       Prelude.<*> (x Data..@? "PlatformName")
-      Prelude.<*> ( x
-                      Data..@? "SupportedTierList"
+      Prelude.<*> ( x Data..@? "SupportedTierList"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

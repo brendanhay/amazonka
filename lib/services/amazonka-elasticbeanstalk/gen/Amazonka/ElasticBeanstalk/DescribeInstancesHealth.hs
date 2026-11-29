@@ -128,8 +128,7 @@ instance Core.AWSRequest DescribeInstancesHealth where
       "DescribeInstancesHealthResult"
       ( \s h x ->
           DescribeInstancesHealthResponse'
-            Prelude.<$> ( x
-                            Data..@? "InstanceHealthList"
+            Prelude.<$> ( x Data..@? "InstanceHealthList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

@@ -126,8 +126,7 @@ instance Data.FromXML ApplicationDescription where
     ApplicationDescription'
       Prelude.<$> (x Data..@? "ApplicationArn")
       Prelude.<*> (x Data..@? "ApplicationName")
-      Prelude.<*> ( x
-                      Data..@? "ConfigurationTemplates"
+      Prelude.<*> ( x Data..@? "ConfigurationTemplates"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

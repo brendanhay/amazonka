@@ -142,13 +142,13 @@ instance Core.AWSPager DescribeApplicationVersions where
     | Core.stop
         ( rs
             Lens.^? describeApplicationVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeApplicationVersionsResponse_applicationVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -156,8 +156,8 @@ instance Core.AWSPager DescribeApplicationVersions where
           rq
             Prelude.& describeApplicationVersions_nextToken
               Lens..~ rs
-              Lens.^? describeApplicationVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeApplicationVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeApplicationVersions where
   type
@@ -170,8 +170,7 @@ instance Core.AWSRequest DescribeApplicationVersions where
       "DescribeApplicationVersionsResult"
       ( \s h x ->
           DescribeApplicationVersionsResponse'
-            Prelude.<$> ( x
-                            Data..@? "ApplicationVersions"
+            Prelude.<$> ( x Data..@? "ApplicationVersions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

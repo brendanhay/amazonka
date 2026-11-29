@@ -157,13 +157,13 @@ instance Core.AWSPager GetChannelSchedule where
     | Core.stop
         ( rs
             Lens.^? getChannelScheduleResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getChannelScheduleResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -171,8 +171,8 @@ instance Core.AWSPager GetChannelSchedule where
           rq
             Prelude.& getChannelSchedule_nextToken
               Lens..~ rs
-              Lens.^? getChannelScheduleResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getChannelScheduleResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetChannelSchedule where
   type

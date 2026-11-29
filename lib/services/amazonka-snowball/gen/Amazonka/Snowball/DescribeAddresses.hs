@@ -103,13 +103,13 @@ instance Core.AWSPager DescribeAddresses where
     | Core.stop
         ( rs
             Lens.^? describeAddressesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAddressesResponse_addresses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -117,8 +117,8 @@ instance Core.AWSPager DescribeAddresses where
           rq
             Prelude.& describeAddresses_nextToken
               Lens..~ rs
-              Lens.^? describeAddressesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAddressesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAddresses where
   type

@@ -95,13 +95,13 @@ instance Core.AWSPager ListLongTermPricing where
     | Core.stop
         ( rs
             Lens.^? listLongTermPricingResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLongTermPricingResponse_longTermPricingEntries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -109,8 +109,8 @@ instance Core.AWSPager ListLongTermPricing where
           rq
             Prelude.& listLongTermPricing_nextToken
               Lens..~ rs
-              Lens.^? listLongTermPricingResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLongTermPricingResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLongTermPricing where
   type
@@ -122,8 +122,7 @@ instance Core.AWSRequest ListLongTermPricing where
     Response.receiveJSON
       ( \s h x ->
           ListLongTermPricingResponse'
-            Prelude.<$> ( x
-                            Data..?> "LongTermPricingEntries"
+            Prelude.<$> ( x Data..?> "LongTermPricingEntries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -125,8 +125,7 @@ instance Data.FromXML Datapoint where
   parseXML x =
     Datapoint'
       Prelude.<$> (x Data..@? "Average")
-      Prelude.<*> ( x
-                      Data..@? "ExtendedStatistics"
+      Prelude.<*> ( x Data..@? "ExtendedStatistics"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLMap "entry" "key" "value")
                   )

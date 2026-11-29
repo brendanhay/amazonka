@@ -143,8 +143,7 @@ instance Core.AWSRequest PutDashboard where
       "PutDashboardResult"
       ( \s h x ->
           PutDashboardResponse'
-            Prelude.<$> ( x
-                            Data..@? "DashboardValidationMessages"
+            Prelude.<$> ( x Data..@? "DashboardValidationMessages"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

@@ -110,13 +110,13 @@ instance Core.AWSPager ListDashboards where
     | Core.stop
         ( rs
             Lens.^? listDashboardsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDashboardsResponse_dashboardEntries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,7 @@ instance Core.AWSPager ListDashboards where
           rq
             Prelude.& listDashboards_nextToken
               Lens..~ rs
-              Lens.^? listDashboardsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDashboardsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDashboards where
   type
@@ -138,8 +137,7 @@ instance Core.AWSRequest ListDashboards where
       "ListDashboardsResult"
       ( \s h x ->
           ListDashboardsResponse'
-            Prelude.<$> ( x
-                            Data..@? "DashboardEntries"
+            Prelude.<$> ( x Data..@? "DashboardEntries"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

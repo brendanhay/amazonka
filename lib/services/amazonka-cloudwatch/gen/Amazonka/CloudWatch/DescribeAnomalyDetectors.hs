@@ -178,13 +178,13 @@ instance Core.AWSPager DescribeAnomalyDetectors where
     | Core.stop
         ( rs
             Lens.^? describeAnomalyDetectorsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAnomalyDetectorsResponse_anomalyDetectors
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -192,8 +192,8 @@ instance Core.AWSPager DescribeAnomalyDetectors where
           rq
             Prelude.& describeAnomalyDetectors_nextToken
               Lens..~ rs
-              Lens.^? describeAnomalyDetectorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAnomalyDetectorsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAnomalyDetectors where
   type
@@ -206,8 +206,7 @@ instance Core.AWSRequest DescribeAnomalyDetectors where
       "DescribeAnomalyDetectorsResult"
       ( \s h x ->
           DescribeAnomalyDetectorsResponse'
-            Prelude.<$> ( x
-                            Data..@? "AnomalyDetectors"
+            Prelude.<$> ( x Data..@? "AnomalyDetectors"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

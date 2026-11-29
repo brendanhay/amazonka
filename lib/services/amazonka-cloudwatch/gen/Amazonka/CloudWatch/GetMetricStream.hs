@@ -109,8 +109,7 @@ instance Core.AWSRequest GetMetricStream where
             Prelude.<*> (x Data..@? "OutputFormat")
             Prelude.<*> (x Data..@? "RoleArn")
             Prelude.<*> (x Data..@? "State")
-            Prelude.<*> ( x
-                            Data..@? "StatisticsConfigurations"
+            Prelude.<*> ( x Data..@? "StatisticsConfigurations"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

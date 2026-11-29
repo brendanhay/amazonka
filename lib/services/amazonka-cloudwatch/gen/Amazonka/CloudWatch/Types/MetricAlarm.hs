@@ -425,8 +425,7 @@ instance Data.FromXML MetricAlarm where
       Prelude.<*> (x Data..@? "EvaluationPeriods")
       Prelude.<*> (x Data..@? "EvaluationState")
       Prelude.<*> (x Data..@? "ExtendedStatistic")
-      Prelude.<*> ( x
-                      Data..@? "InsufficientDataActions"
+      Prelude.<*> ( x Data..@? "InsufficientDataActions"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

@@ -111,13 +111,13 @@ instance Core.AWSPager ListExtensibleSourceServers where
     | Core.stop
         ( rs
             Lens.^? listExtensibleSourceServersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listExtensibleSourceServersResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +125,8 @@ instance Core.AWSPager ListExtensibleSourceServers where
           rq
             Prelude.& listExtensibleSourceServers_nextToken
               Lens..~ rs
-              Lens.^? listExtensibleSourceServersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listExtensibleSourceServersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListExtensibleSourceServers where
   type

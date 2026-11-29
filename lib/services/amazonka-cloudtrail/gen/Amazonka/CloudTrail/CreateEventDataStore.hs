@@ -272,8 +272,7 @@ instance Core.AWSRequest CreateEventDataStore where
     Response.receiveJSON
       ( \s h x ->
           CreateEventDataStoreResponse'
-            Prelude.<$> ( x
-                            Data..?> "AdvancedEventSelectors"
+            Prelude.<$> ( x Data..?> "AdvancedEventSelectors"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "CreatedTimestamp")

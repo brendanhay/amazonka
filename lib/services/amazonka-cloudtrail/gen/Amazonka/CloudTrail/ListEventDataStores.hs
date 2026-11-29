@@ -96,8 +96,7 @@ instance Core.AWSRequest ListEventDataStores where
     Response.receiveJSON
       ( \s h x ->
           ListEventDataStoresResponse'
-            Prelude.<$> ( x
-                            Data..?> "EventDataStores"
+            Prelude.<$> ( x Data..?> "EventDataStores"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

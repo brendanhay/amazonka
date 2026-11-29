@@ -209,14 +209,12 @@ instance Core.AWSPager LookupEvents where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? lookupEventsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? lookupEventsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? lookupEventsResponse_events
-            Prelude.. Lens._Just
+            Lens.^? lookupEventsResponse_events Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -224,8 +222,7 @@ instance Core.AWSPager LookupEvents where
           rq
             Prelude.& lookupEvents_nextToken
               Lens..~ rs
-              Lens.^? lookupEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? lookupEventsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest LookupEvents where
   type AWSResponse LookupEvents = LookupEventsResponse

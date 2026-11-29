@@ -119,8 +119,7 @@ instance Core.AWSPager PreviewAgents where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? previewAgentsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? previewAgentsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -131,8 +130,7 @@ instance Core.AWSPager PreviewAgents where
           rq
             Prelude.& previewAgents_nextToken
               Lens..~ rs
-              Lens.^? previewAgentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? previewAgentsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest PreviewAgents where
   type

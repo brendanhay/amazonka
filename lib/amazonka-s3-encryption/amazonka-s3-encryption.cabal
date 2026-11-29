@@ -1,6 +1,6 @@
 cabal-version:      2.2
 name:               amazonka-s3-encryption
-version:            2.0
+version:            2.1
 synopsis:           Amazon Simple Storage Service SDK - Client-Side Encryption.
 homepage:           https://github.com/brendanhay/amazonka
 bug-reports:        https://github.com/brendanhay/amazonka/issues
@@ -13,6 +13,7 @@ maintainer:
 copyright:          Copyright (c) 2016 Brendan Hay
 category:           AWS
 build-type:         Simple
+tested-with:        GHC ^>=9.6 || ^>=9.10 || ^>=9.14
 extra-source-files: README.md
 description:
   Addons for <http://hackage.haskell.org/package/amazonka-s3 amazonka-s3> to
@@ -93,15 +94,15 @@ library
     Amazonka.S3.Encryption.Types
 
   build-depends:
-    , aeson                 ^>=1.5.0.0 || ^>=2.0 || ^>=2.1   || ^>=2.2 || ^>=2.3
-    , amazonka              ^>=2.0
-    , amazonka-core         ^>=2.0
-    , amazonka-kms          ^>=2.0
-    , amazonka-s3           ^>=2.0
+    , aeson                 ^>=1.5.0.0 || ^>=2.0 || ^>=2.1 || ^>=2.2 || ^>=2.3
+    , amazonka              ^>=2.1
+    , amazonka-core         ^>=2.1
+    , amazonka-kms          ^>=2.1
+    , amazonka-s3           ^>=2.1
     , bytestring            >=0.10.8
     , case-insensitive      >=1.2
     , conduit               >=1.3
-    , crypton               >=1.1.1    && <1.2  || ^>=2.0 || ^>=2.1
+    , crypton               >=1.1.1    && <1.2   || ^>=2.0 || ^>=2.1
     , http-client           >=0.5      && <0.8
     , microlens
     , microlens-pro
@@ -124,11 +125,11 @@ test-suite amazonka-s3-encryption-test
   build-depends:
     , amazonka-core
     , amazonka-s3-encryption
-    , amazonka-test           ^>=2.0
+    , amazonka-test           ^>=2.1
     , base
     , bytestring
     , conduit
-    , crypton                >=1.1.1    && <1.2  || ^>=2.0 || ^>=2.1
+    , crypton                 >=1.1.1    && <1.2 || ^>=2.0 || ^>=2.1
     , mtl
     , QuickCheck
     , quickcheck-instances    >=0.3.25.2

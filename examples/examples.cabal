@@ -1,6 +1,6 @@
 cabal-version: 2.2
 name:          examples
-version:       2.0
+version:       2.1
 synopsis:      Basic examples for various Amazonka libraries.
 homepage:      https://github.com/brendanhay/amazonka
 license:       MPL-2.0
@@ -9,6 +9,7 @@ author:        Brendan Hay
 maintainer:    Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 copyright:     Copyright (c) 2013-2023 Brendan Hay
 build-type:    Simple
+tested-with:   GHC ^>=9.6 || ^>=9.10 || ^>=9.14
 
 source-repository head
   type:     git
@@ -32,7 +33,7 @@ library
     SQS
 
   build-depends:
-    , amazonka              >=2.0 && <2.1
+    , amazonka              >=2.1 && <2.2
     , amazonka-apigateway
     , amazonka-dynamodb
     , amazonka-ec2

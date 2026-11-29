@@ -102,13 +102,13 @@ instance Core.AWSPager ListResourceProfileArtifacts where
     | Core.stop
         ( rs
             Lens.^? listResourceProfileArtifactsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResourceProfileArtifactsResponse_artifacts
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -116,8 +116,8 @@ instance Core.AWSPager ListResourceProfileArtifacts where
           rq
             Prelude.& listResourceProfileArtifacts_nextToken
               Lens..~ rs
-              Lens.^? listResourceProfileArtifactsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResourceProfileArtifactsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResourceProfileArtifacts where
   type

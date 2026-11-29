@@ -103,13 +103,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listSensitivityInspectionTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSensitivityInspectionTemplatesResponse_sensitivityInspectionTemplates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -117,8 +117,8 @@ instance
           rq
             Prelude.& listSensitivityInspectionTemplates_nextToken
               Lens..~ rs
-              Lens.^? listSensitivityInspectionTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSensitivityInspectionTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -134,8 +134,7 @@ instance
       ( \s h x ->
           ListSensitivityInspectionTemplatesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "sensitivityInspectionTemplates"
+            Prelude.<*> ( x Data..?> "sensitivityInspectionTemplates"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

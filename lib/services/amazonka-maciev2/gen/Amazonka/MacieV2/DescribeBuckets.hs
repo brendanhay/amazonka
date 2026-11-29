@@ -119,13 +119,12 @@ instance Core.AWSPager DescribeBuckets where
     | Core.stop
         ( rs
             Lens.^? describeBucketsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeBucketsResponse_buckets
-            Prelude.. Lens._Just
+            Lens.^? describeBucketsResponse_buckets Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +132,8 @@ instance Core.AWSPager DescribeBuckets where
           rq
             Prelude.& describeBuckets_nextToken
               Lens..~ rs
-              Lens.^? describeBucketsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeBucketsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeBuckets where
   type

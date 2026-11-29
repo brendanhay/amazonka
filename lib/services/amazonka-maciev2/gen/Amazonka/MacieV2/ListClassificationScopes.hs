@@ -99,13 +99,13 @@ instance Core.AWSPager ListClassificationScopes where
     | Core.stop
         ( rs
             Lens.^? listClassificationScopesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listClassificationScopesResponse_classificationScopes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +113,8 @@ instance Core.AWSPager ListClassificationScopes where
           rq
             Prelude.& listClassificationScopes_nextToken
               Lens..~ rs
-              Lens.^? listClassificationScopesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listClassificationScopesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListClassificationScopes where
   type
@@ -126,8 +126,7 @@ instance Core.AWSRequest ListClassificationScopes where
     Response.receiveJSON
       ( \s h x ->
           ListClassificationScopesResponse'
-            Prelude.<$> ( x
-                            Data..?> "classificationScopes"
+            Prelude.<$> ( x Data..?> "classificationScopes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

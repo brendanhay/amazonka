@@ -122,13 +122,13 @@ instance Core.AWSPager SearchResources where
     | Core.stop
         ( rs
             Lens.^? searchResourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchResourcesResponse_matchingResources
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance Core.AWSPager SearchResources where
           rq
             Prelude.& searchResources_nextToken
               Lens..~ rs
-              Lens.^? searchResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchResourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchResources where
   type
@@ -149,8 +149,7 @@ instance Core.AWSRequest SearchResources where
     Response.receiveJSON
       ( \s h x ->
           SearchResourcesResponse'
-            Prelude.<$> ( x
-                            Data..?> "matchingResources"
+            Prelude.<$> ( x Data..?> "matchingResources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

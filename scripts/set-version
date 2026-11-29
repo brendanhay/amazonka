@@ -2,8 +2,11 @@
 
 # Usage: set-version CORE_VERSION DEP_VERSION
 #
-# Bumps all core libraries to CORE_VERSION and their dependencies on
-# other amazonka libraries to the DEP_VERSION (MAJOR.MINOR) series.
+# Bumps core libraries to CORE_VERSION and their dependencies on
+# other amazonka libraries to the DEP_VERSION.
+#
+# Sets `tested-with` in the core libraries and the service cabal
+# template to the supported GHC series below.
 
 set -euo pipefail
 
@@ -19,6 +22,8 @@ if [ $# -ne 2 ]; then
 	exit 1
 fi
 
+# Must be manually kept in sync with GHC versions in the .github/workflows/build.yml matrix.
+tested_with="GHC ^>=9.6 || ^>=9.10 || ^>=9.14"
 core_version="$1"
 dep_version="$2"
 
@@ -41,12 +46,21 @@ cabal_files=(
 	lib/amazonka-s3-encryption/amazonka-s3-encryption.cabal
 )
 
-say "Setting version = $core_version and dependencies = $dep_version"
+template=configs/templates/cabal.ede
 
-for cabal in "${cabal_files[@]}"; do
+say "Setting version = $core_version and dependencies = $dep_version"
+say "Setting tested-with = $tested_with"
+
+for cabal in "${cabal_files[@]}" "$template"; do
 	say "Updating $cabal"
 
-	sed -E -e "s/^(version: *).*$/\1$core_version/" \
+	if ! grep -q '^tested-with:' "$cabal"; then
+		say "Missing tested-with field in $cabal"
+		exit 1
+	fi
+
+	sed -E -e "s/^(version: *)[0-9.]+$/\1$core_version/" \
+		-e "s/^(tested-with: *).*$/\1$tested_with/" \
 		-e "s/(amazonka(-[a-z0-9-]+)? *>= *)[0-9.]+( *&& *< *)[0-9.]+/\1$dep_version\3$dep_upper/" \
 		-e "s/(amazonka(-[a-z0-9-]+)? *\^>= *)[0-9.]+/\1$dep_version/" "$cabal" >"$cabal.new"
 

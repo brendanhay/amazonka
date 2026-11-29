@@ -152,8 +152,7 @@ instance Data.FromXML UpgradeTarget where
       Prelude.<*> (x Data..@? "Engine")
       Prelude.<*> (x Data..@? "EngineVersion")
       Prelude.<*> (x Data..@? "IsMajorVersionUpgrade")
-      Prelude.<*> ( x
-                      Data..@? "SupportedEngineModes"
+      Prelude.<*> ( x Data..@? "SupportedEngineModes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

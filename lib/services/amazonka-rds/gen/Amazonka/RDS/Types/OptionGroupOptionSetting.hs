@@ -138,8 +138,7 @@ instance Data.FromXML OptionGroupOptionSetting where
       Prelude.<*> (x Data..@? "DefaultValue")
       Prelude.<*> (x Data..@? "IsModifiable")
       Prelude.<*> (x Data..@? "IsRequired")
-      Prelude.<*> ( x
-                      Data..@? "MinimumEngineVersionPerAllowedValue"
+      Prelude.<*> ( x Data..@? "MinimumEngineVersionPerAllowedValue"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         ( Data.parseXMLList

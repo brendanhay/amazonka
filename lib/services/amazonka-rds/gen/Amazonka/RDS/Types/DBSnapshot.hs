@@ -460,8 +460,7 @@ instance Data.FromXML DBSnapshot where
       Prelude.<*> (x Data..@? "OriginalSnapshotCreateTime")
       Prelude.<*> (x Data..@? "PercentProgress")
       Prelude.<*> (x Data..@? "Port")
-      Prelude.<*> ( x
-                      Data..@? "ProcessorFeatures"
+      Prelude.<*> ( x Data..@? "ProcessorFeatures"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "ProcessorFeature")
                   )

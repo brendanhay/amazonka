@@ -253,13 +253,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeDBInstanceAutomatedBackupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBInstanceAutomatedBackupsResponse_dbInstanceAutomatedBackups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -267,8 +267,8 @@ instance
           rq
             Prelude.& describeDBInstanceAutomatedBackups_marker
               Lens..~ rs
-              Lens.^? describeDBInstanceAutomatedBackupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBInstanceAutomatedBackupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -284,8 +284,7 @@ instance
       "DescribeDBInstanceAutomatedBackupsResult"
       ( \s h x ->
           DescribeDBInstanceAutomatedBackupsResponse'
-            Prelude.<$> ( x
-                            Data..@? "DBInstanceAutomatedBackups"
+            Prelude.<$> ( x Data..@? "DBInstanceAutomatedBackups"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               (Data.parseXMLList "DBInstanceAutomatedBackup")

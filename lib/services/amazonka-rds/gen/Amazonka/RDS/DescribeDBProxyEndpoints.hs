@@ -162,13 +162,13 @@ instance Core.AWSPager DescribeDBProxyEndpoints where
     | Core.stop
         ( rs
             Lens.^? describeDBProxyEndpointsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBProxyEndpointsResponse_dbProxyEndpoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -176,8 +176,8 @@ instance Core.AWSPager DescribeDBProxyEndpoints where
           rq
             Prelude.& describeDBProxyEndpoints_marker
               Lens..~ rs
-              Lens.^? describeDBProxyEndpointsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBProxyEndpointsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBProxyEndpoints where
   type
@@ -190,8 +190,7 @@ instance Core.AWSRequest DescribeDBProxyEndpoints where
       "DescribeDBProxyEndpointsResult"
       ( \s h x ->
           DescribeDBProxyEndpointsResponse'
-            Prelude.<$> ( x
-                            Data..@? "DBProxyEndpoints"
+            Prelude.<$> ( x Data..@? "DBProxyEndpoints"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

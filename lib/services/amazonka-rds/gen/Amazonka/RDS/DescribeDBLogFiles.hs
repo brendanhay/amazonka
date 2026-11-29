@@ -188,13 +188,13 @@ instance Core.AWSPager DescribeDBLogFiles where
     | Core.stop
         ( rs
             Lens.^? describeDBLogFilesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBLogFilesResponse_describeDBLogFiles
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -202,8 +202,8 @@ instance Core.AWSPager DescribeDBLogFiles where
           rq
             Prelude.& describeDBLogFiles_marker
               Lens..~ rs
-              Lens.^? describeDBLogFilesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBLogFilesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBLogFiles where
   type
@@ -216,8 +216,7 @@ instance Core.AWSRequest DescribeDBLogFiles where
       "DescribeDBLogFilesResult"
       ( \s h x ->
           DescribeDBLogFilesResponse'
-            Prelude.<$> ( x
-                            Data..@? "DescribeDBLogFiles"
+            Prelude.<$> ( x Data..@? "DescribeDBLogFiles"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               (Data.parseXMLList "DescribeDBLogFilesDetails")

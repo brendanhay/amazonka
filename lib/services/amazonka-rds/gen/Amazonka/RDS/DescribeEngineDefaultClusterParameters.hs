@@ -159,17 +159,17 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeEngineDefaultClusterParametersResponse_engineDefaults
-            Prelude.. Lens._Just
-            Prelude.. engineDefaults_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
+              Prelude.. engineDefaults_marker
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEngineDefaultClusterParametersResponse_engineDefaults
-            Prelude.. Lens._Just
-            Prelude.. engineDefaults_parameters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
+              Prelude.. engineDefaults_parameters
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -177,10 +177,10 @@ instance
           rq
             Prelude.& describeEngineDefaultClusterParameters_marker
               Lens..~ rs
-              Lens.^? describeEngineDefaultClusterParametersResponse_engineDefaults
-              Prelude.. Lens._Just
-              Prelude.. engineDefaults_marker
-              Prelude.. Lens._Just
+                Lens.^? describeEngineDefaultClusterParametersResponse_engineDefaults
+                  Prelude.. Lens._Just
+                  Prelude.. engineDefaults_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

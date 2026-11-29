@@ -392,13 +392,13 @@ instance Core.AWSPager DescribeDBClusterSnapshots where
     | Core.stop
         ( rs
             Lens.^? describeDBClusterSnapshotsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBClusterSnapshotsResponse_dbClusterSnapshots
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -406,8 +406,8 @@ instance Core.AWSPager DescribeDBClusterSnapshots where
           rq
             Prelude.& describeDBClusterSnapshots_marker
               Lens..~ rs
-              Lens.^? describeDBClusterSnapshotsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBClusterSnapshotsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBClusterSnapshots where
   type
@@ -420,8 +420,7 @@ instance Core.AWSRequest DescribeDBClusterSnapshots where
       "DescribeDBClusterSnapshotsResult"
       ( \s h x ->
           DescribeDBClusterSnapshotsResponse'
-            Prelude.<$> ( x
-                            Data..@? "DBClusterSnapshots"
+            Prelude.<$> ( x Data..@? "DBClusterSnapshots"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "DBClusterSnapshot")
                         )

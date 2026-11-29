@@ -342,13 +342,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeOrderableDBInstanceOptionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOrderableDBInstanceOptionsResponse_orderableDBInstanceOptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -356,8 +356,8 @@ instance
           rq
             Prelude.& describeOrderableDBInstanceOptions_marker
               Lens..~ rs
-              Lens.^? describeOrderableDBInstanceOptionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeOrderableDBInstanceOptionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -374,8 +374,7 @@ instance
       ( \s h x ->
           DescribeOrderableDBInstanceOptionsResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "OrderableDBInstanceOptions"
+            Prelude.<*> ( x Data..@? "OrderableDBInstanceOptions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               (Data.parseXMLList "OrderableDBInstanceOption")

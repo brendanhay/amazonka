@@ -280,13 +280,13 @@ instance Core.AWSPager DescribeDBClusterBacktracks where
     | Core.stop
         ( rs
             Lens.^? describeDBClusterBacktracksResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBClusterBacktracksResponse_dbClusterBacktracks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -294,8 +294,8 @@ instance Core.AWSPager DescribeDBClusterBacktracks where
           rq
             Prelude.& describeDBClusterBacktracks_marker
               Lens..~ rs
-              Lens.^? describeDBClusterBacktracksResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBClusterBacktracksResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBClusterBacktracks where
   type
@@ -308,8 +308,7 @@ instance Core.AWSRequest DescribeDBClusterBacktracks where
       "DescribeDBClusterBacktracksResult"
       ( \s h x ->
           DescribeDBClusterBacktracksResponse'
-            Prelude.<$> ( x
-                            Data..@? "DBClusterBacktracks"
+            Prelude.<$> ( x Data..@? "DBClusterBacktracks"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "DBClusterBacktrack")
                         )

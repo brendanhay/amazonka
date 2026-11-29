@@ -78,8 +78,7 @@ instance
       Prelude.<$> ( x Data..@? "Storage" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "ValidStorageOptions")
                   )
-      Prelude.<*> ( x
-                      Data..@? "ValidProcessorFeatures"
+      Prelude.<*> ( x Data..@? "ValidProcessorFeatures"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "AvailableProcessorFeature")

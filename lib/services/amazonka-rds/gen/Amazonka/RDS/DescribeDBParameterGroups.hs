@@ -162,13 +162,13 @@ instance Core.AWSPager DescribeDBParameterGroups where
     | Core.stop
         ( rs
             Lens.^? describeDBParameterGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBParameterGroupsResponse_dbParameterGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -176,8 +176,8 @@ instance Core.AWSPager DescribeDBParameterGroups where
           rq
             Prelude.& describeDBParameterGroups_marker
               Lens..~ rs
-              Lens.^? describeDBParameterGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBParameterGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBParameterGroups where
   type
@@ -190,8 +190,7 @@ instance Core.AWSRequest DescribeDBParameterGroups where
       "DescribeDBParameterGroupsResult"
       ( \s h x ->
           DescribeDBParameterGroupsResponse'
-            Prelude.<$> ( x
-                            Data..@? "DBParameterGroups"
+            Prelude.<$> ( x Data..@? "DBParameterGroups"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "DBParameterGroup")
                         )

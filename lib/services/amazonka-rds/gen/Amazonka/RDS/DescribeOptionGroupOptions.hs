@@ -232,13 +232,13 @@ instance Core.AWSPager DescribeOptionGroupOptions where
     | Core.stop
         ( rs
             Lens.^? describeOptionGroupOptionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOptionGroupOptionsResponse_optionGroupOptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -246,8 +246,8 @@ instance Core.AWSPager DescribeOptionGroupOptions where
           rq
             Prelude.& describeOptionGroupOptions_marker
               Lens..~ rs
-              Lens.^? describeOptionGroupOptionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeOptionGroupOptionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeOptionGroupOptions where
   type
@@ -261,8 +261,7 @@ instance Core.AWSRequest DescribeOptionGroupOptions where
       ( \s h x ->
           DescribeOptionGroupOptionsResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "OptionGroupOptions"
+            Prelude.<*> ( x Data..@? "OptionGroupOptions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "OptionGroupOption")
                         )

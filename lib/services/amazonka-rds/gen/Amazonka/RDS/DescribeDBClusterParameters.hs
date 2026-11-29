@@ -189,13 +189,13 @@ instance Core.AWSPager DescribeDBClusterParameters where
     | Core.stop
         ( rs
             Lens.^? describeDBClusterParametersResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBClusterParametersResponse_parameters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -203,8 +203,8 @@ instance Core.AWSPager DescribeDBClusterParameters where
           rq
             Prelude.& describeDBClusterParameters_marker
               Lens..~ rs
-              Lens.^? describeDBClusterParametersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBClusterParametersResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBClusterParameters where
   type

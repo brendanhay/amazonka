@@ -256,13 +256,13 @@ instance Core.AWSPager DescribeReservedDBInstances where
     | Core.stop
         ( rs
             Lens.^? describeReservedDBInstancesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedDBInstancesResponse_reservedDBInstances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -270,8 +270,8 @@ instance Core.AWSPager DescribeReservedDBInstances where
           rq
             Prelude.& describeReservedDBInstances_marker
               Lens..~ rs
-              Lens.^? describeReservedDBInstancesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeReservedDBInstancesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeReservedDBInstances where
   type
@@ -285,8 +285,7 @@ instance Core.AWSRequest DescribeReservedDBInstances where
       ( \s h x ->
           DescribeReservedDBInstancesResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "ReservedDBInstances"
+            Prelude.<*> ( x Data..@? "ReservedDBInstances"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "ReservedDBInstance")
                         )

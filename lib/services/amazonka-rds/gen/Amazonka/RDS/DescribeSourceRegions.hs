@@ -168,13 +168,13 @@ instance Core.AWSPager DescribeSourceRegions where
     | Core.stop
         ( rs
             Lens.^? describeSourceRegionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSourceRegionsResponse_sourceRegions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -182,8 +182,8 @@ instance Core.AWSPager DescribeSourceRegions where
           rq
             Prelude.& describeSourceRegions_marker
               Lens..~ rs
-              Lens.^? describeSourceRegionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeSourceRegionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSourceRegions where
   type

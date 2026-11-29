@@ -152,13 +152,13 @@ instance Core.AWSPager DescribeDBProxyTargets where
     | Core.stop
         ( rs
             Lens.^? describeDBProxyTargetsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBProxyTargetsResponse_targets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -166,8 +166,8 @@ instance Core.AWSPager DescribeDBProxyTargets where
           rq
             Prelude.& describeDBProxyTargets_marker
               Lens..~ rs
-              Lens.^? describeDBProxyTargetsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBProxyTargetsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBProxyTargets where
   type

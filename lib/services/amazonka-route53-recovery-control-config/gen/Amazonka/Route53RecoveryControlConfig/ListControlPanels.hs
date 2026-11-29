@@ -102,13 +102,13 @@ instance Core.AWSPager ListControlPanels where
     | Core.stop
         ( rs
             Lens.^? listControlPanelsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listControlPanelsResponse_controlPanels
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -116,8 +116,8 @@ instance Core.AWSPager ListControlPanels where
           rq
             Prelude.& listControlPanels_nextToken
               Lens..~ rs
-              Lens.^? listControlPanelsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listControlPanelsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListControlPanels where
   type

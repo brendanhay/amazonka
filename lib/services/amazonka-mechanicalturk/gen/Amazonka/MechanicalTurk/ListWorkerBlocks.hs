@@ -93,13 +93,13 @@ instance Core.AWSPager ListWorkerBlocks where
     | Core.stop
         ( rs
             Lens.^? listWorkerBlocksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listWorkerBlocksResponse_workerBlocks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -107,8 +107,8 @@ instance Core.AWSPager ListWorkerBlocks where
           rq
             Prelude.& listWorkerBlocks_nextToken
               Lens..~ rs
-              Lens.^? listWorkerBlocksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorkerBlocksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorkerBlocks where
   type

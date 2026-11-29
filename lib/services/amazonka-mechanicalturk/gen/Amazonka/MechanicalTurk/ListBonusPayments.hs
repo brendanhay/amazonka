@@ -131,13 +131,13 @@ instance Core.AWSPager ListBonusPayments where
     | Core.stop
         ( rs
             Lens.^? listBonusPaymentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBonusPaymentsResponse_bonusPayments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListBonusPayments where
           rq
             Prelude.& listBonusPayments_nextToken
               Lens..~ rs
-              Lens.^? listBonusPaymentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBonusPaymentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBonusPayments where
   type

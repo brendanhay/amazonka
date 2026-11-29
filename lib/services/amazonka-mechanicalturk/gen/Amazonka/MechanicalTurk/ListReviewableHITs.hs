@@ -121,13 +121,12 @@ instance Core.AWSPager ListReviewableHITs where
     | Core.stop
         ( rs
             Lens.^? listReviewableHITsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listReviewableHITsResponse_hITs
-            Prelude.. Lens._Just
+            Lens.^? listReviewableHITsResponse_hITs Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -135,8 +134,8 @@ instance Core.AWSPager ListReviewableHITs where
           rq
             Prelude.& listReviewableHITs_nextToken
               Lens..~ rs
-              Lens.^? listReviewableHITsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listReviewableHITsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListReviewableHITs where
   type

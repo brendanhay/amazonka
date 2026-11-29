@@ -105,7 +105,7 @@ instance Core.AWSPager ListIdentityProviders where
     | Core.stop
         ( rs
             Lens.^? listIdentityProvidersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -116,8 +116,8 @@ instance Core.AWSPager ListIdentityProviders where
           rq
             Prelude.& listIdentityProviders_nextToken
               Lens..~ rs
-              Lens.^? listIdentityProvidersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listIdentityProvidersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListIdentityProviders where
   type

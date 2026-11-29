@@ -472,8 +472,7 @@ instance Core.AWSRequest AdminRespondToAuthChallenge where
           AdminRespondToAuthChallengeResponse'
             Prelude.<$> (x Data..?> "AuthenticationResult")
             Prelude.<*> (x Data..?> "ChallengeName")
-            Prelude.<*> ( x
-                            Data..?> "ChallengeParameters"
+            Prelude.<*> ( x Data..?> "ChallengeParameters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Session")

@@ -245,8 +245,7 @@ instance Core.AWSRequest UpdateUserAttributes where
     Response.receiveJSON
       ( \s h x ->
           UpdateUserAttributesResponse'
-            Prelude.<$> ( x
-                            Data..?> "CodeDeliveryDetailsList"
+            Prelude.<$> ( x Data..?> "CodeDeliveryDetailsList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

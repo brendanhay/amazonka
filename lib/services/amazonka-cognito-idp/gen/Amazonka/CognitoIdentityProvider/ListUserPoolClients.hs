@@ -118,13 +118,13 @@ instance Core.AWSPager ListUserPoolClients where
     | Core.stop
         ( rs
             Lens.^? listUserPoolClientsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listUserPoolClientsResponse_userPoolClients
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -132,8 +132,8 @@ instance Core.AWSPager ListUserPoolClients where
           rq
             Prelude.& listUserPoolClients_nextToken
               Lens..~ rs
-              Lens.^? listUserPoolClientsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listUserPoolClientsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUserPoolClients where
   type
@@ -146,8 +146,7 @@ instance Core.AWSRequest ListUserPoolClients where
       ( \s h x ->
           ListUserPoolClientsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "UserPoolClients"
+            Prelude.<*> ( x Data..?> "UserPoolClients"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

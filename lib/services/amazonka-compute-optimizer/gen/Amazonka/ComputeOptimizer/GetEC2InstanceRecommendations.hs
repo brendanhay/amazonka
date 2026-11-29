@@ -189,8 +189,7 @@ instance
       ( \s h x ->
           GetEC2InstanceRecommendationsResponse'
             Prelude.<$> (x Data..?> "errors" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "instanceRecommendations"
+            Prelude.<*> ( x Data..?> "instanceRecommendations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

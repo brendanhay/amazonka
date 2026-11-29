@@ -181,8 +181,7 @@ instance Core.AWSRequest GetECSServiceRecommendations where
     Response.receiveJSON
       ( \s h x ->
           GetECSServiceRecommendationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ecsServiceRecommendations"
+            Prelude.<$> ( x Data..?> "ecsServiceRecommendations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "errors" Core..!@ Prelude.mempty)

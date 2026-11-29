@@ -197,13 +197,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getLambdaFunctionRecommendationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getLambdaFunctionRecommendationsResponse_lambdaFunctionRecommendations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -211,8 +211,8 @@ instance
           rq
             Prelude.& getLambdaFunctionRecommendations_nextToken
               Lens..~ rs
-              Lens.^? getLambdaFunctionRecommendationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getLambdaFunctionRecommendationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -227,8 +227,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetLambdaFunctionRecommendationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "lambdaFunctionRecommendations"
+            Prelude.<$> ( x Data..?> "lambdaFunctionRecommendations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

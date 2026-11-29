@@ -192,8 +192,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetAutoScalingGroupRecommendationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "autoScalingGroupRecommendations"
+            Prelude.<$> ( x Data..?> "autoScalingGroupRecommendations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "errors" Core..!@ Prelude.mempty)

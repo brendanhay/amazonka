@@ -199,7 +199,7 @@ instance Core.AWSPager ValidatePolicy where
     | Core.stop
         ( rs
             Lens.^? validatePolicyResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -210,8 +210,7 @@ instance Core.AWSPager ValidatePolicy where
           rq
             Prelude.& validatePolicy_nextToken
               Lens..~ rs
-              Lens.^? validatePolicyResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? validatePolicyResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ValidatePolicy where
   type

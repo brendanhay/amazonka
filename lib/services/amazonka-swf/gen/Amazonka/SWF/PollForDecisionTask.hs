@@ -269,13 +269,13 @@ instance Core.AWSPager PollForDecisionTask where
     | Core.stop
         ( rs
             Lens.^? pollForDecisionTaskResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? pollForDecisionTaskResponse_events
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -283,8 +283,8 @@ instance Core.AWSPager PollForDecisionTask where
           rq
             Prelude.& pollForDecisionTask_nextPageToken
               Lens..~ rs
-              Lens.^? pollForDecisionTaskResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? pollForDecisionTaskResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest PollForDecisionTask where
   type

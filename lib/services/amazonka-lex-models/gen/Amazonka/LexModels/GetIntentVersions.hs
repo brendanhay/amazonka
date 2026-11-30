@@ -128,13 +128,13 @@ instance Core.AWSPager GetIntentVersions where
     | Core.stop
         ( rs
             Lens.^? getIntentVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getIntentVersionsResponse_intents
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +142,8 @@ instance Core.AWSPager GetIntentVersions where
           rq
             Prelude.& getIntentVersions_nextToken
               Lens..~ rs
-              Lens.^? getIntentVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getIntentVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetIntentVersions where
   type

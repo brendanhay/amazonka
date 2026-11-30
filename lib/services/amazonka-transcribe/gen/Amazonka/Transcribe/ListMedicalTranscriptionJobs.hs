@@ -152,8 +152,7 @@ instance Core.AWSRequest ListMedicalTranscriptionJobs where
     Response.receiveJSON
       ( \s h x ->
           ListMedicalTranscriptionJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "MedicalTranscriptionJobSummaries"
+            Prelude.<$> ( x Data..?> "MedicalTranscriptionJobSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

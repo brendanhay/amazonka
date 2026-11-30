@@ -522,8 +522,7 @@ instance Data.FromXML ReplicationGroup where
       Prelude.<*> (x Data..@? "GlobalReplicationGroupInfo")
       Prelude.<*> (x Data..@? "IpDiscovery")
       Prelude.<*> (x Data..@? "KmsKeyId")
-      Prelude.<*> ( x
-                      Data..@? "LogDeliveryConfigurations"
+      Prelude.<*> ( x Data..@? "LogDeliveryConfigurations"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "LogDeliveryConfiguration")
@@ -531,8 +530,7 @@ instance Data.FromXML ReplicationGroup where
       Prelude.<*> ( x Data..@? "MemberClusters" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "ClusterId")
                   )
-      Prelude.<*> ( x
-                      Data..@? "MemberClustersOutpostArns"
+      Prelude.<*> ( x Data..@? "MemberClustersOutpostArns"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "ReplicationGroupOutpostArn")

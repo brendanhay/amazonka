@@ -102,8 +102,7 @@ instance Core.AWSRequest BatchDeleteScheduledAction where
       "BatchDeleteScheduledActionResult"
       ( \s h x ->
           BatchDeleteScheduledActionResponse'
-            Prelude.<$> ( x
-                            Data..@? "FailedScheduledActions"
+            Prelude.<$> ( x Data..@? "FailedScheduledActions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

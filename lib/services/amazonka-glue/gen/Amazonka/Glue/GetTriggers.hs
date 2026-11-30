@@ -107,14 +107,12 @@ instance Core.AWSPager GetTriggers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getTriggersResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getTriggersResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getTriggersResponse_triggers
-            Prelude.. Lens._Just
+            Lens.^? getTriggersResponse_triggers Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +120,7 @@ instance Core.AWSPager GetTriggers where
           rq
             Prelude.& getTriggers_nextToken
               Lens..~ rs
-              Lens.^? getTriggersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getTriggersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetTriggers where
   type AWSResponse GetTriggers = GetTriggersResponse

@@ -102,8 +102,7 @@ instance Core.AWSRequest ListLoggingConfigurations where
           ListLoggingConfigurationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "loggingConfigurations"
+            Prelude.<*> ( x Data..?> "loggingConfigurations"
                             Core..!@ Prelude.mempty
                         )
       )

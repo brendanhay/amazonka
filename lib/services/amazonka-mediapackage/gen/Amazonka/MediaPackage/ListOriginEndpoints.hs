@@ -105,13 +105,13 @@ instance Core.AWSPager ListOriginEndpoints where
     | Core.stop
         ( rs
             Lens.^? listOriginEndpointsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOriginEndpointsResponse_originEndpoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +119,8 @@ instance Core.AWSPager ListOriginEndpoints where
           rq
             Prelude.& listOriginEndpoints_nextToken
               Lens..~ rs
-              Lens.^? listOriginEndpointsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOriginEndpointsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOriginEndpoints where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListOriginEndpoints where
       ( \s h x ->
           ListOriginEndpointsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "originEndpoints"
+            Prelude.<*> ( x Data..?> "originEndpoints"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

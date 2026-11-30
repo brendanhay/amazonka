@@ -133,13 +133,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getOrganizationConformancePackDetailedStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getOrganizationConformancePackDetailedStatusResponse_organizationConformancePackDetailedStatuses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -147,8 +147,8 @@ instance
           rq
             Prelude.& getOrganizationConformancePackDetailedStatus_nextToken
               Lens..~ rs
-              Lens.^? getOrganizationConformancePackDetailedStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getOrganizationConformancePackDetailedStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

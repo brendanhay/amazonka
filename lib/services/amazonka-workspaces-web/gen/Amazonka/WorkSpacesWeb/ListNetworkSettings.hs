@@ -98,8 +98,7 @@ instance Core.AWSRequest ListNetworkSettings where
     Response.receiveJSON
       ( \s h x ->
           ListNetworkSettingsResponse'
-            Prelude.<$> ( x
-                            Data..?> "networkSettings"
+            Prelude.<$> ( x Data..?> "networkSettings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

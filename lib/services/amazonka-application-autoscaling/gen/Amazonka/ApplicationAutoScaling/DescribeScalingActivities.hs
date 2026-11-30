@@ -577,13 +577,13 @@ instance Core.AWSPager DescribeScalingActivities where
     | Core.stop
         ( rs
             Lens.^? describeScalingActivitiesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeScalingActivitiesResponse_scalingActivities
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -591,8 +591,8 @@ instance Core.AWSPager DescribeScalingActivities where
           rq
             Prelude.& describeScalingActivities_nextToken
               Lens..~ rs
-              Lens.^? describeScalingActivitiesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeScalingActivitiesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeScalingActivities where
   type
@@ -605,8 +605,7 @@ instance Core.AWSRequest DescribeScalingActivities where
       ( \s h x ->
           DescribeScalingActivitiesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ScalingActivities"
+            Prelude.<*> ( x Data..?> "ScalingActivities"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

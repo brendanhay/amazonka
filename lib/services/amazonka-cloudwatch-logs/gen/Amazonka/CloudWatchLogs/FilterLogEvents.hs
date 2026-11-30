@@ -320,7 +320,7 @@ instance Core.AWSPager FilterLogEvents where
     | Core.stop
         ( rs
             Lens.^? filterLogEventsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -328,8 +328,8 @@ instance Core.AWSPager FilterLogEvents where
           rq
             Prelude.& filterLogEvents_nextToken
               Lens..~ rs
-              Lens.^? filterLogEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? filterLogEventsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest FilterLogEvents where
   type
@@ -343,8 +343,7 @@ instance Core.AWSRequest FilterLogEvents where
           FilterLogEventsResponse'
             Prelude.<$> (x Data..?> "events" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "searchedLogStreams"
+            Prelude.<*> ( x Data..?> "searchedLogStreams"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -104,13 +104,13 @@ instance Core.AWSPager DescribeAccountAttributes where
     | Core.stop
         ( rs
             Lens.^? describeAccountAttributesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAccountAttributesResponse_accountAttributes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -118,8 +118,8 @@ instance Core.AWSPager DescribeAccountAttributes where
           rq
             Prelude.& describeAccountAttributes_nextToken
               Lens..~ rs
-              Lens.^? describeAccountAttributesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAccountAttributesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAccountAttributes where
   type
@@ -131,8 +131,7 @@ instance Core.AWSRequest DescribeAccountAttributes where
     Response.receiveJSON
       ( \s h x ->
           DescribeAccountAttributesResponse'
-            Prelude.<$> ( x
-                            Data..?> "AccountAttributes"
+            Prelude.<$> ( x Data..?> "AccountAttributes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

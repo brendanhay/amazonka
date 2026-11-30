@@ -109,13 +109,13 @@ instance Core.AWSPager ListMetricAttributionMetrics where
     | Core.stop
         ( rs
             Lens.^? listMetricAttributionMetricsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMetricAttributionMetricsResponse_metrics
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -123,8 +123,8 @@ instance Core.AWSPager ListMetricAttributionMetrics where
           rq
             Prelude.& listMetricAttributionMetrics_nextToken
               Lens..~ rs
-              Lens.^? listMetricAttributionMetricsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMetricAttributionMetricsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMetricAttributionMetrics where
   type

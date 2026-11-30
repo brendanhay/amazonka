@@ -125,13 +125,13 @@ instance Core.AWSPager ListRateBasedRules where
     | Core.stop
         ( rs
             Lens.^? listRateBasedRulesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRateBasedRulesResponse_rules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListRateBasedRules where
           rq
             Prelude.& listRateBasedRules_nextMarker
               Lens..~ rs
-              Lens.^? listRateBasedRulesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listRateBasedRulesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRateBasedRules where
   type

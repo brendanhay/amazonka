@@ -316,8 +316,7 @@ instance
             Prelude.<*> (x Data..@? "capacityReservationFleetId")
             Prelude.<*> (x Data..@? "createTime")
             Prelude.<*> (x Data..@? "endDate")
-            Prelude.<*> ( x
-                            Data..@? "fleetCapacityReservationSet"
+            Prelude.<*> ( x Data..@? "fleetCapacityReservationSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

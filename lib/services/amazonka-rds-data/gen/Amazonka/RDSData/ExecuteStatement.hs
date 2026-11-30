@@ -291,8 +291,7 @@ instance Core.AWSRequest ExecuteStatement where
           ExecuteStatementResponse'
             Prelude.<$> (x Data..?> "columnMetadata" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "formattedRecords")
-            Prelude.<*> ( x
-                            Data..?> "generatedFields"
+            Prelude.<*> ( x Data..?> "generatedFields"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "numberOfRecordsUpdated")

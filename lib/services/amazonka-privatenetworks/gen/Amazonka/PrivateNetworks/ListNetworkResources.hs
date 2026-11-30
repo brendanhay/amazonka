@@ -146,13 +146,13 @@ instance Core.AWSPager ListNetworkResources where
     | Core.stop
         ( rs
             Lens.^? listNetworkResourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listNetworkResourcesResponse_networkResources
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -160,8 +160,8 @@ instance Core.AWSPager ListNetworkResources where
           rq
             Prelude.& listNetworkResources_startToken
               Lens..~ rs
-              Lens.^? listNetworkResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listNetworkResourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListNetworkResources where
   type
@@ -173,8 +173,7 @@ instance Core.AWSRequest ListNetworkResources where
     Response.receiveJSON
       ( \s h x ->
           ListNetworkResourcesResponse'
-            Prelude.<$> ( x
-                            Data..?> "networkResources"
+            Prelude.<$> ( x Data..?> "networkResources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

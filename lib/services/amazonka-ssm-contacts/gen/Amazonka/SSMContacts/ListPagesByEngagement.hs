@@ -109,7 +109,7 @@ instance Core.AWSPager ListPagesByEngagement where
     | Core.stop
         ( rs
             Lens.^? listPagesByEngagementResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -120,8 +120,8 @@ instance Core.AWSPager ListPagesByEngagement where
           rq
             Prelude.& listPagesByEngagement_nextToken
               Lens..~ rs
-              Lens.^? listPagesByEngagementResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPagesByEngagementResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPagesByEngagement where
   type

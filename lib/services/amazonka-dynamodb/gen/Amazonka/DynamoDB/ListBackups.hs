@@ -187,13 +187,13 @@ instance Core.AWSPager ListBackups where
     | Core.stop
         ( rs
             Lens.^? listBackupsResponse_lastEvaluatedBackupArn
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBackupsResponse_backupSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -201,8 +201,8 @@ instance Core.AWSPager ListBackups where
           rq
             Prelude.& listBackups_exclusiveStartBackupArn
               Lens..~ rs
-              Lens.^? listBackupsResponse_lastEvaluatedBackupArn
-              Prelude.. Lens._Just
+                Lens.^? listBackupsResponse_lastEvaluatedBackupArn
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBackups where
   type AWSResponse ListBackups = ListBackupsResponse
@@ -212,8 +212,7 @@ instance Core.AWSRequest ListBackups where
     Response.receiveJSON
       ( \s h x ->
           ListBackupsResponse'
-            Prelude.<$> ( x
-                            Data..?> "BackupSummaries"
+            Prelude.<$> ( x Data..?> "BackupSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "LastEvaluatedBackupArn")

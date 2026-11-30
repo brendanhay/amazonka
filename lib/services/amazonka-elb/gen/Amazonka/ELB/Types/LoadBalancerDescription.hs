@@ -241,13 +241,11 @@ loadBalancerDescription_vPCId = Lens.lens (\LoadBalancerDescription' {vPCId} -> 
 instance Data.FromXML LoadBalancerDescription where
   parseXML x =
     LoadBalancerDescription'
-      Prelude.<$> ( x
-                      Data..@? "AvailabilityZones"
+      Prelude.<$> ( x Data..@? "AvailabilityZones"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "BackendServerDescriptions"
+      Prelude.<*> ( x Data..@? "BackendServerDescriptions"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
@@ -259,8 +257,7 @@ instance Data.FromXML LoadBalancerDescription where
       Prelude.<*> ( x Data..@? "Instances" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "ListenerDescriptions"
+      Prelude.<*> ( x Data..@? "ListenerDescriptions"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

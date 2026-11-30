@@ -99,8 +99,7 @@ instance Core.AWSRequest ListParallelData where
       ( \s h x ->
           ListParallelDataResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ParallelDataPropertiesList"
+            Prelude.<*> ( x Data..?> "ParallelDataPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -114,14 +114,14 @@ instance Core.AWSPager ListAssociationVersions where
     | Core.stop
         ( rs
             Lens.^? listAssociationVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAssociationVersionsResponse_associationVersions
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager ListAssociationVersions where
           rq
             Prelude.& listAssociationVersions_nextToken
               Lens..~ rs
-              Lens.^? listAssociationVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAssociationVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAssociationVersions where
   type

@@ -148,13 +148,13 @@ instance Core.AWSPager DescribeVerifiedAccessGroups where
     | Core.stop
         ( rs
             Lens.^? describeVerifiedAccessGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVerifiedAccessGroupsResponse_verifiedAccessGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance Core.AWSPager DescribeVerifiedAccessGroups where
           rq
             Prelude.& describeVerifiedAccessGroups_nextToken
               Lens..~ rs
-              Lens.^? describeVerifiedAccessGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVerifiedAccessGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeVerifiedAccessGroups where
   type
@@ -176,8 +176,7 @@ instance Core.AWSRequest DescribeVerifiedAccessGroups where
       ( \s h x ->
           DescribeVerifiedAccessGroupsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "verifiedAccessGroupSet"
+            Prelude.<*> ( x Data..@? "verifiedAccessGroupSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

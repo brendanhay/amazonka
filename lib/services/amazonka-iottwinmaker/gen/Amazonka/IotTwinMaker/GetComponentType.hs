@@ -120,8 +120,7 @@ instance Core.AWSRequest GetComponentType where
             Prelude.<*> (x Data..?> "isAbstract")
             Prelude.<*> (x Data..?> "isSchemaInitialized")
             Prelude.<*> (x Data..?> "isSingleton")
-            Prelude.<*> ( x
-                            Data..?> "propertyDefinitions"
+            Prelude.<*> ( x Data..?> "propertyDefinitions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "propertyGroups" Core..!@ Prelude.mempty)

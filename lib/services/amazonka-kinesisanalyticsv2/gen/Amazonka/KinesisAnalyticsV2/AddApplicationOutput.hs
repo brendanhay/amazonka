@@ -160,8 +160,7 @@ instance Core.AWSRequest AddApplicationOutput where
           AddApplicationOutputResponse'
             Prelude.<$> (x Data..?> "ApplicationARN")
             Prelude.<*> (x Data..?> "ApplicationVersionId")
-            Prelude.<*> ( x
-                            Data..?> "OutputDescriptions"
+            Prelude.<*> ( x Data..?> "OutputDescriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

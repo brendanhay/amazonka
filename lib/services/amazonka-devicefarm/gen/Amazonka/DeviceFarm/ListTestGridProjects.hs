@@ -96,8 +96,7 @@ instance Core.AWSRequest ListTestGridProjects where
       ( \s h x ->
           ListTestGridProjectsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "testGridProjects"
+            Prelude.<*> ( x Data..?> "testGridProjects"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

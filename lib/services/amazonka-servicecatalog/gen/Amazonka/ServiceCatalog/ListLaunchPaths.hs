@@ -137,13 +137,13 @@ instance Core.AWSPager ListLaunchPaths where
     | Core.stop
         ( rs
             Lens.^? listLaunchPathsResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLaunchPathsResponse_launchPathSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance Core.AWSPager ListLaunchPaths where
           rq
             Prelude.& listLaunchPaths_pageToken
               Lens..~ rs
-              Lens.^? listLaunchPathsResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listLaunchPathsResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLaunchPaths where
   type
@@ -164,8 +164,7 @@ instance Core.AWSRequest ListLaunchPaths where
     Response.receiveJSON
       ( \s h x ->
           ListLaunchPathsResponse'
-            Prelude.<$> ( x
-                            Data..?> "LaunchPathSummaries"
+            Prelude.<$> ( x Data..?> "LaunchPathSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextPageToken")

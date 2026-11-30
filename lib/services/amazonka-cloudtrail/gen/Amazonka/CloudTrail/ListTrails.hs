@@ -91,14 +91,12 @@ instance Core.AWSPager ListTrails where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTrailsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listTrailsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listTrailsResponse_trails
-            Prelude.. Lens._Just
+            Lens.^? listTrailsResponse_trails Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -106,8 +104,7 @@ instance Core.AWSPager ListTrails where
           rq
             Prelude.& listTrails_nextToken
               Lens..~ rs
-              Lens.^? listTrailsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTrailsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTrails where
   type AWSResponse ListTrails = ListTrailsResponse

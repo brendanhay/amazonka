@@ -586,12 +586,6 @@ defaultService =
           e =
           Prelude.Just "throttled_exception"
       | Lens.has
-          ( Core.hasCode "Throttling"
-              Prelude.. Core.hasStatus 400
-          )
-          e =
-          Prelude.Just "throttling"
-      | Lens.has
           ( Core.hasCode "ThrottlingException"
               Prelude.. Core.hasStatus 400
           )

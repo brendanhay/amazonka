@@ -8,7 +8,7 @@
 
 ## Version
  
-`2.0` - Derived from API version @2020-10-01@ of the AWS service descriptions, licensed under Apache 2.0.
+`2.1` - Derived from API version @2020-10-01@ of the AWS service descriptions, licensed under Apache 2.0.
 
 ## Description
 

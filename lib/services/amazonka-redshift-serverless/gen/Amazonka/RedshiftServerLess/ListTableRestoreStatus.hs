@@ -131,13 +131,13 @@ instance Core.AWSPager ListTableRestoreStatus where
     | Core.stop
         ( rs
             Lens.^? listTableRestoreStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTableRestoreStatusResponse_tableRestoreStatuses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListTableRestoreStatus where
           rq
             Prelude.& listTableRestoreStatus_nextToken
               Lens..~ rs
-              Lens.^? listTableRestoreStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTableRestoreStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTableRestoreStatus where
   type
@@ -159,8 +159,7 @@ instance Core.AWSRequest ListTableRestoreStatus where
       ( \s h x ->
           ListTableRestoreStatusResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "tableRestoreStatuses"
+            Prelude.<*> ( x Data..?> "tableRestoreStatuses"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

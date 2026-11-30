@@ -244,8 +244,7 @@ instance Core.AWSRequest PutEventSelectors where
     Response.receiveJSON
       ( \s h x ->
           PutEventSelectorsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AdvancedEventSelectors"
+            Prelude.<$> ( x Data..?> "AdvancedEventSelectors"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "EventSelectors" Core..!@ Prelude.mempty)

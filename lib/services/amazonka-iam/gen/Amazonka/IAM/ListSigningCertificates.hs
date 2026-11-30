@@ -163,13 +163,13 @@ instance Core.AWSPager ListSigningCertificates where
     | Core.stop
         ( rs
             Lens.^? listSigningCertificatesResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listSigningCertificatesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -177,8 +177,8 @@ instance Core.AWSPager ListSigningCertificates where
           rq
             Prelude.& listSigningCertificates_marker
               Lens..~ rs
-              Lens.^? listSigningCertificatesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listSigningCertificatesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSigningCertificates where
   type

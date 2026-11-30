@@ -135,8 +135,7 @@ instance Core.AWSRequest ListSizeConstraintSets where
       ( \s h x ->
           ListSizeConstraintSetsResponse'
             Prelude.<$> (x Data..?> "NextMarker")
-            Prelude.<*> ( x
-                            Data..?> "SizeConstraintSets"
+            Prelude.<*> ( x Data..?> "SizeConstraintSets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -122,13 +122,13 @@ instance Core.AWSPager DescribeAutoScalingInstances where
     | Core.stop
         ( rs
             Lens.^? describeAutoScalingInstancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAutoScalingInstancesResponse_autoScalingInstances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance Core.AWSPager DescribeAutoScalingInstances where
           rq
             Prelude.& describeAutoScalingInstances_nextToken
               Lens..~ rs
-              Lens.^? describeAutoScalingInstancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAutoScalingInstancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAutoScalingInstances where
   type
@@ -150,8 +150,7 @@ instance Core.AWSRequest DescribeAutoScalingInstances where
       "DescribeAutoScalingInstancesResult"
       ( \s h x ->
           DescribeAutoScalingInstancesResponse'
-            Prelude.<$> ( x
-                            Data..@? "AutoScalingInstances"
+            Prelude.<$> ( x Data..@? "AutoScalingInstances"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

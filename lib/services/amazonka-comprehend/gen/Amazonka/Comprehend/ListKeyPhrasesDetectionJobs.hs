@@ -112,13 +112,13 @@ instance Core.AWSPager ListKeyPhrasesDetectionJobs where
     | Core.stop
         ( rs
             Lens.^? listKeyPhrasesDetectionJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listKeyPhrasesDetectionJobsResponse_keyPhrasesDetectionJobPropertiesList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance Core.AWSPager ListKeyPhrasesDetectionJobs where
           rq
             Prelude.& listKeyPhrasesDetectionJobs_nextToken
               Lens..~ rs
-              Lens.^? listKeyPhrasesDetectionJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listKeyPhrasesDetectionJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListKeyPhrasesDetectionJobs where
   type
@@ -139,8 +139,7 @@ instance Core.AWSRequest ListKeyPhrasesDetectionJobs where
     Response.receiveJSON
       ( \s h x ->
           ListKeyPhrasesDetectionJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "KeyPhrasesDetectionJobPropertiesList"
+            Prelude.<$> ( x Data..?> "KeyPhrasesDetectionJobPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

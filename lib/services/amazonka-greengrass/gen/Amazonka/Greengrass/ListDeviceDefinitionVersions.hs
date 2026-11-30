@@ -108,13 +108,13 @@ instance Core.AWSPager ListDeviceDefinitionVersions where
     | Core.stop
         ( rs
             Lens.^? listDeviceDefinitionVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDeviceDefinitionVersionsResponse_versions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +122,8 @@ instance Core.AWSPager ListDeviceDefinitionVersions where
           rq
             Prelude.& listDeviceDefinitionVersions_nextToken
               Lens..~ rs
-              Lens.^? listDeviceDefinitionVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDeviceDefinitionVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDeviceDefinitionVersions where
   type

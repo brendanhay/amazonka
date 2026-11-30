@@ -109,13 +109,13 @@ instance Core.AWSPager GetRequestValidators where
     | Core.stop
         ( rs
             Lens.^? getRequestValidatorsResponse_position
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getRequestValidatorsResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -123,8 +123,8 @@ instance Core.AWSPager GetRequestValidators where
           rq
             Prelude.& getRequestValidators_position
               Lens..~ rs
-              Lens.^? getRequestValidatorsResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getRequestValidatorsResponse_position
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetRequestValidators where
   type

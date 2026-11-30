@@ -174,23 +174,23 @@ instance Core.AWSPager DescribeImageScanFindings where
     | Core.stop
         ( rs
             Lens.^? describeImageScanFindingsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeImageScanFindingsResponse_imageScanFindings
-            Prelude.. Lens._Just
-            Prelude.. imageScanFindings_findings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
+              Prelude.. imageScanFindings_findings
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeImageScanFindingsResponse_imageScanFindings
-            Prelude.. Lens._Just
-            Prelude.. imageScanFindings_enhancedFindings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
+              Prelude.. imageScanFindings_enhancedFindings
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -198,8 +198,8 @@ instance Core.AWSPager DescribeImageScanFindings where
           rq
             Prelude.& describeImageScanFindings_nextToken
               Lens..~ rs
-              Lens.^? describeImageScanFindingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeImageScanFindingsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeImageScanFindings where
   type

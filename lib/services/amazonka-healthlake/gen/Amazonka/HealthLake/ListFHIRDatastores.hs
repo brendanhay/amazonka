@@ -111,8 +111,7 @@ instance Core.AWSRequest ListFHIRDatastores where
           ListFHIRDatastoresResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "DatastorePropertiesList"
+            Prelude.<*> ( x Data..?> "DatastorePropertiesList"
                             Core..!@ Prelude.mempty
                         )
       )

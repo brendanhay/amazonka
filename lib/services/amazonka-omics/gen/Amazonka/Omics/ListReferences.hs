@@ -117,7 +117,7 @@ instance Core.AWSPager ListReferences where
     | Core.stop
         ( rs
             Lens.^? listReferencesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -128,8 +128,7 @@ instance Core.AWSPager ListReferences where
           rq
             Prelude.& listReferences_nextToken
               Lens..~ rs
-              Lens.^? listReferencesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listReferencesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListReferences where
   type

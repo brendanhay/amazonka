@@ -172,8 +172,7 @@ instance Core.AWSRequest ListExecutors where
     Response.receiveJSON
       ( \s h x ->
           ListExecutorsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ExecutorsSummary"
+            Prelude.<$> ( x Data..?> "ExecutorsSummary"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -156,13 +156,13 @@ instance Core.AWSPager GetDocumentationParts where
     | Core.stop
         ( rs
             Lens.^? getDocumentationPartsResponse_position
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getDocumentationPartsResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -170,8 +170,8 @@ instance Core.AWSPager GetDocumentationParts where
           rq
             Prelude.& getDocumentationParts_position
               Lens..~ rs
-              Lens.^? getDocumentationPartsResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getDocumentationPartsResponse_position
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDocumentationParts where
   type

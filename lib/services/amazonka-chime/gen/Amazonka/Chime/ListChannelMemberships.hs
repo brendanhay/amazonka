@@ -146,8 +146,7 @@ instance Core.AWSRequest ListChannelMemberships where
       ( \s h x ->
           ListChannelMembershipsResponse'
             Prelude.<$> (x Data..?> "ChannelArn")
-            Prelude.<*> ( x
-                            Data..?> "ChannelMemberships"
+            Prelude.<*> ( x Data..?> "ChannelMemberships"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

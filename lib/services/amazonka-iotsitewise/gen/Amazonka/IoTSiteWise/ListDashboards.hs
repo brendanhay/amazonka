@@ -111,7 +111,7 @@ instance Core.AWSPager ListDashboards where
     | Core.stop
         ( rs
             Lens.^? listDashboardsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -124,8 +124,7 @@ instance Core.AWSPager ListDashboards where
           rq
             Prelude.& listDashboards_nextToken
               Lens..~ rs
-              Lens.^? listDashboardsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDashboardsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDashboards where
   type
@@ -139,8 +138,7 @@ instance Core.AWSRequest ListDashboards where
           ListDashboardsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "dashboardSummaries"
+            Prelude.<*> ( x Data..?> "dashboardSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

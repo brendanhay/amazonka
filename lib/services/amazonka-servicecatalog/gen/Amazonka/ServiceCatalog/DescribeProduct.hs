@@ -128,8 +128,7 @@ instance Core.AWSRequest DescribeProduct where
             Prelude.<$> (x Data..?> "Budgets" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "LaunchPaths" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "ProductViewSummary")
-            Prelude.<*> ( x
-                            Data..?> "ProvisioningArtifacts"
+            Prelude.<*> ( x Data..?> "ProvisioningArtifacts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

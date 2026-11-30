@@ -177,13 +177,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeClientVpnTargetNetworksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClientVpnTargetNetworksResponse_clientVpnTargetNetworks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -191,8 +191,8 @@ instance
           rq
             Prelude.& describeClientVpnTargetNetworks_nextToken
               Lens..~ rs
-              Lens.^? describeClientVpnTargetNetworksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeClientVpnTargetNetworksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -207,8 +207,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeClientVpnTargetNetworksResponse'
-            Prelude.<$> ( x
-                            Data..@? "clientVpnTargetNetworks"
+            Prelude.<$> ( x Data..@? "clientVpnTargetNetworks"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

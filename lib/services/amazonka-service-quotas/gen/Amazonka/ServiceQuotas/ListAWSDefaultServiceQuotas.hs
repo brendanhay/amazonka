@@ -112,13 +112,13 @@ instance Core.AWSPager ListAWSDefaultServiceQuotas where
     | Core.stop
         ( rs
             Lens.^? listAWSDefaultServiceQuotasResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAWSDefaultServiceQuotasResponse_quotas
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance Core.AWSPager ListAWSDefaultServiceQuotas where
           rq
             Prelude.& listAWSDefaultServiceQuotas_nextToken
               Lens..~ rs
-              Lens.^? listAWSDefaultServiceQuotasResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAWSDefaultServiceQuotasResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAWSDefaultServiceQuotas where
   type

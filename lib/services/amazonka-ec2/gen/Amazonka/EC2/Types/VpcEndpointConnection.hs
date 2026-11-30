@@ -162,14 +162,12 @@ instance Data.FromXML VpcEndpointConnection where
       Prelude.<*> ( x Data..@? "dnsEntrySet" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "gatewayLoadBalancerArnSet"
+      Prelude.<*> ( x Data..@? "gatewayLoadBalancerArnSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
       Prelude.<*> (x Data..@? "ipAddressType")
-      Prelude.<*> ( x
-                      Data..@? "networkLoadBalancerArnSet"
+      Prelude.<*> ( x Data..@? "networkLoadBalancerArnSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

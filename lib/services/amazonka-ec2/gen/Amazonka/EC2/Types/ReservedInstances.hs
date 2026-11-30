@@ -238,8 +238,7 @@ instance Data.FromXML ReservedInstances where
       Prelude.<*> (x Data..@? "offeringClass")
       Prelude.<*> (x Data..@? "offeringType")
       Prelude.<*> (x Data..@? "productDescription")
-      Prelude.<*> ( x
-                      Data..@? "recurringCharges"
+      Prelude.<*> ( x Data..@? "recurringCharges"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

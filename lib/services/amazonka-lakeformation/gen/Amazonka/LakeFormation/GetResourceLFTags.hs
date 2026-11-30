@@ -121,8 +121,7 @@ instance Core.AWSRequest GetResourceLFTags where
       ( \s h x ->
           GetResourceLFTagsResponse'
             Prelude.<$> (x Data..?> "LFTagOnDatabase")
-            Prelude.<*> ( x
-                            Data..?> "LFTagsOnColumns"
+            Prelude.<*> ( x Data..?> "LFTagsOnColumns"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "LFTagsOnTable")

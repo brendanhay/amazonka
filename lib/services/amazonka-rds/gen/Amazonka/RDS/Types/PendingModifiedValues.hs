@@ -292,8 +292,7 @@ instance Data.FromXML PendingModifiedValues where
       Prelude.<*> (x Data..@? "MultiAZ")
       Prelude.<*> (x Data..@? "PendingCloudwatchLogsExports")
       Prelude.<*> (x Data..@? "Port")
-      Prelude.<*> ( x
-                      Data..@? "ProcessorFeatures"
+      Prelude.<*> ( x Data..@? "ProcessorFeatures"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "ProcessorFeature")
                   )

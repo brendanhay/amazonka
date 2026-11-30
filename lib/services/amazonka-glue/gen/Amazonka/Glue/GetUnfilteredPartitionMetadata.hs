@@ -148,8 +148,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetUnfilteredPartitionMetadataResponse'
-            Prelude.<$> ( x
-                            Data..?> "AuthorizedColumns"
+            Prelude.<$> ( x Data..?> "AuthorizedColumns"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "IsRegisteredWithLakeFormation")

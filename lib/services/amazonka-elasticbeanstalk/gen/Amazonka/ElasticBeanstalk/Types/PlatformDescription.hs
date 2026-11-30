@@ -286,19 +286,16 @@ instance Data.FromXML PlatformDescription where
       Prelude.<*> (x Data..@? "PlatformOwner")
       Prelude.<*> (x Data..@? "PlatformStatus")
       Prelude.<*> (x Data..@? "PlatformVersion")
-      Prelude.<*> ( x
-                      Data..@? "ProgrammingLanguages"
+      Prelude.<*> ( x Data..@? "ProgrammingLanguages"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
       Prelude.<*> (x Data..@? "SolutionStackName")
-      Prelude.<*> ( x
-                      Data..@? "SupportedAddonList"
+      Prelude.<*> ( x Data..@? "SupportedAddonList"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "SupportedTierList"
+      Prelude.<*> ( x Data..@? "SupportedTierList"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

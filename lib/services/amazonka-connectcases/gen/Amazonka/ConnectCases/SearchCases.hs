@@ -159,8 +159,7 @@ instance Core.AWSPager SearchCases where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? searchCasesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? searchCasesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. searchCasesResponse_cases) =
@@ -170,8 +169,7 @@ instance Core.AWSPager SearchCases where
           rq
             Prelude.& searchCases_nextToken
               Lens..~ rs
-              Lens.^? searchCasesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchCasesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchCases where
   type AWSResponse SearchCases = SearchCasesResponse

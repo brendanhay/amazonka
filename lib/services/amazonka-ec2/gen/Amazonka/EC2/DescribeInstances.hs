@@ -1010,13 +1010,13 @@ instance Core.AWSPager DescribeInstances where
     | Core.stop
         ( rs
             Lens.^? describeInstancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInstancesResponse_reservations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -1024,8 +1024,8 @@ instance Core.AWSPager DescribeInstances where
           rq
             Prelude.& describeInstances_nextToken
               Lens..~ rs
-              Lens.^? describeInstancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInstancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeInstances where
   type

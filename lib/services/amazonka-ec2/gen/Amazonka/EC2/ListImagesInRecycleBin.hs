@@ -148,13 +148,13 @@ instance Core.AWSPager ListImagesInRecycleBin where
     | Core.stop
         ( rs
             Lens.^? listImagesInRecycleBinResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listImagesInRecycleBinResponse_images
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance Core.AWSPager ListImagesInRecycleBin where
           rq
             Prelude.& listImagesInRecycleBin_nextToken
               Lens..~ rs
-              Lens.^? listImagesInRecycleBinResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listImagesInRecycleBinResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListImagesInRecycleBin where
   type

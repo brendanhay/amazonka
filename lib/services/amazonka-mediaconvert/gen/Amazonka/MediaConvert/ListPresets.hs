@@ -144,14 +144,12 @@ instance Core.AWSPager ListPresets where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listPresetsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listPresetsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listPresetsResponse_presets
-            Prelude.. Lens._Just
+            Lens.^? listPresetsResponse_presets Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +157,7 @@ instance Core.AWSPager ListPresets where
           rq
             Prelude.& listPresets_nextToken
               Lens..~ rs
-              Lens.^? listPresetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPresetsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPresets where
   type AWSResponse ListPresets = ListPresetsResponse

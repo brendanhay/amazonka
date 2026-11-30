@@ -141,8 +141,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeFleetAdvisorSchemaObjectSummaryResponse'
-            Prelude.<$> ( x
-                            Data..?> "FleetAdvisorSchemaObjects"
+            Prelude.<$> ( x Data..?> "FleetAdvisorSchemaObjects"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

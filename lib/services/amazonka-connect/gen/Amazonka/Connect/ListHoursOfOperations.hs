@@ -122,13 +122,13 @@ instance Core.AWSPager ListHoursOfOperations where
     | Core.stop
         ( rs
             Lens.^? listHoursOfOperationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listHoursOfOperationsResponse_hoursOfOperationSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance Core.AWSPager ListHoursOfOperations where
           rq
             Prelude.& listHoursOfOperations_nextToken
               Lens..~ rs
-              Lens.^? listHoursOfOperationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listHoursOfOperationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListHoursOfOperations where
   type
@@ -149,8 +149,7 @@ instance Core.AWSRequest ListHoursOfOperations where
     Response.receiveJSON
       ( \s h x ->
           ListHoursOfOperationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "HoursOfOperationSummaryList"
+            Prelude.<$> ( x Data..?> "HoursOfOperationSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

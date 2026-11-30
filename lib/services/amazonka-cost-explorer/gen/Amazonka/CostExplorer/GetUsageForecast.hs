@@ -340,8 +340,7 @@ instance Core.AWSRequest GetUsageForecast where
     Response.receiveJSON
       ( \s h x ->
           GetUsageForecastResponse'
-            Prelude.<$> ( x
-                            Data..?> "ForecastResultsByTime"
+            Prelude.<$> ( x Data..?> "ForecastResultsByTime"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Total")

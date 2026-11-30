@@ -167,13 +167,13 @@ instance Core.AWSPager ListIncomingTypedLinks where
     | Core.stop
         ( rs
             Lens.^? listIncomingTypedLinksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listIncomingTypedLinksResponse_linkSpecifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -181,8 +181,8 @@ instance Core.AWSPager ListIncomingTypedLinks where
           rq
             Prelude.& listIncomingTypedLinks_nextToken
               Lens..~ rs
-              Lens.^? listIncomingTypedLinksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listIncomingTypedLinksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListIncomingTypedLinks where
   type

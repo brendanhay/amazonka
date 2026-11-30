@@ -202,8 +202,7 @@ instance Core.AWSRequest BatchUpsertTableRows where
     Response.receiveJSON
       ( \s h x ->
           BatchUpsertTableRowsResponse'
-            Prelude.<$> ( x
-                            Data..?> "failedBatchItems"
+            Prelude.<$> ( x Data..?> "failedBatchItems"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

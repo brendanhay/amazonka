@@ -141,7 +141,7 @@ instance Core.AWSPager ListFlowDefinitions where
     | Core.stop
         ( rs
             Lens.^? listFlowDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -154,8 +154,8 @@ instance Core.AWSPager ListFlowDefinitions where
           rq
             Prelude.& listFlowDefinitions_nextToken
               Lens..~ rs
-              Lens.^? listFlowDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFlowDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFlowDefinitions where
   type
@@ -169,8 +169,7 @@ instance Core.AWSRequest ListFlowDefinitions where
           ListFlowDefinitionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "FlowDefinitionSummaries"
+            Prelude.<*> ( x Data..?> "FlowDefinitionSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

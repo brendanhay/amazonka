@@ -123,8 +123,7 @@ instance Core.AWSRequest BatchGetPartition where
       ( \s h x ->
           BatchGetPartitionResponse'
             Prelude.<$> (x Data..?> "Partitions" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "UnprocessedKeys"
+            Prelude.<*> ( x Data..?> "UnprocessedKeys"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

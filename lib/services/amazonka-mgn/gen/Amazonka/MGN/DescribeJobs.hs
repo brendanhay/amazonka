@@ -107,14 +107,12 @@ instance Core.AWSPager DescribeJobs where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeJobsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? describeJobsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeJobsResponse_items
-            Prelude.. Lens._Just
+            Lens.^? describeJobsResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +120,7 @@ instance Core.AWSPager DescribeJobs where
           rq
             Prelude.& describeJobs_nextToken
               Lens..~ rs
-              Lens.^? describeJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeJobsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeJobs where
   type AWSResponse DescribeJobs = DescribeJobsResponse

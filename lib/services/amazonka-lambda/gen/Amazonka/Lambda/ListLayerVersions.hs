@@ -134,13 +134,13 @@ instance Core.AWSPager ListLayerVersions where
     | Core.stop
         ( rs
             Lens.^? listLayerVersionsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLayerVersionsResponse_layerVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -148,8 +148,8 @@ instance Core.AWSPager ListLayerVersions where
           rq
             Prelude.& listLayerVersions_marker
               Lens..~ rs
-              Lens.^? listLayerVersionsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listLayerVersionsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLayerVersions where
   type

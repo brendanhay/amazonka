@@ -120,14 +120,14 @@ instance Core.AWSPager ListTargetsByRule where
     | Core.stop
         ( rs
             Lens.^? listTargetsByRuleResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTargetsByRuleResponse_targets
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -135,8 +135,8 @@ instance Core.AWSPager ListTargetsByRule where
           rq
             Prelude.& listTargetsByRule_nextToken
               Lens..~ rs
-              Lens.^? listTargetsByRuleResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTargetsByRuleResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTargetsByRule where
   type

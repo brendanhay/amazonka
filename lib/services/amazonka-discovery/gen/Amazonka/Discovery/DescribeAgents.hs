@@ -147,13 +147,13 @@ instance Core.AWSPager DescribeAgents where
     | Core.stop
         ( rs
             Lens.^? describeAgentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAgentsResponse_agentsInfo
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -161,8 +161,7 @@ instance Core.AWSPager DescribeAgents where
           rq
             Prelude.& describeAgents_nextToken
               Lens..~ rs
-              Lens.^? describeAgentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAgentsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAgents where
   type

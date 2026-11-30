@@ -168,13 +168,13 @@ instance Core.AWSPager ListResourceInventory where
     | Core.stop
         ( rs
             Lens.^? listResourceInventoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResourceInventoryResponse_resourceInventoryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -182,8 +182,8 @@ instance Core.AWSPager ListResourceInventory where
           rq
             Prelude.& listResourceInventory_nextToken
               Lens..~ rs
-              Lens.^? listResourceInventoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResourceInventoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResourceInventory where
   type
@@ -196,8 +196,7 @@ instance Core.AWSRequest ListResourceInventory where
       ( \s h x ->
           ListResourceInventoryResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResourceInventoryList"
+            Prelude.<*> ( x Data..?> "ResourceInventoryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

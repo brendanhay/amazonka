@@ -123,13 +123,13 @@ instance Core.AWSPager GetVehicleStatus where
     | Core.stop
         ( rs
             Lens.^? getVehicleStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getVehicleStatusResponse_campaigns
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +137,8 @@ instance Core.AWSPager GetVehicleStatus where
           rq
             Prelude.& getVehicleStatus_nextToken
               Lens..~ rs
-              Lens.^? getVehicleStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getVehicleStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetVehicleStatus where
   type

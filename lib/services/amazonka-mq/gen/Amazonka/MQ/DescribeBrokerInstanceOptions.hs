@@ -136,8 +136,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeBrokerInstanceOptionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "brokerInstanceOptions"
+            Prelude.<$> ( x Data..?> "brokerInstanceOptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "maxResults")

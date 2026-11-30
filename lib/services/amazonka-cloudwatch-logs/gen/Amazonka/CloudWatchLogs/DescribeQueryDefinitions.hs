@@ -114,8 +114,7 @@ instance Core.AWSRequest DescribeQueryDefinitions where
       ( \s h x ->
           DescribeQueryDefinitionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "queryDefinitions"
+            Prelude.<*> ( x Data..?> "queryDefinitions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

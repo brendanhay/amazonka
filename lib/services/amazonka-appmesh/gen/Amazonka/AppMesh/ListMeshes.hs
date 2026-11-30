@@ -132,8 +132,7 @@ instance Core.AWSPager ListMeshes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listMeshesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listMeshesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. listMeshesResponse_meshes) =
@@ -143,8 +142,7 @@ instance Core.AWSPager ListMeshes where
           rq
             Prelude.& listMeshes_nextToken
               Lens..~ rs
-              Lens.^? listMeshesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMeshesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMeshes where
   type AWSResponse ListMeshes = ListMeshesResponse

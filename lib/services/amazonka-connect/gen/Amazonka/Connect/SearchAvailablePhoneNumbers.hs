@@ -159,13 +159,13 @@ instance Core.AWSPager SearchAvailablePhoneNumbers where
     | Core.stop
         ( rs
             Lens.^? searchAvailablePhoneNumbersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchAvailablePhoneNumbersResponse_availableNumbersList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -173,8 +173,8 @@ instance Core.AWSPager SearchAvailablePhoneNumbers where
           rq
             Prelude.& searchAvailablePhoneNumbers_nextToken
               Lens..~ rs
-              Lens.^? searchAvailablePhoneNumbersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchAvailablePhoneNumbersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchAvailablePhoneNumbers where
   type
@@ -186,8 +186,7 @@ instance Core.AWSRequest SearchAvailablePhoneNumbers where
     Response.receiveJSON
       ( \s h x ->
           SearchAvailablePhoneNumbersResponse'
-            Prelude.<$> ( x
-                            Data..?> "AvailableNumbersList"
+            Prelude.<$> ( x Data..?> "AvailableNumbersList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

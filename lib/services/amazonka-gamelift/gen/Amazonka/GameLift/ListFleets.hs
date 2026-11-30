@@ -163,15 +163,14 @@ instance Core.AWSPager ListFleets where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listFleetsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listFleetsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFleetsResponse_fleetIds
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -179,8 +178,7 @@ instance Core.AWSPager ListFleets where
           rq
             Prelude.& listFleets_nextToken
               Lens..~ rs
-              Lens.^? listFleetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFleetsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFleets where
   type AWSResponse ListFleets = ListFleetsResponse

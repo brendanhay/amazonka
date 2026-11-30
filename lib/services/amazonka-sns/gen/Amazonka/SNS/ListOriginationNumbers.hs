@@ -97,13 +97,13 @@ instance Core.AWSPager ListOriginationNumbers where
     | Core.stop
         ( rs
             Lens.^? listOriginationNumbersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOriginationNumbersResponse_phoneNumbers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +111,8 @@ instance Core.AWSPager ListOriginationNumbers where
           rq
             Prelude.& listOriginationNumbers_nextToken
               Lens..~ rs
-              Lens.^? listOriginationNumbersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOriginationNumbersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOriginationNumbers where
   type

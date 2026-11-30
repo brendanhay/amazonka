@@ -140,7 +140,7 @@ instance
     | Core.stop
         ( rs
             Lens.^? listEnvironmentTemplateVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -153,8 +153,8 @@ instance
           rq
             Prelude.& listEnvironmentTemplateVersions_nextToken
               Lens..~ rs
-              Lens.^? listEnvironmentTemplateVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEnvironmentTemplateVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -171,8 +171,7 @@ instance
           ListEnvironmentTemplateVersionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "templateVersions"
+            Prelude.<*> ( x Data..?> "templateVersions"
                             Core..!@ Prelude.mempty
                         )
       )

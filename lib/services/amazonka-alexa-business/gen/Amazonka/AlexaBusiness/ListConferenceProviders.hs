@@ -96,13 +96,13 @@ instance Core.AWSPager ListConferenceProviders where
     | Core.stop
         ( rs
             Lens.^? listConferenceProvidersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listConferenceProvidersResponse_conferenceProviders
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -110,8 +110,8 @@ instance Core.AWSPager ListConferenceProviders where
           rq
             Prelude.& listConferenceProviders_nextToken
               Lens..~ rs
-              Lens.^? listConferenceProvidersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listConferenceProvidersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListConferenceProviders where
   type
@@ -123,8 +123,7 @@ instance Core.AWSRequest ListConferenceProviders where
     Response.receiveJSON
       ( \s h x ->
           ListConferenceProvidersResponse'
-            Prelude.<$> ( x
-                            Data..?> "ConferenceProviders"
+            Prelude.<$> ( x Data..?> "ConferenceProviders"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

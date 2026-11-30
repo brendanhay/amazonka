@@ -179,8 +179,7 @@ instance Data.FromXML GlobalCluster where
       Prelude.<*> (x Data..@? "FailoverState")
       Prelude.<*> (x Data..@? "GlobalClusterArn")
       Prelude.<*> (x Data..@? "GlobalClusterIdentifier")
-      Prelude.<*> ( x
-                      Data..@? "GlobalClusterMembers"
+      Prelude.<*> ( x Data..@? "GlobalClusterMembers"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "GlobalClusterMember")
                   )

@@ -95,13 +95,13 @@ instance Core.AWSPager ListBulkDeployments where
     | Core.stop
         ( rs
             Lens.^? listBulkDeploymentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBulkDeploymentsResponse_bulkDeployments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -109,8 +109,8 @@ instance Core.AWSPager ListBulkDeployments where
           rq
             Prelude.& listBulkDeployments_nextToken
               Lens..~ rs
-              Lens.^? listBulkDeploymentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBulkDeploymentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBulkDeployments where
   type
@@ -122,8 +122,7 @@ instance Core.AWSRequest ListBulkDeployments where
     Response.receiveJSON
       ( \s h x ->
           ListBulkDeploymentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "BulkDeployments"
+            Prelude.<$> ( x Data..?> "BulkDeployments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

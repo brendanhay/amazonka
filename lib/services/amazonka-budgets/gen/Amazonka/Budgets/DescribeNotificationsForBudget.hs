@@ -130,13 +130,13 @@ instance Core.AWSPager DescribeNotificationsForBudget where
     | Core.stop
         ( rs
             Lens.^? describeNotificationsForBudgetResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeNotificationsForBudgetResponse_notifications
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance Core.AWSPager DescribeNotificationsForBudget where
           rq
             Prelude.& describeNotificationsForBudget_nextToken
               Lens..~ rs
-              Lens.^? describeNotificationsForBudgetResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeNotificationsForBudgetResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

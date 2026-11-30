@@ -173,13 +173,13 @@ instance Core.AWSPager GetTimeSeriesServiceStatistics where
     | Core.stop
         ( rs
             Lens.^? getTimeSeriesServiceStatisticsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getTimeSeriesServiceStatisticsResponse_timeSeriesServiceStatistics
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -187,8 +187,8 @@ instance Core.AWSPager GetTimeSeriesServiceStatistics where
           rq
             Prelude.& getTimeSeriesServiceStatistics_nextToken
               Lens..~ rs
-              Lens.^? getTimeSeriesServiceStatisticsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getTimeSeriesServiceStatisticsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -205,8 +205,7 @@ instance
           GetTimeSeriesServiceStatisticsResponse'
             Prelude.<$> (x Data..?> "ContainsOldGroupVersions")
             Prelude.<*> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TimeSeriesServiceStatistics"
+            Prelude.<*> ( x Data..?> "TimeSeriesServiceStatistics"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

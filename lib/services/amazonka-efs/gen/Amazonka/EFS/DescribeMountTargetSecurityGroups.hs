@@ -104,8 +104,7 @@ instance
       ( \s h x ->
           DescribeMountTargetSecurityGroupsResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "SecurityGroups"
+            Prelude.<*> ( x Data..?> "SecurityGroups"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -251,8 +251,7 @@ instance Core.AWSRequest GetEventPrediction where
     Response.receiveJSON
       ( \s h x ->
           GetEventPredictionResponse'
-            Prelude.<$> ( x
-                            Data..?> "externalModelOutputs"
+            Prelude.<$> ( x Data..?> "externalModelOutputs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "modelScores" Core..!@ Prelude.mempty)

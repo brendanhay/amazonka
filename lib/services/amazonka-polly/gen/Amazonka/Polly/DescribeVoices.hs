@@ -158,13 +158,12 @@ instance Core.AWSPager DescribeVoices where
     | Core.stop
         ( rs
             Lens.^? describeVoicesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeVoicesResponse_voices
-            Prelude.. Lens._Just
+            Lens.^? describeVoicesResponse_voices Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -172,8 +171,7 @@ instance Core.AWSPager DescribeVoices where
           rq
             Prelude.& describeVoices_nextToken
               Lens..~ rs
-              Lens.^? describeVoicesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVoicesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeVoices where
   type

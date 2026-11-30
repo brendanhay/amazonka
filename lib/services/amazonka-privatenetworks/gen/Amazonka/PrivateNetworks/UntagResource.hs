@@ -77,8 +77,7 @@ newUntagResource pResourceArn_ pTagKeys_ =
   UntagResource'
     { resourceArn = pResourceArn_,
       tagKeys =
-        Data._Sensitive
-          Prelude.. Lens.coerced
+        Data._Sensitive Prelude.. Lens.coerced
           Lens.# pTagKeys_
     }
 

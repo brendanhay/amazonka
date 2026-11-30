@@ -179,14 +179,12 @@ instance Core.AWSPager ListUsers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listUsersResponse_isTruncated
-            Prelude.. Lens._Just
+            Lens.^? listUsersResponse_isTruncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listUsersResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listUsersResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -194,8 +192,7 @@ instance Core.AWSPager ListUsers where
           rq
             Prelude.& listUsers_marker
               Lens..~ rs
-              Lens.^? listUsersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listUsersResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUsers where
   type AWSResponse ListUsers = ListUsersResponse

@@ -189,13 +189,13 @@ instance Core.AWSPager GetDifferences where
     | Core.stop
         ( rs
             Lens.^? getDifferencesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getDifferencesResponse_differences
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -203,8 +203,7 @@ instance Core.AWSPager GetDifferences where
           rq
             Prelude.& getDifferences_nextToken
               Lens..~ rs
-              Lens.^? getDifferencesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getDifferencesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDifferences where
   type

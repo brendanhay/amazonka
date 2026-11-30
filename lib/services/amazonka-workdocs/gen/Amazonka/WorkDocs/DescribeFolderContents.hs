@@ -171,19 +171,19 @@ instance Core.AWSPager DescribeFolderContents where
     | Core.stop
         ( rs
             Lens.^? describeFolderContentsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFolderContentsResponse_folders
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFolderContentsResponse_documents
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -191,8 +191,8 @@ instance Core.AWSPager DescribeFolderContents where
           rq
             Prelude.& describeFolderContents_marker
               Lens..~ rs
-              Lens.^? describeFolderContentsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeFolderContentsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeFolderContents where
   type

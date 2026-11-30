@@ -114,8 +114,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListFailuresForLicenseConfigurationOperationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "LicenseOperationFailureList"
+            Prelude.<$> ( x Data..?> "LicenseOperationFailureList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

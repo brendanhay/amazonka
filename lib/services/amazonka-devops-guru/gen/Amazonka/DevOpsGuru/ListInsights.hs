@@ -118,20 +118,19 @@ instance Core.AWSPager ListInsights where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listInsightsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listInsightsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInsightsResponse_proactiveInsights
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInsightsResponse_reactiveInsights
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +138,7 @@ instance Core.AWSPager ListInsights where
           rq
             Prelude.& listInsights_nextToken
               Lens..~ rs
-              Lens.^? listInsightsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listInsightsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInsights where
   type AWSResponse ListInsights = ListInsightsResponse
@@ -151,12 +149,10 @@ instance Core.AWSRequest ListInsights where
       ( \s h x ->
           ListInsightsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ProactiveInsights"
+            Prelude.<*> ( x Data..?> "ProactiveInsights"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "ReactiveInsights"
+            Prelude.<*> ( x Data..?> "ReactiveInsights"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

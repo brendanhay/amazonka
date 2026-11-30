@@ -252,8 +252,7 @@ instance Data.FromXML BlueGreenDeployment where
       Prelude.<*> (x Data..@? "Source")
       Prelude.<*> (x Data..@? "Status")
       Prelude.<*> (x Data..@? "StatusDetails")
-      Prelude.<*> ( x
-                      Data..@? "SwitchoverDetails"
+      Prelude.<*> ( x Data..@? "SwitchoverDetails"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

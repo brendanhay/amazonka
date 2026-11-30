@@ -68,8 +68,7 @@ instance Data.FromXML NodeGroupUpdateStatus where
   parseXML x =
     NodeGroupUpdateStatus'
       Prelude.<$> (x Data..@? "NodeGroupId")
-      Prelude.<*> ( x
-                      Data..@? "NodeGroupMemberUpdateStatus"
+      Prelude.<*> ( x Data..@? "NodeGroupMemberUpdateStatus"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "NodeGroupMemberUpdateStatus")

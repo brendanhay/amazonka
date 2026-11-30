@@ -163,8 +163,7 @@ instance Core.AWSRequest DescribeCanariesLastRun where
     Response.receiveJSON
       ( \s h x ->
           DescribeCanariesLastRunResponse'
-            Prelude.<$> ( x
-                            Data..?> "CanariesLastRun"
+            Prelude.<$> ( x Data..?> "CanariesLastRun"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -227,13 +227,13 @@ instance Core.AWSPager DescribeBlueGreenDeployments where
     | Core.stop
         ( rs
             Lens.^? describeBlueGreenDeploymentsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeBlueGreenDeploymentsResponse_blueGreenDeployments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -241,8 +241,8 @@ instance Core.AWSPager DescribeBlueGreenDeployments where
           rq
             Prelude.& describeBlueGreenDeployments_marker
               Lens..~ rs
-              Lens.^? describeBlueGreenDeploymentsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeBlueGreenDeploymentsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeBlueGreenDeployments where
   type
@@ -255,8 +255,7 @@ instance Core.AWSRequest DescribeBlueGreenDeployments where
       "DescribeBlueGreenDeploymentsResult"
       ( \s h x ->
           DescribeBlueGreenDeploymentsResponse'
-            Prelude.<$> ( x
-                            Data..@? "BlueGreenDeployments"
+            Prelude.<$> ( x Data..@? "BlueGreenDeployments"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

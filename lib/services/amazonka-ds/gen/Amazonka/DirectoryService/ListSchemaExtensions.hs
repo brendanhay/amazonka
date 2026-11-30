@@ -110,13 +110,13 @@ instance Core.AWSPager ListSchemaExtensions where
     | Core.stop
         ( rs
             Lens.^? listSchemaExtensionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSchemaExtensionsResponse_schemaExtensionsInfo
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance Core.AWSPager ListSchemaExtensions where
           rq
             Prelude.& listSchemaExtensions_nextToken
               Lens..~ rs
-              Lens.^? listSchemaExtensionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSchemaExtensionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSchemaExtensions where
   type
@@ -138,8 +138,7 @@ instance Core.AWSRequest ListSchemaExtensions where
       ( \s h x ->
           ListSchemaExtensionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SchemaExtensionsInfo"
+            Prelude.<*> ( x Data..?> "SchemaExtensionsInfo"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -98,13 +98,13 @@ instance Core.AWSPager GetDevEndpoints where
     | Core.stop
         ( rs
             Lens.^? getDevEndpointsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getDevEndpointsResponse_devEndpoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +112,8 @@ instance Core.AWSPager GetDevEndpoints where
           rq
             Prelude.& getDevEndpoints_nextToken
               Lens..~ rs
-              Lens.^? getDevEndpointsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getDevEndpointsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDevEndpoints where
   type

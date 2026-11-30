@@ -167,8 +167,7 @@ instance Core.AWSRequest ListManagedRuleSets where
     Response.receiveJSON
       ( \s h x ->
           ListManagedRuleSetsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ManagedRuleSets"
+            Prelude.<$> ( x Data..?> "ManagedRuleSets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextMarker")

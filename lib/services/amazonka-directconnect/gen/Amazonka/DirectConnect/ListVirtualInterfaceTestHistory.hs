@@ -158,8 +158,7 @@ instance
       ( \s h x ->
           ListVirtualInterfaceTestHistoryResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "virtualInterfaceTestHistory"
+            Prelude.<*> ( x Data..?> "virtualInterfaceTestHistory"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

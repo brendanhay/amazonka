@@ -728,8 +728,7 @@ instance_state = Lens.lens (\Instance' {state} -> state) (\s@Instance' {} a -> s
 instance Data.FromXML Instance where
   parseXML x =
     Instance'
-      Prelude.<$> ( x
-                      Data..@? "blockDeviceMapping"
+      Prelude.<$> ( x Data..@? "blockDeviceMapping"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
@@ -739,8 +738,7 @@ instance Data.FromXML Instance where
       Prelude.<*> (x Data..@? "clientToken")
       Prelude.<*> (x Data..@? "cpuOptions")
       Prelude.<*> (x Data..@? "ebsOptimized")
-      Prelude.<*> ( x
-                      Data..@? "elasticGpuAssociationSet"
+      Prelude.<*> ( x Data..@? "elasticGpuAssociationSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
@@ -762,8 +760,7 @@ instance Data.FromXML Instance where
                   )
       Prelude.<*> (x Data..@? "maintenanceOptions")
       Prelude.<*> (x Data..@? "metadataOptions")
-      Prelude.<*> ( x
-                      Data..@? "networkInterfaceSet"
+      Prelude.<*> ( x Data..@? "networkInterfaceSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

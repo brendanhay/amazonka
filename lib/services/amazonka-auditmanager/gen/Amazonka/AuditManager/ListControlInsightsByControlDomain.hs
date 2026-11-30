@@ -121,8 +121,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListControlInsightsByControlDomainResponse'
-            Prelude.<$> ( x
-                            Data..?> "controlInsightsMetadata"
+            Prelude.<$> ( x Data..?> "controlInsightsMetadata"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

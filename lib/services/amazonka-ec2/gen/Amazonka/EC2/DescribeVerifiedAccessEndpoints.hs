@@ -162,13 +162,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeVerifiedAccessEndpointsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeVerifiedAccessEndpointsResponse_verifiedAccessEndpoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -176,8 +176,8 @@ instance
           rq
             Prelude.& describeVerifiedAccessEndpoints_nextToken
               Lens..~ rs
-              Lens.^? describeVerifiedAccessEndpointsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVerifiedAccessEndpointsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -193,8 +193,7 @@ instance
       ( \s h x ->
           DescribeVerifiedAccessEndpointsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "verifiedAccessEndpointSet"
+            Prelude.<*> ( x Data..@? "verifiedAccessEndpointSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

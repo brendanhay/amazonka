@@ -140,13 +140,13 @@ instance Core.AWSPager ListResolverEndpoints where
     | Core.stop
         ( rs
             Lens.^? listResolverEndpointsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResolverEndpointsResponse_resolverEndpoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -154,8 +154,8 @@ instance Core.AWSPager ListResolverEndpoints where
           rq
             Prelude.& listResolverEndpoints_nextToken
               Lens..~ rs
-              Lens.^? listResolverEndpointsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResolverEndpointsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResolverEndpoints where
   type
@@ -169,8 +169,7 @@ instance Core.AWSRequest ListResolverEndpoints where
           ListResolverEndpointsResponse'
             Prelude.<$> (x Data..?> "MaxResults")
             Prelude.<*> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResolverEndpoints"
+            Prelude.<*> ( x Data..?> "ResolverEndpoints"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

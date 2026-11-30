@@ -102,13 +102,13 @@ instance Core.AWSPager DescribeSpendLimits where
     | Core.stop
         ( rs
             Lens.^? describeSpendLimitsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSpendLimitsResponse_spendLimits
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -116,8 +116,8 @@ instance Core.AWSPager DescribeSpendLimits where
           rq
             Prelude.& describeSpendLimits_nextToken
               Lens..~ rs
-              Lens.^? describeSpendLimitsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSpendLimitsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSpendLimits where
   type

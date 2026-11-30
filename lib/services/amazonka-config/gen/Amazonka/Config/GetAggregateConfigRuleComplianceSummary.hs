@@ -151,8 +151,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetAggregateConfigRuleComplianceSummaryResponse'
-            Prelude.<$> ( x
-                            Data..?> "AggregateComplianceCounts"
+            Prelude.<$> ( x Data..?> "AggregateComplianceCounts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "GroupByKey")

@@ -103,8 +103,7 @@ orderableDBInstanceOption_vpc = Lens.lens (\OrderableDBInstanceOption' {vpc} -> 
 instance Data.FromXML OrderableDBInstanceOption where
   parseXML x =
     OrderableDBInstanceOption'
-      Prelude.<$> ( x
-                      Data..@? "AvailabilityZones"
+      Prelude.<$> ( x Data..@? "AvailabilityZones"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "AvailabilityZone")
                   )

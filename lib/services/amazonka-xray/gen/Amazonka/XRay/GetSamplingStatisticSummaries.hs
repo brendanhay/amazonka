@@ -84,13 +84,13 @@ instance Core.AWSPager GetSamplingStatisticSummaries where
     | Core.stop
         ( rs
             Lens.^? getSamplingStatisticSummariesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getSamplingStatisticSummariesResponse_samplingStatisticSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -98,8 +98,8 @@ instance Core.AWSPager GetSamplingStatisticSummaries where
           rq
             Prelude.& getSamplingStatisticSummaries_nextToken
               Lens..~ rs
-              Lens.^? getSamplingStatisticSummariesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getSamplingStatisticSummariesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -115,8 +115,7 @@ instance
       ( \s h x ->
           GetSamplingStatisticSummariesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SamplingStatisticSummaries"
+            Prelude.<*> ( x Data..?> "SamplingStatisticSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

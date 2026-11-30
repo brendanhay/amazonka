@@ -184,8 +184,7 @@ instance Core.AWSRequest UpdateGlobalTableSettings where
       ( \s h x ->
           UpdateGlobalTableSettingsResponse'
             Prelude.<$> (x Data..?> "GlobalTableName")
-            Prelude.<*> ( x
-                            Data..?> "ReplicaSettings"
+            Prelude.<*> ( x Data..?> "ReplicaSettings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

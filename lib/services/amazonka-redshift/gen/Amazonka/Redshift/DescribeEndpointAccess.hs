@@ -151,13 +151,13 @@ instance Core.AWSPager DescribeEndpointAccess where
     | Core.stop
         ( rs
             Lens.^? describeEndpointAccessResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEndpointAccessResponse_endpointAccessList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -165,8 +165,8 @@ instance Core.AWSPager DescribeEndpointAccess where
           rq
             Prelude.& describeEndpointAccess_marker
               Lens..~ rs
-              Lens.^? describeEndpointAccessResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeEndpointAccessResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeEndpointAccess where
   type
@@ -179,8 +179,7 @@ instance Core.AWSRequest DescribeEndpointAccess where
       "DescribeEndpointAccessResult"
       ( \s h x ->
           DescribeEndpointAccessResponse'
-            Prelude.<$> ( x
-                            Data..@? "EndpointAccessList"
+            Prelude.<$> ( x Data..@? "EndpointAccessList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

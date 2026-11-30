@@ -101,7 +101,7 @@ instance Core.AWSPager ListWorkgroups where
     | Core.stop
         ( rs
             Lens.^? listWorkgroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -112,8 +112,7 @@ instance Core.AWSPager ListWorkgroups where
           rq
             Prelude.& listWorkgroups_nextToken
               Lens..~ rs
-              Lens.^? listWorkgroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorkgroupsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorkgroups where
   type

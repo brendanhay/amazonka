@@ -167,8 +167,7 @@ instance Core.AWSRequest DescribePortfolioShares where
       ( \s h x ->
           DescribePortfolioSharesResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "PortfolioShareDetails"
+            Prelude.<*> ( x Data..?> "PortfolioShareDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -143,8 +143,7 @@ instance
           DescribeReplicationInstanceTaskLogsResponse'
             Prelude.<$> (x Data..?> "Marker")
             Prelude.<*> (x Data..?> "ReplicationInstanceArn")
-            Prelude.<*> ( x
-                            Data..?> "ReplicationInstanceTaskLogs"
+            Prelude.<*> ( x Data..?> "ReplicationInstanceTaskLogs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

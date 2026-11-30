@@ -149,13 +149,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeReservedNodeExchangeStatusResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedNodeExchangeStatusResponse_reservedNodeExchangeStatusDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -163,8 +163,8 @@ instance
           rq
             Prelude.& describeReservedNodeExchangeStatus_marker
               Lens..~ rs
-              Lens.^? describeReservedNodeExchangeStatusResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeReservedNodeExchangeStatusResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -181,8 +181,7 @@ instance
       ( \s h x ->
           DescribeReservedNodeExchangeStatusResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "ReservedNodeExchangeStatusDetails"
+            Prelude.<*> ( x Data..@? "ReservedNodeExchangeStatusDetails"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               (Data.parseXMLList "ReservedNodeExchangeStatus")

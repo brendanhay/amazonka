@@ -177,13 +177,13 @@ instance Core.AWSPager ListWhatIfForecastExports where
     | Core.stop
         ( rs
             Lens.^? listWhatIfForecastExportsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listWhatIfForecastExportsResponse_whatIfForecastExports
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -191,8 +191,8 @@ instance Core.AWSPager ListWhatIfForecastExports where
           rq
             Prelude.& listWhatIfForecastExports_nextToken
               Lens..~ rs
-              Lens.^? listWhatIfForecastExportsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWhatIfForecastExportsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWhatIfForecastExports where
   type
@@ -205,8 +205,7 @@ instance Core.AWSRequest ListWhatIfForecastExports where
       ( \s h x ->
           ListWhatIfForecastExportsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "WhatIfForecastExports"
+            Prelude.<*> ( x Data..?> "WhatIfForecastExports"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

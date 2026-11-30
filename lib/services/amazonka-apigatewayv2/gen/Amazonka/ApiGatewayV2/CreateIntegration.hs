@@ -632,16 +632,13 @@ instance Core.AWSRequest CreateIntegration where
             Prelude.<*> (x Data..?> "integrationUri")
             Prelude.<*> (x Data..?> "passthroughBehavior")
             Prelude.<*> (x Data..?> "payloadFormatVersion")
-            Prelude.<*> ( x
-                            Data..?> "requestParameters"
+            Prelude.<*> ( x Data..?> "requestParameters"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "requestTemplates"
+            Prelude.<*> ( x Data..?> "requestTemplates"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "responseParameters"
+            Prelude.<*> ( x Data..?> "responseParameters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "templateSelectionExpression")

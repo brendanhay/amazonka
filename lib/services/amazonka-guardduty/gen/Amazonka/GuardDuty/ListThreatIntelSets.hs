@@ -127,7 +127,7 @@ instance Core.AWSPager ListThreatIntelSets where
     | Core.stop
         ( rs
             Lens.^? listThreatIntelSetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -140,8 +140,8 @@ instance Core.AWSPager ListThreatIntelSets where
           rq
             Prelude.& listThreatIntelSets_nextToken
               Lens..~ rs
-              Lens.^? listThreatIntelSetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listThreatIntelSetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListThreatIntelSets where
   type
@@ -155,8 +155,7 @@ instance Core.AWSRequest ListThreatIntelSets where
           ListThreatIntelSetsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "threatIntelSetIds"
+            Prelude.<*> ( x Data..?> "threatIntelSetIds"
                             Core..!@ Prelude.mempty
                         )
       )

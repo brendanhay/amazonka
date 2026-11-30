@@ -154,13 +154,13 @@ instance Core.AWSPager ListDeviceIdentifiers where
     | Core.stop
         ( rs
             Lens.^? listDeviceIdentifiersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDeviceIdentifiersResponse_deviceIdentifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -168,8 +168,8 @@ instance Core.AWSPager ListDeviceIdentifiers where
           rq
             Prelude.& listDeviceIdentifiers_startToken
               Lens..~ rs
-              Lens.^? listDeviceIdentifiersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDeviceIdentifiersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDeviceIdentifiers where
   type
@@ -181,8 +181,7 @@ instance Core.AWSRequest ListDeviceIdentifiers where
     Response.receiveJSON
       ( \s h x ->
           ListDeviceIdentifiersResponse'
-            Prelude.<$> ( x
-                            Data..?> "deviceIdentifiers"
+            Prelude.<$> ( x Data..?> "deviceIdentifiers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

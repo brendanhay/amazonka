@@ -126,13 +126,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeOrderableReplicationInstancesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOrderableReplicationInstancesResponse_orderableReplicationInstances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +140,8 @@ instance
           rq
             Prelude.& describeOrderableReplicationInstances_marker
               Lens..~ rs
-              Lens.^? describeOrderableReplicationInstancesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeOrderableReplicationInstancesResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -158,8 +158,7 @@ instance
       ( \s h x ->
           DescribeOrderableReplicationInstancesResponse'
             Prelude.<$> (x Data..?> "Marker")
-            Prelude.<*> ( x
-                            Data..?> "OrderableReplicationInstances"
+            Prelude.<*> ( x Data..?> "OrderableReplicationInstances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

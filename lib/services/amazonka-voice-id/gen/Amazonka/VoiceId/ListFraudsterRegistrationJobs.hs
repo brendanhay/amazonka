@@ -132,13 +132,13 @@ instance Core.AWSPager ListFraudsterRegistrationJobs where
     | Core.stop
         ( rs
             Lens.^? listFraudsterRegistrationJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFraudsterRegistrationJobsResponse_jobSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance Core.AWSPager ListFraudsterRegistrationJobs where
           rq
             Prelude.& listFraudsterRegistrationJobs_nextToken
               Lens..~ rs
-              Lens.^? listFraudsterRegistrationJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFraudsterRegistrationJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

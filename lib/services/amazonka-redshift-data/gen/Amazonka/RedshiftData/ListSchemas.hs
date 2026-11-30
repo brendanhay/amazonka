@@ -240,14 +240,12 @@ instance Core.AWSPager ListSchemas where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listSchemasResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listSchemasResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listSchemasResponse_schemas
-            Prelude.. Lens._Just
+            Lens.^? listSchemasResponse_schemas Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -255,8 +253,7 @@ instance Core.AWSPager ListSchemas where
           rq
             Prelude.& listSchemas_nextToken
               Lens..~ rs
-              Lens.^? listSchemasResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSchemasResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSchemas where
   type AWSResponse ListSchemas = ListSchemasResponse

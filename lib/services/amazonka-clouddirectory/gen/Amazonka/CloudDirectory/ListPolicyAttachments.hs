@@ -142,13 +142,13 @@ instance Core.AWSPager ListPolicyAttachments where
     | Core.stop
         ( rs
             Lens.^? listPolicyAttachmentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPolicyAttachmentsResponse_objectIdentifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -156,8 +156,8 @@ instance Core.AWSPager ListPolicyAttachments where
           rq
             Prelude.& listPolicyAttachments_nextToken
               Lens..~ rs
-              Lens.^? listPolicyAttachmentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPolicyAttachmentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPolicyAttachments where
   type
@@ -170,8 +170,7 @@ instance Core.AWSRequest ListPolicyAttachments where
       ( \s h x ->
           ListPolicyAttachmentsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ObjectIdentifiers"
+            Prelude.<*> ( x Data..?> "ObjectIdentifiers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

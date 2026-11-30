@@ -114,13 +114,13 @@ instance Core.AWSPager ListRetainedMessages where
     | Core.stop
         ( rs
             Lens.^? listRetainedMessagesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRetainedMessagesResponse_retainedTopics
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -128,8 +128,8 @@ instance Core.AWSPager ListRetainedMessages where
           rq
             Prelude.& listRetainedMessages_nextToken
               Lens..~ rs
-              Lens.^? listRetainedMessagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRetainedMessagesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRetainedMessages where
   type

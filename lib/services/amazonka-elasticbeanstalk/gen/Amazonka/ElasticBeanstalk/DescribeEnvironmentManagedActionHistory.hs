@@ -118,14 +118,14 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeEnvironmentManagedActionHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEnvironmentManagedActionHistoryResponse_managedActionHistoryItems
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +133,8 @@ instance
           rq
             Prelude.& describeEnvironmentManagedActionHistory_nextToken
               Lens..~ rs
-              Lens.^? describeEnvironmentManagedActionHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEnvironmentManagedActionHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -151,8 +151,7 @@ instance
       "DescribeEnvironmentManagedActionHistoryResult"
       ( \s h x ->
           DescribeEnvironmentManagedActionHistoryResponse'
-            Prelude.<$> ( x
-                            Data..@? "ManagedActionHistoryItems"
+            Prelude.<$> ( x Data..@? "ManagedActionHistoryItems"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList1 "member")
                         )

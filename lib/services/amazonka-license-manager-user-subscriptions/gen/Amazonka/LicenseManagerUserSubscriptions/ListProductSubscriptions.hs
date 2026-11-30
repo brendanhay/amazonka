@@ -133,13 +133,13 @@ instance Core.AWSPager ListProductSubscriptions where
     | Core.stop
         ( rs
             Lens.^? listProductSubscriptionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listProductSubscriptionsResponse_productUserSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -147,8 +147,8 @@ instance Core.AWSPager ListProductSubscriptions where
           rq
             Prelude.& listProductSubscriptions_nextToken
               Lens..~ rs
-              Lens.^? listProductSubscriptionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listProductSubscriptionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListProductSubscriptions where
   type
@@ -161,8 +161,7 @@ instance Core.AWSRequest ListProductSubscriptions where
       ( \s h x ->
           ListProductSubscriptionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ProductUserSummaries"
+            Prelude.<*> ( x Data..?> "ProductUserSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -180,14 +180,12 @@ instance Core.AWSPager ListPolicies where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listPoliciesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listPoliciesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listPoliciesResponse_policies
-            Prelude.. Lens._Just
+            Lens.^? listPoliciesResponse_policies Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -195,8 +193,7 @@ instance Core.AWSPager ListPolicies where
           rq
             Prelude.& listPolicies_nextToken
               Lens..~ rs
-              Lens.^? listPoliciesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPoliciesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPolicies where
   type AWSResponse ListPolicies = ListPoliciesResponse

@@ -127,8 +127,7 @@ instance Core.AWSRequest GetWorkflow where
             Prelude.<*> (x Data..?> "id")
             Prelude.<*> (x Data..?> "main")
             Prelude.<*> (x Data..?> "name")
-            Prelude.<*> ( x
-                            Data..?> "parameterTemplate"
+            Prelude.<*> ( x Data..?> "parameterTemplate"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "status")

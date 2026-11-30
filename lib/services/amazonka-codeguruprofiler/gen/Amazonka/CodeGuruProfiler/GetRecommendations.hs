@@ -227,8 +227,7 @@ instance Core.AWSRequest GetRecommendations where
             Prelude.<*> (x Data..:> "profileEndTime")
             Prelude.<*> (x Data..:> "profileStartTime")
             Prelude.<*> (x Data..:> "profilingGroupName")
-            Prelude.<*> ( x
-                            Data..?> "recommendations"
+            Prelude.<*> ( x Data..?> "recommendations"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -110,13 +110,13 @@ instance Core.AWSPager ListStreamingImages where
     | Core.stop
         ( rs
             Lens.^? listStreamingImagesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listStreamingImagesResponse_streamingImages
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance Core.AWSPager ListStreamingImages where
           rq
             Prelude.& listStreamingImages_nextToken
               Lens..~ rs
-              Lens.^? listStreamingImagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStreamingImagesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStreamingImages where
   type
@@ -138,8 +138,7 @@ instance Core.AWSRequest ListStreamingImages where
       ( \s h x ->
           ListStreamingImagesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "streamingImages"
+            Prelude.<*> ( x Data..?> "streamingImages"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

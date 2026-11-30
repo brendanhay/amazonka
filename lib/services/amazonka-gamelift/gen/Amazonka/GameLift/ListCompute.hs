@@ -129,14 +129,12 @@ instance Core.AWSPager ListCompute where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listComputeResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listComputeResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listComputeResponse_computeList
-            Prelude.. Lens._Just
+            Lens.^? listComputeResponse_computeList Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +142,7 @@ instance Core.AWSPager ListCompute where
           rq
             Prelude.& listCompute_nextToken
               Lens..~ rs
-              Lens.^? listComputeResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listComputeResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCompute where
   type AWSResponse ListCompute = ListComputeResponse

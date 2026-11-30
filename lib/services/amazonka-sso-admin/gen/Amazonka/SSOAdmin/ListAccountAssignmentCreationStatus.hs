@@ -131,13 +131,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listAccountAssignmentCreationStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAccountAssignmentCreationStatusResponse_accountAssignmentsCreationStatus
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance
           rq
             Prelude.& listAccountAssignmentCreationStatus_nextToken
               Lens..~ rs
-              Lens.^? listAccountAssignmentCreationStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAccountAssignmentCreationStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -161,8 +161,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAccountAssignmentCreationStatusResponse'
-            Prelude.<$> ( x
-                            Data..?> "AccountAssignmentsCreationStatus"
+            Prelude.<$> ( x Data..?> "AccountAssignmentsCreationStatus"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

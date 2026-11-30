@@ -115,13 +115,13 @@ instance Core.AWSPager ListVariantImportJobs where
     | Core.stop
         ( rs
             Lens.^? listVariantImportJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listVariantImportJobsResponse_variantImportJobs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager ListVariantImportJobs where
           rq
             Prelude.& listVariantImportJobs_nextToken
               Lens..~ rs
-              Lens.^? listVariantImportJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVariantImportJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVariantImportJobs where
   type
@@ -143,8 +143,7 @@ instance Core.AWSRequest ListVariantImportJobs where
       ( \s h x ->
           ListVariantImportJobsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "variantImportJobs"
+            Prelude.<*> ( x Data..?> "variantImportJobs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

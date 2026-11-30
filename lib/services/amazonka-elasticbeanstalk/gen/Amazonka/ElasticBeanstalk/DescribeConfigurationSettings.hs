@@ -159,8 +159,7 @@ instance
       "DescribeConfigurationSettingsResult"
       ( \s h x ->
           DescribeConfigurationSettingsResponse'
-            Prelude.<$> ( x
-                            Data..@? "ConfigurationSettings"
+            Prelude.<$> ( x Data..@? "ConfigurationSettings"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

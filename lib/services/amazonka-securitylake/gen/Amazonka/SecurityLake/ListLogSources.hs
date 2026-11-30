@@ -153,7 +153,7 @@ instance Core.AWSPager ListLogSources where
     | Core.stop
         ( rs
             Lens.^? listLogSourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -166,8 +166,7 @@ instance Core.AWSPager ListLogSources where
           rq
             Prelude.& listLogSources_nextToken
               Lens..~ rs
-              Lens.^? listLogSourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLogSourcesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLogSources where
   type
@@ -181,8 +180,7 @@ instance Core.AWSRequest ListLogSources where
           ListLogSourcesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "regionSourceTypesAccountsList"
+            Prelude.<*> ( x Data..?> "regionSourceTypesAccountsList"
                             Core..!@ Prelude.mempty
                         )
       )

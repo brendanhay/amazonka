@@ -130,13 +130,13 @@ instance Core.AWSPager ListResourcesForTagOption where
     | Core.stop
         ( rs
             Lens.^? listResourcesForTagOptionResponse_pageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResourcesForTagOptionResponse_resourceDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance Core.AWSPager ListResourcesForTagOption where
           rq
             Prelude.& listResourcesForTagOption_pageToken
               Lens..~ rs
-              Lens.^? listResourcesForTagOptionResponse_pageToken
-              Prelude.. Lens._Just
+                Lens.^? listResourcesForTagOptionResponse_pageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResourcesForTagOption where
   type
@@ -158,8 +158,7 @@ instance Core.AWSRequest ListResourcesForTagOption where
       ( \s h x ->
           ListResourcesForTagOptionResponse'
             Prelude.<$> (x Data..?> "PageToken")
-            Prelude.<*> ( x
-                            Data..?> "ResourceDetails"
+            Prelude.<*> ( x Data..?> "ResourceDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

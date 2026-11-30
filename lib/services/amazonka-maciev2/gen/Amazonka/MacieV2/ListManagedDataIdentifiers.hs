@@ -87,13 +87,13 @@ instance Core.AWSPager ListManagedDataIdentifiers where
     | Core.stop
         ( rs
             Lens.^? listManagedDataIdentifiersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listManagedDataIdentifiersResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -101,8 +101,8 @@ instance Core.AWSPager ListManagedDataIdentifiers where
           rq
             Prelude.& listManagedDataIdentifiers_nextToken
               Lens..~ rs
-              Lens.^? listManagedDataIdentifiersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listManagedDataIdentifiersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListManagedDataIdentifiers where
   type

@@ -132,13 +132,13 @@ instance Core.AWSPager SearchDashboards where
     | Core.stop
         ( rs
             Lens.^? searchDashboardsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchDashboardsResponse_dashboardSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance Core.AWSPager SearchDashboards where
           rq
             Prelude.& searchDashboards_nextToken
               Lens..~ rs
-              Lens.^? searchDashboardsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchDashboardsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchDashboards where
   type
@@ -159,8 +159,7 @@ instance Core.AWSRequest SearchDashboards where
     Response.receiveJSON
       ( \s h x ->
           SearchDashboardsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DashboardSummaryList"
+            Prelude.<$> ( x Data..?> "DashboardSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

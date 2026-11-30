@@ -96,19 +96,19 @@ instance Core.AWSPager GetOfferingStatus where
     | Core.stop
         ( rs
             Lens.^? getOfferingStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getOfferingStatusResponse_current
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getOfferingStatusResponse_nextPeriod
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -116,8 +116,8 @@ instance Core.AWSPager GetOfferingStatus where
           rq
             Prelude.& getOfferingStatus_nextToken
               Lens..~ rs
-              Lens.^? getOfferingStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getOfferingStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetOfferingStatus where
   type

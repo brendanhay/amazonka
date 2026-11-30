@@ -125,13 +125,13 @@ instance Core.AWSPager ListWorldTemplates where
     | Core.stop
         ( rs
             Lens.^? listWorldTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listWorldTemplatesResponse_templateSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListWorldTemplates where
           rq
             Prelude.& listWorldTemplates_nextToken
               Lens..~ rs
-              Lens.^? listWorldTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorldTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorldTemplates where
   type
@@ -153,8 +153,7 @@ instance Core.AWSRequest ListWorldTemplates where
       ( \s h x ->
           ListWorldTemplatesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "templateSummaries"
+            Prelude.<*> ( x Data..?> "templateSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

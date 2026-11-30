@@ -135,13 +135,13 @@ instance Core.AWSPager ListContactFlows where
     | Core.stop
         ( rs
             Lens.^? listContactFlowsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listContactFlowsResponse_contactFlowSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -149,8 +149,8 @@ instance Core.AWSPager ListContactFlows where
           rq
             Prelude.& listContactFlows_nextToken
               Lens..~ rs
-              Lens.^? listContactFlowsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listContactFlowsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListContactFlows where
   type
@@ -162,8 +162,7 @@ instance Core.AWSRequest ListContactFlows where
     Response.receiveJSON
       ( \s h x ->
           ListContactFlowsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ContactFlowSummaryList"
+            Prelude.<$> ( x Data..?> "ContactFlowSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

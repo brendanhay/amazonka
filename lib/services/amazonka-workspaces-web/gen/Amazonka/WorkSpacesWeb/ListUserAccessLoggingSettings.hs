@@ -103,8 +103,7 @@ instance
       ( \s h x ->
           ListUserAccessLoggingSettingsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "userAccessLoggingSettings"
+            Prelude.<*> ( x Data..?> "userAccessLoggingSettings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

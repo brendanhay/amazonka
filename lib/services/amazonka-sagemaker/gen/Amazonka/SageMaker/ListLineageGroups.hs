@@ -150,13 +150,13 @@ instance Core.AWSPager ListLineageGroups where
     | Core.stop
         ( rs
             Lens.^? listLineageGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLineageGroupsResponse_lineageGroupSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -164,8 +164,8 @@ instance Core.AWSPager ListLineageGroups where
           rq
             Prelude.& listLineageGroups_nextToken
               Lens..~ rs
-              Lens.^? listLineageGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLineageGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLineageGroups where
   type
@@ -177,8 +177,7 @@ instance Core.AWSRequest ListLineageGroups where
     Response.receiveJSON
       ( \s h x ->
           ListLineageGroupsResponse'
-            Prelude.<$> ( x
-                            Data..?> "LineageGroupSummaries"
+            Prelude.<$> ( x Data..?> "LineageGroupSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

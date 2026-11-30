@@ -110,8 +110,7 @@ instance Core.AWSRequest DescribeMultiplexProgram where
             Prelude.<$> (x Data..?> "channelId")
             Prelude.<*> (x Data..?> "multiplexProgramSettings")
             Prelude.<*> (x Data..?> "packetIdentifiersMap")
-            Prelude.<*> ( x
-                            Data..?> "pipelineDetails"
+            Prelude.<*> ( x Data..?> "pipelineDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "programName")

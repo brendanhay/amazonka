@@ -166,8 +166,7 @@ instance
           DescribeFleetLocationAttributesResponse'
             Prelude.<$> (x Data..?> "FleetArn")
             Prelude.<*> (x Data..?> "FleetId")
-            Prelude.<*> ( x
-                            Data..?> "LocationAttributes"
+            Prelude.<*> ( x Data..?> "LocationAttributes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

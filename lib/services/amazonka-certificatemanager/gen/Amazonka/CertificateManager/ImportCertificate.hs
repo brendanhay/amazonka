@@ -181,8 +181,7 @@ newImportCertificate pCertificate_ pPrivateKey_ =
       tags = Prelude.Nothing,
       certificate = Data._Base64 Lens.# pCertificate_,
       privateKey =
-        Data._Sensitive
-          Prelude.. Data._Base64
+        Data._Sensitive Prelude.. Data._Base64
           Lens.# pPrivateKey_
     }
 

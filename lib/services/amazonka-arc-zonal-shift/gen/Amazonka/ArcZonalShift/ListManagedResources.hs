@@ -108,7 +108,7 @@ instance Core.AWSPager ListManagedResources where
     | Core.stop
         ( rs
             Lens.^? listManagedResourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -119,8 +119,8 @@ instance Core.AWSPager ListManagedResources where
           rq
             Prelude.& listManagedResources_nextToken
               Lens..~ rs
-              Lens.^? listManagedResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listManagedResourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListManagedResources where
   type

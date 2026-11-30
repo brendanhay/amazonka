@@ -248,8 +248,7 @@ instance Data.FromXML VerifiedAccessEndpoint where
       Prelude.<*> (x Data..@? "lastUpdatedTime")
       Prelude.<*> (x Data..@? "loadBalancerOptions")
       Prelude.<*> (x Data..@? "networkInterfaceOptions")
-      Prelude.<*> ( x
-                      Data..@? "securityGroupIdSet"
+      Prelude.<*> ( x Data..@? "securityGroupIdSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

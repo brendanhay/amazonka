@@ -155,13 +155,12 @@ instance Core.AWSPager ListPrices where
     | Core.stop
         ( rs
             Lens.^? listPricesResponse_nextPageMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listPricesResponse_prices
-            Prelude.. Lens._Just
+            Lens.^? listPricesResponse_prices Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -169,8 +168,8 @@ instance Core.AWSPager ListPrices where
           rq
             Prelude.& listPrices_marker
               Lens..~ rs
-              Lens.^? listPricesResponse_nextPageMarker
-              Prelude.. Lens._Just
+                Lens.^? listPricesResponse_nextPageMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPrices where
   type AWSResponse ListPrices = ListPricesResponse

@@ -141,13 +141,13 @@ instance Core.AWSPager GetInventorySchema where
     | Core.stop
         ( rs
             Lens.^? getInventorySchemaResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getInventorySchemaResponse_schemas
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -155,8 +155,8 @@ instance Core.AWSPager GetInventorySchema where
           rq
             Prelude.& getInventorySchema_nextToken
               Lens..~ rs
-              Lens.^? getInventorySchemaResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getInventorySchemaResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetInventorySchema where
   type

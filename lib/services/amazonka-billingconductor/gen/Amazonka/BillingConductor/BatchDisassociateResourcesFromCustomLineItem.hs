@@ -117,12 +117,10 @@ instance
     Response.receiveJSON
       ( \s h x ->
           BatchDisassociateResourcesFromCustomLineItemResponse'
-            Prelude.<$> ( x
-                            Data..?> "FailedDisassociatedResources"
+            Prelude.<$> ( x Data..?> "FailedDisassociatedResources"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "SuccessfullyDisassociatedResources"
+            Prelude.<*> ( x Data..?> "SuccessfullyDisassociatedResources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

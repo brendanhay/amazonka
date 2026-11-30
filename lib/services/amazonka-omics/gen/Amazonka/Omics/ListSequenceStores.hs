@@ -105,7 +105,7 @@ instance Core.AWSPager ListSequenceStores where
     | Core.stop
         ( rs
             Lens.^? listSequenceStoresResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +118,8 @@ instance Core.AWSPager ListSequenceStores where
           rq
             Prelude.& listSequenceStores_nextToken
               Lens..~ rs
-              Lens.^? listSequenceStoresResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSequenceStoresResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSequenceStores where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListSequenceStores where
           ListSequenceStoresResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "sequenceStores"
+            Prelude.<*> ( x Data..?> "sequenceStores"
                             Core..!@ Prelude.mempty
                         )
       )

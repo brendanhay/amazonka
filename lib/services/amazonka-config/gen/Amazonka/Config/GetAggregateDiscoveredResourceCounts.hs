@@ -153,8 +153,7 @@ instance
       ( \s h x ->
           GetAggregateDiscoveredResourceCountsResponse'
             Prelude.<$> (x Data..?> "GroupByKey")
-            Prelude.<*> ( x
-                            Data..?> "GroupedResourceCounts"
+            Prelude.<*> ( x Data..?> "GroupedResourceCounts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

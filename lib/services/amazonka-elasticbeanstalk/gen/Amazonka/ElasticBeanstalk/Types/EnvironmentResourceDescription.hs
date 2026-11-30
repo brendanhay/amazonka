@@ -128,8 +128,7 @@ environmentResourceDescription_triggers = Lens.lens (\EnvironmentResourceDescrip
 instance Data.FromXML EnvironmentResourceDescription where
   parseXML x =
     EnvironmentResourceDescription'
-      Prelude.<$> ( x
-                      Data..@? "AutoScalingGroups"
+      Prelude.<$> ( x Data..@? "AutoScalingGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
@@ -137,8 +136,7 @@ instance Data.FromXML EnvironmentResourceDescription where
       Prelude.<*> ( x Data..@? "Instances" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "LaunchConfigurations"
+      Prelude.<*> ( x Data..@? "LaunchConfigurations"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

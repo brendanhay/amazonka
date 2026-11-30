@@ -100,8 +100,7 @@ instance Core.AWSRequest GetDataQualityMetrics where
     Response.receiveJSON
       ( \s h x ->
           GetDataQualityMetricsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AnomalyDetectorDataQualityMetricList"
+            Prelude.<$> ( x Data..?> "AnomalyDetectorDataQualityMetricList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

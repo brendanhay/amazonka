@@ -114,13 +114,13 @@ instance Core.AWSPager DescribeConfigRules where
     | Core.stop
         ( rs
             Lens.^? describeConfigRulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeConfigRulesResponse_configRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -128,8 +128,8 @@ instance Core.AWSPager DescribeConfigRules where
           rq
             Prelude.& describeConfigRules_nextToken
               Lens..~ rs
-              Lens.^? describeConfigRulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeConfigRulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeConfigRules where
   type

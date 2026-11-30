@@ -358,8 +358,7 @@ instance Core.AWSRequest CreateFleet where
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )
             Prelude.<*> (x Data..@? "fleetId")
-            Prelude.<*> ( x
-                            Data..@? "fleetInstanceSet"
+            Prelude.<*> ( x Data..@? "fleetInstanceSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

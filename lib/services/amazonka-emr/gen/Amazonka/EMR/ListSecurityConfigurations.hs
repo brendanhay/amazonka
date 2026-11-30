@@ -87,13 +87,13 @@ instance Core.AWSPager ListSecurityConfigurations where
     | Core.stop
         ( rs
             Lens.^? listSecurityConfigurationsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSecurityConfigurationsResponse_securityConfigurations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -101,8 +101,8 @@ instance Core.AWSPager ListSecurityConfigurations where
           rq
             Prelude.& listSecurityConfigurations_marker
               Lens..~ rs
-              Lens.^? listSecurityConfigurationsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listSecurityConfigurationsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSecurityConfigurations where
   type
@@ -115,8 +115,7 @@ instance Core.AWSRequest ListSecurityConfigurations where
       ( \s h x ->
           ListSecurityConfigurationsResponse'
             Prelude.<$> (x Data..?> "Marker")
-            Prelude.<*> ( x
-                            Data..?> "SecurityConfigurations"
+            Prelude.<*> ( x Data..?> "SecurityConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

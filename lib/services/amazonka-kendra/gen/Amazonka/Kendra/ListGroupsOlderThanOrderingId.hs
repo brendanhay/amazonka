@@ -160,8 +160,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListGroupsOlderThanOrderingIdResponse'
-            Prelude.<$> ( x
-                            Data..?> "GroupsSummaries"
+            Prelude.<$> ( x Data..?> "GroupsSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

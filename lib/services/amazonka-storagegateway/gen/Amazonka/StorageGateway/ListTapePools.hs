@@ -122,14 +122,12 @@ instance Core.AWSPager ListTapePools where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTapePoolsResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listTapePoolsResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listTapePoolsResponse_poolInfos
-            Prelude.. Lens._Just
+            Lens.^? listTapePoolsResponse_poolInfos Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +135,7 @@ instance Core.AWSPager ListTapePools where
           rq
             Prelude.& listTapePools_marker
               Lens..~ rs
-              Lens.^? listTapePoolsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listTapePoolsResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTapePools where
   type

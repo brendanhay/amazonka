@@ -221,7 +221,7 @@ instance Core.AWSPager ListModelPackages where
     | Core.stop
         ( rs
             Lens.^? listModelPackagesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -234,8 +234,8 @@ instance Core.AWSPager ListModelPackages where
           rq
             Prelude.& listModelPackages_nextToken
               Lens..~ rs
-              Lens.^? listModelPackagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listModelPackagesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListModelPackages where
   type
@@ -249,8 +249,7 @@ instance Core.AWSRequest ListModelPackages where
           ListModelPackagesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ModelPackageSummaryList"
+            Prelude.<*> ( x Data..?> "ModelPackageSummaryList"
                             Core..!@ Prelude.mempty
                         )
       )

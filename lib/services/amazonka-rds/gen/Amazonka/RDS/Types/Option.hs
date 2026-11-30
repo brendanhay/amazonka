@@ -138,8 +138,7 @@ option_vpcSecurityGroupMemberships = Lens.lens (\Option' {vpcSecurityGroupMember
 instance Data.FromXML Option where
   parseXML x =
     Option'
-      Prelude.<$> ( x
-                      Data..@? "DBSecurityGroupMemberships"
+      Prelude.<$> ( x Data..@? "DBSecurityGroupMemberships"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "DBSecurityGroup")
                   )
@@ -152,8 +151,7 @@ instance Data.FromXML Option where
       Prelude.<*> (x Data..@? "Permanent")
       Prelude.<*> (x Data..@? "Persistent")
       Prelude.<*> (x Data..@? "Port")
-      Prelude.<*> ( x
-                      Data..@? "VpcSecurityGroupMemberships"
+      Prelude.<*> ( x Data..@? "VpcSecurityGroupMemberships"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "VpcSecurityGroupMembership")

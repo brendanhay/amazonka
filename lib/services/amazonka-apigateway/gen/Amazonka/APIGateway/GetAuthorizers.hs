@@ -108,14 +108,12 @@ instance Core.AWSPager GetAuthorizers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getAuthorizersResponse_position
-            Prelude.. Lens._Just
+            Lens.^? getAuthorizersResponse_position Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getAuthorizersResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getAuthorizersResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -123,8 +121,7 @@ instance Core.AWSPager GetAuthorizers where
           rq
             Prelude.& getAuthorizers_position
               Lens..~ rs
-              Lens.^? getAuthorizersResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getAuthorizersResponse_position Prelude.. Lens._Just
 
 instance Core.AWSRequest GetAuthorizers where
   type

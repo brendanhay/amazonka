@@ -96,13 +96,13 @@ instance Core.AWSPager ListComponents where
     | Core.stop
         ( rs
             Lens.^? listComponentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listComponentsResponse_components
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -110,8 +110,7 @@ instance Core.AWSPager ListComponents where
           rq
             Prelude.& listComponents_nextToken
               Lens..~ rs
-              Lens.^? listComponentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listComponentsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListComponents where
   type

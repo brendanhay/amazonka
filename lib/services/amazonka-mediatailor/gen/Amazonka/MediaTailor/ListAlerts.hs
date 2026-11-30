@@ -116,14 +116,12 @@ instance Core.AWSPager ListAlerts where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listAlertsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listAlertsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listAlertsResponse_items
-            Prelude.. Lens._Just
+            Lens.^? listAlertsResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +129,7 @@ instance Core.AWSPager ListAlerts where
           rq
             Prelude.& listAlerts_nextToken
               Lens..~ rs
-              Lens.^? listAlertsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAlertsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAlerts where
   type AWSResponse ListAlerts = ListAlertsResponse

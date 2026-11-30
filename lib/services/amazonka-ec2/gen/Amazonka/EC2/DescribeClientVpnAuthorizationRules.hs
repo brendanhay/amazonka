@@ -169,13 +169,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeClientVpnAuthorizationRulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClientVpnAuthorizationRulesResponse_authorizationRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -183,8 +183,8 @@ instance
           rq
             Prelude.& describeClientVpnAuthorizationRules_nextToken
               Lens..~ rs
-              Lens.^? describeClientVpnAuthorizationRulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeClientVpnAuthorizationRulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -199,8 +199,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeClientVpnAuthorizationRulesResponse'
-            Prelude.<$> ( x
-                            Data..@? "authorizationRule"
+            Prelude.<$> ( x Data..@? "authorizationRule"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -110,25 +110,25 @@ instance Core.AWSPager GetResourceCollection where
     | Core.stop
         ( rs
             Lens.^? getResourceCollectionResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getResourceCollectionResponse_resourceCollection
-            Prelude.. Lens._Just
-            Prelude.. resourceCollectionFilter_cloudFormation
-            Prelude.. Lens._Just
-            Prelude.. cloudFormationCollectionFilter_stackNames
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
+              Prelude.. resourceCollectionFilter_cloudFormation
+              Prelude.. Lens._Just
+              Prelude.. cloudFormationCollectionFilter_stackNames
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getResourceCollectionResponse_resourceCollection
-            Prelude.. Lens._Just
-            Prelude.. resourceCollectionFilter_tags
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
+              Prelude.. resourceCollectionFilter_tags
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance Core.AWSPager GetResourceCollection where
           rq
             Prelude.& getResourceCollection_nextToken
               Lens..~ rs
-              Lens.^? getResourceCollectionResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getResourceCollectionResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetResourceCollection where
   type

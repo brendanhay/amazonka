@@ -107,13 +107,13 @@ instance Core.AWSPager ListPlaybackConfigurations where
     | Core.stop
         ( rs
             Lens.^? listPlaybackConfigurationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPlaybackConfigurationsResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +121,8 @@ instance Core.AWSPager ListPlaybackConfigurations where
           rq
             Prelude.& listPlaybackConfigurations_nextToken
               Lens..~ rs
-              Lens.^? listPlaybackConfigurationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPlaybackConfigurationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPlaybackConfigurations where
   type

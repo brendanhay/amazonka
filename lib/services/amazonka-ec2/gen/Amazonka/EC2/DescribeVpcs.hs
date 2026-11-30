@@ -283,14 +283,12 @@ instance Core.AWSPager DescribeVpcs where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeVpcsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? describeVpcsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeVpcsResponse_vpcs
-            Prelude.. Lens._Just
+            Lens.^? describeVpcsResponse_vpcs Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -298,8 +296,7 @@ instance Core.AWSPager DescribeVpcs where
           rq
             Prelude.& describeVpcs_nextToken
               Lens..~ rs
-              Lens.^? describeVpcsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVpcsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeVpcs where
   type AWSResponse DescribeVpcs = DescribeVpcsResponse

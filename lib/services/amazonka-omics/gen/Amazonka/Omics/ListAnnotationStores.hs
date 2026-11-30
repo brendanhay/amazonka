@@ -115,13 +115,13 @@ instance Core.AWSPager ListAnnotationStores where
     | Core.stop
         ( rs
             Lens.^? listAnnotationStoresResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAnnotationStoresResponse_annotationStores
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager ListAnnotationStores where
           rq
             Prelude.& listAnnotationStores_nextToken
               Lens..~ rs
-              Lens.^? listAnnotationStoresResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAnnotationStoresResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAnnotationStores where
   type
@@ -142,8 +142,7 @@ instance Core.AWSRequest ListAnnotationStores where
     Response.receiveJSON
       ( \s h x ->
           ListAnnotationStoresResponse'
-            Prelude.<$> ( x
-                            Data..?> "annotationStores"
+            Prelude.<$> ( x Data..?> "annotationStores"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

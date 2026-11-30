@@ -144,14 +144,12 @@ instance Core.AWSPager DescribeTapes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeTapesResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? describeTapesResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeTapesResponse_tapes
-            Prelude.. Lens._Just
+            Lens.^? describeTapesResponse_tapes Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +157,7 @@ instance Core.AWSPager DescribeTapes where
           rq
             Prelude.& describeTapes_marker
               Lens..~ rs
-              Lens.^? describeTapesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeTapesResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTapes where
   type

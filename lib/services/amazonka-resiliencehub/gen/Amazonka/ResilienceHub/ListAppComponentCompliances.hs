@@ -131,8 +131,7 @@ instance Core.AWSRequest ListAppComponentCompliances where
           ListAppComponentCompliancesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "componentCompliances"
+            Prelude.<*> ( x Data..?> "componentCompliances"
                             Core..!@ Prelude.mempty
                         )
       )

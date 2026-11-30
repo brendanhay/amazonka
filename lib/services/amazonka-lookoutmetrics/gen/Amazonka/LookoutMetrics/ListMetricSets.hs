@@ -117,8 +117,7 @@ instance Core.AWSRequest ListMetricSets where
     Response.receiveJSON
       ( \s h x ->
           ListMetricSetsResponse'
-            Prelude.<$> ( x
-                            Data..?> "MetricSetSummaryList"
+            Prelude.<$> ( x Data..?> "MetricSetSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

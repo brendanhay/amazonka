@@ -114,8 +114,7 @@ instance Core.AWSRequest ListDatasourcePackages where
     Response.receiveJSON
       ( \s h x ->
           ListDatasourcePackagesResponse'
-            Prelude.<$> ( x
-                            Data..?> "DatasourcePackages"
+            Prelude.<$> ( x Data..?> "DatasourcePackages"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

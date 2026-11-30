@@ -120,13 +120,13 @@ instance Core.AWSPager ListCidrLocations where
     | Core.stop
         ( rs
             Lens.^? listCidrLocationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCidrLocationsResponse_cidrLocations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,8 @@ instance Core.AWSPager ListCidrLocations where
           rq
             Prelude.& listCidrLocations_nextToken
               Lens..~ rs
-              Lens.^? listCidrLocationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCidrLocationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCidrLocations where
   type

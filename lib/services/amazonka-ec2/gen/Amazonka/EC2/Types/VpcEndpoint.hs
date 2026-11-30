@@ -246,8 +246,7 @@ instance Data.FromXML VpcEndpoint where
                   )
       Prelude.<*> (x Data..@? "ipAddressType")
       Prelude.<*> (x Data..@? "lastError")
-      Prelude.<*> ( x
-                      Data..@? "networkInterfaceIdSet"
+      Prelude.<*> ( x Data..@? "networkInterfaceIdSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

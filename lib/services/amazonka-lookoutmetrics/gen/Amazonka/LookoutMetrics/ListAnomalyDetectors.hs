@@ -106,8 +106,7 @@ instance Core.AWSRequest ListAnomalyDetectors where
     Response.receiveJSON
       ( \s h x ->
           ListAnomalyDetectorsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AnomalyDetectorSummaryList"
+            Prelude.<$> ( x Data..?> "AnomalyDetectorSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

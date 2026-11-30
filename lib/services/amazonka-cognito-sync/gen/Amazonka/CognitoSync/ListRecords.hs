@@ -188,8 +188,7 @@ instance Core.AWSRequest ListRecords where
             Prelude.<*> (x Data..?> "DatasetExists")
             Prelude.<*> (x Data..?> "DatasetSyncCount")
             Prelude.<*> (x Data..?> "LastModifiedBy")
-            Prelude.<*> ( x
-                            Data..?> "MergedDatasetNames"
+            Prelude.<*> ( x Data..?> "MergedDatasetNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

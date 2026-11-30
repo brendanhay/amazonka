@@ -111,8 +111,7 @@ instance Core.AWSRequest DescribeDetector where
           DescribeDetectorResponse'
             Prelude.<$> (x Data..?> "arn")
             Prelude.<*> (x Data..?> "detectorId")
-            Prelude.<*> ( x
-                            Data..?> "detectorVersionSummaries"
+            Prelude.<*> ( x Data..?> "detectorVersionSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

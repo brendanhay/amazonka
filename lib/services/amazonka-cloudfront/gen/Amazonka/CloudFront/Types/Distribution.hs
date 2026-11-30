@@ -219,8 +219,7 @@ instance Data.FromXML Distribution where
     Distribution'
       Prelude.<$> (x Data..@? "ActiveTrustedKeyGroups")
       Prelude.<*> (x Data..@? "ActiveTrustedSigners")
-      Prelude.<*> ( x
-                      Data..@? "AliasICPRecordals"
+      Prelude.<*> ( x Data..@? "AliasICPRecordals"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "AliasICPRecordal")
                   )

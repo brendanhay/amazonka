@@ -199,13 +199,13 @@ instance Core.AWSPager ListContainerInstances where
     | Core.stop
         ( rs
             Lens.^? listContainerInstancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listContainerInstancesResponse_containerInstanceArns
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -213,8 +213,8 @@ instance Core.AWSPager ListContainerInstances where
           rq
             Prelude.& listContainerInstances_nextToken
               Lens..~ rs
-              Lens.^? listContainerInstancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listContainerInstancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListContainerInstances where
   type
@@ -226,8 +226,7 @@ instance Core.AWSRequest ListContainerInstances where
     Response.receiveJSON
       ( \s h x ->
           ListContainerInstancesResponse'
-            Prelude.<$> ( x
-                            Data..?> "containerInstanceArns"
+            Prelude.<$> ( x Data..?> "containerInstanceArns"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

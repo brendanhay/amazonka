@@ -127,14 +127,12 @@ instance Core.AWSPager GetIntents where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getIntentsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getIntentsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getIntentsResponse_intents
-            Prelude.. Lens._Just
+            Lens.^? getIntentsResponse_intents Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +140,7 @@ instance Core.AWSPager GetIntents where
           rq
             Prelude.& getIntents_nextToken
               Lens..~ rs
-              Lens.^? getIntentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getIntentsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetIntents where
   type AWSResponse GetIntents = GetIntentsResponse

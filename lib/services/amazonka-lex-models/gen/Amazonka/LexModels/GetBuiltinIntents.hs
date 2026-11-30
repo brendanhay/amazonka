@@ -142,13 +142,13 @@ instance Core.AWSPager GetBuiltinIntents where
     | Core.stop
         ( rs
             Lens.^? getBuiltinIntentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getBuiltinIntentsResponse_intents
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -156,8 +156,8 @@ instance Core.AWSPager GetBuiltinIntents where
           rq
             Prelude.& getBuiltinIntents_nextToken
               Lens..~ rs
-              Lens.^? getBuiltinIntentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getBuiltinIntentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetBuiltinIntents where
   type

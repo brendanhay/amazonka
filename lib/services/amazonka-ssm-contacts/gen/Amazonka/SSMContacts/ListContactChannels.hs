@@ -104,7 +104,7 @@ instance Core.AWSPager ListContactChannels where
     | Core.stop
         ( rs
             Lens.^? listContactChannelsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -117,8 +117,8 @@ instance Core.AWSPager ListContactChannels where
           rq
             Prelude.& listContactChannels_nextToken
               Lens..~ rs
-              Lens.^? listContactChannelsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listContactChannelsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListContactChannels where
   type
@@ -132,8 +132,7 @@ instance Core.AWSRequest ListContactChannels where
           ListContactChannelsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ContactChannels"
+            Prelude.<*> ( x Data..?> "ContactChannels"
                             Core..!@ Prelude.mempty
                         )
       )

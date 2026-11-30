@@ -163,13 +163,13 @@ instance Core.AWSPager DescribeClientVpnRoutes where
     | Core.stop
         ( rs
             Lens.^? describeClientVpnRoutesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClientVpnRoutesResponse_routes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -177,8 +177,8 @@ instance Core.AWSPager DescribeClientVpnRoutes where
           rq
             Prelude.& describeClientVpnRoutes_nextToken
               Lens..~ rs
-              Lens.^? describeClientVpnRoutesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeClientVpnRoutesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClientVpnRoutes where
   type

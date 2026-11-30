@@ -356,13 +356,13 @@ instance Core.AWSPager DescribeRouteTables where
     | Core.stop
         ( rs
             Lens.^? describeRouteTablesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeRouteTablesResponse_routeTables
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -370,8 +370,8 @@ instance Core.AWSPager DescribeRouteTables where
           rq
             Prelude.& describeRouteTables_nextToken
               Lens..~ rs
-              Lens.^? describeRouteTablesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeRouteTablesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeRouteTables where
   type

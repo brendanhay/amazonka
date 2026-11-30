@@ -153,13 +153,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listThirdPartyFirewallFirewallPoliciesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listThirdPartyFirewallFirewallPoliciesResponse_thirdPartyFirewallFirewallPolicies
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -167,8 +167,8 @@ instance
           rq
             Prelude.& listThirdPartyFirewallFirewallPolicies_nextToken
               Lens..~ rs
-              Lens.^? listThirdPartyFirewallFirewallPoliciesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listThirdPartyFirewallFirewallPoliciesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -185,8 +185,7 @@ instance
       ( \s h x ->
           ListThirdPartyFirewallFirewallPoliciesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ThirdPartyFirewallFirewallPolicies"
+            Prelude.<*> ( x Data..?> "ThirdPartyFirewallFirewallPolicies"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

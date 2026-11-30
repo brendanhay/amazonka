@@ -149,7 +149,7 @@ instance Core.AWSPager ListFunctionUrlConfigs where
     | Core.stop
         ( rs
             Lens.^? listFunctionUrlConfigsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -162,8 +162,8 @@ instance Core.AWSPager ListFunctionUrlConfigs where
           rq
             Prelude.& listFunctionUrlConfigs_marker
               Lens..~ rs
-              Lens.^? listFunctionUrlConfigsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listFunctionUrlConfigsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFunctionUrlConfigs where
   type
@@ -177,8 +177,7 @@ instance Core.AWSRequest ListFunctionUrlConfigs where
           ListFunctionUrlConfigsResponse'
             Prelude.<$> (x Data..?> "NextMarker")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "FunctionUrlConfigs"
+            Prelude.<*> ( x Data..?> "FunctionUrlConfigs"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -155,13 +155,13 @@ instance Core.AWSPager ListLinuxSubscriptions where
     | Core.stop
         ( rs
             Lens.^? listLinuxSubscriptionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLinuxSubscriptionsResponse_subscriptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -169,8 +169,8 @@ instance Core.AWSPager ListLinuxSubscriptions where
           rq
             Prelude.& listLinuxSubscriptions_nextToken
               Lens..~ rs
-              Lens.^? listLinuxSubscriptionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLinuxSubscriptionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLinuxSubscriptions where
   type

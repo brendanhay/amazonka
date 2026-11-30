@@ -121,8 +121,7 @@ instance Core.AWSRequest GetUpgradeHistory where
       ( \s h x ->
           GetUpgradeHistoryResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "UpgradeHistories"
+            Prelude.<*> ( x Data..?> "UpgradeHistories"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

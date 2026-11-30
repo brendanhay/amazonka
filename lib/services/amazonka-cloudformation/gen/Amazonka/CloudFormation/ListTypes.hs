@@ -316,14 +316,12 @@ instance Core.AWSPager ListTypes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTypesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listTypesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listTypesResponse_typeSummaries
-            Prelude.. Lens._Just
+            Lens.^? listTypesResponse_typeSummaries Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -331,8 +329,7 @@ instance Core.AWSPager ListTypes where
           rq
             Prelude.& listTypes_nextToken
               Lens..~ rs
-              Lens.^? listTypesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTypesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTypes where
   type AWSResponse ListTypes = ListTypesResponse

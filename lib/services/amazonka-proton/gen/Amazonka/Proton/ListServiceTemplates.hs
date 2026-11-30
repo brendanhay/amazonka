@@ -98,7 +98,7 @@ instance Core.AWSPager ListServiceTemplates where
     | Core.stop
         ( rs
             Lens.^? listServiceTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -109,8 +109,8 @@ instance Core.AWSPager ListServiceTemplates where
           rq
             Prelude.& listServiceTemplates_nextToken
               Lens..~ rs
-              Lens.^? listServiceTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listServiceTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListServiceTemplates where
   type

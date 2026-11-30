@@ -260,13 +260,13 @@ instance Core.AWSPager GetNetworkTelemetry where
     | Core.stop
         ( rs
             Lens.^? getNetworkTelemetryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getNetworkTelemetryResponse_networkTelemetry
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -274,8 +274,8 @@ instance Core.AWSPager GetNetworkTelemetry where
           rq
             Prelude.& getNetworkTelemetry_nextToken
               Lens..~ rs
-              Lens.^? getNetworkTelemetryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getNetworkTelemetryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetNetworkTelemetry where
   type
@@ -287,8 +287,7 @@ instance Core.AWSRequest GetNetworkTelemetry where
     Response.receiveJSON
       ( \s h x ->
           GetNetworkTelemetryResponse'
-            Prelude.<$> ( x
-                            Data..?> "NetworkTelemetry"
+            Prelude.<$> ( x Data..?> "NetworkTelemetry"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

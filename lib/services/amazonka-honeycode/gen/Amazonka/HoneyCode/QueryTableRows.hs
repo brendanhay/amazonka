@@ -167,7 +167,7 @@ instance Core.AWSPager QueryTableRows where
     | Core.stop
         ( rs
             Lens.^? queryTableRowsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. queryTableRowsResponse_rows) =
@@ -177,8 +177,7 @@ instance Core.AWSPager QueryTableRows where
           rq
             Prelude.& queryTableRows_nextToken
               Lens..~ rs
-              Lens.^? queryTableRowsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? queryTableRowsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest QueryTableRows where
   type

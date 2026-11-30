@@ -124,13 +124,13 @@ instance Core.AWSPager ListNotificationRules where
     | Core.stop
         ( rs
             Lens.^? listNotificationRulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listNotificationRulesResponse_notificationRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager ListNotificationRules where
           rq
             Prelude.& listNotificationRules_nextToken
               Lens..~ rs
-              Lens.^? listNotificationRulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listNotificationRulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListNotificationRules where
   type
@@ -152,8 +152,7 @@ instance Core.AWSRequest ListNotificationRules where
       ( \s h x ->
           ListNotificationRulesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "NotificationRules"
+            Prelude.<*> ( x Data..?> "NotificationRules"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

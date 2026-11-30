@@ -141,8 +141,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           GetNetworkInsightsAccessScopeAnalysisFindingsResponse'
-            Prelude.<$> ( x
-                            Data..@? "analysisFindingSet"
+            Prelude.<$> ( x Data..@? "analysisFindingSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

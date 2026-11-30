@@ -144,7 +144,7 @@ instance
     | Core.stop
         ( rs
             Lens.^? listEnvironmentAccountConnectionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -157,8 +157,8 @@ instance
           rq
             Prelude.& listEnvironmentAccountConnections_nextToken
               Lens..~ rs
-              Lens.^? listEnvironmentAccountConnectionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEnvironmentAccountConnectionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -175,8 +175,7 @@ instance
           ListEnvironmentAccountConnectionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "environmentAccountConnections"
+            Prelude.<*> ( x Data..?> "environmentAccountConnections"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -445,8 +445,7 @@ instance Data.FromXML AutoScalingGroup where
                   )
       Prelude.<*> (x Data..@? "LaunchConfigurationName")
       Prelude.<*> (x Data..@? "LaunchTemplate")
-      Prelude.<*> ( x
-                      Data..@? "LoadBalancerNames"
+      Prelude.<*> ( x Data..@? "LoadBalancerNames"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
@@ -457,8 +456,7 @@ instance Data.FromXML AutoScalingGroup where
       Prelude.<*> (x Data..@? "PredictedCapacity")
       Prelude.<*> (x Data..@? "ServiceLinkedRoleARN")
       Prelude.<*> (x Data..@? "Status")
-      Prelude.<*> ( x
-                      Data..@? "SuspendedProcesses"
+      Prelude.<*> ( x Data..@? "SuspendedProcesses"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
@@ -468,8 +466,7 @@ instance Data.FromXML AutoScalingGroup where
       Prelude.<*> ( x Data..@? "TargetGroupARNs" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "TerminationPolicies"
+      Prelude.<*> ( x Data..@? "TerminationPolicies"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
@@ -484,8 +481,7 @@ instance Data.FromXML AutoScalingGroup where
       Prelude.<*> (x Data..@ "MaxSize")
       Prelude.<*> (x Data..@ "DesiredCapacity")
       Prelude.<*> (x Data..@ "DefaultCooldown")
-      Prelude.<*> ( x
-                      Data..@? "AvailabilityZones"
+      Prelude.<*> ( x Data..@? "AvailabilityZones"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Data.parseXMLList "member"
                   )

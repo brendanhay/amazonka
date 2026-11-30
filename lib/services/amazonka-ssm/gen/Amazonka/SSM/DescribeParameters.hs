@@ -134,13 +134,13 @@ instance Core.AWSPager DescribeParameters where
     | Core.stop
         ( rs
             Lens.^? describeParametersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeParametersResponse_parameters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -148,8 +148,8 @@ instance Core.AWSPager DescribeParameters where
           rq
             Prelude.& describeParameters_nextToken
               Lens..~ rs
-              Lens.^? describeParametersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeParametersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeParameters where
   type

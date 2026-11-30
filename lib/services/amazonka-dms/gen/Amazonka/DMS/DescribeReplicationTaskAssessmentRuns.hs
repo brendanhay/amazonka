@@ -149,8 +149,7 @@ instance
       ( \s h x ->
           DescribeReplicationTaskAssessmentRunsResponse'
             Prelude.<$> (x Data..?> "Marker")
-            Prelude.<*> ( x
-                            Data..?> "ReplicationTaskAssessmentRuns"
+            Prelude.<*> ( x Data..?> "ReplicationTaskAssessmentRuns"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

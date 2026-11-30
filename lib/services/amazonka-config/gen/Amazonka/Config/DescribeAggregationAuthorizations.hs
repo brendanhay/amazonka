@@ -103,13 +103,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeAggregationAuthorizationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAggregationAuthorizationsResponse_aggregationAuthorizations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -117,8 +117,8 @@ instance
           rq
             Prelude.& describeAggregationAuthorizations_nextToken
               Lens..~ rs
-              Lens.^? describeAggregationAuthorizationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAggregationAuthorizationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -133,8 +133,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeAggregationAuthorizationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AggregationAuthorizations"
+            Prelude.<$> ( x Data..?> "AggregationAuthorizations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -126,13 +126,13 @@ instance Core.AWSPager SearchAnalyses where
     | Core.stop
         ( rs
             Lens.^? searchAnalysesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchAnalysesResponse_analysisSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +140,7 @@ instance Core.AWSPager SearchAnalyses where
           rq
             Prelude.& searchAnalyses_nextToken
               Lens..~ rs
-              Lens.^? searchAnalysesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchAnalysesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchAnalyses where
   type
@@ -153,8 +152,7 @@ instance Core.AWSRequest SearchAnalyses where
     Response.receiveJSON
       ( \s h x ->
           SearchAnalysesResponse'
-            Prelude.<$> ( x
-                            Data..?> "AnalysisSummaryList"
+            Prelude.<$> ( x Data..?> "AnalysisSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -126,8 +126,7 @@ instance Core.AWSRequest ListQueuedMessages where
     Response.receiveJSON
       ( \s h x ->
           ListQueuedMessagesResponse'
-            Prelude.<$> ( x
-                            Data..?> "DownlinkQueueMessagesList"
+            Prelude.<$> ( x Data..?> "DownlinkQueueMessagesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

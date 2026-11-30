@@ -111,8 +111,7 @@ instance Core.AWSRequest DescribeRuntimeVersions where
       ( \s h x ->
           DescribeRuntimeVersionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RuntimeVersions"
+            Prelude.<*> ( x Data..?> "RuntimeVersions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -131,7 +131,7 @@ instance Core.AWSPager ListDefaultVocabularies where
     | Core.stop
         ( rs
             Lens.^? listDefaultVocabulariesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -144,8 +144,8 @@ instance Core.AWSPager ListDefaultVocabularies where
           rq
             Prelude.& listDefaultVocabularies_nextToken
               Lens..~ rs
-              Lens.^? listDefaultVocabulariesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDefaultVocabulariesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDefaultVocabularies where
   type
@@ -159,8 +159,7 @@ instance Core.AWSRequest ListDefaultVocabularies where
           ListDefaultVocabulariesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "DefaultVocabularyList"
+            Prelude.<*> ( x Data..?> "DefaultVocabularyList"
                             Core..!@ Prelude.mempty
                         )
       )

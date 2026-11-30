@@ -138,13 +138,13 @@ instance Core.AWSPager ListGeneratedCodeJobs where
     | Core.stop
         ( rs
             Lens.^? listGeneratedCodeJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listGeneratedCodeJobsResponse_generatedCodeJobs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +152,8 @@ instance Core.AWSPager ListGeneratedCodeJobs where
           rq
             Prelude.& listGeneratedCodeJobs_nextToken
               Lens..~ rs
-              Lens.^? listGeneratedCodeJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGeneratedCodeJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGeneratedCodeJobs where
   type
@@ -165,8 +165,7 @@ instance Core.AWSRequest ListGeneratedCodeJobs where
     Response.receiveJSON
       ( \s h x ->
           ListGeneratedCodeJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "GeneratedCodeJobs"
+            Prelude.<$> ( x Data..?> "GeneratedCodeJobs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

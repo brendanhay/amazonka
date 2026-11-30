@@ -124,13 +124,13 @@ instance Core.AWSPager ListPublicKeys where
     | Core.stop
         ( rs
             Lens.^? listPublicKeysResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPublicKeysResponse_publicKeyList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,7 @@ instance Core.AWSPager ListPublicKeys where
           rq
             Prelude.& listPublicKeys_nextToken
               Lens..~ rs
-              Lens.^? listPublicKeysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPublicKeysResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPublicKeys where
   type

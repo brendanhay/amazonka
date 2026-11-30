@@ -137,13 +137,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listCustomRoutingPortMappingsByDestinationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCustomRoutingPortMappingsByDestinationResponse_destinationPortMappings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance
           rq
             Prelude.& listCustomRoutingPortMappingsByDestination_nextToken
               Lens..~ rs
-              Lens.^? listCustomRoutingPortMappingsByDestinationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCustomRoutingPortMappingsByDestinationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -168,8 +168,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListCustomRoutingPortMappingsByDestinationResponse'
-            Prelude.<$> ( x
-                            Data..?> "DestinationPortMappings"
+            Prelude.<$> ( x Data..?> "DestinationPortMappings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

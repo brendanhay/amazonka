@@ -181,13 +181,13 @@ instance Core.AWSPager DescribeAlarmHistory where
     | Core.stop
         ( rs
             Lens.^? describeAlarmHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAlarmHistoryResponse_alarmHistoryItems
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -195,8 +195,8 @@ instance Core.AWSPager DescribeAlarmHistory where
           rq
             Prelude.& describeAlarmHistory_nextToken
               Lens..~ rs
-              Lens.^? describeAlarmHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAlarmHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAlarmHistory where
   type
@@ -209,8 +209,7 @@ instance Core.AWSRequest DescribeAlarmHistory where
       "DescribeAlarmHistoryResult"
       ( \s h x ->
           DescribeAlarmHistoryResponse'
-            Prelude.<$> ( x
-                            Data..@? "AlarmHistoryItems"
+            Prelude.<$> ( x Data..@? "AlarmHistoryItems"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

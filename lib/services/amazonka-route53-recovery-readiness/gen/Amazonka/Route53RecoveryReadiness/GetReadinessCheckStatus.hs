@@ -110,13 +110,13 @@ instance Core.AWSPager GetReadinessCheckStatus where
     | Core.stop
         ( rs
             Lens.^? getReadinessCheckStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getReadinessCheckStatusResponse_resources
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance Core.AWSPager GetReadinessCheckStatus where
           rq
             Prelude.& getReadinessCheckStatus_nextToken
               Lens..~ rs
-              Lens.^? getReadinessCheckStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getReadinessCheckStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetReadinessCheckStatus where
   type

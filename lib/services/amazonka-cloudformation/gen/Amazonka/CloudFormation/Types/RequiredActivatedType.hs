@@ -128,8 +128,7 @@ instance Data.FromXML RequiredActivatedType where
     RequiredActivatedType'
       Prelude.<$> (x Data..@? "OriginalTypeName")
       Prelude.<*> (x Data..@? "PublisherId")
-      Prelude.<*> ( x
-                      Data..@? "SupportedMajorVersions"
+      Prelude.<*> ( x Data..@? "SupportedMajorVersions"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

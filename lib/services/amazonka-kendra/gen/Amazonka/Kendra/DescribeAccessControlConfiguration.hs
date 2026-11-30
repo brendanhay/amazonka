@@ -113,8 +113,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeAccessControlConfigurationResponse'
-            Prelude.<$> ( x
-                            Data..?> "AccessControlList"
+            Prelude.<$> ( x Data..?> "AccessControlList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Description")

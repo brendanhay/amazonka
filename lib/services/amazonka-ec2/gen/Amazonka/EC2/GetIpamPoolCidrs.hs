@@ -139,13 +139,13 @@ instance Core.AWSPager GetIpamPoolCidrs where
     | Core.stop
         ( rs
             Lens.^? getIpamPoolCidrsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getIpamPoolCidrsResponse_ipamPoolCidrs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -153,8 +153,8 @@ instance Core.AWSPager GetIpamPoolCidrs where
           rq
             Prelude.& getIpamPoolCidrs_nextToken
               Lens..~ rs
-              Lens.^? getIpamPoolCidrsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getIpamPoolCidrsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetIpamPoolCidrs where
   type

@@ -98,13 +98,13 @@ instance Core.AWSPager ListAccelerators where
     | Core.stop
         ( rs
             Lens.^? listAcceleratorsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAcceleratorsResponse_accelerators
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +112,8 @@ instance Core.AWSPager ListAccelerators where
           rq
             Prelude.& listAccelerators_nextToken
               Lens..~ rs
-              Lens.^? listAcceleratorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAcceleratorsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAccelerators where
   type

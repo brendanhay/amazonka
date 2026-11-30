@@ -123,8 +123,7 @@ instance Core.AWSRequest GetRun where
             Prelude.<*> (x Data..?> "outputUri")
             Prelude.<*> (x Data..?> "parameters")
             Prelude.<*> (x Data..?> "priority")
-            Prelude.<*> ( x
-                            Data..?> "resourceDigests"
+            Prelude.<*> ( x Data..?> "resourceDigests"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "roleArn")

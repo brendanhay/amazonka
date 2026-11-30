@@ -536,8 +536,7 @@ instance Data.FromXML Explanation where
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
       Prelude.<*> (x Data..@? "attachedTo")
-      Prelude.<*> ( x
-                      Data..@? "availabilityZoneSet"
+      Prelude.<*> ( x Data..@? "availabilityZoneSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
@@ -560,8 +559,7 @@ instance Data.FromXML Explanation where
       Prelude.<*> (x Data..@? "loadBalancerListenerPort")
       Prelude.<*> (x Data..@? "loadBalancerTarget")
       Prelude.<*> (x Data..@? "loadBalancerTargetGroup")
-      Prelude.<*> ( x
-                      Data..@? "loadBalancerTargetGroupSet"
+      Prelude.<*> ( x Data..@? "loadBalancerTargetGroupSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
@@ -582,8 +580,7 @@ instance Data.FromXML Explanation where
       Prelude.<*> (x Data..@? "routeTableRoute")
       Prelude.<*> (x Data..@? "securityGroup")
       Prelude.<*> (x Data..@? "securityGroupRule")
-      Prelude.<*> ( x
-                      Data..@? "securityGroupSet"
+      Prelude.<*> ( x Data..@? "securityGroupSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

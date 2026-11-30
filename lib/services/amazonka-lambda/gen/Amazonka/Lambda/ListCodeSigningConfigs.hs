@@ -98,13 +98,13 @@ instance Core.AWSPager ListCodeSigningConfigs where
     | Core.stop
         ( rs
             Lens.^? listCodeSigningConfigsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCodeSigningConfigsResponse_codeSigningConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +112,8 @@ instance Core.AWSPager ListCodeSigningConfigs where
           rq
             Prelude.& listCodeSigningConfigs_marker
               Lens..~ rs
-              Lens.^? listCodeSigningConfigsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listCodeSigningConfigsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCodeSigningConfigs where
   type
@@ -125,8 +125,7 @@ instance Core.AWSRequest ListCodeSigningConfigs where
     Response.receiveJSON
       ( \s h x ->
           ListCodeSigningConfigsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CodeSigningConfigs"
+            Prelude.<$> ( x Data..?> "CodeSigningConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextMarker")

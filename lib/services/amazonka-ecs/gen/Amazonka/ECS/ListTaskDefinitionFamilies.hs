@@ -198,13 +198,13 @@ instance Core.AWSPager ListTaskDefinitionFamilies where
     | Core.stop
         ( rs
             Lens.^? listTaskDefinitionFamiliesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTaskDefinitionFamiliesResponse_families
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -212,8 +212,8 @@ instance Core.AWSPager ListTaskDefinitionFamilies where
           rq
             Prelude.& listTaskDefinitionFamilies_nextToken
               Lens..~ rs
-              Lens.^? listTaskDefinitionFamiliesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTaskDefinitionFamiliesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTaskDefinitionFamilies where
   type

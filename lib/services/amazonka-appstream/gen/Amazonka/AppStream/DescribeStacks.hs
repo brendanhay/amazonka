@@ -97,13 +97,12 @@ instance Core.AWSPager DescribeStacks where
     | Core.stop
         ( rs
             Lens.^? describeStacksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeStacksResponse_stacks
-            Prelude.. Lens._Just
+            Lens.^? describeStacksResponse_stacks Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +110,7 @@ instance Core.AWSPager DescribeStacks where
           rq
             Prelude.& describeStacks_nextToken
               Lens..~ rs
-              Lens.^? describeStacksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeStacksResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeStacks where
   type

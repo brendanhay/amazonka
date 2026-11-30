@@ -157,13 +157,13 @@ instance Core.AWSPager DescribeComputeEnvironments where
     | Core.stop
         ( rs
             Lens.^? describeComputeEnvironmentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeComputeEnvironmentsResponse_computeEnvironments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -171,8 +171,8 @@ instance Core.AWSPager DescribeComputeEnvironments where
           rq
             Prelude.& describeComputeEnvironments_nextToken
               Lens..~ rs
-              Lens.^? describeComputeEnvironmentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeComputeEnvironmentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeComputeEnvironments where
   type
@@ -184,8 +184,7 @@ instance Core.AWSRequest DescribeComputeEnvironments where
     Response.receiveJSON
       ( \s h x ->
           DescribeComputeEnvironmentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "computeEnvironments"
+            Prelude.<$> ( x Data..?> "computeEnvironments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

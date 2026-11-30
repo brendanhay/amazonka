@@ -146,13 +146,13 @@ instance Core.AWSPager ListConstraintsForPortfolio where
     | Core.stop
         ( rs
             Lens.^? listConstraintsForPortfolioResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listConstraintsForPortfolioResponse_constraintDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -160,8 +160,8 @@ instance Core.AWSPager ListConstraintsForPortfolio where
           rq
             Prelude.& listConstraintsForPortfolio_pageToken
               Lens..~ rs
-              Lens.^? listConstraintsForPortfolioResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listConstraintsForPortfolioResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListConstraintsForPortfolio where
   type
@@ -173,8 +173,7 @@ instance Core.AWSRequest ListConstraintsForPortfolio where
     Response.receiveJSON
       ( \s h x ->
           ListConstraintsForPortfolioResponse'
-            Prelude.<$> ( x
-                            Data..?> "ConstraintDetails"
+            Prelude.<$> ( x Data..?> "ConstraintDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextPageToken")

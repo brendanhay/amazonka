@@ -209,13 +209,13 @@ instance Core.AWSPager DescribeActivities where
     | Core.stop
         ( rs
             Lens.^? describeActivitiesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeActivitiesResponse_userActivities
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -223,8 +223,8 @@ instance Core.AWSPager DescribeActivities where
           rq
             Prelude.& describeActivities_marker
               Lens..~ rs
-              Lens.^? describeActivitiesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeActivitiesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeActivities where
   type

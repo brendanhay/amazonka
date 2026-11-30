@@ -147,8 +147,7 @@ instance Core.AWSRequest ListTableStorageOptimizers where
       ( \s h x ->
           ListTableStorageOptimizersResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "StorageOptimizerList"
+            Prelude.<*> ( x Data..?> "StorageOptimizerList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -138,8 +138,7 @@ instance Core.AWSRequest ListConnections where
           ListConnectionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ConnectionSummaryList"
+            Prelude.<*> ( x Data..?> "ConnectionSummaryList"
                             Core..!@ Prelude.mempty
                         )
       )

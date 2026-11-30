@@ -106,8 +106,7 @@ instance Core.AWSRequest DescribeAsset where
     Response.receiveJSON
       ( \s h x ->
           DescribeAssetResponse'
-            Prelude.<$> ( x
-                            Data..?> "assetCompositeModels"
+            Prelude.<$> ( x Data..?> "assetCompositeModels"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "assetDescription")
@@ -116,12 +115,10 @@ instance Core.AWSRequest DescribeAsset where
             Prelude.<*> (x Data..:> "assetArn")
             Prelude.<*> (x Data..:> "assetName")
             Prelude.<*> (x Data..:> "assetModelId")
-            Prelude.<*> ( x
-                            Data..?> "assetProperties"
+            Prelude.<*> ( x Data..?> "assetProperties"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "assetHierarchies"
+            Prelude.<*> ( x Data..?> "assetHierarchies"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..:> "assetCreationDate")

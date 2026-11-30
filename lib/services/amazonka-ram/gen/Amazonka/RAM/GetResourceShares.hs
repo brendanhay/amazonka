@@ -236,13 +236,13 @@ instance Core.AWSPager GetResourceShares where
     | Core.stop
         ( rs
             Lens.^? getResourceSharesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getResourceSharesResponse_resourceShares
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -250,8 +250,8 @@ instance Core.AWSPager GetResourceShares where
           rq
             Prelude.& getResourceShares_nextToken
               Lens..~ rs
-              Lens.^? getResourceSharesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getResourceSharesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetResourceShares where
   type

@@ -97,13 +97,13 @@ instance Core.AWSPager ListDimensions where
     | Core.stop
         ( rs
             Lens.^? listDimensionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDimensionsResponse_dimensionNames
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +111,7 @@ instance Core.AWSPager ListDimensions where
           rq
             Prelude.& listDimensions_nextToken
               Lens..~ rs
-              Lens.^? listDimensionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDimensionsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDimensions where
   type

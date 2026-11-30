@@ -123,13 +123,13 @@ instance Core.AWSPager ListCACertificates where
     | Core.stop
         ( rs
             Lens.^? listCACertificatesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCACertificatesResponse_certificates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +137,8 @@ instance Core.AWSPager ListCACertificates where
           rq
             Prelude.& listCACertificates_marker
               Lens..~ rs
-              Lens.^? listCACertificatesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listCACertificatesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCACertificates where
   type

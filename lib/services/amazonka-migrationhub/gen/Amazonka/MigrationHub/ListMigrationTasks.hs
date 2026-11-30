@@ -116,13 +116,13 @@ instance Core.AWSPager ListMigrationTasks where
     | Core.stop
         ( rs
             Lens.^? listMigrationTasksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMigrationTasksResponse_migrationTaskSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance Core.AWSPager ListMigrationTasks where
           rq
             Prelude.& listMigrationTasks_nextToken
               Lens..~ rs
-              Lens.^? listMigrationTasksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMigrationTasksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMigrationTasks where
   type
@@ -143,8 +143,7 @@ instance Core.AWSRequest ListMigrationTasks where
     Response.receiveJSON
       ( \s h x ->
           ListMigrationTasksResponse'
-            Prelude.<$> ( x
-                            Data..?> "MigrationTaskSummaryList"
+            Prelude.<$> ( x Data..?> "MigrationTaskSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

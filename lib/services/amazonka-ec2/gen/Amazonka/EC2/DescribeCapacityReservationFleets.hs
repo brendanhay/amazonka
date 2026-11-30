@@ -180,13 +180,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeCapacityReservationFleetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeCapacityReservationFleetsResponse_capacityReservationFleets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -194,8 +194,8 @@ instance
           rq
             Prelude.& describeCapacityReservationFleets_nextToken
               Lens..~ rs
-              Lens.^? describeCapacityReservationFleetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeCapacityReservationFleetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -210,8 +210,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeCapacityReservationFleetsResponse'
-            Prelude.<$> ( x
-                            Data..@? "capacityReservationFleetSet"
+            Prelude.<$> ( x Data..@? "capacityReservationFleetSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

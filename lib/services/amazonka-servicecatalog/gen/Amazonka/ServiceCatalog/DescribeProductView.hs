@@ -117,8 +117,7 @@ instance Core.AWSRequest DescribeProductView where
       ( \s h x ->
           DescribeProductViewResponse'
             Prelude.<$> (x Data..?> "ProductViewSummary")
-            Prelude.<*> ( x
-                            Data..?> "ProvisioningArtifacts"
+            Prelude.<*> ( x Data..?> "ProvisioningArtifacts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

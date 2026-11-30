@@ -1,10 +1,14 @@
 # Change Log
 
-## Unreleased
+## [2.1 RC1](https://github.com/brendanhay/amazonka/tree/2.1-rc1)
+Released: **30 November 2026**, Compare: [2.0.0](https://github.com/brendanhay/amazonka/compare/2.0.0...2.1-rc1)
 
 ### Changed
 
-- All packages now require GHC 9.6 or later via `base >=4.18`. CI builds GHC 9.6, 9.10, and 9.14.
+- All packages now require GHC 9.6 or later via `base >=4.18`, and are tested with GHC 9.6, 9.10, and 9.14 as listed in `tested-with`.
+- `amazonka-core`, `amazonka-s3-encryption`: Require `crypton >=1.1.1 && <1.2 || ^>=2.0 || ^>=2.1`, dropping support for `crypton` 0.32 to 0.34 and 1.0. The `memory` dependency is replaced by `ram ^>=0.22`.
+  [\#1064](https://github.com/brendanhay/amazonka/pull/1064)
+  [\#1065](https://github.com/brendanhay/amazonka/pull/1065)
 - `amazonka-apigateway`, `amazonka-cloudhsm`: Enum values that start with a digit now each have a pattern:
   - `CacheClusterSize_` is replaced by `CacheClusterSize_0_5`, `CacheClusterSize_1_6`, `CacheClusterSize_6_1`, `CacheClusterSize_13_5`, `CacheClusterSize_28_4`, `CacheClusterSize_58_2`, `CacheClusterSize_118` and `CacheClusterSize_237`. The previous `CacheClusterSize_` was `"1.6"`.
   - `ClientVersion_` is replaced by `ClientVersion_5_1` and `ClientVersion_5_3`. The previous `ClientVersion_` was `"5.1"`.
@@ -740,7 +744,7 @@
 
 - `amazonka`: Add `(Typeable req, Typeable (AWSResponse req))` to the superclasses of `class AWSRequest`.
   `Typeable` is required for any nontrivial use of `AWSRequest` because Amazonka routes requests through the hooks system in `Amazonka.Env.Hooks`, so this reduces a little visual clutter. (Thanks @dalpd) [\#993](https://github.com/brendanhay/amazonka/pull/993),[\#994](https://github.com/brendanhay/amazonka/pull/994),[\#1015](https://github.com/brendanhay/amazonka/pull/1015)
-- New package `amazonka-dynamodb-attributevalue`: `amazonka-dynamodb`and `amazonka-dynamodb-streams` now share a common `AttributeValue` type, removing the need to manually convert between them. Each SDK re-exports it, so no code changes should be necessary, but manual conversion between the "regular" and "streams" `AttributeValue` can be removed. (thanks @dalpd)
+- New package `amazonka-dynamodb-attributevalue`: `amazonka-dynamodb` and `amazonka-dynamodb-streams` now share a common `AttributeValue` type, removing the need to manually convert between them. Each SDK re-exports it, so no code changes should be necessary, but manual conversion between the "regular" and "streams" `AttributeValue` can be removed. (thanks @dalpd)
 [\#992](https://github.com/brendanhay/amazonka/pull/992)
 - `amazonka`: Add support for `AWS_SHARED_CREDENTIALS_FILE` and `AWS_CONFIG_FILE` environment variables to override the
   default paths `$HOME/.aws/credentials` and `$HOME/.aws/config` [\#951](https://github.com/brendanhay/amazonka/pull/951). The typo in `AWS_CONFIG_FILE` was fixed in [\#1007](https://github.com/brendanhay/amazonka/pull/1007).

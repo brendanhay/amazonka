@@ -122,8 +122,7 @@ instance Data.FromXML DBSecurityGroup where
       Prelude.<$> (x Data..@? "DBSecurityGroupArn")
       Prelude.<*> (x Data..@? "DBSecurityGroupDescription")
       Prelude.<*> (x Data..@? "DBSecurityGroupName")
-      Prelude.<*> ( x
-                      Data..@? "EC2SecurityGroups"
+      Prelude.<*> ( x Data..@? "EC2SecurityGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "EC2SecurityGroup")
                   )

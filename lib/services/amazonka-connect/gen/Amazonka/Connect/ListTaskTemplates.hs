@@ -157,13 +157,13 @@ instance Core.AWSPager ListTaskTemplates where
     | Core.stop
         ( rs
             Lens.^? listTaskTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTaskTemplatesResponse_taskTemplates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -171,8 +171,8 @@ instance Core.AWSPager ListTaskTemplates where
           rq
             Prelude.& listTaskTemplates_nextToken
               Lens..~ rs
-              Lens.^? listTaskTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTaskTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTaskTemplates where
   type

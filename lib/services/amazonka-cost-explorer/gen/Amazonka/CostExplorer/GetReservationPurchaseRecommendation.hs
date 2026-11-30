@@ -233,8 +233,7 @@ instance
           GetReservationPurchaseRecommendationResponse'
             Prelude.<$> (x Data..?> "Metadata")
             Prelude.<*> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "Recommendations"
+            Prelude.<*> ( x Data..?> "Recommendations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

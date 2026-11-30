@@ -123,8 +123,7 @@ instance Core.AWSRequest DescribeEndpointSettings where
     Response.receiveJSON
       ( \s h x ->
           DescribeEndpointSettingsResponse'
-            Prelude.<$> ( x
-                            Data..?> "EndpointSettings"
+            Prelude.<$> ( x Data..?> "EndpointSettings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Marker")

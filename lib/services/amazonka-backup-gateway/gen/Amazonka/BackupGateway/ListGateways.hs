@@ -102,14 +102,12 @@ instance Core.AWSPager ListGateways where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listGatewaysResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listGatewaysResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listGatewaysResponse_gateways
-            Prelude.. Lens._Just
+            Lens.^? listGatewaysResponse_gateways Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -117,8 +115,7 @@ instance Core.AWSPager ListGateways where
           rq
             Prelude.& listGateways_nextToken
               Lens..~ rs
-              Lens.^? listGatewaysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGatewaysResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGateways where
   type AWSResponse ListGateways = ListGatewaysResponse

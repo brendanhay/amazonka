@@ -334,8 +334,7 @@ instance Core.AWSPager Query where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? queryResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? queryResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. queryResponse_rows) =
@@ -345,8 +344,7 @@ instance Core.AWSPager Query where
           rq
             Prelude.& query_nextToken
               Lens..~ rs
-              Lens.^? queryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? queryResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest Query where
   type AWSResponse Query = QueryResponse

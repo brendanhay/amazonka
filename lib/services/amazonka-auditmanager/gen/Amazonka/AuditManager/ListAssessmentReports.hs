@@ -99,8 +99,7 @@ instance Core.AWSRequest ListAssessmentReports where
     Response.receiveJSON
       ( \s h x ->
           ListAssessmentReportsResponse'
-            Prelude.<$> ( x
-                            Data..?> "assessmentReports"
+            Prelude.<$> ( x Data..?> "assessmentReports"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

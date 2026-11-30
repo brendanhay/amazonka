@@ -91,14 +91,12 @@ instance Core.AWSPager GetCrawlers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getCrawlersResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getCrawlersResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getCrawlersResponse_crawlers
-            Prelude.. Lens._Just
+            Lens.^? getCrawlersResponse_crawlers Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -106,8 +104,7 @@ instance Core.AWSPager GetCrawlers where
           rq
             Prelude.& getCrawlers_nextToken
               Lens..~ rs
-              Lens.^? getCrawlersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getCrawlersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetCrawlers where
   type AWSResponse GetCrawlers = GetCrawlersResponse

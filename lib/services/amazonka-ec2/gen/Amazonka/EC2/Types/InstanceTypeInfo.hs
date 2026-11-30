@@ -315,23 +315,19 @@ instance Data.FromXML InstanceTypeInfo where
       Prelude.<*> (x Data..@? "networkInfo")
       Prelude.<*> (x Data..@? "placementGroupInfo")
       Prelude.<*> (x Data..@? "processorInfo")
-      Prelude.<*> ( x
-                      Data..@? "supportedBootModes"
+      Prelude.<*> ( x Data..@? "supportedBootModes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "supportedRootDeviceTypes"
+      Prelude.<*> ( x Data..@? "supportedRootDeviceTypes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "supportedUsageClasses"
+      Prelude.<*> ( x Data..@? "supportedUsageClasses"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "supportedVirtualizationTypes"
+      Prelude.<*> ( x Data..@? "supportedVirtualizationTypes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

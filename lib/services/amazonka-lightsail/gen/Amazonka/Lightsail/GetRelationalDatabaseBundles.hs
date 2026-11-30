@@ -115,13 +115,13 @@ instance Core.AWSPager GetRelationalDatabaseBundles where
     | Core.stop
         ( rs
             Lens.^? getRelationalDatabaseBundlesResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getRelationalDatabaseBundlesResponse_bundles
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager GetRelationalDatabaseBundles where
           rq
             Prelude.& getRelationalDatabaseBundles_pageToken
               Lens..~ rs
-              Lens.^? getRelationalDatabaseBundlesResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getRelationalDatabaseBundlesResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetRelationalDatabaseBundles where
   type

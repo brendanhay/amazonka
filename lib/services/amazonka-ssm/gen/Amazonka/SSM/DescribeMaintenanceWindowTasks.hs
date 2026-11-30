@@ -136,13 +136,13 @@ instance Core.AWSPager DescribeMaintenanceWindowTasks where
     | Core.stop
         ( rs
             Lens.^? describeMaintenanceWindowTasksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeMaintenanceWindowTasksResponse_tasks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +150,8 @@ instance Core.AWSPager DescribeMaintenanceWindowTasks where
           rq
             Prelude.& describeMaintenanceWindowTasks_nextToken
               Lens..~ rs
-              Lens.^? describeMaintenanceWindowTasksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeMaintenanceWindowTasksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

@@ -96,14 +96,13 @@ instance Core.AWSPager ListTags where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTagsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listTagsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTagsResponse_resourceTagList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +110,7 @@ instance Core.AWSPager ListTags where
           rq
             Prelude.& listTags_nextToken
               Lens..~ rs
-              Lens.^? listTagsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTagsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTags where
   type AWSResponse ListTags = ListTagsResponse
@@ -123,8 +121,7 @@ instance Core.AWSRequest ListTags where
       ( \s h x ->
           ListTagsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResourceTagList"
+            Prelude.<*> ( x Data..?> "ResourceTagList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

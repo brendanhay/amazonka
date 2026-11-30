@@ -137,14 +137,12 @@ instance Core.AWSPager ListSpaces where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listSpacesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listSpacesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listSpacesResponse_spaces
-            Prelude.. Lens._Just
+            Lens.^? listSpacesResponse_spaces Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +150,7 @@ instance Core.AWSPager ListSpaces where
           rq
             Prelude.& listSpaces_nextToken
               Lens..~ rs
-              Lens.^? listSpacesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSpacesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSpaces where
   type AWSResponse ListSpaces = ListSpacesResponse

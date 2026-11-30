@@ -120,13 +120,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeRetentionConfigurationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeRetentionConfigurationsResponse_retentionConfigurations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,8 @@ instance
           rq
             Prelude.& describeRetentionConfigurations_nextToken
               Lens..~ rs
-              Lens.^? describeRetentionConfigurationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeRetentionConfigurationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -151,8 +151,7 @@ instance
       ( \s h x ->
           DescribeRetentionConfigurationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RetentionConfigurations"
+            Prelude.<*> ( x Data..?> "RetentionConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

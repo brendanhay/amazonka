@@ -116,13 +116,13 @@ instance Core.AWSPager ListOpsItemEvents where
     | Core.stop
         ( rs
             Lens.^? listOpsItemEventsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOpsItemEventsResponse_summaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance Core.AWSPager ListOpsItemEvents where
           rq
             Prelude.& listOpsItemEvents_nextToken
               Lens..~ rs
-              Lens.^? listOpsItemEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOpsItemEventsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOpsItemEvents where
   type

@@ -96,14 +96,12 @@ instance Core.AWSPager GetRestApis where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getRestApisResponse_position
-            Prelude.. Lens._Just
+            Lens.^? getRestApisResponse_position Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getRestApisResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getRestApisResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +109,7 @@ instance Core.AWSPager GetRestApis where
           rq
             Prelude.& getRestApis_position
               Lens..~ rs
-              Lens.^? getRestApisResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getRestApisResponse_position Prelude.. Lens._Just
 
 instance Core.AWSRequest GetRestApis where
   type AWSResponse GetRestApis = GetRestApisResponse

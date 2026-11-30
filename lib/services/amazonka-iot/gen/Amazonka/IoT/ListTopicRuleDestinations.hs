@@ -104,13 +104,13 @@ instance Core.AWSPager ListTopicRuleDestinations where
     | Core.stop
         ( rs
             Lens.^? listTopicRuleDestinationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTopicRuleDestinationsResponse_destinationSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -118,8 +118,8 @@ instance Core.AWSPager ListTopicRuleDestinations where
           rq
             Prelude.& listTopicRuleDestinations_nextToken
               Lens..~ rs
-              Lens.^? listTopicRuleDestinationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTopicRuleDestinationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTopicRuleDestinations where
   type
@@ -131,8 +131,7 @@ instance Core.AWSRequest ListTopicRuleDestinations where
     Response.receiveJSON
       ( \s h x ->
           ListTopicRuleDestinationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "destinationSummaries"
+            Prelude.<$> ( x Data..?> "destinationSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

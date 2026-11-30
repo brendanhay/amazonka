@@ -143,13 +143,13 @@ instance Core.AWSPager GetEntitlements where
     | Core.stop
         ( rs
             Lens.^? getEntitlementsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getEntitlementsResponse_entitlements
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -157,8 +157,8 @@ instance Core.AWSPager GetEntitlements where
           rq
             Prelude.& getEntitlements_nextToken
               Lens..~ rs
-              Lens.^? getEntitlementsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getEntitlementsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetEntitlements where
   type

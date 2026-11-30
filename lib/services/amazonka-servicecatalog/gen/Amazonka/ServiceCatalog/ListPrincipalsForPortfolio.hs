@@ -137,13 +137,13 @@ instance Core.AWSPager ListPrincipalsForPortfolio where
     | Core.stop
         ( rs
             Lens.^? listPrincipalsForPortfolioResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPrincipalsForPortfolioResponse_principals
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance Core.AWSPager ListPrincipalsForPortfolio where
           rq
             Prelude.& listPrincipalsForPortfolio_pageToken
               Lens..~ rs
-              Lens.^? listPrincipalsForPortfolioResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listPrincipalsForPortfolioResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPrincipalsForPortfolio where
   type

@@ -124,13 +124,13 @@ instance Core.AWSPager GetGatewayResponses where
     | Core.stop
         ( rs
             Lens.^? getGatewayResponsesResponse_position
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getGatewayResponsesResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager GetGatewayResponses where
           rq
             Prelude.& getGatewayResponses_position
               Lens..~ rs
-              Lens.^? getGatewayResponsesResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getGatewayResponsesResponse_position
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetGatewayResponses where
   type

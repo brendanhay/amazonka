@@ -117,13 +117,13 @@ instance Core.AWSPager DescribeLDAPSSettings where
     | Core.stop
         ( rs
             Lens.^? describeLDAPSSettingsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLDAPSSettingsResponse_lDAPSSettingsInfo
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager DescribeLDAPSSettings where
           rq
             Prelude.& describeLDAPSSettings_nextToken
               Lens..~ rs
-              Lens.^? describeLDAPSSettingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLDAPSSettingsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeLDAPSSettings where
   type
@@ -144,8 +144,7 @@ instance Core.AWSRequest DescribeLDAPSSettings where
     Response.receiveJSON
       ( \s h x ->
           DescribeLDAPSSettingsResponse'
-            Prelude.<$> ( x
-                            Data..?> "LDAPSSettingsInfo"
+            Prelude.<$> ( x Data..?> "LDAPSSettingsInfo"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -108,13 +108,13 @@ instance Core.AWSPager ListStreamingSessionBackups where
     | Core.stop
         ( rs
             Lens.^? listStreamingSessionBackupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listStreamingSessionBackupsResponse_streamingSessionBackups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +122,8 @@ instance Core.AWSPager ListStreamingSessionBackups where
           rq
             Prelude.& listStreamingSessionBackups_nextToken
               Lens..~ rs
-              Lens.^? listStreamingSessionBackupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStreamingSessionBackupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStreamingSessionBackups where
   type
@@ -136,8 +136,7 @@ instance Core.AWSRequest ListStreamingSessionBackups where
       ( \s h x ->
           ListStreamingSessionBackupsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "streamingSessionBackups"
+            Prelude.<*> ( x Data..?> "streamingSessionBackups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -118,13 +118,13 @@ instance Core.AWSPager DescribeTapeArchives where
     | Core.stop
         ( rs
             Lens.^? describeTapeArchivesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeTapeArchivesResponse_tapeArchives
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -132,8 +132,8 @@ instance Core.AWSPager DescribeTapeArchives where
           rq
             Prelude.& describeTapeArchives_marker
               Lens..~ rs
-              Lens.^? describeTapeArchivesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeTapeArchivesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTapeArchives where
   type

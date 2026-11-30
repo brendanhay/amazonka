@@ -103,13 +103,13 @@ instance Core.AWSPager ListDelegatedAdminAccounts where
     | Core.stop
         ( rs
             Lens.^? listDelegatedAdminAccountsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDelegatedAdminAccountsResponse_delegatedAdminAccounts
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -117,8 +117,8 @@ instance Core.AWSPager ListDelegatedAdminAccounts where
           rq
             Prelude.& listDelegatedAdminAccounts_nextToken
               Lens..~ rs
-              Lens.^? listDelegatedAdminAccountsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDelegatedAdminAccountsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDelegatedAdminAccounts where
   type
@@ -130,8 +130,7 @@ instance Core.AWSRequest ListDelegatedAdminAccounts where
     Response.receiveJSON
       ( \s h x ->
           ListDelegatedAdminAccountsResponse'
-            Prelude.<$> ( x
-                            Data..?> "delegatedAdminAccounts"
+            Prelude.<$> ( x Data..?> "delegatedAdminAccounts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

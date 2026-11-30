@@ -120,13 +120,13 @@ instance Core.AWSPager GetIntegrationResponses where
     | Core.stop
         ( rs
             Lens.^? getIntegrationResponsesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getIntegrationResponsesResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,8 @@ instance Core.AWSPager GetIntegrationResponses where
           rq
             Prelude.& getIntegrationResponses_nextToken
               Lens..~ rs
-              Lens.^? getIntegrationResponsesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getIntegrationResponsesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetIntegrationResponses where
   type

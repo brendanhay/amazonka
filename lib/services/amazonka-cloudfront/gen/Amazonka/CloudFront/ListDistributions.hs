@@ -105,14 +105,14 @@ instance Core.AWSPager ListDistributions where
     | Core.stop
         ( rs
             Lens.^. listDistributionsResponse_distributionList
-            Prelude.. distributionList_isTruncated
+              Prelude.. distributionList_isTruncated
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listDistributionsResponse_distributionList
-            Prelude.. distributionList_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. distributionList_nextMarker
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -120,9 +120,9 @@ instance Core.AWSPager ListDistributions where
           rq
             Prelude.& listDistributions_marker
               Lens..~ rs
-              Lens.^? listDistributionsResponse_distributionList
-              Prelude.. distributionList_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listDistributionsResponse_distributionList
+                  Prelude.. distributionList_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDistributions where
   type

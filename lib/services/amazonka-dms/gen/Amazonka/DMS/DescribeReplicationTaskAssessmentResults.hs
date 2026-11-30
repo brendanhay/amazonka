@@ -149,13 +149,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeReplicationTaskAssessmentResultsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReplicationTaskAssessmentResultsResponse_replicationTaskAssessmentResults
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -163,8 +163,8 @@ instance
           rq
             Prelude.& describeReplicationTaskAssessmentResults_marker
               Lens..~ rs
-              Lens.^? describeReplicationTaskAssessmentResultsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeReplicationTaskAssessmentResultsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -182,8 +182,7 @@ instance
           DescribeReplicationTaskAssessmentResultsResponse'
             Prelude.<$> (x Data..?> "BucketName")
             Prelude.<*> (x Data..?> "Marker")
-            Prelude.<*> ( x
-                            Data..?> "ReplicationTaskAssessmentResults"
+            Prelude.<*> ( x Data..?> "ReplicationTaskAssessmentResults"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

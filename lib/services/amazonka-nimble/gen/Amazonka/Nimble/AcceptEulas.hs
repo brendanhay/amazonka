@@ -113,8 +113,7 @@ instance Core.AWSRequest AcceptEulas where
     Response.receiveJSON
       ( \s h x ->
           AcceptEulasResponse'
-            Prelude.<$> ( x
-                            Data..?> "eulaAcceptances"
+            Prelude.<$> ( x Data..?> "eulaAcceptances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

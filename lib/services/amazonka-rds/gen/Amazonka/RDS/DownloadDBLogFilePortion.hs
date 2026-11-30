@@ -214,13 +214,13 @@ instance Core.AWSPager DownloadDBLogFilePortion where
     | Core.stop
         ( rs
             Lens.^? downloadDBLogFilePortionResponse_additionalDataPending
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? downloadDBLogFilePortionResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -228,8 +228,8 @@ instance Core.AWSPager DownloadDBLogFilePortion where
           rq
             Prelude.& downloadDBLogFilePortion_marker
               Lens..~ rs
-              Lens.^? downloadDBLogFilePortionResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? downloadDBLogFilePortionResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DownloadDBLogFilePortion where
   type

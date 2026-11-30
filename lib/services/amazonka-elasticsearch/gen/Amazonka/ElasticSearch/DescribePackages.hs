@@ -118,8 +118,7 @@ instance Core.AWSRequest DescribePackages where
       ( \s h x ->
           DescribePackagesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PackageDetailsList"
+            Prelude.<*> ( x Data..?> "PackageDetailsList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

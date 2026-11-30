@@ -136,13 +136,12 @@ instance Core.AWSPager ListBuildBatches where
     | Core.stop
         ( rs
             Lens.^? listBuildBatchesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listBuildBatchesResponse_ids
-            Prelude.. Lens._Just
+            Lens.^? listBuildBatchesResponse_ids Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +149,8 @@ instance Core.AWSPager ListBuildBatches where
           rq
             Prelude.& listBuildBatches_nextToken
               Lens..~ rs
-              Lens.^? listBuildBatchesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBuildBatchesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBuildBatches where
   type

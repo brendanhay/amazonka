@@ -153,8 +153,7 @@ instance Core.AWSRequest ListTranscriptionJobs where
           ListTranscriptionJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "Status")
-            Prelude.<*> ( x
-                            Data..?> "TranscriptionJobSummaries"
+            Prelude.<*> ( x Data..?> "TranscriptionJobSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

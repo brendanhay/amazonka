@@ -112,8 +112,7 @@ instance Core.AWSRequest ListManagedJobTemplates where
     Response.receiveJSON
       ( \s h x ->
           ListManagedJobTemplatesResponse'
-            Prelude.<$> ( x
-                            Data..?> "managedJobTemplates"
+            Prelude.<$> ( x Data..?> "managedJobTemplates"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

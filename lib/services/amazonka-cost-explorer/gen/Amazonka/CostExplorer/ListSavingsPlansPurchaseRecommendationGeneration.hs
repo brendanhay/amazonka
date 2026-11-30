@@ -127,8 +127,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListSavingsPlansPurchaseRecommendationGenerationResponse'
-            Prelude.<$> ( x
-                            Data..?> "GenerationSummaryList"
+            Prelude.<$> ( x Data..?> "GenerationSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextPageToken")

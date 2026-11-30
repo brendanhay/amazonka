@@ -122,14 +122,12 @@ instance Core.AWSPager ListLexBots where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listLexBotsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listLexBotsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listLexBotsResponse_lexBots
-            Prelude.. Lens._Just
+            Lens.^? listLexBotsResponse_lexBots Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +135,7 @@ instance Core.AWSPager ListLexBots where
           rq
             Prelude.& listLexBots_nextToken
               Lens..~ rs
-              Lens.^? listLexBotsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLexBotsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLexBots where
   type AWSResponse ListLexBots = ListLexBotsResponse

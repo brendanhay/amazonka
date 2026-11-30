@@ -402,8 +402,7 @@ instance Core.AWSRequest GetReservationUtilization where
             Prelude.<$> (x Data..?> "NextPageToken")
             Prelude.<*> (x Data..?> "Total")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "UtilizationsByTime"
+            Prelude.<*> ( x Data..?> "UtilizationsByTime"
                             Core..!@ Prelude.mempty
                         )
       )

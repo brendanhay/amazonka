@@ -173,8 +173,7 @@ instance Core.AWSRequest ListRecommendationTemplates where
       ( \s h x ->
           ListRecommendationTemplatesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "recommendationTemplates"
+            Prelude.<*> ( x Data..?> "recommendationTemplates"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -174,7 +174,7 @@ instance Core.AWSPager ListDomains where
     | Core.stop
         ( rs
             Lens.^? listDomainsResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -185,8 +185,8 @@ instance Core.AWSPager ListDomains where
           rq
             Prelude.& listDomains_nextPageToken
               Lens..~ rs
-              Lens.^? listDomainsResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listDomainsResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDomains where
   type AWSResponse ListDomains = ListDomainsResponse

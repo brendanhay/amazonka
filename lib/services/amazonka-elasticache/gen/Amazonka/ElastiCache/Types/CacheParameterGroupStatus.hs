@@ -81,8 +81,7 @@ cacheParameterGroupStatus_parameterApplyStatus = Lens.lens (\CacheParameterGroup
 instance Data.FromXML CacheParameterGroupStatus where
   parseXML x =
     CacheParameterGroupStatus'
-      Prelude.<$> ( x
-                      Data..@? "CacheNodeIdsToReboot"
+      Prelude.<$> ( x Data..@? "CacheNodeIdsToReboot"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "CacheNodeId")
                   )

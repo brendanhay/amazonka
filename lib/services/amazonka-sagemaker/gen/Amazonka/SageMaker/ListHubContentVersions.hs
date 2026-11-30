@@ -209,8 +209,7 @@ instance Core.AWSRequest ListHubContentVersions where
           ListHubContentVersionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "HubContentSummaries"
+            Prelude.<*> ( x Data..?> "HubContentSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

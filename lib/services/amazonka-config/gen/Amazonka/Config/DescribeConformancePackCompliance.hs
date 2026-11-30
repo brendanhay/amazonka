@@ -135,8 +135,7 @@ instance
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
             Prelude.<*> (x Data..:> "ConformancePackName")
-            Prelude.<*> ( x
-                            Data..?> "ConformancePackRuleComplianceList"
+            Prelude.<*> ( x Data..?> "ConformancePackRuleComplianceList"
                             Core..!@ Prelude.mempty
                         )
       )

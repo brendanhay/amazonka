@@ -111,13 +111,12 @@ instance Core.AWSPager ListUsageTotals where
     | Core.stop
         ( rs
             Lens.^? listUsageTotalsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listUsageTotalsResponse_totals
-            Prelude.. Lens._Just
+            Lens.^? listUsageTotalsResponse_totals Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +124,8 @@ instance Core.AWSPager ListUsageTotals where
           rq
             Prelude.& listUsageTotals_nextToken
               Lens..~ rs
-              Lens.^? listUsageTotalsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listUsageTotalsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUsageTotals where
   type

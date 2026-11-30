@@ -119,8 +119,7 @@ instance Core.AWSRequest GetDataView where
             Prelude.<*> (x Data..?> "destinationTypeParams")
             Prelude.<*> (x Data..?> "errorInfo")
             Prelude.<*> (x Data..?> "lastModifiedTime")
-            Prelude.<*> ( x
-                            Data..?> "partitionColumns"
+            Prelude.<*> ( x Data..?> "partitionColumns"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "sortColumns" Core..!@ Prelude.mempty)

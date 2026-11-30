@@ -206,13 +206,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getTransitGatewayPrefixListReferencesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getTransitGatewayPrefixListReferencesResponse_transitGatewayPrefixListReferences
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -220,8 +220,8 @@ instance
           rq
             Prelude.& getTransitGatewayPrefixListReferences_nextToken
               Lens..~ rs
-              Lens.^? getTransitGatewayPrefixListReferencesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getTransitGatewayPrefixListReferencesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -238,8 +238,7 @@ instance
       ( \s h x ->
           GetTransitGatewayPrefixListReferencesResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "transitGatewayPrefixListReferenceSet"
+            Prelude.<*> ( x Data..@? "transitGatewayPrefixListReferenceSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -115,13 +115,13 @@ instance Core.AWSPager ListResourceProfileDetections where
     | Core.stop
         ( rs
             Lens.^? listResourceProfileDetectionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResourceProfileDetectionsResponse_detections
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager ListResourceProfileDetections where
           rq
             Prelude.& listResourceProfileDetections_nextToken
               Lens..~ rs
-              Lens.^? listResourceProfileDetectionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResourceProfileDetectionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

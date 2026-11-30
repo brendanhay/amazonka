@@ -178,13 +178,13 @@ instance Core.AWSPager DescribeInstancePatches where
     | Core.stop
         ( rs
             Lens.^? describeInstancePatchesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInstancePatchesResponse_patches
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -192,8 +192,8 @@ instance Core.AWSPager DescribeInstancePatches where
           rq
             Prelude.& describeInstancePatches_nextToken
               Lens..~ rs
-              Lens.^? describeInstancePatchesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInstancePatchesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeInstancePatches where
   type

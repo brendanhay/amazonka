@@ -131,13 +131,13 @@ instance Core.AWSPager DescribeResourcePermissions where
     | Core.stop
         ( rs
             Lens.^? describeResourcePermissionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeResourcePermissionsResponse_principals
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager DescribeResourcePermissions where
           rq
             Prelude.& describeResourcePermissions_marker
               Lens..~ rs
-              Lens.^? describeResourcePermissionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeResourcePermissionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeResourcePermissions where
   type

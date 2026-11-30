@@ -96,14 +96,12 @@ instance Core.AWSPager GetSdkTypes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getSdkTypesResponse_position
-            Prelude.. Lens._Just
+            Lens.^? getSdkTypesResponse_position Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getSdkTypesResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getSdkTypesResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +109,7 @@ instance Core.AWSPager GetSdkTypes where
           rq
             Prelude.& getSdkTypes_position
               Lens..~ rs
-              Lens.^? getSdkTypesResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getSdkTypesResponse_position Prelude.. Lens._Just
 
 instance Core.AWSRequest GetSdkTypes where
   type AWSResponse GetSdkTypes = GetSdkTypesResponse

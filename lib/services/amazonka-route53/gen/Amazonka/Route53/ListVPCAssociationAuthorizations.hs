@@ -138,13 +138,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listVPCAssociationAuthorizationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^. listVPCAssociationAuthorizationsResponse_vPCs
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +152,8 @@ instance
           rq
             Prelude.& listVPCAssociationAuthorizations_nextToken
               Lens..~ rs
-              Lens.^? listVPCAssociationAuthorizationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVPCAssociationAuthorizationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

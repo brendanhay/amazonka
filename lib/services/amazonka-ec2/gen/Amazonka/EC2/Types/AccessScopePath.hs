@@ -79,8 +79,7 @@ instance Data.FromXML AccessScopePath where
     AccessScopePath'
       Prelude.<$> (x Data..@? "destination")
       Prelude.<*> (x Data..@? "source")
-      Prelude.<*> ( x
-                      Data..@? "throughResourceSet"
+      Prelude.<*> ( x Data..@? "throughResourceSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

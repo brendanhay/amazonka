@@ -97,7 +97,7 @@ instance Core.AWSPager ListSubscribers where
     | Core.stop
         ( rs
             Lens.^? listSubscribersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -108,8 +108,8 @@ instance Core.AWSPager ListSubscribers where
           rq
             Prelude.& listSubscribers_nextToken
               Lens..~ rs
-              Lens.^? listSubscribersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSubscribersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSubscribers where
   type

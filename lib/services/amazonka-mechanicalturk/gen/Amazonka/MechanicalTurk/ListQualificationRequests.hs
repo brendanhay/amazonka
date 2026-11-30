@@ -106,13 +106,13 @@ instance Core.AWSPager ListQualificationRequests where
     | Core.stop
         ( rs
             Lens.^? listQualificationRequestsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listQualificationRequestsResponse_qualificationRequests
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -120,8 +120,8 @@ instance Core.AWSPager ListQualificationRequests where
           rq
             Prelude.& listQualificationRequests_nextToken
               Lens..~ rs
-              Lens.^? listQualificationRequestsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listQualificationRequestsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListQualificationRequests where
   type
@@ -135,8 +135,7 @@ instance Core.AWSRequest ListQualificationRequests where
           ListQualificationRequestsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "NumResults")
-            Prelude.<*> ( x
-                            Data..?> "QualificationRequests"
+            Prelude.<*> ( x Data..?> "QualificationRequests"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

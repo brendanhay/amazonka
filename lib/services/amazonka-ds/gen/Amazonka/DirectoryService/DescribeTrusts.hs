@@ -138,13 +138,12 @@ instance Core.AWSPager DescribeTrusts where
     | Core.stop
         ( rs
             Lens.^? describeTrustsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeTrustsResponse_trusts
-            Prelude.. Lens._Just
+            Lens.^? describeTrustsResponse_trusts Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +151,7 @@ instance Core.AWSPager DescribeTrusts where
           rq
             Prelude.& describeTrusts_nextToken
               Lens..~ rs
-              Lens.^? describeTrustsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeTrustsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTrusts where
   type

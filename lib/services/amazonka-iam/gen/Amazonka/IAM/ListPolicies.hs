@@ -270,13 +270,12 @@ instance Core.AWSPager ListPolicies where
     | Core.stop
         ( rs
             Lens.^? listPoliciesResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listPoliciesResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listPoliciesResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -284,8 +283,7 @@ instance Core.AWSPager ListPolicies where
           rq
             Prelude.& listPolicies_marker
               Lens..~ rs
-              Lens.^? listPoliciesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listPoliciesResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPolicies where
   type AWSResponse ListPolicies = ListPoliciesResponse

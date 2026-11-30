@@ -111,14 +111,14 @@ instance
     | Core.stop
         ( rs
             Lens.^? listClientDevicesAssociatedWithCoreDeviceResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listClientDevicesAssociatedWithCoreDeviceResponse_associatedClientDevices
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance
           rq
             Prelude.& listClientDevicesAssociatedWithCoreDevice_nextToken
               Lens..~ rs
-              Lens.^? listClientDevicesAssociatedWithCoreDeviceResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listClientDevicesAssociatedWithCoreDeviceResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

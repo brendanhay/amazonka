@@ -341,18 +341,18 @@ instance Core.AWSPager ListMultipartUploads where
     | Core.stop
         ( rs
             Lens.^? listMultipartUploadsResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listMultipartUploadsResponse_nextKeyMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         )
         Prelude.&& Prelude.isNothing
           ( rs
               Lens.^? listMultipartUploadsResponse_nextUploadIdMarker
-              Prelude.. Lens._Just
+                Prelude.. Lens._Just
           ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -360,12 +360,12 @@ instance Core.AWSPager ListMultipartUploads where
           rq
             Prelude.& listMultipartUploads_keyMarker
               Lens..~ rs
-              Lens.^? listMultipartUploadsResponse_nextKeyMarker
-              Prelude.. Lens._Just
+                Lens.^? listMultipartUploadsResponse_nextKeyMarker
+                  Prelude.. Lens._Just
             Prelude.& listMultipartUploads_uploadIdMarker
               Lens..~ rs
-              Lens.^? listMultipartUploadsResponse_nextUploadIdMarker
-              Prelude.. Lens._Just
+                Lens.^? listMultipartUploadsResponse_nextUploadIdMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMultipartUploads where
   type

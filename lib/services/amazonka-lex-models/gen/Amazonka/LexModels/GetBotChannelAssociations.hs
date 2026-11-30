@@ -157,13 +157,13 @@ instance Core.AWSPager GetBotChannelAssociations where
     | Core.stop
         ( rs
             Lens.^? getBotChannelAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getBotChannelAssociationsResponse_botChannelAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -171,8 +171,8 @@ instance Core.AWSPager GetBotChannelAssociations where
           rq
             Prelude.& getBotChannelAssociations_nextToken
               Lens..~ rs
-              Lens.^? getBotChannelAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getBotChannelAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetBotChannelAssociations where
   type
@@ -184,8 +184,7 @@ instance Core.AWSRequest GetBotChannelAssociations where
     Response.receiveJSON
       ( \s h x ->
           GetBotChannelAssociationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "botChannelAssociations"
+            Prelude.<$> ( x Data..?> "botChannelAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

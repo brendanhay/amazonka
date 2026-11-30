@@ -104,8 +104,7 @@ instance Core.AWSRequest GetTypedLinkFacetInformation where
     Response.receiveJSON
       ( \s h x ->
           GetTypedLinkFacetInformationResponse'
-            Prelude.<$> ( x
-                            Data..?> "IdentityAttributeOrder"
+            Prelude.<$> ( x Data..?> "IdentityAttributeOrder"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

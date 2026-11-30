@@ -245,13 +245,13 @@ instance Core.AWSPager GetResourceShareAssociations where
     | Core.stop
         ( rs
             Lens.^? getResourceShareAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getResourceShareAssociationsResponse_resourceShareAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -259,8 +259,8 @@ instance Core.AWSPager GetResourceShareAssociations where
           rq
             Prelude.& getResourceShareAssociations_nextToken
               Lens..~ rs
-              Lens.^? getResourceShareAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getResourceShareAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetResourceShareAssociations where
   type
@@ -273,8 +273,7 @@ instance Core.AWSRequest GetResourceShareAssociations where
       ( \s h x ->
           GetResourceShareAssociationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "resourceShareAssociations"
+            Prelude.<*> ( x Data..?> "resourceShareAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

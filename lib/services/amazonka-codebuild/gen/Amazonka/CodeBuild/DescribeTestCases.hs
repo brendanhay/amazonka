@@ -138,13 +138,13 @@ instance Core.AWSPager DescribeTestCases where
     | Core.stop
         ( rs
             Lens.^? describeTestCasesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeTestCasesResponse_testCases
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +152,8 @@ instance Core.AWSPager DescribeTestCases where
           rq
             Prelude.& describeTestCases_nextToken
               Lens..~ rs
-              Lens.^? describeTestCasesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeTestCasesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTestCases where
   type

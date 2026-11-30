@@ -159,13 +159,13 @@ instance Core.AWSPager DescribeFleetUtilization where
     | Core.stop
         ( rs
             Lens.^? describeFleetUtilizationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFleetUtilizationResponse_fleetUtilization
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -173,8 +173,8 @@ instance Core.AWSPager DescribeFleetUtilization where
           rq
             Prelude.& describeFleetUtilization_nextToken
               Lens..~ rs
-              Lens.^? describeFleetUtilizationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeFleetUtilizationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeFleetUtilization where
   type
@@ -186,8 +186,7 @@ instance Core.AWSRequest DescribeFleetUtilization where
     Response.receiveJSON
       ( \s h x ->
           DescribeFleetUtilizationResponse'
-            Prelude.<$> ( x
-                            Data..?> "FleetUtilization"
+            Prelude.<$> ( x Data..?> "FleetUtilization"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

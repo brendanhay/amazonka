@@ -131,14 +131,12 @@ instance Core.AWSPager ListKeys where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listKeysResponse_truncated
-            Prelude.. Lens._Just
+            Lens.^? listKeysResponse_truncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listKeysResponse_nextMarker
-            Prelude.. Lens._Just
+            Lens.^? listKeysResponse_nextMarker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +144,7 @@ instance Core.AWSPager ListKeys where
           rq
             Prelude.& listKeys_marker
               Lens..~ rs
-              Lens.^? listKeysResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listKeysResponse_nextMarker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListKeys where
   type AWSResponse ListKeys = ListKeysResponse

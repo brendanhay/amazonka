@@ -105,8 +105,7 @@ instance
       "DescribeLoadBalancerPolicyTypesResult"
       ( \s h x ->
           DescribeLoadBalancerPolicyTypesResponse'
-            Prelude.<$> ( x
-                            Data..@? "PolicyTypeDescriptions"
+            Prelude.<$> ( x Data..@? "PolicyTypeDescriptions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

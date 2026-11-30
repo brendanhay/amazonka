@@ -309,14 +309,12 @@ instance Core.AWSPager GetImages where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getImagesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getImagesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getImagesResponse_images
-            Prelude.. Lens._Just
+            Lens.^? getImagesResponse_images Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -324,8 +322,7 @@ instance Core.AWSPager GetImages where
           rq
             Prelude.& getImages_nextToken
               Lens..~ rs
-              Lens.^? getImagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getImagesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetImages where
   type AWSResponse GetImages = GetImagesResponse

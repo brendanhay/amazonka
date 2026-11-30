@@ -180,13 +180,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeNetworkInsightsAccessScopeAnalysesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeNetworkInsightsAccessScopeAnalysesResponse_networkInsightsAccessScopeAnalyses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -194,8 +194,8 @@ instance
           rq
             Prelude.& describeNetworkInsightsAccessScopeAnalyses_nextToken
               Lens..~ rs
-              Lens.^? describeNetworkInsightsAccessScopeAnalysesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeNetworkInsightsAccessScopeAnalysesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -211,8 +211,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeNetworkInsightsAccessScopeAnalysesResponse'
-            Prelude.<$> ( x
-                            Data..@? "networkInsightsAccessScopeAnalysisSet"
+            Prelude.<$> ( x Data..@? "networkInsightsAccessScopeAnalysisSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

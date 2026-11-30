@@ -125,14 +125,12 @@ instance Core.AWSPager ListTapes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTapesResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listTapesResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listTapesResponse_tapeInfos
-            Prelude.. Lens._Just
+            Lens.^? listTapesResponse_tapeInfos Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +138,7 @@ instance Core.AWSPager ListTapes where
           rq
             Prelude.& listTapes_marker
               Lens..~ rs
-              Lens.^? listTapesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listTapesResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTapes where
   type AWSResponse ListTapes = ListTapesResponse

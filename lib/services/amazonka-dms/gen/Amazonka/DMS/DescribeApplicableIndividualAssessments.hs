@@ -205,8 +205,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeApplicableIndividualAssessmentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "IndividualAssessmentNames"
+            Prelude.<$> ( x Data..?> "IndividualAssessmentNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Marker")

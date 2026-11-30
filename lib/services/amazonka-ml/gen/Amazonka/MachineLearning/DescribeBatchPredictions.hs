@@ -342,13 +342,13 @@ instance Core.AWSPager DescribeBatchPredictions where
     | Core.stop
         ( rs
             Lens.^? describeBatchPredictionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeBatchPredictionsResponse_results
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -356,8 +356,8 @@ instance Core.AWSPager DescribeBatchPredictions where
           rq
             Prelude.& describeBatchPredictions_nextToken
               Lens..~ rs
-              Lens.^? describeBatchPredictionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeBatchPredictionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeBatchPredictions where
   type

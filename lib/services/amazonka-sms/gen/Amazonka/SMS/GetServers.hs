@@ -112,14 +112,12 @@ instance Core.AWSPager GetServers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getServersResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getServersResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getServersResponse_serverList
-            Prelude.. Lens._Just
+            Lens.^? getServersResponse_serverList Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,8 +125,7 @@ instance Core.AWSPager GetServers where
           rq
             Prelude.& getServers_nextToken
               Lens..~ rs
-              Lens.^? getServersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getServersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetServers where
   type AWSResponse GetServers = GetServersResponse

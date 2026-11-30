@@ -121,8 +121,7 @@ instance Data.FromXML PublicIpv4Pool where
     PublicIpv4Pool'
       Prelude.<$> (x Data..@? "description")
       Prelude.<*> (x Data..@? "networkBorderGroup")
-      Prelude.<*> ( x
-                      Data..@? "poolAddressRangeSet"
+      Prelude.<*> ( x Data..@? "poolAddressRangeSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

@@ -197,8 +197,7 @@ instance Data.FromXML ClientVpnConnection where
       Prelude.<*> (x Data..@? "egressPackets")
       Prelude.<*> (x Data..@? "ingressBytes")
       Prelude.<*> (x Data..@? "ingressPackets")
-      Prelude.<*> ( x
-                      Data..@? "postureComplianceStatusSet"
+      Prelude.<*> ( x Data..@? "postureComplianceStatusSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

@@ -342,13 +342,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listResolverQueryLogConfigAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResolverQueryLogConfigAssociationsResponse_resolverQueryLogConfigAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -356,8 +356,8 @@ instance
           rq
             Prelude.& listResolverQueryLogConfigAssociations_nextToken
               Lens..~ rs
-              Lens.^? listResolverQueryLogConfigAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResolverQueryLogConfigAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -374,8 +374,7 @@ instance
       ( \s h x ->
           ListResolverQueryLogConfigAssociationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ResolverQueryLogConfigAssociations"
+            Prelude.<*> ( x Data..?> "ResolverQueryLogConfigAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "TotalCount")

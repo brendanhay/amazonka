@@ -512,8 +512,7 @@ newGenerateDataKeyResponse
       { httpStatus = pHttpStatus_,
         keyId = pKeyId_,
         plaintext =
-          Data._Sensitive
-            Prelude.. Data._Base64
+          Data._Sensitive Prelude.. Data._Base64
             Lens.# pPlaintext_,
         ciphertextBlob =
           Data._Base64 Lens.# pCiphertextBlob_

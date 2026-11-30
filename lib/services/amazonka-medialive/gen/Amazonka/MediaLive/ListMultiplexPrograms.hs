@@ -107,13 +107,13 @@ instance Core.AWSPager ListMultiplexPrograms where
     | Core.stop
         ( rs
             Lens.^? listMultiplexProgramsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMultiplexProgramsResponse_multiplexPrograms
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +121,8 @@ instance Core.AWSPager ListMultiplexPrograms where
           rq
             Prelude.& listMultiplexPrograms_nextToken
               Lens..~ rs
-              Lens.^? listMultiplexProgramsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMultiplexProgramsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMultiplexPrograms where
   type
@@ -134,8 +134,7 @@ instance Core.AWSRequest ListMultiplexPrograms where
     Response.receiveJSON
       ( \s h x ->
           ListMultiplexProgramsResponse'
-            Prelude.<$> ( x
-                            Data..?> "multiplexPrograms"
+            Prelude.<$> ( x Data..?> "multiplexPrograms"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

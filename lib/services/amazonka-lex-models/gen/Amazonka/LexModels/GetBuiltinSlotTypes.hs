@@ -137,13 +137,13 @@ instance Core.AWSPager GetBuiltinSlotTypes where
     | Core.stop
         ( rs
             Lens.^? getBuiltinSlotTypesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getBuiltinSlotTypesResponse_slotTypes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance Core.AWSPager GetBuiltinSlotTypes where
           rq
             Prelude.& getBuiltinSlotTypes_nextToken
               Lens..~ rs
-              Lens.^? getBuiltinSlotTypesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getBuiltinSlotTypesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetBuiltinSlotTypes where
   type

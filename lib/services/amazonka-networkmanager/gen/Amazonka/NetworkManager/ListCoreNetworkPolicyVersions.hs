@@ -105,13 +105,13 @@ instance Core.AWSPager ListCoreNetworkPolicyVersions where
     | Core.stop
         ( rs
             Lens.^? listCoreNetworkPolicyVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCoreNetworkPolicyVersionsResponse_coreNetworkPolicyVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +119,8 @@ instance Core.AWSPager ListCoreNetworkPolicyVersions where
           rq
             Prelude.& listCoreNetworkPolicyVersions_nextToken
               Lens..~ rs
-              Lens.^? listCoreNetworkPolicyVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCoreNetworkPolicyVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -135,8 +135,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListCoreNetworkPolicyVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CoreNetworkPolicyVersions"
+            Prelude.<$> ( x Data..?> "CoreNetworkPolicyVersions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

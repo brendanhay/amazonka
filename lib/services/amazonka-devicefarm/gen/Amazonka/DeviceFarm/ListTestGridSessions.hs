@@ -159,8 +159,7 @@ instance Core.AWSRequest ListTestGridSessions where
       ( \s h x ->
           ListTestGridSessionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "testGridSessions"
+            Prelude.<*> ( x Data..?> "testGridSessions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -127,8 +127,7 @@ instance
       ( \s h x ->
           NotifyRecommendationsReceivedResponse'
             Prelude.<$> (x Data..?> "errors" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "recommendationIds"
+            Prelude.<*> ( x Data..?> "recommendationIds"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -136,13 +136,13 @@ instance Core.AWSPager ListElasticsearchInstanceTypes where
     | Core.stop
         ( rs
             Lens.^? listElasticsearchInstanceTypesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listElasticsearchInstanceTypesResponse_elasticsearchInstanceTypes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +150,8 @@ instance Core.AWSPager ListElasticsearchInstanceTypes where
           rq
             Prelude.& listElasticsearchInstanceTypes_nextToken
               Lens..~ rs
-              Lens.^? listElasticsearchInstanceTypesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listElasticsearchInstanceTypesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -166,8 +166,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListElasticsearchInstanceTypesResponse'
-            Prelude.<$> ( x
-                            Data..?> "ElasticsearchInstanceTypes"
+            Prelude.<$> ( x Data..?> "ElasticsearchInstanceTypes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -103,8 +103,7 @@ instance Core.AWSRequest DescribeVirtualInterfaces where
     Response.receiveJSON
       ( \s h x ->
           DescribeVirtualInterfacesResponse'
-            Prelude.<$> ( x
-                            Data..?> "virtualInterfaces"
+            Prelude.<$> ( x Data..?> "virtualInterfaces"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

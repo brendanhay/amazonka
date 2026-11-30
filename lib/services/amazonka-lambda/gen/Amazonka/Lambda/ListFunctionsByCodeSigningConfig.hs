@@ -115,13 +115,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listFunctionsByCodeSigningConfigResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFunctionsByCodeSigningConfigResponse_functionArns
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance
           rq
             Prelude.& listFunctionsByCodeSigningConfig_marker
               Lens..~ rs
-              Lens.^? listFunctionsByCodeSigningConfigResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listFunctionsByCodeSigningConfigResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

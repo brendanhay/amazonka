@@ -216,13 +216,13 @@ instance Core.AWSPager ListFirewallRules where
     | Core.stop
         ( rs
             Lens.^? listFirewallRulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFirewallRulesResponse_firewallRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -230,8 +230,8 @@ instance Core.AWSPager ListFirewallRules where
           rq
             Prelude.& listFirewallRules_nextToken
               Lens..~ rs
-              Lens.^? listFirewallRulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFirewallRulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFirewallRules where
   type

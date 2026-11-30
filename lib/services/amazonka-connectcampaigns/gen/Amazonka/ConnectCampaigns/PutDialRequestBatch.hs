@@ -102,8 +102,7 @@ instance Core.AWSRequest PutDialRequestBatch where
       ( \s h x ->
           PutDialRequestBatchResponse'
             Prelude.<$> (x Data..?> "failedRequests" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "successfulRequests"
+            Prelude.<*> ( x Data..?> "successfulRequests"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

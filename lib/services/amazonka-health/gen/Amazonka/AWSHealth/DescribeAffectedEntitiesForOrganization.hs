@@ -161,13 +161,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeAffectedEntitiesForOrganizationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAffectedEntitiesForOrganizationResponse_entities
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -175,8 +175,8 @@ instance
           rq
             Prelude.& describeAffectedEntitiesForOrganization_nextToken
               Lens..~ rs
-              Lens.^? describeAffectedEntitiesForOrganizationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAffectedEntitiesForOrganizationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

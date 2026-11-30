@@ -427,8 +427,7 @@ instance
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
       Prelude.<*> (x Data..@? "ipv6AddressCount")
-      Prelude.<*> ( x
-                      Data..@? "ipv6AddressesSet"
+      Prelude.<*> ( x Data..@? "ipv6AddressesSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
@@ -439,8 +438,7 @@ instance
       Prelude.<*> (x Data..@? "NetworkCardIndex")
       Prelude.<*> (x Data..@? "networkInterfaceId")
       Prelude.<*> (x Data..@? "privateIpAddress")
-      Prelude.<*> ( x
-                      Data..@? "privateIpAddressesSet"
+      Prelude.<*> ( x Data..@? "privateIpAddressesSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

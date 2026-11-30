@@ -125,8 +125,7 @@ instance Core.AWSRequest ListEntitledApplications where
     Response.receiveJSON
       ( \s h x ->
           ListEntitledApplicationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "EntitledApplications"
+            Prelude.<$> ( x Data..?> "EntitledApplications"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

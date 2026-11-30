@@ -208,13 +208,13 @@ instance Core.AWSPager DescribeEnvironments where
     | Core.stop
         ( rs
             Lens.^? environmentDescriptionsMessage_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? environmentDescriptionsMessage_environments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -222,8 +222,8 @@ instance Core.AWSPager DescribeEnvironments where
           rq
             Prelude.& describeEnvironments_nextToken
               Lens..~ rs
-              Lens.^? environmentDescriptionsMessage_nextToken
-              Prelude.. Lens._Just
+                Lens.^? environmentDescriptionsMessage_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeEnvironments where
   type

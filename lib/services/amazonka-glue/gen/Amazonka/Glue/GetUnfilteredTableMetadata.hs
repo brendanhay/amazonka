@@ -137,8 +137,7 @@ instance Core.AWSRequest GetUnfilteredTableMetadata where
     Response.receiveJSON
       ( \s h x ->
           GetUnfilteredTableMetadataResponse'
-            Prelude.<$> ( x
-                            Data..?> "AuthorizedColumns"
+            Prelude.<$> ( x Data..?> "AuthorizedColumns"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "CellFilters" Core..!@ Prelude.mempty)

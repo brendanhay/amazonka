@@ -145,13 +145,13 @@ instance Core.AWSPager DescribeDBProxies where
     | Core.stop
         ( rs
             Lens.^? describeDBProxiesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBProxiesResponse_dbProxies
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +159,7 @@ instance Core.AWSPager DescribeDBProxies where
           rq
             Prelude.& describeDBProxies_marker
               Lens..~ rs
-              Lens.^? describeDBProxiesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBProxiesResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBProxies where
   type

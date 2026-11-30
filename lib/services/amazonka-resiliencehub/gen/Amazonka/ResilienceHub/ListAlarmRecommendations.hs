@@ -131,8 +131,7 @@ instance Core.AWSRequest ListAlarmRecommendations where
           ListAlarmRecommendationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "alarmRecommendations"
+            Prelude.<*> ( x Data..?> "alarmRecommendations"
                             Core..!@ Prelude.mempty
                         )
       )

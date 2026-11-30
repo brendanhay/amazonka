@@ -104,13 +104,13 @@ instance Core.AWSPager DescribeSchedule where
     | Core.stop
         ( rs
             Lens.^? describeScheduleResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeScheduleResponse_scheduleActions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -118,8 +118,8 @@ instance Core.AWSPager DescribeSchedule where
           rq
             Prelude.& describeSchedule_nextToken
               Lens..~ rs
-              Lens.^? describeScheduleResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeScheduleResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSchedule where
   type
@@ -132,8 +132,7 @@ instance Core.AWSRequest DescribeSchedule where
       ( \s h x ->
           DescribeScheduleResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "scheduleActions"
+            Prelude.<*> ( x Data..?> "scheduleActions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

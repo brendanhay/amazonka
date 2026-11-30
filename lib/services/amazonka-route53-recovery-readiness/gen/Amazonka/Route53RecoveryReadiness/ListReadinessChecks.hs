@@ -92,13 +92,13 @@ instance Core.AWSPager ListReadinessChecks where
     | Core.stop
         ( rs
             Lens.^? listReadinessChecksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listReadinessChecksResponse_readinessChecks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -106,8 +106,8 @@ instance Core.AWSPager ListReadinessChecks where
           rq
             Prelude.& listReadinessChecks_nextToken
               Lens..~ rs
-              Lens.^? listReadinessChecksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listReadinessChecksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListReadinessChecks where
   type
@@ -120,8 +120,7 @@ instance Core.AWSRequest ListReadinessChecks where
       ( \s h x ->
           ListReadinessChecksResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "readinessChecks"
+            Prelude.<*> ( x Data..?> "readinessChecks"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

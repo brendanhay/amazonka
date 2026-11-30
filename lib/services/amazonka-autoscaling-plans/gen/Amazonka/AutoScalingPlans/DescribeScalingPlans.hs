@@ -144,13 +144,13 @@ instance Core.AWSPager DescribeScalingPlans where
     | Core.stop
         ( rs
             Lens.^? describeScalingPlansResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeScalingPlansResponse_scalingPlans
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -158,8 +158,8 @@ instance Core.AWSPager DescribeScalingPlans where
           rq
             Prelude.& describeScalingPlans_nextToken
               Lens..~ rs
-              Lens.^? describeScalingPlansResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeScalingPlansResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeScalingPlans where
   type

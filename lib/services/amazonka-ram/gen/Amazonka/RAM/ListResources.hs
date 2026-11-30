@@ -271,14 +271,12 @@ instance Core.AWSPager ListResources where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listResourcesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listResourcesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listResourcesResponse_resources
-            Prelude.. Lens._Just
+            Lens.^? listResourcesResponse_resources Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -286,8 +284,7 @@ instance Core.AWSPager ListResources where
           rq
             Prelude.& listResources_nextToken
               Lens..~ rs
-              Lens.^? listResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResourcesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResources where
   type

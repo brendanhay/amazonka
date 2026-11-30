@@ -141,14 +141,14 @@ instance Core.AWSPager DescribeUserStackAssociations where
     | Core.stop
         ( rs
             Lens.^? describeUserStackAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeUserStackAssociationsResponse_userStackAssociations
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -156,8 +156,8 @@ instance Core.AWSPager DescribeUserStackAssociations where
           rq
             Prelude.& describeUserStackAssociations_nextToken
               Lens..~ rs
-              Lens.^? describeUserStackAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeUserStackAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

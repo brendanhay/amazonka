@@ -306,8 +306,7 @@ instance Data.FromXML StackInstance where
       Prelude.<*> (x Data..@? "LastDriftCheckTimestamp")
       Prelude.<*> (x Data..@? "LastOperationId")
       Prelude.<*> (x Data..@? "OrganizationalUnitId")
-      Prelude.<*> ( x
-                      Data..@? "ParameterOverrides"
+      Prelude.<*> ( x Data..@? "ParameterOverrides"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

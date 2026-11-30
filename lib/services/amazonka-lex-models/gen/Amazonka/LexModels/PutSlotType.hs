@@ -332,15 +332,13 @@ instance Core.AWSRequest PutSlotType where
             Prelude.<*> (x Data..?> "createVersion")
             Prelude.<*> (x Data..?> "createdDate")
             Prelude.<*> (x Data..?> "description")
-            Prelude.<*> ( x
-                            Data..?> "enumerationValues"
+            Prelude.<*> ( x Data..?> "enumerationValues"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "lastUpdatedDate")
             Prelude.<*> (x Data..?> "name")
             Prelude.<*> (x Data..?> "parentSlotTypeSignature")
-            Prelude.<*> ( x
-                            Data..?> "slotTypeConfigurations"
+            Prelude.<*> ( x Data..?> "slotTypeConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "valueSelectionStrategy")

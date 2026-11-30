@@ -137,8 +137,7 @@ instance Data.FromXML SecurityGroup where
       Prelude.<$> ( x Data..@? "ipPermissions" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "ipPermissionsEgress"
+      Prelude.<*> ( x Data..@? "ipPermissionsEgress"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

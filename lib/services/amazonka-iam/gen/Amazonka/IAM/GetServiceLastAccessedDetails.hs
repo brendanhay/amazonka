@@ -219,8 +219,7 @@ instance
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
             Prelude.<*> (x Data..@ "JobStatus")
             Prelude.<*> (x Data..@ "JobCreationDate")
-            Prelude.<*> ( x
-                            Data..@? "ServicesLastAccessed"
+            Prelude.<*> ( x Data..@? "ServicesLastAccessed"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "member"
                         )

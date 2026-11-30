@@ -125,13 +125,13 @@ instance Core.AWSPager ListDashboardVersions where
     | Core.stop
         ( rs
             Lens.^? listDashboardVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDashboardVersionsResponse_dashboardVersionSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListDashboardVersions where
           rq
             Prelude.& listDashboardVersions_nextToken
               Lens..~ rs
-              Lens.^? listDashboardVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDashboardVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDashboardVersions where
   type
@@ -152,8 +152,7 @@ instance Core.AWSRequest ListDashboardVersions where
     Response.receiveJSON
       ( \s h x ->
           ListDashboardVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DashboardVersionSummaryList"
+            Prelude.<$> ( x Data..?> "DashboardVersionSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -121,8 +121,7 @@ instance Core.AWSRequest NotifyWorkers where
     Response.receiveJSON
       ( \s h x ->
           NotifyWorkersResponse'
-            Prelude.<$> ( x
-                            Data..?> "NotifyWorkersFailureStatuses"
+            Prelude.<$> ( x Data..?> "NotifyWorkersFailureStatuses"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

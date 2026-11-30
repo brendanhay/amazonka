@@ -363,20 +363,18 @@ instance Core.AWSPager GetMetricData where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getMetricDataResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getMetricDataResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getMetricDataResponse_metricDataResults
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getMetricDataResponse_messages
-            Prelude.. Lens._Just
+            Lens.^? getMetricDataResponse_messages Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -384,8 +382,7 @@ instance Core.AWSPager GetMetricData where
           rq
             Prelude.& getMetricData_nextToken
               Lens..~ rs
-              Lens.^? getMetricDataResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getMetricDataResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetMetricData where
   type
@@ -401,8 +398,7 @@ instance Core.AWSRequest GetMetricData where
             Prelude.<$> ( x Data..@? "Messages" Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )
-            Prelude.<*> ( x
-                            Data..@? "MetricDataResults"
+            Prelude.<*> ( x Data..@? "MetricDataResults"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

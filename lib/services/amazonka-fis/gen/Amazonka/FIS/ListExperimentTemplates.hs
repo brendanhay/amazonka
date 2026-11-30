@@ -102,8 +102,7 @@ instance Core.AWSRequest ListExperimentTemplates where
     Response.receiveJSON
       ( \s h x ->
           ListExperimentTemplatesResponse'
-            Prelude.<$> ( x
-                            Data..?> "experimentTemplates"
+            Prelude.<$> ( x Data..?> "experimentTemplates"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

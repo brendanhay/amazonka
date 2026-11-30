@@ -179,13 +179,13 @@ instance Core.AWSPager DescribeReservedNodes where
     | Core.stop
         ( rs
             Lens.^? describeReservedNodesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedNodesResponse_reservedNodes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -193,8 +193,8 @@ instance Core.AWSPager DescribeReservedNodes where
           rq
             Prelude.& describeReservedNodes_nextToken
               Lens..~ rs
-              Lens.^? describeReservedNodesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeReservedNodesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeReservedNodes where
   type

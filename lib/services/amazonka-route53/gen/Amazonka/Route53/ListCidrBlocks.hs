@@ -117,13 +117,13 @@ instance Core.AWSPager ListCidrBlocks where
     | Core.stop
         ( rs
             Lens.^? listCidrBlocksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCidrBlocksResponse_cidrBlocks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,7 @@ instance Core.AWSPager ListCidrBlocks where
           rq
             Prelude.& listCidrBlocks_nextToken
               Lens..~ rs
-              Lens.^? listCidrBlocksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCidrBlocksResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCidrBlocks where
   type

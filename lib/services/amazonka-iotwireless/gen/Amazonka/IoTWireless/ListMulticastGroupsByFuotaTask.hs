@@ -115,8 +115,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListMulticastGroupsByFuotaTaskResponse'
-            Prelude.<$> ( x
-                            Data..?> "MulticastGroupList"
+            Prelude.<$> ( x Data..?> "MulticastGroupList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -157,13 +157,13 @@ instance Core.AWSPager DescribeDBSecurityGroups where
     | Core.stop
         ( rs
             Lens.^? describeDBSecurityGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBSecurityGroupsResponse_dbSecurityGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -171,8 +171,8 @@ instance Core.AWSPager DescribeDBSecurityGroups where
           rq
             Prelude.& describeDBSecurityGroups_marker
               Lens..~ rs
-              Lens.^? describeDBSecurityGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBSecurityGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBSecurityGroups where
   type
@@ -185,8 +185,7 @@ instance Core.AWSRequest DescribeDBSecurityGroups where
       "DescribeDBSecurityGroupsResult"
       ( \s h x ->
           DescribeDBSecurityGroupsResponse'
-            Prelude.<$> ( x
-                            Data..@? "DBSecurityGroups"
+            Prelude.<$> ( x Data..@? "DBSecurityGroups"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "DBSecurityGroup")
                         )

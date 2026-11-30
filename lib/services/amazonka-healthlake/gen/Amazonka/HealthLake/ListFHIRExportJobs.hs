@@ -171,8 +171,7 @@ instance Core.AWSRequest ListFHIRExportJobs where
           ListFHIRExportJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ExportJobPropertiesList"
+            Prelude.<*> ( x Data..?> "ExportJobPropertiesList"
                             Core..!@ Prelude.mempty
                         )
       )

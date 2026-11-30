@@ -138,7 +138,7 @@ instance Core.AWSPager SearchRelatedItems where
     | Core.stop
         ( rs
             Lens.^? searchRelatedItemsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -149,8 +149,8 @@ instance Core.AWSPager SearchRelatedItems where
           rq
             Prelude.& searchRelatedItems_nextToken
               Lens..~ rs
-              Lens.^? searchRelatedItemsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchRelatedItemsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchRelatedItems where
   type

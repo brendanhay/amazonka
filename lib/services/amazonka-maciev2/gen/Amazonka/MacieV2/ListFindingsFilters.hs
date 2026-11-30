@@ -99,13 +99,13 @@ instance Core.AWSPager ListFindingsFilters where
     | Core.stop
         ( rs
             Lens.^? listFindingsFiltersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFindingsFiltersResponse_findingsFilterListItems
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +113,8 @@ instance Core.AWSPager ListFindingsFilters where
           rq
             Prelude.& listFindingsFilters_nextToken
               Lens..~ rs
-              Lens.^? listFindingsFiltersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFindingsFiltersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFindingsFilters where
   type
@@ -126,8 +126,7 @@ instance Core.AWSRequest ListFindingsFilters where
     Response.receiveJSON
       ( \s h x ->
           ListFindingsFiltersResponse'
-            Prelude.<$> ( x
-                            Data..?> "findingsFilterListItems"
+            Prelude.<$> ( x Data..?> "findingsFilterListItems"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

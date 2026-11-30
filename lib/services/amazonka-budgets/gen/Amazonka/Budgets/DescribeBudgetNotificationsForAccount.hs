@@ -110,13 +110,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeBudgetNotificationsForAccountResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeBudgetNotificationsForAccountResponse_budgetNotificationsForAccount
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance
           rq
             Prelude.& describeBudgetNotificationsForAccount_nextToken
               Lens..~ rs
-              Lens.^? describeBudgetNotificationsForAccountResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeBudgetNotificationsForAccountResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -141,8 +141,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeBudgetNotificationsForAccountResponse'
-            Prelude.<$> ( x
-                            Data..?> "BudgetNotificationsForAccount"
+            Prelude.<$> ( x Data..?> "BudgetNotificationsForAccount"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -136,13 +136,13 @@ instance Core.AWSPager DescribeChangeSet where
     | Core.stop
         ( rs
             Lens.^? describeChangeSetResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeChangeSetResponse_changes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +150,8 @@ instance Core.AWSPager DescribeChangeSet where
           rq
             Prelude.& describeChangeSet_nextToken
               Lens..~ rs
-              Lens.^? describeChangeSetResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeChangeSetResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeChangeSet where
   type
@@ -177,8 +177,7 @@ instance Core.AWSRequest DescribeChangeSet where
             Prelude.<*> (x Data..@? "ExecutionStatus")
             Prelude.<*> (x Data..@? "IncludeNestedStacks")
             Prelude.<*> (x Data..@? "NextToken")
-            Prelude.<*> ( x
-                            Data..@? "NotificationARNs"
+            Prelude.<*> ( x Data..@? "NotificationARNs"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

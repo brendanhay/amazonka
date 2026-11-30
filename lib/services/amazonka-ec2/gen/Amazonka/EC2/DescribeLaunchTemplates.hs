@@ -189,13 +189,13 @@ instance Core.AWSPager DescribeLaunchTemplates where
     | Core.stop
         ( rs
             Lens.^? describeLaunchTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLaunchTemplatesResponse_launchTemplates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -203,8 +203,8 @@ instance Core.AWSPager DescribeLaunchTemplates where
           rq
             Prelude.& describeLaunchTemplates_nextToken
               Lens..~ rs
-              Lens.^? describeLaunchTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLaunchTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeLaunchTemplates where
   type

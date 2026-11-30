@@ -169,7 +169,7 @@ instance Core.AWSPager ListDeviceFleets where
     | Core.stop
         ( rs
             Lens.^? listDeviceFleetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -182,8 +182,8 @@ instance Core.AWSPager ListDeviceFleets where
           rq
             Prelude.& listDeviceFleets_nextToken
               Lens..~ rs
-              Lens.^? listDeviceFleetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDeviceFleetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDeviceFleets where
   type
@@ -197,8 +197,7 @@ instance Core.AWSRequest ListDeviceFleets where
           ListDeviceFleetsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "DeviceFleetSummaries"
+            Prelude.<*> ( x Data..?> "DeviceFleetSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

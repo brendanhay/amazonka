@@ -122,13 +122,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listCustomVerificationEmailTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCustomVerificationEmailTemplatesResponse_customVerificationEmailTemplates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance
           rq
             Prelude.& listCustomVerificationEmailTemplates_nextToken
               Lens..~ rs
-              Lens.^? listCustomVerificationEmailTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCustomVerificationEmailTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -153,8 +153,7 @@ instance
       "ListCustomVerificationEmailTemplatesResult"
       ( \s h x ->
           ListCustomVerificationEmailTemplatesResponse'
-            Prelude.<$> ( x
-                            Data..@? "CustomVerificationEmailTemplates"
+            Prelude.<$> ( x Data..@? "CustomVerificationEmailTemplates"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

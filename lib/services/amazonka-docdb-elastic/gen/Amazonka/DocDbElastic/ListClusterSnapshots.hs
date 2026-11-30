@@ -103,13 +103,13 @@ instance Core.AWSPager ListClusterSnapshots where
     | Core.stop
         ( rs
             Lens.^? listClusterSnapshotsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listClusterSnapshotsResponse_snapshots
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -117,8 +117,8 @@ instance Core.AWSPager ListClusterSnapshots where
           rq
             Prelude.& listClusterSnapshots_nextToken
               Lens..~ rs
-              Lens.^? listClusterSnapshotsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listClusterSnapshotsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListClusterSnapshots where
   type

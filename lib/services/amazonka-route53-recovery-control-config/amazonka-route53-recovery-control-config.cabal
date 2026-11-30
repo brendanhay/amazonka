@@ -1,6 +1,6 @@
 cabal-version:      2.2
 name:               amazonka-route53-recovery-control-config
-version:            2.0
+version:            2.1
 synopsis:           Amazon Route53 Recovery Control Config SDK.
 homepage:           https://github.com/brendanhay/amazonka
 bug-reports:        https://github.com/brendanhay/amazonka/issues
@@ -13,6 +13,7 @@ maintainer:
 copyright:          Copyright (c) 2013-2023 Brendan Hay
 category:           AWS
 build-type:         Simple
+tested-with:        GHC ^>=9.6 || ^>=9.10 || ^>=9.14
 extra-source-files:
   fixture/*.proto
   fixture/*.yaml
@@ -88,8 +89,8 @@ library
     Amazonka.Route53RecoveryControlConfig.Waiters
 
   build-depends:
-    , amazonka-core  >=2.0  && <2.1
-    , base           >=4.12 && <5
+    , amazonka-core  >=2.1  && <2.2
+    , base           >=4.18 && <5
 
 test-suite amazonka-route53-recovery-control-config-test
   type:             exitcode-stdio-1.0
@@ -107,9 +108,9 @@ test-suite amazonka-route53-recovery-control-config-test
     Test.Amazonka.Route53RecoveryControlConfig.Internal
 
   build-depends:
-    , amazonka-core                             >=2.0 && <2.1
+    , amazonka-core                             >=2.1 && <2.2
     , amazonka-route53-recovery-control-config
-    , amazonka-test                             >=2.0 && <2.1
+    , amazonka-test                             >=2.1 && <2.2
     , base
     , bytestring
     , case-insensitive

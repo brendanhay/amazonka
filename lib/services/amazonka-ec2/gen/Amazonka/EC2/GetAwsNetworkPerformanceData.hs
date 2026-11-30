@@ -160,13 +160,13 @@ instance Core.AWSPager GetAwsNetworkPerformanceData where
     | Core.stop
         ( rs
             Lens.^? getAwsNetworkPerformanceDataResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getAwsNetworkPerformanceDataResponse_dataResponses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -174,8 +174,8 @@ instance Core.AWSPager GetAwsNetworkPerformanceData where
           rq
             Prelude.& getAwsNetworkPerformanceData_nextToken
               Lens..~ rs
-              Lens.^? getAwsNetworkPerformanceDataResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getAwsNetworkPerformanceDataResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetAwsNetworkPerformanceData where
   type

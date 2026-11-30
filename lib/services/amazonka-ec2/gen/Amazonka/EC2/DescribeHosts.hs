@@ -203,14 +203,12 @@ instance Core.AWSPager DescribeHosts where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? describeHostsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? describeHostsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeHostsResponse_hosts
-            Prelude.. Lens._Just
+            Lens.^? describeHostsResponse_hosts Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -218,8 +216,7 @@ instance Core.AWSPager DescribeHosts where
           rq
             Prelude.& describeHosts_nextToken
               Lens..~ rs
-              Lens.^? describeHostsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeHostsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeHosts where
   type

@@ -149,13 +149,13 @@ instance Core.AWSPager GetIpamPoolAllocations where
     | Core.stop
         ( rs
             Lens.^? getIpamPoolAllocationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getIpamPoolAllocationsResponse_ipamPoolAllocations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -163,8 +163,8 @@ instance Core.AWSPager GetIpamPoolAllocations where
           rq
             Prelude.& getIpamPoolAllocations_nextToken
               Lens..~ rs
-              Lens.^? getIpamPoolAllocationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getIpamPoolAllocationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetIpamPoolAllocations where
   type
@@ -176,8 +176,7 @@ instance Core.AWSRequest GetIpamPoolAllocations where
     Response.receiveXML
       ( \s h x ->
           GetIpamPoolAllocationsResponse'
-            Prelude.<$> ( x
-                            Data..@? "ipamPoolAllocationSet"
+            Prelude.<$> ( x Data..@? "ipamPoolAllocationSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

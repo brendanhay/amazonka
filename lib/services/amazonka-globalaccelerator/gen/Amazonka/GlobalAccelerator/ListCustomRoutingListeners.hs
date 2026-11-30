@@ -111,13 +111,13 @@ instance Core.AWSPager ListCustomRoutingListeners where
     | Core.stop
         ( rs
             Lens.^? listCustomRoutingListenersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCustomRoutingListenersResponse_listeners
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +125,8 @@ instance Core.AWSPager ListCustomRoutingListeners where
           rq
             Prelude.& listCustomRoutingListeners_nextToken
               Lens..~ rs
-              Lens.^? listCustomRoutingListenersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCustomRoutingListenersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCustomRoutingListeners where
   type

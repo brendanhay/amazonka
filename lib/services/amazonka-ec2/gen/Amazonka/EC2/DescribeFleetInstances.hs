@@ -156,8 +156,7 @@ instance Core.AWSRequest DescribeFleetInstances where
     Response.receiveXML
       ( \s h x ->
           DescribeFleetInstancesResponse'
-            Prelude.<$> ( x
-                            Data..@? "activeInstanceSet"
+            Prelude.<$> ( x Data..@? "activeInstanceSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

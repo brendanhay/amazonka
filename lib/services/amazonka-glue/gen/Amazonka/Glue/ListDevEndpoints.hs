@@ -113,8 +113,7 @@ instance Core.AWSRequest ListDevEndpoints where
     Response.receiveJSON
       ( \s h x ->
           ListDevEndpointsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DevEndpointNames"
+            Prelude.<$> ( x Data..?> "DevEndpointNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

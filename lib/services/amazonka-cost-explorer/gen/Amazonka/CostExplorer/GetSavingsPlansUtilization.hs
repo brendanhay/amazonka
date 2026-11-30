@@ -242,8 +242,7 @@ instance Core.AWSRequest GetSavingsPlansUtilization where
     Response.receiveJSON
       ( \s h x ->
           GetSavingsPlansUtilizationResponse'
-            Prelude.<$> ( x
-                            Data..?> "SavingsPlansUtilizationsByTime"
+            Prelude.<$> ( x Data..?> "SavingsPlansUtilizationsByTime"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

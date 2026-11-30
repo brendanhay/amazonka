@@ -145,13 +145,13 @@ instance Core.AWSPager ListAccountAssignments where
     | Core.stop
         ( rs
             Lens.^? listAccountAssignmentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAccountAssignmentsResponse_accountAssignments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +159,8 @@ instance Core.AWSPager ListAccountAssignments where
           rq
             Prelude.& listAccountAssignments_nextToken
               Lens..~ rs
-              Lens.^? listAccountAssignmentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAccountAssignmentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAccountAssignments where
   type
@@ -172,8 +172,7 @@ instance Core.AWSRequest ListAccountAssignments where
     Response.receiveJSON
       ( \s h x ->
           ListAccountAssignmentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AccountAssignments"
+            Prelude.<$> ( x Data..?> "AccountAssignments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

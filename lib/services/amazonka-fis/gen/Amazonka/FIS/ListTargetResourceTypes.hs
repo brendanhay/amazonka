@@ -103,8 +103,7 @@ instance Core.AWSRequest ListTargetResourceTypes where
       ( \s h x ->
           ListTargetResourceTypesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "targetResourceTypes"
+            Prelude.<*> ( x Data..?> "targetResourceTypes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

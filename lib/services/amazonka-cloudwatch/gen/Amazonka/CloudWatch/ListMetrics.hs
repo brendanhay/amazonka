@@ -218,20 +218,18 @@ instance Core.AWSPager ListMetrics where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listMetricsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listMetricsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listMetricsResponse_metrics
-            Prelude.. Lens._Just
+            Lens.^? listMetricsResponse_metrics Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMetricsResponse_owningAccounts
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -239,8 +237,7 @@ instance Core.AWSPager ListMetrics where
           rq
             Prelude.& listMetrics_nextToken
               Lens..~ rs
-              Lens.^? listMetricsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMetricsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMetrics where
   type AWSResponse ListMetrics = ListMetricsResponse

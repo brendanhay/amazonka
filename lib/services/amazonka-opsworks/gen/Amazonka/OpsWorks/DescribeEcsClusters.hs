@@ -155,13 +155,13 @@ instance Core.AWSPager DescribeEcsClusters where
     | Core.stop
         ( rs
             Lens.^? describeEcsClustersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEcsClustersResponse_ecsClusters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -169,8 +169,8 @@ instance Core.AWSPager DescribeEcsClusters where
           rq
             Prelude.& describeEcsClusters_nextToken
               Lens..~ rs
-              Lens.^? describeEcsClustersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEcsClustersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeEcsClusters where
   type

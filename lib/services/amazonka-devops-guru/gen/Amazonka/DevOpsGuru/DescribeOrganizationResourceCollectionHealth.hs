@@ -166,31 +166,31 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeOrganizationResourceCollectionHealthResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOrganizationResourceCollectionHealthResponse_cloudFormation
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOrganizationResourceCollectionHealthResponse_account
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOrganizationResourceCollectionHealthResponse_service
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOrganizationResourceCollectionHealthResponse_tags
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -198,8 +198,8 @@ instance
           rq
             Prelude.& describeOrganizationResourceCollectionHealth_nextToken
               Lens..~ rs
-              Lens.^? describeOrganizationResourceCollectionHealthResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeOrganizationResourceCollectionHealthResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

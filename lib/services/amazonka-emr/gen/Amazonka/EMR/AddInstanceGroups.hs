@@ -101,8 +101,7 @@ instance Core.AWSRequest AddInstanceGroups where
       ( \s h x ->
           AddInstanceGroupsResponse'
             Prelude.<$> (x Data..?> "ClusterArn")
-            Prelude.<*> ( x
-                            Data..?> "InstanceGroupIds"
+            Prelude.<*> ( x Data..?> "InstanceGroupIds"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "JobFlowId")

@@ -91,13 +91,13 @@ instance Core.AWSPager ListSipMediaApplications where
     | Core.stop
         ( rs
             Lens.^? listSipMediaApplicationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSipMediaApplicationsResponse_sipMediaApplications
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -105,8 +105,8 @@ instance Core.AWSPager ListSipMediaApplications where
           rq
             Prelude.& listSipMediaApplications_nextToken
               Lens..~ rs
-              Lens.^? listSipMediaApplicationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSipMediaApplicationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSipMediaApplications where
   type
@@ -119,8 +119,7 @@ instance Core.AWSRequest ListSipMediaApplications where
       ( \s h x ->
           ListSipMediaApplicationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SipMediaApplications"
+            Prelude.<*> ( x Data..?> "SipMediaApplications"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

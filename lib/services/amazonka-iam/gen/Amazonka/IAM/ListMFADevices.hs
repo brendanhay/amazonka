@@ -158,13 +158,12 @@ instance Core.AWSPager ListMFADevices where
     | Core.stop
         ( rs
             Lens.^? listMFADevicesResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listMFADevicesResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listMFADevicesResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -172,8 +171,7 @@ instance Core.AWSPager ListMFADevices where
           rq
             Prelude.& listMFADevices_marker
               Lens..~ rs
-              Lens.^? listMFADevicesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listMFADevicesResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMFADevices where
   type

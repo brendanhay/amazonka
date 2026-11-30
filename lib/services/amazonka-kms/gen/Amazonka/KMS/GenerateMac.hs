@@ -176,8 +176,7 @@ newGenerateMac pMessage_ pKeyId_ pMacAlgorithm_ =
   GenerateMac'
     { grantTokens = Prelude.Nothing,
       message =
-        Data._Sensitive
-          Prelude.. Data._Base64
+        Data._Sensitive Prelude.. Data._Base64
           Lens.# pMessage_,
       keyId = pKeyId_,
       macAlgorithm = pMacAlgorithm_

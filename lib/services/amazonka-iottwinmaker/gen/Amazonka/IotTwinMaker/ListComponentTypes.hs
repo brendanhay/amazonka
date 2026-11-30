@@ -129,8 +129,7 @@ instance Core.AWSRequest ListComponentTypes where
             Prelude.<*> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
             Prelude.<*> (x Data..:> "workspaceId")
-            Prelude.<*> ( x
-                            Data..?> "componentTypeSummaries"
+            Prelude.<*> ( x Data..?> "componentTypeSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -335,8 +335,7 @@ instance Core.AWSRequest PostText where
       ( \s h x ->
           PostTextResponse'
             Prelude.<$> (x Data..?> "activeContexts" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "alternativeIntents"
+            Prelude.<*> ( x Data..?> "alternativeIntents"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "botVersion")
@@ -347,8 +346,7 @@ instance Core.AWSRequest PostText where
             Prelude.<*> (x Data..?> "nluIntentConfidence")
             Prelude.<*> (x Data..?> "responseCard")
             Prelude.<*> (x Data..?> "sentimentResponse")
-            Prelude.<*> ( x
-                            Data..?> "sessionAttributes"
+            Prelude.<*> ( x Data..?> "sessionAttributes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "sessionId")

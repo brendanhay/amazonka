@@ -195,7 +195,7 @@ instance Core.AWSPager ListActivityTypes where
     | Core.stop
         ( rs
             Lens.^? listActivityTypesResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -206,8 +206,8 @@ instance Core.AWSPager ListActivityTypes where
           rq
             Prelude.& listActivityTypes_nextPageToken
               Lens..~ rs
-              Lens.^? listActivityTypesResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listActivityTypesResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListActivityTypes where
   type

@@ -175,8 +175,7 @@ instance Data.FromXML RefreshPreferences where
   parseXML x =
     RefreshPreferences'
       Prelude.<$> (x Data..@? "CheckpointDelay")
-      Prelude.<*> ( x
-                      Data..@? "CheckpointPercentages"
+      Prelude.<*> ( x Data..@? "CheckpointPercentages"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

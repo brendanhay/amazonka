@@ -105,13 +105,12 @@ instance Core.AWSPager DescribeIpGroups where
     | Core.stop
         ( rs
             Lens.^? describeIpGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeIpGroupsResponse_result
-            Prelude.. Lens._Just
+            Lens.^? describeIpGroupsResponse_result Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +118,8 @@ instance Core.AWSPager DescribeIpGroups where
           rq
             Prelude.& describeIpGroups_nextToken
               Lens..~ rs
-              Lens.^? describeIpGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeIpGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeIpGroups where
   type

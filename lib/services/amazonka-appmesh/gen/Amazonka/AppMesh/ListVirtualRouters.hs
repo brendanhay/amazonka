@@ -155,7 +155,7 @@ instance Core.AWSPager ListVirtualRouters where
     | Core.stop
         ( rs
             Lens.^? listVirtualRoutersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -168,8 +168,8 @@ instance Core.AWSPager ListVirtualRouters where
           rq
             Prelude.& listVirtualRouters_nextToken
               Lens..~ rs
-              Lens.^? listVirtualRoutersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVirtualRoutersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVirtualRouters where
   type
@@ -183,8 +183,7 @@ instance Core.AWSRequest ListVirtualRouters where
           ListVirtualRoutersResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "virtualRouters"
+            Prelude.<*> ( x Data..?> "virtualRouters"
                             Core..!@ Prelude.mempty
                         )
       )

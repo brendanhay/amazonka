@@ -148,13 +148,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listAWSServiceAccessForOrganizationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAWSServiceAccessForOrganizationResponse_enabledServicePrincipals
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance
           rq
             Prelude.& listAWSServiceAccessForOrganization_nextToken
               Lens..~ rs
-              Lens.^? listAWSServiceAccessForOrganizationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAWSServiceAccessForOrganizationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -178,8 +178,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAWSServiceAccessForOrganizationResponse'
-            Prelude.<$> ( x
-                            Data..?> "EnabledServicePrincipals"
+            Prelude.<$> ( x Data..?> "EnabledServicePrincipals"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

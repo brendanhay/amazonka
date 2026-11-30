@@ -145,8 +145,7 @@ instance Core.AWSRequest ListImagePipelines where
     Response.receiveJSON
       ( \s h x ->
           ListImagePipelinesResponse'
-            Prelude.<$> ( x
-                            Data..?> "imagePipelineList"
+            Prelude.<$> ( x Data..?> "imagePipelineList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

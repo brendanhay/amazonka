@@ -135,14 +135,12 @@ instance Data.FromXML DBEngineVersion where
       Prelude.<*> (x Data..@? "DBParameterGroupFamily")
       Prelude.<*> (x Data..@? "Engine")
       Prelude.<*> (x Data..@? "EngineVersion")
-      Prelude.<*> ( x
-                      Data..@? "ExportableLogTypes"
+      Prelude.<*> ( x Data..@? "ExportableLogTypes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
       Prelude.<*> (x Data..@? "SupportsLogExportsToCloudwatchLogs")
-      Prelude.<*> ( x
-                      Data..@? "ValidUpgradeTarget"
+      Prelude.<*> ( x Data..@? "ValidUpgradeTarget"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "UpgradeTarget")
                   )

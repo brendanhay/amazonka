@@ -193,13 +193,13 @@ instance Core.AWSPager DescribeCacheClusters where
     | Core.stop
         ( rs
             Lens.^? describeCacheClustersResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeCacheClustersResponse_cacheClusters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -207,8 +207,8 @@ instance Core.AWSPager DescribeCacheClusters where
           rq
             Prelude.& describeCacheClusters_marker
               Lens..~ rs
-              Lens.^? describeCacheClustersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeCacheClustersResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeCacheClusters where
   type

@@ -107,13 +107,13 @@ instance Core.AWSPager ListGroupVersions where
     | Core.stop
         ( rs
             Lens.^? listGroupVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listGroupVersionsResponse_versions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +121,8 @@ instance Core.AWSPager ListGroupVersions where
           rq
             Prelude.& listGroupVersions_nextToken
               Lens..~ rs
-              Lens.^? listGroupVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGroupVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGroupVersions where
   type

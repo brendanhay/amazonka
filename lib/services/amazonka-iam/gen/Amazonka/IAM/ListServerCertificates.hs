@@ -185,13 +185,13 @@ instance Core.AWSPager ListServerCertificates where
     | Core.stop
         ( rs
             Lens.^? listServerCertificatesResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listServerCertificatesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -199,8 +199,8 @@ instance Core.AWSPager ListServerCertificates where
           rq
             Prelude.& listServerCertificates_marker
               Lens..~ rs
-              Lens.^? listServerCertificatesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listServerCertificatesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListServerCertificates where
   type
@@ -216,8 +216,7 @@ instance Core.AWSRequest ListServerCertificates where
             Prelude.<$> (x Data..@? "IsTruncated")
             Prelude.<*> (x Data..@? "Marker")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "ServerCertificateMetadataList"
+            Prelude.<*> ( x Data..@? "ServerCertificateMetadataList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "member"
                         )

@@ -115,14 +115,14 @@ instance Core.AWSPager ListOpsMetadata where
     | Core.stop
         ( rs
             Lens.^? listOpsMetadataResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOpsMetadataResponse_opsMetadataList
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance Core.AWSPager ListOpsMetadata where
           rq
             Prelude.& listOpsMetadata_nextToken
               Lens..~ rs
-              Lens.^? listOpsMetadataResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOpsMetadataResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOpsMetadata where
   type

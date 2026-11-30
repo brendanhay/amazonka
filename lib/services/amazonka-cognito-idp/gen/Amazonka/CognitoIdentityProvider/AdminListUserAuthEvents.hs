@@ -124,13 +124,13 @@ instance Core.AWSPager AdminListUserAuthEvents where
     | Core.stop
         ( rs
             Lens.^? adminListUserAuthEventsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? adminListUserAuthEventsResponse_authEvents
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager AdminListUserAuthEvents where
           rq
             Prelude.& adminListUserAuthEvents_nextToken
               Lens..~ rs
-              Lens.^? adminListUserAuthEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? adminListUserAuthEventsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest AdminListUserAuthEvents where
   type

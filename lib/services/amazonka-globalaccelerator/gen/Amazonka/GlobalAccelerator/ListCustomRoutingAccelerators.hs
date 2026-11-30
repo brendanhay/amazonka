@@ -99,13 +99,13 @@ instance Core.AWSPager ListCustomRoutingAccelerators where
     | Core.stop
         ( rs
             Lens.^? listCustomRoutingAcceleratorsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCustomRoutingAcceleratorsResponse_accelerators
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +113,8 @@ instance Core.AWSPager ListCustomRoutingAccelerators where
           rq
             Prelude.& listCustomRoutingAccelerators_nextToken
               Lens..~ rs
-              Lens.^? listCustomRoutingAcceleratorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCustomRoutingAcceleratorsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

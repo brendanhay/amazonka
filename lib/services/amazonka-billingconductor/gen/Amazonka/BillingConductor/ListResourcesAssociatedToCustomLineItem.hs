@@ -135,13 +135,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listResourcesAssociatedToCustomLineItemResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listResourcesAssociatedToCustomLineItemResponse_associatedResources
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -149,8 +149,8 @@ instance
           rq
             Prelude.& listResourcesAssociatedToCustomLineItem_nextToken
               Lens..~ rs
-              Lens.^? listResourcesAssociatedToCustomLineItemResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResourcesAssociatedToCustomLineItemResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -167,8 +167,7 @@ instance
       ( \s h x ->
           ListResourcesAssociatedToCustomLineItemResponse'
             Prelude.<$> (x Data..?> "Arn")
-            Prelude.<*> ( x
-                            Data..?> "AssociatedResources"
+            Prelude.<*> ( x Data..?> "AssociatedResources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

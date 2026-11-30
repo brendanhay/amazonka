@@ -106,13 +106,13 @@ instance Core.AWSPager ListEffectiveDeployments where
     | Core.stop
         ( rs
             Lens.^? listEffectiveDeploymentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEffectiveDeploymentsResponse_effectiveDeployments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -120,8 +120,8 @@ instance Core.AWSPager ListEffectiveDeployments where
           rq
             Prelude.& listEffectiveDeployments_nextToken
               Lens..~ rs
-              Lens.^? listEffectiveDeploymentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEffectiveDeploymentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEffectiveDeployments where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListEffectiveDeployments where
     Response.receiveJSON
       ( \s h x ->
           ListEffectiveDeploymentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "effectiveDeployments"
+            Prelude.<$> ( x Data..?> "effectiveDeployments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

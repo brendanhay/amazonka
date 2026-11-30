@@ -137,14 +137,12 @@ instance Core.AWSPager ListArtifacts where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listArtifactsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listArtifactsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listArtifactsResponse_artifacts
-            Prelude.. Lens._Just
+            Lens.^? listArtifactsResponse_artifacts Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +150,7 @@ instance Core.AWSPager ListArtifacts where
           rq
             Prelude.& listArtifacts_nextToken
               Lens..~ rs
-              Lens.^? listArtifactsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listArtifactsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListArtifacts where
   type

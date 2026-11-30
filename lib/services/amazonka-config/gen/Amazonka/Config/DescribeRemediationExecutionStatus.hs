@@ -132,13 +132,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeRemediationExecutionStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeRemediationExecutionStatusResponse_remediationExecutionStatuses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance
           rq
             Prelude.& describeRemediationExecutionStatus_nextToken
               Lens..~ rs
-              Lens.^? describeRemediationExecutionStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeRemediationExecutionStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -163,8 +163,7 @@ instance
       ( \s h x ->
           DescribeRemediationExecutionStatusResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RemediationExecutionStatuses"
+            Prelude.<*> ( x Data..?> "RemediationExecutionStatuses"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

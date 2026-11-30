@@ -112,14 +112,13 @@ instance Core.AWSPager ListEndpoints where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listEndpointsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listEndpointsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEndpointsResponse_endpointPropertiesList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,8 +126,7 @@ instance Core.AWSPager ListEndpoints where
           rq
             Prelude.& listEndpoints_nextToken
               Lens..~ rs
-              Lens.^? listEndpointsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEndpointsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEndpoints where
   type
@@ -140,8 +138,7 @@ instance Core.AWSRequest ListEndpoints where
     Response.receiveJSON
       ( \s h x ->
           ListEndpointsResponse'
-            Prelude.<$> ( x
-                            Data..?> "EndpointPropertiesList"
+            Prelude.<$> ( x Data..?> "EndpointPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -110,14 +110,14 @@ instance Core.AWSPager ListMonitoringAlerts where
     | Core.stop
         ( rs
             Lens.^? listMonitoringAlertsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMonitoringAlertsResponse_monitoringAlertSummaries
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +125,8 @@ instance Core.AWSPager ListMonitoringAlerts where
           rq
             Prelude.& listMonitoringAlerts_nextToken
               Lens..~ rs
-              Lens.^? listMonitoringAlertsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMonitoringAlertsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMonitoringAlerts where
   type

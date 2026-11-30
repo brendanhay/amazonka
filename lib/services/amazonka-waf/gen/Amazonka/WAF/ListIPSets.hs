@@ -118,14 +118,12 @@ instance Core.AWSPager ListIPSets where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listIPSetsResponse_nextMarker
-            Prelude.. Lens._Just
+            Lens.^? listIPSetsResponse_nextMarker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listIPSetsResponse_iPSets
-            Prelude.. Lens._Just
+            Lens.^? listIPSetsResponse_iPSets Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +131,7 @@ instance Core.AWSPager ListIPSets where
           rq
             Prelude.& listIPSets_nextMarker
               Lens..~ rs
-              Lens.^? listIPSetsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listIPSetsResponse_nextMarker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListIPSets where
   type AWSResponse ListIPSets = ListIPSetsResponse

@@ -101,19 +101,19 @@ instance Core.AWSPager ListCollections where
     | Core.stop
         ( rs
             Lens.^? listCollectionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCollectionsResponse_collectionIds
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCollectionsResponse_faceModelVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +121,8 @@ instance Core.AWSPager ListCollections where
           rq
             Prelude.& listCollections_nextToken
               Lens..~ rs
-              Lens.^? listCollectionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCollectionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCollections where
   type
@@ -135,8 +135,7 @@ instance Core.AWSRequest ListCollections where
       ( \s h x ->
           ListCollectionsResponse'
             Prelude.<$> (x Data..?> "CollectionIds" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "FaceModelVersions"
+            Prelude.<*> ( x Data..?> "FaceModelVersions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

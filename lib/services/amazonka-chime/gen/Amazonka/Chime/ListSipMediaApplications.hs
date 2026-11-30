@@ -100,8 +100,7 @@ instance Core.AWSRequest ListSipMediaApplications where
       ( \s h x ->
           ListSipMediaApplicationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SipMediaApplications"
+            Prelude.<*> ( x Data..?> "SipMediaApplications"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -114,7 +114,7 @@ instance Core.AWSPager ListContainers where
     | Core.stop
         ( rs
             Lens.^? listContainersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -125,8 +125,7 @@ instance Core.AWSPager ListContainers where
           rq
             Prelude.& listContainers_nextToken
               Lens..~ rs
-              Lens.^? listContainersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listContainersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListContainers where
   type

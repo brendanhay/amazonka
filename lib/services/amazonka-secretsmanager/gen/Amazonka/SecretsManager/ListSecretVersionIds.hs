@@ -168,13 +168,13 @@ instance Core.AWSPager ListSecretVersionIds where
     | Core.stop
         ( rs
             Lens.^? listSecretVersionIdsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSecretVersionIdsResponse_versions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -182,8 +182,8 @@ instance Core.AWSPager ListSecretVersionIds where
           rq
             Prelude.& listSecretVersionIds_nextToken
               Lens..~ rs
-              Lens.^? listSecretVersionIdsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSecretVersionIdsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSecretVersionIds where
   type

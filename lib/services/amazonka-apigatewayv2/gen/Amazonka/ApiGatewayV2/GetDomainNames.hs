@@ -95,13 +95,12 @@ instance Core.AWSPager GetDomainNames where
     | Core.stop
         ( rs
             Lens.^? getDomainNamesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getDomainNamesResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getDomainNamesResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -109,8 +108,7 @@ instance Core.AWSPager GetDomainNames where
           rq
             Prelude.& getDomainNames_nextToken
               Lens..~ rs
-              Lens.^? getDomainNamesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getDomainNamesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDomainNames where
   type

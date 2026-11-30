@@ -91,8 +91,7 @@ instance Data.FromXML SslPolicy where
       Prelude.<*> ( x Data..@? "SslProtocols" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "SupportedLoadBalancerTypes"
+      Prelude.<*> ( x Data..@? "SupportedLoadBalancerTypes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

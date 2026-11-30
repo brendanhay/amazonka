@@ -147,8 +147,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           GetTransitGatewayPolicyTableEntriesResponse'
-            Prelude.<$> ( x
-                            Data..@? "transitGatewayPolicyTableEntries"
+            Prelude.<$> ( x Data..@? "transitGatewayPolicyTableEntries"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -112,13 +112,13 @@ instance Core.AWSPager DescribeLoadBalancers where
     | Core.stop
         ( rs
             Lens.^? describeLoadBalancersResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLoadBalancersResponse_loadBalancerDescriptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance Core.AWSPager DescribeLoadBalancers where
           rq
             Prelude.& describeLoadBalancers_marker
               Lens..~ rs
-              Lens.^? describeLoadBalancersResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? describeLoadBalancersResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeLoadBalancers where
   type
@@ -140,8 +140,7 @@ instance Core.AWSRequest DescribeLoadBalancers where
       "DescribeLoadBalancersResult"
       ( \s h x ->
           DescribeLoadBalancersResponse'
-            Prelude.<$> ( x
-                            Data..@? "LoadBalancerDescriptions"
+            Prelude.<$> ( x Data..@? "LoadBalancerDescriptions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

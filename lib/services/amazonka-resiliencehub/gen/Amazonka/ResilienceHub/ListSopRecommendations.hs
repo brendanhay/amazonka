@@ -132,8 +132,7 @@ instance Core.AWSRequest ListSopRecommendations where
           ListSopRecommendationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "sopRecommendations"
+            Prelude.<*> ( x Data..?> "sopRecommendations"
                             Core..!@ Prelude.mempty
                         )
       )

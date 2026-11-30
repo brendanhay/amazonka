@@ -116,13 +116,13 @@ instance Core.AWSPager ListPermissionSets where
     | Core.stop
         ( rs
             Lens.^? listPermissionSetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPermissionSetsResponse_permissionSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance Core.AWSPager ListPermissionSets where
           rq
             Prelude.& listPermissionSets_nextToken
               Lens..~ rs
-              Lens.^? listPermissionSetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPermissionSetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPermissionSets where
   type

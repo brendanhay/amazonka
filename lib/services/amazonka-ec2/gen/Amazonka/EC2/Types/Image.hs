@@ -464,8 +464,7 @@ image_hypervisor = Lens.lens (\Image' {hypervisor} -> hypervisor) (\s@Image' {} 
 instance Data.FromXML Image where
   parseXML x =
     Image'
-      Prelude.<$> ( x
-                      Data..@? "blockDeviceMapping"
+      Prelude.<$> ( x Data..@? "blockDeviceMapping"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

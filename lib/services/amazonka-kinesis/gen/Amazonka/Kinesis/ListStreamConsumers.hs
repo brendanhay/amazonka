@@ -213,13 +213,13 @@ instance Core.AWSPager ListStreamConsumers where
     | Core.stop
         ( rs
             Lens.^? listStreamConsumersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listStreamConsumersResponse_consumers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -227,8 +227,8 @@ instance Core.AWSPager ListStreamConsumers where
           rq
             Prelude.& listStreamConsumers_nextToken
               Lens..~ rs
-              Lens.^? listStreamConsumersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStreamConsumersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStreamConsumers where
   type

@@ -126,8 +126,7 @@ instance Core.AWSRequest GetQueryResults where
           GetQueryResultsResponse'
             Prelude.<$> (x Data..?> "ErrorMessage")
             Prelude.<*> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "QueryResultRows"
+            Prelude.<*> ( x Data..?> "QueryResultRows"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "QueryStatistics")

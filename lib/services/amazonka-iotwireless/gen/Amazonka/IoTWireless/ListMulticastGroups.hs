@@ -100,8 +100,7 @@ instance Core.AWSRequest ListMulticastGroups where
     Response.receiveJSON
       ( \s h x ->
           ListMulticastGroupsResponse'
-            Prelude.<$> ( x
-                            Data..?> "MulticastGroupList"
+            Prelude.<$> ( x Data..?> "MulticastGroupList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

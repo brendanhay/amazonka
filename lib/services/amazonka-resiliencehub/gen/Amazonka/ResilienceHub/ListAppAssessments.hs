@@ -182,8 +182,7 @@ instance Core.AWSRequest ListAppAssessments where
           ListAppAssessmentsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "assessmentSummaries"
+            Prelude.<*> ( x Data..?> "assessmentSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -91,8 +91,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeKinesisStreamingDestinationResponse'
-            Prelude.<$> ( x
-                            Data..?> "KinesisDataStreamDestinations"
+            Prelude.<$> ( x Data..?> "KinesisDataStreamDestinations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "TableName")

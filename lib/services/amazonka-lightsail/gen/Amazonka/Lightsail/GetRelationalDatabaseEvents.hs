@@ -137,13 +137,13 @@ instance Core.AWSPager GetRelationalDatabaseEvents where
     | Core.stop
         ( rs
             Lens.^? getRelationalDatabaseEventsResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getRelationalDatabaseEventsResponse_relationalDatabaseEvents
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance Core.AWSPager GetRelationalDatabaseEvents where
           rq
             Prelude.& getRelationalDatabaseEvents_pageToken
               Lens..~ rs
-              Lens.^? getRelationalDatabaseEventsResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getRelationalDatabaseEventsResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetRelationalDatabaseEvents where
   type
@@ -165,8 +165,7 @@ instance Core.AWSRequest GetRelationalDatabaseEvents where
       ( \s h x ->
           GetRelationalDatabaseEventsResponse'
             Prelude.<$> (x Data..?> "nextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "relationalDatabaseEvents"
+            Prelude.<*> ( x Data..?> "relationalDatabaseEvents"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

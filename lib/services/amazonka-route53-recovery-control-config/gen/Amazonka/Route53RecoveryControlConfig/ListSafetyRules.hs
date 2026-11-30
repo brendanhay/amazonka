@@ -105,13 +105,13 @@ instance Core.AWSPager ListSafetyRules where
     | Core.stop
         ( rs
             Lens.^? listSafetyRulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSafetyRulesResponse_safetyRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +119,8 @@ instance Core.AWSPager ListSafetyRules where
           rq
             Prelude.& listSafetyRules_nextToken
               Lens..~ rs
-              Lens.^? listSafetyRulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSafetyRulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSafetyRules where
   type

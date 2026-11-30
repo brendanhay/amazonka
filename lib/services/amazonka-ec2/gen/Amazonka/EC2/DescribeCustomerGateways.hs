@@ -198,8 +198,7 @@ instance Core.AWSRequest DescribeCustomerGateways where
     Response.receiveXML
       ( \s h x ->
           DescribeCustomerGatewaysResponse'
-            Prelude.<$> ( x
-                            Data..@? "customerGatewaySet"
+            Prelude.<$> ( x Data..@? "customerGatewaySet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

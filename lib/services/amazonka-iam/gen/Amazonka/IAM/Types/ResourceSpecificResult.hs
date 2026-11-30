@@ -168,18 +168,15 @@ resourceSpecificResult_evalResourceDecision = Lens.lens (\ResourceSpecificResult
 instance Data.FromXML ResourceSpecificResult where
   parseXML x =
     ResourceSpecificResult'
-      Prelude.<$> ( x
-                      Data..@? "EvalDecisionDetails"
+      Prelude.<$> ( x Data..@? "EvalDecisionDetails"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLMap "entry" "key" "value")
                   )
-      Prelude.<*> ( x
-                      Data..@? "MatchedStatements"
+      Prelude.<*> ( x Data..@? "MatchedStatements"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "MissingContextValues"
+      Prelude.<*> ( x Data..@? "MissingContextValues"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

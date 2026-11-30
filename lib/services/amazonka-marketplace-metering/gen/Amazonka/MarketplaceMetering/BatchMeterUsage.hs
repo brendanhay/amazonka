@@ -139,8 +139,7 @@ instance Core.AWSRequest BatchMeterUsage where
       ( \s h x ->
           BatchMeterUsageResponse'
             Prelude.<$> (x Data..?> "Results" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "UnprocessedRecords"
+            Prelude.<*> ( x Data..?> "UnprocessedRecords"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

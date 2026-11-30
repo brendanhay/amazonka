@@ -99,13 +99,13 @@ instance Core.AWSPager ListAllowLists where
     | Core.stop
         ( rs
             Lens.^? listAllowListsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAllowListsResponse_allowLists
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +113,7 @@ instance Core.AWSPager ListAllowLists where
           rq
             Prelude.& listAllowLists_nextToken
               Lens..~ rs
-              Lens.^? listAllowListsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAllowListsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAllowLists where
   type

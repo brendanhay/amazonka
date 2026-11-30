@@ -131,13 +131,13 @@ instance Core.AWSPager DescribePhoneNumbers where
     | Core.stop
         ( rs
             Lens.^? describePhoneNumbersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describePhoneNumbersResponse_phoneNumbers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager DescribePhoneNumbers where
           rq
             Prelude.& describePhoneNumbers_nextToken
               Lens..~ rs
-              Lens.^? describePhoneNumbersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describePhoneNumbersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribePhoneNumbers where
   type

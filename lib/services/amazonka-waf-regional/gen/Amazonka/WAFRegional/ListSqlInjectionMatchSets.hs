@@ -135,8 +135,7 @@ instance Core.AWSRequest ListSqlInjectionMatchSets where
       ( \s h x ->
           ListSqlInjectionMatchSetsResponse'
             Prelude.<$> (x Data..?> "NextMarker")
-            Prelude.<*> ( x
-                            Data..?> "SqlInjectionMatchSets"
+            Prelude.<*> ( x Data..?> "SqlInjectionMatchSets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

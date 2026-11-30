@@ -145,8 +145,7 @@ instance
           DescribeProvisionedProductPlanResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
             Prelude.<*> (x Data..?> "ProvisionedProductPlanDetails")
-            Prelude.<*> ( x
-                            Data..?> "ResourceChanges"
+            Prelude.<*> ( x Data..?> "ResourceChanges"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

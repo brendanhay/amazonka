@@ -161,13 +161,13 @@ instance Core.AWSPager SearchResources where
     | Core.stop
         ( rs
             Lens.^? searchResourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchResourcesResponse_resourceIdentifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -175,8 +175,8 @@ instance Core.AWSPager SearchResources where
           rq
             Prelude.& searchResources_nextToken
               Lens..~ rs
-              Lens.^? searchResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchResourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchResources where
   type
@@ -190,8 +190,7 @@ instance Core.AWSRequest SearchResources where
           SearchResourcesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "QueryErrors" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "ResourceIdentifiers"
+            Prelude.<*> ( x Data..?> "ResourceIdentifiers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

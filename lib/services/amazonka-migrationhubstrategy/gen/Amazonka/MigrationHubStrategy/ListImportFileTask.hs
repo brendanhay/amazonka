@@ -104,13 +104,13 @@ instance Core.AWSPager ListImportFileTask where
     | Core.stop
         ( rs
             Lens.^? listImportFileTaskResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listImportFileTaskResponse_taskInfos
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -118,8 +118,8 @@ instance Core.AWSPager ListImportFileTask where
           rq
             Prelude.& listImportFileTask_nextToken
               Lens..~ rs
-              Lens.^? listImportFileTaskResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listImportFileTaskResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListImportFileTask where
   type

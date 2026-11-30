@@ -97,8 +97,7 @@ availabilityZone_zoneName = Lens.lens (\AvailabilityZone' {zoneName} -> zoneName
 instance Data.FromXML AvailabilityZone where
   parseXML x =
     AvailabilityZone'
-      Prelude.<$> ( x
-                      Data..@? "LoadBalancerAddresses"
+      Prelude.<$> ( x Data..@? "LoadBalancerAddresses"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

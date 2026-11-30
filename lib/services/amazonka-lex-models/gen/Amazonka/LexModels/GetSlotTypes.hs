@@ -127,14 +127,12 @@ instance Core.AWSPager GetSlotTypes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getSlotTypesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getSlotTypesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getSlotTypesResponse_slotTypes
-            Prelude.. Lens._Just
+            Lens.^? getSlotTypesResponse_slotTypes Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +140,7 @@ instance Core.AWSPager GetSlotTypes where
           rq
             Prelude.& getSlotTypes_nextToken
               Lens..~ rs
-              Lens.^? getSlotTypesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getSlotTypesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetSlotTypes where
   type AWSResponse GetSlotTypes = GetSlotTypesResponse

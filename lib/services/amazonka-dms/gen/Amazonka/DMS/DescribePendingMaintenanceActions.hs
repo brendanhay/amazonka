@@ -147,8 +147,7 @@ instance
       ( \s h x ->
           DescribePendingMaintenanceActionsResponse'
             Prelude.<$> (x Data..?> "Marker")
-            Prelude.<*> ( x
-                            Data..?> "PendingMaintenanceActions"
+            Prelude.<*> ( x Data..?> "PendingMaintenanceActions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

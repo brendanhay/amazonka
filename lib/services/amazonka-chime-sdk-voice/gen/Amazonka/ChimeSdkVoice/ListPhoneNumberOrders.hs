@@ -95,8 +95,7 @@ instance Core.AWSRequest ListPhoneNumberOrders where
       ( \s h x ->
           ListPhoneNumberOrdersResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PhoneNumberOrders"
+            Prelude.<*> ( x Data..?> "PhoneNumberOrders"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

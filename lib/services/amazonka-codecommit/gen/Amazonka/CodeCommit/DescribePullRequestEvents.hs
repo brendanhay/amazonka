@@ -146,7 +146,7 @@ instance Core.AWSPager DescribePullRequestEvents where
     | Core.stop
         ( rs
             Lens.^? describePullRequestEventsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -159,8 +159,8 @@ instance Core.AWSPager DescribePullRequestEvents where
           rq
             Prelude.& describePullRequestEvents_nextToken
               Lens..~ rs
-              Lens.^? describePullRequestEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describePullRequestEventsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribePullRequestEvents where
   type
@@ -174,8 +174,7 @@ instance Core.AWSRequest DescribePullRequestEvents where
           DescribePullRequestEventsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "pullRequestEvents"
+            Prelude.<*> ( x Data..?> "pullRequestEvents"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -151,13 +151,13 @@ instance Core.AWSPager DescribeGlobalClusters where
     | Core.stop
         ( rs
             Lens.^? describeGlobalClustersResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeGlobalClustersResponse_globalClusters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -165,8 +165,8 @@ instance Core.AWSPager DescribeGlobalClusters where
           rq
             Prelude.& describeGlobalClusters_marker
               Lens..~ rs
-              Lens.^? describeGlobalClustersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeGlobalClustersResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeGlobalClusters where
   type

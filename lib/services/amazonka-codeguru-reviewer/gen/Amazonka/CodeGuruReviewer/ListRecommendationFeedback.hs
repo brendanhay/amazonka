@@ -174,8 +174,7 @@ instance Core.AWSRequest ListRecommendationFeedback where
       ( \s h x ->
           ListRecommendationFeedbackResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RecommendationFeedbackSummaries"
+            Prelude.<*> ( x Data..?> "RecommendationFeedbackSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

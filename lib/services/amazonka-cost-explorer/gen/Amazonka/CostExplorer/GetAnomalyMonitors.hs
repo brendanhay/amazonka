@@ -115,8 +115,7 @@ instance Core.AWSRequest GetAnomalyMonitors where
           GetAnomalyMonitorsResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "AnomalyMonitors"
+            Prelude.<*> ( x Data..?> "AnomalyMonitors"
                             Core..!@ Prelude.mempty
                         )
       )

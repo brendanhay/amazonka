@@ -107,8 +107,7 @@ instance Core.AWSPager ListDetectors where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listDetectorsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listDetectorsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -119,8 +118,7 @@ instance Core.AWSPager ListDetectors where
           rq
             Prelude.& listDetectors_nextToken
               Lens..~ rs
-              Lens.^? listDetectorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDetectorsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDetectors where
   type

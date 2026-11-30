@@ -122,8 +122,7 @@ instance Data.FromXML VpcPeeringConnectionVpcInfo where
       Prelude.<*> ( x Data..@? "cidrBlockSet" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "ipv6CidrBlockSet"
+      Prelude.<*> ( x Data..@? "ipv6CidrBlockSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

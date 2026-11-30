@@ -177,14 +177,12 @@ instance Core.AWSPager ListFragments where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listFragmentsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listFragmentsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listFragmentsResponse_fragments
-            Prelude.. Lens._Just
+            Lens.^? listFragmentsResponse_fragments Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -192,8 +190,7 @@ instance Core.AWSPager ListFragments where
           rq
             Prelude.& listFragments_nextToken
               Lens..~ rs
-              Lens.^? listFragmentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFragmentsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFragments where
   type

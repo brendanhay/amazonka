@@ -115,8 +115,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetEvidenceFoldersByAssessmentResponse'
-            Prelude.<$> ( x
-                            Data..?> "evidenceFolders"
+            Prelude.<$> ( x Data..?> "evidenceFolders"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

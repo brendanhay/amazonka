@@ -192,13 +192,13 @@ instance Core.AWSPager DescribeDBClusterEndpoints where
     | Core.stop
         ( rs
             Lens.^? describeDBClusterEndpointsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBClusterEndpointsResponse_dbClusterEndpoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -206,8 +206,8 @@ instance Core.AWSPager DescribeDBClusterEndpoints where
           rq
             Prelude.& describeDBClusterEndpoints_marker
               Lens..~ rs
-              Lens.^? describeDBClusterEndpointsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBClusterEndpointsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBClusterEndpoints where
   type
@@ -220,8 +220,7 @@ instance Core.AWSRequest DescribeDBClusterEndpoints where
       "DescribeDBClusterEndpointsResult"
       ( \s h x ->
           DescribeDBClusterEndpointsResponse'
-            Prelude.<$> ( x
-                            Data..@? "DBClusterEndpoints"
+            Prelude.<$> ( x Data..@? "DBClusterEndpoints"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "DBClusterEndpointList")
                         )

@@ -127,13 +127,13 @@ instance Core.AWSPager ListAgentStatuses where
     | Core.stop
         ( rs
             Lens.^? listAgentStatusesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAgentStatusesResponse_agentStatusSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +141,8 @@ instance Core.AWSPager ListAgentStatuses where
           rq
             Prelude.& listAgentStatuses_nextToken
               Lens..~ rs
-              Lens.^? listAgentStatusesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAgentStatusesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAgentStatuses where
   type
@@ -154,8 +154,7 @@ instance Core.AWSRequest ListAgentStatuses where
     Response.receiveJSON
       ( \s h x ->
           ListAgentStatusesResponse'
-            Prelude.<$> ( x
-                            Data..?> "AgentStatusSummaryList"
+            Prelude.<$> ( x Data..?> "AgentStatusSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

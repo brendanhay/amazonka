@@ -139,8 +139,7 @@ instance Core.AWSRequest ListIAMPolicyAssignments where
     Response.receiveJSON
       ( \s h x ->
           ListIAMPolicyAssignmentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "IAMPolicyAssignments"
+            Prelude.<$> ( x Data..?> "IAMPolicyAssignments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

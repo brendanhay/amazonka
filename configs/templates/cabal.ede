@@ -11,6 +11,7 @@ maintainer:            Brendan Hay <brendan.g.hay+amazonka@gmail.com>, Jack Kell
 copyright:             Copyright (c) 2013-2023 Brendan Hay
 category:              AWS
 build-type:            Simple
+tested-with:           GHC ^>=9.6 || ^>=9.10 || ^>=9.14
 extra-source-files:    README.md fixture/*.yaml fixture/*.proto src/.gitkeep
 description:
     Derived from API version @{{ apiVersion }}@ of the AWS service descriptions, licensed under Apache 2.0.

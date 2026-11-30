@@ -101,13 +101,13 @@ instance Core.AWSPager ListTrustAnchors where
     | Core.stop
         ( rs
             Lens.^? listTrustAnchorsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTrustAnchorsResponse_trustAnchors
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -115,8 +115,8 @@ instance Core.AWSPager ListTrustAnchors where
           rq
             Prelude.& listTrustAnchors_nextToken
               Lens..~ rs
-              Lens.^? listTrustAnchorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTrustAnchorsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTrustAnchors where
   type

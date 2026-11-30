@@ -173,13 +173,13 @@ instance Core.AWSPager DescribePrincipalIdFormat where
     | Core.stop
         ( rs
             Lens.^? describePrincipalIdFormatResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describePrincipalIdFormatResponse_principals
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -187,8 +187,8 @@ instance Core.AWSPager DescribePrincipalIdFormat where
           rq
             Prelude.& describePrincipalIdFormat_nextToken
               Lens..~ rs
-              Lens.^? describePrincipalIdFormatResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describePrincipalIdFormatResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribePrincipalIdFormat where
   type

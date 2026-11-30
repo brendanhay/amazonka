@@ -126,8 +126,7 @@ instance
       Prelude.<$> ( x Data..@? "IncludeMetrics" Core..!@ Prelude.mempty
                       Prelude.>>= Data.parseXMLList "member"
                   )
-      Prelude.<*> ( x
-                      Data..@? "AdditionalStatistics"
+      Prelude.<*> ( x Data..@? "AdditionalStatistics"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Data.parseXMLList "member"
                   )

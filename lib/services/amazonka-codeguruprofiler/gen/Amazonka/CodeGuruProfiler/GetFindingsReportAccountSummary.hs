@@ -167,8 +167,7 @@ instance
           GetFindingsReportAccountSummaryResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "reportSummaries"
+            Prelude.<*> ( x Data..?> "reportSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

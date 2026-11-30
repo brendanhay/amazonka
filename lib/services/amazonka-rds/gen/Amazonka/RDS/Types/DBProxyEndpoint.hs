@@ -203,8 +203,7 @@ instance Data.FromXML DBProxyEndpoint where
       Prelude.<*> (x Data..@? "Status")
       Prelude.<*> (x Data..@? "TargetRole")
       Prelude.<*> (x Data..@? "VpcId")
-      Prelude.<*> ( x
-                      Data..@? "VpcSecurityGroupIds"
+      Prelude.<*> ( x Data..@? "VpcSecurityGroupIds"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

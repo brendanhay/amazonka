@@ -146,14 +146,14 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeSubscribersForNotificationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSubscribersForNotificationResponse_subscribers
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -161,8 +161,8 @@ instance
           rq
             Prelude.& describeSubscribersForNotification_nextToken
               Lens..~ rs
-              Lens.^? describeSubscribersForNotificationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSubscribersForNotificationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

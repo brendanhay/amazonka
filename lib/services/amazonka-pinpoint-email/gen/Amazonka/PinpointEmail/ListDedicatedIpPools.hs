@@ -107,13 +107,13 @@ instance Core.AWSPager ListDedicatedIpPools where
     | Core.stop
         ( rs
             Lens.^? listDedicatedIpPoolsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDedicatedIpPoolsResponse_dedicatedIpPools
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +121,8 @@ instance Core.AWSPager ListDedicatedIpPools where
           rq
             Prelude.& listDedicatedIpPools_nextToken
               Lens..~ rs
-              Lens.^? listDedicatedIpPoolsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDedicatedIpPoolsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDedicatedIpPools where
   type
@@ -134,8 +134,7 @@ instance Core.AWSRequest ListDedicatedIpPools where
     Response.receiveJSON
       ( \s h x ->
           ListDedicatedIpPoolsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DedicatedIpPools"
+            Prelude.<$> ( x Data..?> "DedicatedIpPools"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

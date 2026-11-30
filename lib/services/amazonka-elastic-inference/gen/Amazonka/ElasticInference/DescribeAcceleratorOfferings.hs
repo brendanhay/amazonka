@@ -113,8 +113,7 @@ instance Core.AWSRequest DescribeAcceleratorOfferings where
     Response.receiveJSON
       ( \s h x ->
           DescribeAcceleratorOfferingsResponse'
-            Prelude.<$> ( x
-                            Data..?> "acceleratorTypeOfferings"
+            Prelude.<$> ( x Data..?> "acceleratorTypeOfferings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

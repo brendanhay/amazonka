@@ -154,13 +154,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeMatchmakingConfigurationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeMatchmakingConfigurationsResponse_configurations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -168,8 +168,8 @@ instance
           rq
             Prelude.& describeMatchmakingConfigurations_nextToken
               Lens..~ rs
-              Lens.^? describeMatchmakingConfigurationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeMatchmakingConfigurationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

@@ -192,13 +192,13 @@ instance Core.AWSPager DescribeClusterVersions where
     | Core.stop
         ( rs
             Lens.^? describeClusterVersionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClusterVersionsResponse_clusterVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -206,8 +206,8 @@ instance Core.AWSPager DescribeClusterVersions where
           rq
             Prelude.& describeClusterVersions_marker
               Lens..~ rs
-              Lens.^? describeClusterVersionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeClusterVersionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClusterVersions where
   type

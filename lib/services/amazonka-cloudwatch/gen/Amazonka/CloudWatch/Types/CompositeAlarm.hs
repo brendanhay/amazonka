@@ -321,8 +321,7 @@ instance Data.FromXML CompositeAlarm where
       Prelude.<*> (x Data..@? "AlarmDescription")
       Prelude.<*> (x Data..@? "AlarmName")
       Prelude.<*> (x Data..@? "AlarmRule")
-      Prelude.<*> ( x
-                      Data..@? "InsufficientDataActions"
+      Prelude.<*> ( x Data..@? "InsufficientDataActions"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

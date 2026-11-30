@@ -105,13 +105,13 @@ instance Core.AWSPager ListSmartHomeAppliances where
     | Core.stop
         ( rs
             Lens.^? listSmartHomeAppliancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSmartHomeAppliancesResponse_smartHomeAppliances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +119,8 @@ instance Core.AWSPager ListSmartHomeAppliances where
           rq
             Prelude.& listSmartHomeAppliances_nextToken
               Lens..~ rs
-              Lens.^? listSmartHomeAppliancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSmartHomeAppliancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSmartHomeAppliances where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListSmartHomeAppliances where
       ( \s h x ->
           ListSmartHomeAppliancesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SmartHomeAppliances"
+            Prelude.<*> ( x Data..?> "SmartHomeAppliances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

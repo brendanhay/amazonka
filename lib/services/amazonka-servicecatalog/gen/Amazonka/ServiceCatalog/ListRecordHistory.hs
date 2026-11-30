@@ -144,13 +144,13 @@ instance Core.AWSPager ListRecordHistory where
     | Core.stop
         ( rs
             Lens.^? listRecordHistoryResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRecordHistoryResponse_recordDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -158,8 +158,8 @@ instance Core.AWSPager ListRecordHistory where
           rq
             Prelude.& listRecordHistory_pageToken
               Lens..~ rs
-              Lens.^? listRecordHistoryResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listRecordHistoryResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRecordHistory where
   type

@@ -124,14 +124,13 @@ instance Core.AWSPager ListRoutes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listRoutesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listRoutesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRoutesResponse_routeSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +138,7 @@ instance Core.AWSPager ListRoutes where
           rq
             Prelude.& listRoutes_nextToken
               Lens..~ rs
-              Lens.^? listRoutesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRoutesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRoutes where
   type AWSResponse ListRoutes = ListRoutesResponse
@@ -151,8 +149,7 @@ instance Core.AWSRequest ListRoutes where
       ( \s h x ->
           ListRoutesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "RouteSummaryList"
+            Prelude.<*> ( x Data..?> "RouteSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

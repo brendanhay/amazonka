@@ -98,8 +98,7 @@ instance Core.AWSRequest ListVoiceConnectorGroups where
       ( \s h x ->
           ListVoiceConnectorGroupsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "VoiceConnectorGroups"
+            Prelude.<*> ( x Data..?> "VoiceConnectorGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

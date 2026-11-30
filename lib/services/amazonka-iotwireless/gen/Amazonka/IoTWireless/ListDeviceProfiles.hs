@@ -101,8 +101,7 @@ instance Core.AWSRequest ListDeviceProfiles where
     Response.receiveJSON
       ( \s h x ->
           ListDeviceProfilesResponse'
-            Prelude.<$> ( x
-                            Data..?> "DeviceProfileList"
+            Prelude.<$> ( x Data..?> "DeviceProfileList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

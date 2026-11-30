@@ -113,8 +113,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListInfrastructureConfigurationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "infrastructureConfigurationSummaryList"
+            Prelude.<$> ( x Data..?> "infrastructureConfigurationSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

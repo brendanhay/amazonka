@@ -267,8 +267,7 @@ instance Core.AWSRequest GetTemplateSummary where
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )
             Prelude.<*> (x Data..@? "CapabilitiesReason")
-            Prelude.<*> ( x
-                            Data..@? "DeclaredTransforms"
+            Prelude.<*> ( x Data..@? "DeclaredTransforms"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )
@@ -277,8 +276,7 @@ instance Core.AWSRequest GetTemplateSummary where
             Prelude.<*> ( x Data..@? "Parameters" Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )
-            Prelude.<*> ( x
-                            Data..@? "ResourceIdentifierSummaries"
+            Prelude.<*> ( x Data..@? "ResourceIdentifierSummaries"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

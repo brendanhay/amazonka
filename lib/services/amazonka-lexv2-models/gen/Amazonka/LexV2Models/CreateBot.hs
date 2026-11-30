@@ -220,8 +220,7 @@ instance Core.AWSRequest CreateBot where
             Prelude.<*> (x Data..?> "description")
             Prelude.<*> (x Data..?> "idleSessionTTLInSeconds")
             Prelude.<*> (x Data..?> "roleArn")
-            Prelude.<*> ( x
-                            Data..?> "testBotAliasTags"
+            Prelude.<*> ( x Data..?> "testBotAliasTags"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -113,13 +113,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeLaunchConfigurationTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLaunchConfigurationTemplatesResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,8 +127,8 @@ instance
           rq
             Prelude.& describeLaunchConfigurationTemplates_nextToken
               Lens..~ rs
-              Lens.^? describeLaunchConfigurationTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLaunchConfigurationTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

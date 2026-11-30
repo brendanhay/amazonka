@@ -106,13 +106,13 @@ instance Core.AWSPager ListOrganizationAdminAccounts where
     | Core.stop
         ( rs
             Lens.^? listOrganizationAdminAccountsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOrganizationAdminAccountsResponse_adminAccounts
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -120,8 +120,8 @@ instance Core.AWSPager ListOrganizationAdminAccounts where
           rq
             Prelude.& listOrganizationAdminAccounts_nextToken
               Lens..~ rs
-              Lens.^? listOrganizationAdminAccountsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOrganizationAdminAccountsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

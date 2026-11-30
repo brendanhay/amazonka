@@ -144,13 +144,13 @@ instance Core.AWSPager ListFirewallDomains where
     | Core.stop
         ( rs
             Lens.^? listFirewallDomainsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFirewallDomainsResponse_domains
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -158,8 +158,8 @@ instance Core.AWSPager ListFirewallDomains where
           rq
             Prelude.& listFirewallDomains_nextToken
               Lens..~ rs
-              Lens.^? listFirewallDomainsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listFirewallDomainsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFirewallDomains where
   type

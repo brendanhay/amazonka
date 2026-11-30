@@ -241,7 +241,7 @@ instance Core.AWSPager ListMonitoringExecutions where
     | Core.stop
         ( rs
             Lens.^? listMonitoringExecutionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -254,8 +254,8 @@ instance Core.AWSPager ListMonitoringExecutions where
           rq
             Prelude.& listMonitoringExecutions_nextToken
               Lens..~ rs
-              Lens.^? listMonitoringExecutionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMonitoringExecutionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMonitoringExecutions where
   type
@@ -269,8 +269,7 @@ instance Core.AWSRequest ListMonitoringExecutions where
           ListMonitoringExecutionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "MonitoringExecutionSummaries"
+            Prelude.<*> ( x Data..?> "MonitoringExecutionSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -155,7 +155,7 @@ instance Core.AWSPager ListVirtualNodes where
     | Core.stop
         ( rs
             Lens.^? listVirtualNodesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -166,8 +166,8 @@ instance Core.AWSPager ListVirtualNodes where
           rq
             Prelude.& listVirtualNodes_nextToken
               Lens..~ rs
-              Lens.^? listVirtualNodesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVirtualNodesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVirtualNodes where
   type

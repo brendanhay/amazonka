@@ -154,13 +154,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeMaintenanceWindowScheduleResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeMaintenanceWindowScheduleResponse_scheduledWindowExecutions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -168,8 +168,8 @@ instance
           rq
             Prelude.& describeMaintenanceWindowSchedule_nextToken
               Lens..~ rs
-              Lens.^? describeMaintenanceWindowScheduleResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeMaintenanceWindowScheduleResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -185,8 +185,7 @@ instance
       ( \s h x ->
           DescribeMaintenanceWindowScheduleResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ScheduledWindowExecutions"
+            Prelude.<*> ( x Data..?> "ScheduledWindowExecutions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

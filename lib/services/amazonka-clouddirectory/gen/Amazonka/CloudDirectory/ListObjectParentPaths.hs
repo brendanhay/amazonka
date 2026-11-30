@@ -133,13 +133,13 @@ instance Core.AWSPager ListObjectParentPaths where
     | Core.stop
         ( rs
             Lens.^? listObjectParentPathsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listObjectParentPathsResponse_pathToObjectIdentifiersList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -147,8 +147,8 @@ instance Core.AWSPager ListObjectParentPaths where
           rq
             Prelude.& listObjectParentPaths_nextToken
               Lens..~ rs
-              Lens.^? listObjectParentPathsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listObjectParentPathsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListObjectParentPaths where
   type
@@ -161,8 +161,7 @@ instance Core.AWSRequest ListObjectParentPaths where
       ( \s h x ->
           ListObjectParentPathsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PathToObjectIdentifiersList"
+            Prelude.<*> ( x Data..?> "PathToObjectIdentifiersList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -664,13 +664,11 @@ instance Data.FromXML DBInstance where
       Prelude.<*> (x Data..@? "DBInstanceIdentifier")
       Prelude.<*> (x Data..@? "DBInstanceStatus")
       Prelude.<*> (x Data..@? "DBName")
-      Prelude.<*> ( x
-                      Data..@? "DBParameterGroups"
+      Prelude.<*> ( x Data..@? "DBParameterGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "DBParameterGroup")
                   )
-      Prelude.<*> ( x
-                      Data..@? "DBSecurityGroups"
+      Prelude.<*> ( x Data..@? "DBSecurityGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "DBSecurityGroup")
                   )
@@ -678,13 +676,11 @@ instance Data.FromXML DBInstance where
       Prelude.<*> (x Data..@? "DbInstancePort")
       Prelude.<*> (x Data..@? "DbiResourceId")
       Prelude.<*> (x Data..@? "DeletionProtection")
-      Prelude.<*> ( x
-                      Data..@? "DomainMemberships"
+      Prelude.<*> ( x Data..@? "DomainMemberships"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "DomainMembership")
                   )
-      Prelude.<*> ( x
-                      Data..@? "EnabledCloudwatchLogsExports"
+      Prelude.<*> ( x Data..@? "EnabledCloudwatchLogsExports"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
@@ -702,8 +698,7 @@ instance Data.FromXML DBInstance where
       Prelude.<*> (x Data..@? "MonitoringInterval")
       Prelude.<*> (x Data..@? "MonitoringRoleArn")
       Prelude.<*> (x Data..@? "MultiAZ")
-      Prelude.<*> ( x
-                      Data..@? "OptionGroupMemberships"
+      Prelude.<*> ( x Data..@? "OptionGroupMemberships"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "OptionGroupMembership")
                   )
@@ -714,14 +709,12 @@ instance Data.FromXML DBInstance where
       Prelude.<*> (x Data..@? "PreferredMaintenanceWindow")
       Prelude.<*> (x Data..@? "PromotionTier")
       Prelude.<*> (x Data..@? "PubliclyAccessible")
-      Prelude.<*> ( x
-                      Data..@? "ReadReplicaDBClusterIdentifiers"
+      Prelude.<*> ( x Data..@? "ReadReplicaDBClusterIdentifiers"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "ReadReplicaDBClusterIdentifier")
                   )
-      Prelude.<*> ( x
-                      Data..@? "ReadReplicaDBInstanceIdentifiers"
+      Prelude.<*> ( x Data..@? "ReadReplicaDBInstanceIdentifiers"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         ( Data.parseXMLList
@@ -737,8 +730,7 @@ instance Data.FromXML DBInstance where
       Prelude.<*> (x Data..@? "StorageType")
       Prelude.<*> (x Data..@? "TdeCredentialArn")
       Prelude.<*> (x Data..@? "Timezone")
-      Prelude.<*> ( x
-                      Data..@? "VpcSecurityGroups"
+      Prelude.<*> ( x Data..@? "VpcSecurityGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "VpcSecurityGroupMembership")

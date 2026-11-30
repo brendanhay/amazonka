@@ -140,7 +140,7 @@ instance Core.AWSPager ListRoutingControls where
     | Core.stop
         ( rs
             Lens.^? listRoutingControlsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -153,8 +153,8 @@ instance Core.AWSPager ListRoutingControls where
           rq
             Prelude.& listRoutingControls_nextToken
               Lens..~ rs
-              Lens.^? listRoutingControlsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRoutingControlsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRoutingControls where
   type
@@ -168,8 +168,7 @@ instance Core.AWSRequest ListRoutingControls where
           ListRoutingControlsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "RoutingControls"
+            Prelude.<*> ( x Data..?> "RoutingControls"
                             Core..!@ Prelude.mempty
                         )
       )

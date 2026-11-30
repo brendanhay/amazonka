@@ -109,12 +109,10 @@ instance
     Response.receiveJSON
       ( \s h x ->
           BatchGetGraphMemberDatasourcesResponse'
-            Prelude.<$> ( x
-                            Data..?> "MemberDatasources"
+            Prelude.<$> ( x Data..?> "MemberDatasources"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "UnprocessedAccounts"
+            Prelude.<*> ( x Data..?> "UnprocessedAccounts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

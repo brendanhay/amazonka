@@ -113,13 +113,13 @@ instance Core.AWSPager ListApplicationSnapshots where
     | Core.stop
         ( rs
             Lens.^? listApplicationSnapshotsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listApplicationSnapshotsResponse_snapshotSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,8 +127,8 @@ instance Core.AWSPager ListApplicationSnapshots where
           rq
             Prelude.& listApplicationSnapshots_nextToken
               Lens..~ rs
-              Lens.^? listApplicationSnapshotsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listApplicationSnapshotsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListApplicationSnapshots where
   type
@@ -141,8 +141,7 @@ instance Core.AWSRequest ListApplicationSnapshots where
       ( \s h x ->
           ListApplicationSnapshotsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SnapshotSummaries"
+            Prelude.<*> ( x Data..?> "SnapshotSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -96,13 +96,13 @@ instance Core.AWSPager ListInstanceGroups where
     | Core.stop
         ( rs
             Lens.^? listInstanceGroupsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInstanceGroupsResponse_instanceGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -110,8 +110,8 @@ instance Core.AWSPager ListInstanceGroups where
           rq
             Prelude.& listInstanceGroups_marker
               Lens..~ rs
-              Lens.^? listInstanceGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listInstanceGroupsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInstanceGroups where
   type

@@ -111,13 +111,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getBehaviorModelTrainingSummariesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getBehaviorModelTrainingSummariesResponse_summaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +125,8 @@ instance
           rq
             Prelude.& getBehaviorModelTrainingSummaries_nextToken
               Lens..~ rs
-              Lens.^? getBehaviorModelTrainingSummariesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getBehaviorModelTrainingSummariesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

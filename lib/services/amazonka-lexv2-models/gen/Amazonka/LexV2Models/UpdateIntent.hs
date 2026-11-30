@@ -323,8 +323,7 @@ instance Core.AWSRequest UpdateIntent where
             Prelude.<*> (x Data..?> "localeId")
             Prelude.<*> (x Data..?> "outputContexts" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "parentIntentSignature")
-            Prelude.<*> ( x
-                            Data..?> "sampleUtterances"
+            Prelude.<*> ( x Data..?> "sampleUtterances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "slotPriorities" Core..!@ Prelude.mempty)

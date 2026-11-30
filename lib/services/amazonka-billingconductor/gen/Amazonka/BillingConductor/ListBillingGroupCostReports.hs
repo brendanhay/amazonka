@@ -118,13 +118,13 @@ instance Core.AWSPager ListBillingGroupCostReports where
     | Core.stop
         ( rs
             Lens.^? listBillingGroupCostReportsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBillingGroupCostReportsResponse_billingGroupCostReports
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -132,8 +132,8 @@ instance Core.AWSPager ListBillingGroupCostReports where
           rq
             Prelude.& listBillingGroupCostReports_nextToken
               Lens..~ rs
-              Lens.^? listBillingGroupCostReportsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBillingGroupCostReportsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBillingGroupCostReports where
   type
@@ -145,8 +145,7 @@ instance Core.AWSRequest ListBillingGroupCostReports where
     Response.receiveJSON
       ( \s h x ->
           ListBillingGroupCostReportsResponse'
-            Prelude.<$> ( x
-                            Data..?> "BillingGroupCostReports"
+            Prelude.<$> ( x Data..?> "BillingGroupCostReports"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

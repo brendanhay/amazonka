@@ -234,13 +234,13 @@ instance Core.AWSPager DescribeUsageLimits where
     | Core.stop
         ( rs
             Lens.^? describeUsageLimitsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeUsageLimitsResponse_usageLimits
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -248,8 +248,8 @@ instance Core.AWSPager DescribeUsageLimits where
           rq
             Prelude.& describeUsageLimits_marker
               Lens..~ rs
-              Lens.^? describeUsageLimitsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeUsageLimitsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeUsageLimits where
   type

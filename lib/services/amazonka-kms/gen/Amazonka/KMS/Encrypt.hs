@@ -292,8 +292,7 @@ newEncrypt pKeyId_ pPlaintext_ =
       grantTokens = Prelude.Nothing,
       keyId = pKeyId_,
       plaintext =
-        Data._Sensitive
-          Prelude.. Data._Base64
+        Data._Sensitive Prelude.. Data._Base64
           Lens.# pPlaintext_
     }
 

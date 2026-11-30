@@ -197,14 +197,12 @@ instance Core.AWSPager ListOfferings where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listOfferingsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listOfferingsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listOfferingsResponse_offerings
-            Prelude.. Lens._Just
+            Lens.^? listOfferingsResponse_offerings Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -212,8 +210,7 @@ instance Core.AWSPager ListOfferings where
           rq
             Prelude.& listOfferings_nextToken
               Lens..~ rs
-              Lens.^? listOfferingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOfferingsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOfferings where
   type

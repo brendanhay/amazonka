@@ -118,7 +118,7 @@ instance Core.AWSPager ListAgreements where
     | Core.stop
         ( rs
             Lens.^? listAgreementsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -129,8 +129,7 @@ instance Core.AWSPager ListAgreements where
           rq
             Prelude.& listAgreements_nextToken
               Lens..~ rs
-              Lens.^? listAgreementsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAgreementsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAgreements where
   type

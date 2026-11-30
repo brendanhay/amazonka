@@ -166,8 +166,7 @@ instance
           DeleteApplicationCloudWatchLoggingOptionResponse'
             Prelude.<$> (x Data..?> "ApplicationARN")
             Prelude.<*> (x Data..?> "ApplicationVersionId")
-            Prelude.<*> ( x
-                            Data..?> "CloudWatchLoggingOptionDescriptions"
+            Prelude.<*> ( x Data..?> "CloudWatchLoggingOptionDescriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

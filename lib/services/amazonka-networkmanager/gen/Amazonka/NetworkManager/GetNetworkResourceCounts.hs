@@ -212,13 +212,13 @@ instance Core.AWSPager GetNetworkResourceCounts where
     | Core.stop
         ( rs
             Lens.^? getNetworkResourceCountsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getNetworkResourceCountsResponse_networkResourceCounts
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -226,8 +226,8 @@ instance Core.AWSPager GetNetworkResourceCounts where
           rq
             Prelude.& getNetworkResourceCounts_nextToken
               Lens..~ rs
-              Lens.^? getNetworkResourceCountsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getNetworkResourceCountsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetNetworkResourceCounts where
   type
@@ -239,8 +239,7 @@ instance Core.AWSRequest GetNetworkResourceCounts where
     Response.receiveJSON
       ( \s h x ->
           GetNetworkResourceCountsResponse'
-            Prelude.<$> ( x
-                            Data..?> "NetworkResourceCounts"
+            Prelude.<$> ( x Data..?> "NetworkResourceCounts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

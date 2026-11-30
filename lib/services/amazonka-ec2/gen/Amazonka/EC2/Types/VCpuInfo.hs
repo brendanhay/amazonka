@@ -102,8 +102,7 @@ instance Data.FromXML VCpuInfo where
       Prelude.<*> ( x Data..@? "validCores" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "validThreadsPerCore"
+      Prelude.<*> ( x Data..@? "validThreadsPerCore"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

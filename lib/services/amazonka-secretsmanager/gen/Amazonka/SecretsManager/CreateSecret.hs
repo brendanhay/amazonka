@@ -571,8 +571,7 @@ instance Core.AWSRequest CreateSecret where
           CreateSecretResponse'
             Prelude.<$> (x Data..?> "ARN")
             Prelude.<*> (x Data..?> "Name")
-            Prelude.<*> ( x
-                            Data..?> "ReplicationStatus"
+            Prelude.<*> ( x Data..?> "ReplicationStatus"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "VersionId")

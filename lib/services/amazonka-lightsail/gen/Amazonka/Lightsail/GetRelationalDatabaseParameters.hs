@@ -121,13 +121,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getRelationalDatabaseParametersResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getRelationalDatabaseParametersResponse_parameters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -135,8 +135,8 @@ instance
           rq
             Prelude.& getRelationalDatabaseParameters_pageToken
               Lens..~ rs
-              Lens.^? getRelationalDatabaseParametersResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getRelationalDatabaseParametersResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

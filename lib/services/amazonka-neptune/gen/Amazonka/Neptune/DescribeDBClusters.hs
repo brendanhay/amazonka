@@ -201,13 +201,13 @@ instance Core.AWSPager DescribeDBClusters where
     | Core.stop
         ( rs
             Lens.^? describeDBClustersResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBClustersResponse_dbClusters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -215,8 +215,8 @@ instance Core.AWSPager DescribeDBClusters where
           rq
             Prelude.& describeDBClusters_marker
               Lens..~ rs
-              Lens.^? describeDBClustersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBClustersResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBClusters where
   type

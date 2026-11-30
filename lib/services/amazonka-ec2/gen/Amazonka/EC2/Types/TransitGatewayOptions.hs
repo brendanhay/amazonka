@@ -165,8 +165,7 @@ instance Data.FromXML TransitGatewayOptions where
       Prelude.<*> (x Data..@? "dnsSupport")
       Prelude.<*> (x Data..@? "multicastSupport")
       Prelude.<*> (x Data..@? "propagationDefaultRouteTableId")
-      Prelude.<*> ( x
-                      Data..@? "transitGatewayCidrBlocks"
+      Prelude.<*> ( x Data..@? "transitGatewayCidrBlocks"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

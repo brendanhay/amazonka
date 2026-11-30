@@ -200,7 +200,7 @@ instance
     | Core.stop
         ( rs
             Lens.^? listInferenceRecommendationsJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -213,8 +213,8 @@ instance
           rq
             Prelude.& listInferenceRecommendationsJobs_nextToken
               Lens..~ rs
-              Lens.^? listInferenceRecommendationsJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listInferenceRecommendationsJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -231,8 +231,7 @@ instance
           ListInferenceRecommendationsJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "InferenceRecommendationsJobs"
+            Prelude.<*> ( x Data..?> "InferenceRecommendationsJobs"
                             Core..!@ Prelude.mempty
                         )
       )

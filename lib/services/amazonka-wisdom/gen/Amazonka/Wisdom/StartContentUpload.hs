@@ -112,8 +112,7 @@ instance Core.AWSRequest StartContentUpload where
       ( \s h x ->
           StartContentUploadResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "headersToInclude"
+            Prelude.<*> ( x Data..?> "headersToInclude"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..:> "uploadId")

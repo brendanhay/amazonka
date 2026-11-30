@@ -239,13 +239,13 @@ instance Core.AWSPager DescribeFpgaImages where
     | Core.stop
         ( rs
             Lens.^? describeFpgaImagesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeFpgaImagesResponse_fpgaImages
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -253,8 +253,8 @@ instance Core.AWSPager DescribeFpgaImages where
           rq
             Prelude.& describeFpgaImages_nextToken
               Lens..~ rs
-              Lens.^? describeFpgaImagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeFpgaImagesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeFpgaImages where
   type

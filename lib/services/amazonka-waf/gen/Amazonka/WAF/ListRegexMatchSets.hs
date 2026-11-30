@@ -125,13 +125,13 @@ instance Core.AWSPager ListRegexMatchSets where
     | Core.stop
         ( rs
             Lens.^? listRegexMatchSetsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRegexMatchSetsResponse_regexMatchSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListRegexMatchSets where
           rq
             Prelude.& listRegexMatchSets_nextMarker
               Lens..~ rs
-              Lens.^? listRegexMatchSetsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listRegexMatchSetsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRegexMatchSets where
   type

@@ -108,8 +108,7 @@ instance Core.AWSRequest ListDatasets where
     Response.receiveJSON
       ( \s h x ->
           ListDatasetsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DatasetSummaries"
+            Prelude.<$> ( x Data..?> "DatasetSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

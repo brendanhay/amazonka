@@ -177,8 +177,7 @@ instance Core.AWSRequest GetCoipPoolUsage where
     Response.receiveXML
       ( \s h x ->
           GetCoipPoolUsageResponse'
-            Prelude.<$> ( x
-                            Data..@? "coipAddressUsageSet"
+            Prelude.<$> ( x Data..@? "coipAddressUsageSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

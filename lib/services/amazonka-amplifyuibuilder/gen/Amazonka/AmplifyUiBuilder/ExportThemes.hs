@@ -106,8 +106,7 @@ instance Core.AWSPager ExportThemes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? exportThemesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? exportThemesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +117,7 @@ instance Core.AWSPager ExportThemes where
           rq
             Prelude.& exportThemes_nextToken
               Lens..~ rs
-              Lens.^? exportThemesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? exportThemesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ExportThemes where
   type AWSResponse ExportThemes = ExportThemesResponse

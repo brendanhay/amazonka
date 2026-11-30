@@ -125,13 +125,13 @@ instance Core.AWSPager ListGeoMatchSets where
     | Core.stop
         ( rs
             Lens.^? listGeoMatchSetsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listGeoMatchSetsResponse_geoMatchSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListGeoMatchSets where
           rq
             Prelude.& listGeoMatchSets_nextMarker
               Lens..~ rs
-              Lens.^? listGeoMatchSetsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listGeoMatchSetsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGeoMatchSets where
   type

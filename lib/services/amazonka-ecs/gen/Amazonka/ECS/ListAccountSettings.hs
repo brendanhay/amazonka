@@ -205,13 +205,13 @@ instance Core.AWSPager ListAccountSettings where
     | Core.stop
         ( rs
             Lens.^? listAccountSettingsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAccountSettingsResponse_settings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -219,8 +219,8 @@ instance Core.AWSPager ListAccountSettings where
           rq
             Prelude.& listAccountSettings_nextToken
               Lens..~ rs
-              Lens.^? listAccountSettingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAccountSettingsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAccountSettings where
   type

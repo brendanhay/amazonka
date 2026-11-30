@@ -203,8 +203,7 @@ instance Core.AWSRequest TestInvokeMethod where
             Prelude.<*> (x Data..?> "headers" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "latency")
             Prelude.<*> (x Data..?> "log")
-            Prelude.<*> ( x
-                            Data..?> "multiValueHeaders"
+            Prelude.<*> ( x Data..?> "multiValueHeaders"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "status")

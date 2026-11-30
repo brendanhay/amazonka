@@ -112,13 +112,13 @@ instance Core.AWSPager ListTrafficDistributionGroups where
     | Core.stop
         ( rs
             Lens.^? listTrafficDistributionGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTrafficDistributionGroupsResponse_trafficDistributionGroupSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance Core.AWSPager ListTrafficDistributionGroups where
           rq
             Prelude.& listTrafficDistributionGroups_nextToken
               Lens..~ rs
-              Lens.^? listTrafficDistributionGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTrafficDistributionGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -143,8 +143,7 @@ instance
       ( \s h x ->
           ListTrafficDistributionGroupsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TrafficDistributionGroupSummaryList"
+            Prelude.<*> ( x Data..?> "TrafficDistributionGroupSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

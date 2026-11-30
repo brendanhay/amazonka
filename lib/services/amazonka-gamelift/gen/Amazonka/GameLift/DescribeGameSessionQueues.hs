@@ -127,13 +127,13 @@ instance Core.AWSPager DescribeGameSessionQueues where
     | Core.stop
         ( rs
             Lens.^? describeGameSessionQueuesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeGameSessionQueuesResponse_gameSessionQueues
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,8 +141,8 @@ instance Core.AWSPager DescribeGameSessionQueues where
           rq
             Prelude.& describeGameSessionQueues_nextToken
               Lens..~ rs
-              Lens.^? describeGameSessionQueuesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeGameSessionQueuesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeGameSessionQueues where
   type
@@ -154,8 +154,7 @@ instance Core.AWSRequest DescribeGameSessionQueues where
     Response.receiveJSON
       ( \s h x ->
           DescribeGameSessionQueuesResponse'
-            Prelude.<$> ( x
-                            Data..?> "GameSessionQueues"
+            Prelude.<$> ( x Data..?> "GameSessionQueues"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

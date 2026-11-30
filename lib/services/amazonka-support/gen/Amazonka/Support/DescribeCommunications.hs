@@ -161,13 +161,13 @@ instance Core.AWSPager DescribeCommunications where
     | Core.stop
         ( rs
             Lens.^? describeCommunicationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeCommunicationsResponse_communications
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -175,8 +175,8 @@ instance Core.AWSPager DescribeCommunications where
           rq
             Prelude.& describeCommunications_nextToken
               Lens..~ rs
-              Lens.^? describeCommunicationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeCommunicationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeCommunications where
   type

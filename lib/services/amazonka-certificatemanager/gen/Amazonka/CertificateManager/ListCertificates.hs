@@ -163,13 +163,13 @@ instance Core.AWSPager ListCertificates where
     | Core.stop
         ( rs
             Lens.^? listCertificatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCertificatesResponse_certificateSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -177,8 +177,8 @@ instance Core.AWSPager ListCertificates where
           rq
             Prelude.& listCertificates_nextToken
               Lens..~ rs
-              Lens.^? listCertificatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCertificatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCertificates where
   type
@@ -190,8 +190,7 @@ instance Core.AWSRequest ListCertificates where
     Response.receiveJSON
       ( \s h x ->
           ListCertificatesResponse'
-            Prelude.<$> ( x
-                            Data..?> "CertificateSummaryList"
+            Prelude.<$> ( x Data..?> "CertificateSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

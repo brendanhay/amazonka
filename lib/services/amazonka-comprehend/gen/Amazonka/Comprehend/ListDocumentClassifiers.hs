@@ -111,13 +111,13 @@ instance Core.AWSPager ListDocumentClassifiers where
     | Core.stop
         ( rs
             Lens.^? listDocumentClassifiersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDocumentClassifiersResponse_documentClassifierPropertiesList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +125,8 @@ instance Core.AWSPager ListDocumentClassifiers where
           rq
             Prelude.& listDocumentClassifiers_nextToken
               Lens..~ rs
-              Lens.^? listDocumentClassifiersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDocumentClassifiersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDocumentClassifiers where
   type
@@ -138,8 +138,7 @@ instance Core.AWSRequest ListDocumentClassifiers where
     Response.receiveJSON
       ( \s h x ->
           ListDocumentClassifiersResponse'
-            Prelude.<$> ( x
-                            Data..?> "DocumentClassifierPropertiesList"
+            Prelude.<$> ( x Data..?> "DocumentClassifierPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

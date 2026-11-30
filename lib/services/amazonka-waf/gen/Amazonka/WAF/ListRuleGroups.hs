@@ -125,13 +125,13 @@ instance Core.AWSPager ListRuleGroups where
     | Core.stop
         ( rs
             Lens.^? listRuleGroupsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listRuleGroupsResponse_ruleGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListRuleGroups where
           rq
             Prelude.& listRuleGroups_nextMarker
               Lens..~ rs
-              Lens.^? listRuleGroupsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listRuleGroupsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRuleGroups where
   type

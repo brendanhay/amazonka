@@ -164,13 +164,11 @@ instance Core.AWSRequest DeleteFleets where
     Response.receiveXML
       ( \s h x ->
           DeleteFleetsResponse'
-            Prelude.<$> ( x
-                            Data..@? "successfulFleetDeletionSet"
+            Prelude.<$> ( x Data..@? "successfulFleetDeletionSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )
-            Prelude.<*> ( x
-                            Data..@? "unsuccessfulFleetDeletionSet"
+            Prelude.<*> ( x Data..@? "unsuccessfulFleetDeletionSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

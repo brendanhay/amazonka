@@ -301,13 +301,13 @@ instance Core.AWSPager DescribeOpsItems where
     | Core.stop
         ( rs
             Lens.^? describeOpsItemsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOpsItemsResponse_opsItemSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -315,8 +315,8 @@ instance Core.AWSPager DescribeOpsItems where
           rq
             Prelude.& describeOpsItems_nextToken
               Lens..~ rs
-              Lens.^? describeOpsItemsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeOpsItemsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeOpsItems where
   type
@@ -329,8 +329,7 @@ instance Core.AWSRequest DescribeOpsItems where
       ( \s h x ->
           DescribeOpsItemsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "OpsItemSummaries"
+            Prelude.<*> ( x Data..?> "OpsItemSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

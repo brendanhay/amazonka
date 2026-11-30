@@ -123,13 +123,13 @@ instance Core.AWSPager DescribeByoipCidrs where
     | Core.stop
         ( rs
             Lens.^? describeByoipCidrsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeByoipCidrsResponse_byoipCidrs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +137,8 @@ instance Core.AWSPager DescribeByoipCidrs where
           rq
             Prelude.& describeByoipCidrs_nextToken
               Lens..~ rs
-              Lens.^? describeByoipCidrsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeByoipCidrsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeByoipCidrs where
   type

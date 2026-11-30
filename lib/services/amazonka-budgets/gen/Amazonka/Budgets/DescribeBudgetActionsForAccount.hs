@@ -105,7 +105,7 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeBudgetActionsForAccountResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +118,8 @@ instance
           rq
             Prelude.& describeBudgetActionsForAccount_nextToken
               Lens..~ rs
-              Lens.^? describeBudgetActionsForAccountResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeBudgetActionsForAccountResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

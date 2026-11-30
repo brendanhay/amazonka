@@ -119,13 +119,13 @@ instance Core.AWSPager GetCustomerGatewayAssociations where
     | Core.stop
         ( rs
             Lens.^? getCustomerGatewayAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getCustomerGatewayAssociationsResponse_customerGatewayAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +133,8 @@ instance Core.AWSPager GetCustomerGatewayAssociations where
           rq
             Prelude.& getCustomerGatewayAssociations_nextToken
               Lens..~ rs
-              Lens.^? getCustomerGatewayAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getCustomerGatewayAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -149,8 +149,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetCustomerGatewayAssociationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CustomerGatewayAssociations"
+            Prelude.<$> ( x Data..?> "CustomerGatewayAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

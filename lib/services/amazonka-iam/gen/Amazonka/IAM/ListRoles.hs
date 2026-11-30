@@ -179,14 +179,12 @@ instance Core.AWSPager ListRoles where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listRolesResponse_isTruncated
-            Prelude.. Lens._Just
+            Lens.^? listRolesResponse_isTruncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listRolesResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listRolesResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -194,8 +192,7 @@ instance Core.AWSPager ListRoles where
           rq
             Prelude.& listRoles_marker
               Lens..~ rs
-              Lens.^? listRolesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listRolesResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRoles where
   type AWSResponse ListRoles = ListRolesResponse

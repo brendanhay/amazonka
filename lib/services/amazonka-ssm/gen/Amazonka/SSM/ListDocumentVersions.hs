@@ -113,14 +113,14 @@ instance Core.AWSPager ListDocumentVersions where
     | Core.stop
         ( rs
             Lens.^? listDocumentVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDocumentVersionsResponse_documentVersions
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -128,8 +128,8 @@ instance Core.AWSPager ListDocumentVersions where
           rq
             Prelude.& listDocumentVersions_nextToken
               Lens..~ rs
-              Lens.^? listDocumentVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDocumentVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDocumentVersions where
   type

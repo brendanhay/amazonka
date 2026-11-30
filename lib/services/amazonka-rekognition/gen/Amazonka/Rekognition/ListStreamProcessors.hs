@@ -105,13 +105,13 @@ instance Core.AWSPager ListStreamProcessors where
     | Core.stop
         ( rs
             Lens.^? listStreamProcessorsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listStreamProcessorsResponse_streamProcessors
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +119,8 @@ instance Core.AWSPager ListStreamProcessors where
           rq
             Prelude.& listStreamProcessors_nextToken
               Lens..~ rs
-              Lens.^? listStreamProcessorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStreamProcessorsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStreamProcessors where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListStreamProcessors where
       ( \s h x ->
           ListStreamProcessorsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "StreamProcessors"
+            Prelude.<*> ( x Data..?> "StreamProcessors"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

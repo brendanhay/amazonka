@@ -116,14 +116,14 @@ instance Core.AWSPager ListCoverageStatistics where
     | Core.stop
         ( rs
             Lens.^? listCoverageStatisticsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCoverageStatisticsResponse_countsByGroup
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager ListCoverageStatistics where
           rq
             Prelude.& listCoverageStatistics_nextToken
               Lens..~ rs
-              Lens.^? listCoverageStatisticsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCoverageStatisticsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCoverageStatistics where
   type

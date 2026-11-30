@@ -125,8 +125,7 @@ instance Core.AWSRequest DescribeSnapshotAttribute where
     Response.receiveXML
       ( \s h x ->
           DescribeSnapshotAttributeResponse'
-            Prelude.<$> ( x
-                            Data..@? "createVolumePermission"
+            Prelude.<$> ( x Data..@? "createVolumePermission"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

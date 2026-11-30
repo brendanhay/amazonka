@@ -149,13 +149,13 @@ instance Core.AWSPager DescribeJobQueues where
     | Core.stop
         ( rs
             Lens.^? describeJobQueuesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeJobQueuesResponse_jobQueues
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -163,8 +163,8 @@ instance Core.AWSPager DescribeJobQueues where
           rq
             Prelude.& describeJobQueues_nextToken
               Lens..~ rs
-              Lens.^? describeJobQueuesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeJobQueuesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeJobQueues where
   type

@@ -263,8 +263,7 @@ instance Core.AWSPager ListObjects where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listObjectsResponse_isTruncated
-            Prelude.. Lens._Just
+            Lens.^? listObjectsResponse_isTruncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
@@ -289,19 +288,19 @@ instance Core.AWSPager ListObjects where
           rq
             Prelude.& listObjects_marker
               Lens..~ rs
-              Lens.^. Core.choice
-                ( Lens.^?
-                    ( listObjectsResponse_nextMarker
-                        Prelude.. Lens._Just
-                    )
-                )
-                ( Lens.^?
-                    ( listObjectsResponse_contents
-                        Prelude.. Lens._Just
-                        Prelude.. Lens._last
-                        Prelude.. object_key
-                    )
-                )
+                Lens.^. Core.choice
+                  ( Lens.^?
+                      ( listObjectsResponse_nextMarker
+                          Prelude.. Lens._Just
+                      )
+                  )
+                  ( Lens.^?
+                      ( listObjectsResponse_contents
+                          Prelude.. Lens._Just
+                          Prelude.. Lens._last
+                          Prelude.. object_key
+                      )
+                  )
 
 instance Core.AWSRequest ListObjects where
   type AWSResponse ListObjects = ListObjectsResponse

@@ -198,13 +198,13 @@ instance Core.AWSPager SearchLocalGatewayRoutes where
     | Core.stop
         ( rs
             Lens.^? searchLocalGatewayRoutesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchLocalGatewayRoutesResponse_routes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -212,8 +212,8 @@ instance Core.AWSPager SearchLocalGatewayRoutes where
           rq
             Prelude.& searchLocalGatewayRoutes_nextToken
               Lens..~ rs
-              Lens.^? searchLocalGatewayRoutesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchLocalGatewayRoutesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchLocalGatewayRoutes where
   type

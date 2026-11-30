@@ -298,13 +298,13 @@ instance Core.AWSPager ListPrincipals where
     | Core.stop
         ( rs
             Lens.^? listPrincipalsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPrincipalsResponse_principals
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -312,8 +312,7 @@ instance Core.AWSPager ListPrincipals where
           rq
             Prelude.& listPrincipals_nextToken
               Lens..~ rs
-              Lens.^? listPrincipalsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPrincipalsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPrincipals where
   type

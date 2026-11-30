@@ -103,13 +103,13 @@ instance Core.AWSPager ListVPCEConfigurations where
     | Core.stop
         ( rs
             Lens.^? listVPCEConfigurationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listVPCEConfigurationsResponse_vpceConfigurations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -117,8 +117,8 @@ instance Core.AWSPager ListVPCEConfigurations where
           rq
             Prelude.& listVPCEConfigurations_nextToken
               Lens..~ rs
-              Lens.^? listVPCEConfigurationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVPCEConfigurationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVPCEConfigurations where
   type
@@ -131,8 +131,7 @@ instance Core.AWSRequest ListVPCEConfigurations where
       ( \s h x ->
           ListVPCEConfigurationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "vpceConfigurations"
+            Prelude.<*> ( x Data..?> "vpceConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

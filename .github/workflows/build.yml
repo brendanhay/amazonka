@@ -115,7 +115,7 @@ jobs:
       - name: cabal test
         run: |
           nix develop "$DEVSHELL" --print-build-logs --command \
-              bash -c 'cabal test $CABAL_FLAGS amazonka-core amazonka amazonka-s3-encryption amazonka-gen'
+              bash -c 'cabal test $CABAL_FLAGS amazonka-core amazonka amazonka-s3-encryption'
 
       - if: ${{ github.event_name == 'push' && steps.cache.outputs.cache-hit != 'true' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

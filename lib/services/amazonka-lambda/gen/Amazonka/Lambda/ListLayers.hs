@@ -122,14 +122,12 @@ instance Core.AWSPager ListLayers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listLayersResponse_nextMarker
-            Prelude.. Lens._Just
+            Lens.^? listLayersResponse_nextMarker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listLayersResponse_layers
-            Prelude.. Lens._Just
+            Lens.^? listLayersResponse_layers Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +135,7 @@ instance Core.AWSPager ListLayers where
           rq
             Prelude.& listLayers_marker
               Lens..~ rs
-              Lens.^? listLayersResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listLayersResponse_nextMarker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLayers where
   type AWSResponse ListLayers = ListLayersResponse

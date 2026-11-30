@@ -139,13 +139,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeDirectConnectGatewayAttachmentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDirectConnectGatewayAttachmentsResponse_directConnectGatewayAttachments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -153,8 +153,8 @@ instance
           rq
             Prelude.& describeDirectConnectGatewayAttachments_nextToken
               Lens..~ rs
-              Lens.^? describeDirectConnectGatewayAttachmentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeDirectConnectGatewayAttachmentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -170,8 +170,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeDirectConnectGatewayAttachmentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "directConnectGatewayAttachments"
+            Prelude.<$> ( x Data..?> "directConnectGatewayAttachments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

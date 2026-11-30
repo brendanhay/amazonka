@@ -119,13 +119,13 @@ instance Core.AWSPager DescribeLoadBalancers where
     | Core.stop
         ( rs
             Lens.^? describeLoadBalancersResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLoadBalancersResponse_loadBalancers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +133,8 @@ instance Core.AWSPager DescribeLoadBalancers where
           rq
             Prelude.& describeLoadBalancers_marker
               Lens..~ rs
-              Lens.^? describeLoadBalancersResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? describeLoadBalancersResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeLoadBalancers where
   type

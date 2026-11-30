@@ -194,8 +194,7 @@ instance Core.AWSRequest ListSlotTypes where
             Prelude.<*> (x Data..?> "botVersion")
             Prelude.<*> (x Data..?> "localeId")
             Prelude.<*> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "slotTypeSummaries"
+            Prelude.<*> ( x Data..?> "slotTypeSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

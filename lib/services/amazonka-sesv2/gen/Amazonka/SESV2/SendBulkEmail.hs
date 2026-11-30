@@ -272,8 +272,7 @@ instance Core.AWSRequest SendBulkEmail where
       ( \s h x ->
           SendBulkEmailResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "BulkEmailEntryResults"
+            Prelude.<*> ( x Data..?> "BulkEmailEntryResults"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -140,13 +140,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeClientAuthenticationSettingsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClientAuthenticationSettingsResponse_clientAuthenticationSettingsInfo
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -154,8 +154,8 @@ instance
           rq
             Prelude.& describeClientAuthenticationSettings_nextToken
               Lens..~ rs
-              Lens.^? describeClientAuthenticationSettingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeClientAuthenticationSettingsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -170,8 +170,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeClientAuthenticationSettingsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ClientAuthenticationSettingsInfo"
+            Prelude.<$> ( x Data..?> "ClientAuthenticationSettingsInfo"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

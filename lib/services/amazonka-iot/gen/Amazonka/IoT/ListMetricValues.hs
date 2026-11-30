@@ -169,13 +169,13 @@ instance Core.AWSPager ListMetricValues where
     | Core.stop
         ( rs
             Lens.^? listMetricValuesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMetricValuesResponse_metricDatumList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -183,8 +183,8 @@ instance Core.AWSPager ListMetricValues where
           rq
             Prelude.& listMetricValues_nextToken
               Lens..~ rs
-              Lens.^? listMetricValuesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMetricValuesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMetricValues where
   type
@@ -196,8 +196,7 @@ instance Core.AWSRequest ListMetricValues where
     Response.receiveJSON
       ( \s h x ->
           ListMetricValuesResponse'
-            Prelude.<$> ( x
-                            Data..?> "metricDatumList"
+            Prelude.<$> ( x Data..?> "metricDatumList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

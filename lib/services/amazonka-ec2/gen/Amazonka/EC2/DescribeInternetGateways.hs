@@ -206,13 +206,13 @@ instance Core.AWSPager DescribeInternetGateways where
     | Core.stop
         ( rs
             Lens.^? describeInternetGatewaysResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInternetGatewaysResponse_internetGateways
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -220,8 +220,8 @@ instance Core.AWSPager DescribeInternetGateways where
           rq
             Prelude.& describeInternetGateways_nextToken
               Lens..~ rs
-              Lens.^? describeInternetGatewaysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInternetGatewaysResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeInternetGateways where
   type
@@ -233,8 +233,7 @@ instance Core.AWSRequest DescribeInternetGateways where
     Response.receiveXML
       ( \s h x ->
           DescribeInternetGatewaysResponse'
-            Prelude.<$> ( x
-                            Data..@? "internetGatewaySet"
+            Prelude.<$> ( x Data..@? "internetGatewaySet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

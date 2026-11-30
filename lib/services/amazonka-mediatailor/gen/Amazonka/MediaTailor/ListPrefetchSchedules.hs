@@ -164,13 +164,13 @@ instance Core.AWSPager ListPrefetchSchedules where
     | Core.stop
         ( rs
             Lens.^? listPrefetchSchedulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPrefetchSchedulesResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -178,8 +178,8 @@ instance Core.AWSPager ListPrefetchSchedules where
           rq
             Prelude.& listPrefetchSchedules_nextToken
               Lens..~ rs
-              Lens.^? listPrefetchSchedulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPrefetchSchedulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPrefetchSchedules where
   type

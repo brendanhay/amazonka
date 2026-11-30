@@ -169,13 +169,13 @@ instance Core.AWSPager DescribeCodeCoverages where
     | Core.stop
         ( rs
             Lens.^? describeCodeCoveragesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeCodeCoveragesResponse_codeCoverages
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -183,8 +183,8 @@ instance Core.AWSPager DescribeCodeCoverages where
           rq
             Prelude.& describeCodeCoverages_nextToken
               Lens..~ rs
-              Lens.^? describeCodeCoveragesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeCodeCoveragesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeCodeCoverages where
   type

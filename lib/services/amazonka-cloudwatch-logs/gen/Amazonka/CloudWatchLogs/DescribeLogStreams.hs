@@ -232,13 +232,13 @@ instance Core.AWSPager DescribeLogStreams where
     | Core.stop
         ( rs
             Lens.^? describeLogStreamsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLogStreamsResponse_logStreams
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -246,8 +246,8 @@ instance Core.AWSPager DescribeLogStreams where
           rq
             Prelude.& describeLogStreams_nextToken
               Lens..~ rs
-              Lens.^? describeLogStreamsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLogStreamsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeLogStreams where
   type

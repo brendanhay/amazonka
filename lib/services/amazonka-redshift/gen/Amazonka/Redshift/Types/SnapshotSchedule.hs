@@ -118,8 +118,7 @@ instance Data.FromXML SnapshotSchedule where
   parseXML x =
     SnapshotSchedule'
       Prelude.<$> (x Data..@? "AssociatedClusterCount")
-      Prelude.<*> ( x
-                      Data..@? "AssociatedClusters"
+      Prelude.<*> ( x Data..@? "AssociatedClusters"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "ClusterAssociatedToSchedule")
@@ -127,8 +126,7 @@ instance Data.FromXML SnapshotSchedule where
       Prelude.<*> ( x Data..@? "NextInvocations" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "SnapshotTime")
                   )
-      Prelude.<*> ( x
-                      Data..@? "ScheduleDefinitions"
+      Prelude.<*> ( x Data..@? "ScheduleDefinitions"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "ScheduleDefinition")
                   )

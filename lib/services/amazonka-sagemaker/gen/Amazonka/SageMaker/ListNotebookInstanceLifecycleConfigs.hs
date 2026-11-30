@@ -193,13 +193,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listNotebookInstanceLifecycleConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listNotebookInstanceLifecycleConfigsResponse_notebookInstanceLifecycleConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -207,8 +207,8 @@ instance
           rq
             Prelude.& listNotebookInstanceLifecycleConfigs_nextToken
               Lens..~ rs
-              Lens.^? listNotebookInstanceLifecycleConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listNotebookInstanceLifecycleConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -224,8 +224,7 @@ instance
       ( \s h x ->
           ListNotebookInstanceLifecycleConfigsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "NotebookInstanceLifecycleConfigs"
+            Prelude.<*> ( x Data..?> "NotebookInstanceLifecycleConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

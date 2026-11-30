@@ -135,13 +135,13 @@ instance Core.AWSPager DescribeExportImageTasks where
     | Core.stop
         ( rs
             Lens.^? describeExportImageTasksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeExportImageTasksResponse_exportImageTasks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -149,8 +149,8 @@ instance Core.AWSPager DescribeExportImageTasks where
           rq
             Prelude.& describeExportImageTasks_nextToken
               Lens..~ rs
-              Lens.^? describeExportImageTasksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeExportImageTasksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeExportImageTasks where
   type
@@ -162,8 +162,7 @@ instance Core.AWSRequest DescribeExportImageTasks where
     Response.receiveXML
       ( \s h x ->
           DescribeExportImageTasksResponse'
-            Prelude.<$> ( x
-                            Data..@? "exportImageTaskSet"
+            Prelude.<$> ( x Data..@? "exportImageTaskSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

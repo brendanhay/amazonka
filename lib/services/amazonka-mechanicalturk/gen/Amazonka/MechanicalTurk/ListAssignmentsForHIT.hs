@@ -135,13 +135,13 @@ instance Core.AWSPager ListAssignmentsForHIT where
     | Core.stop
         ( rs
             Lens.^? listAssignmentsForHITResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAssignmentsForHITResponse_assignments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -149,8 +149,8 @@ instance Core.AWSPager ListAssignmentsForHIT where
           rq
             Prelude.& listAssignmentsForHIT_nextToken
               Lens..~ rs
-              Lens.^? listAssignmentsForHITResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAssignmentsForHITResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAssignmentsForHIT where
   type

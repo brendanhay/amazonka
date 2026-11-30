@@ -97,14 +97,13 @@ instance Core.AWSPager ListDatasets where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listDatasetsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listDatasetsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDatasetsResponse_datasetSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +111,7 @@ instance Core.AWSPager ListDatasets where
           rq
             Prelude.& listDatasets_nextToken
               Lens..~ rs
-              Lens.^? listDatasetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDatasetsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDatasets where
   type AWSResponse ListDatasets = ListDatasetsResponse
@@ -123,8 +121,7 @@ instance Core.AWSRequest ListDatasets where
     Response.receiveJSON
       ( \s h x ->
           ListDatasetsResponse'
-            Prelude.<$> ( x
-                            Data..?> "datasetSummaries"
+            Prelude.<$> ( x Data..?> "datasetSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

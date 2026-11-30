@@ -519,13 +519,13 @@ instance Core.AWSPager DescribeReservedCacheNodes where
     | Core.stop
         ( rs
             Lens.^? describeReservedCacheNodesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedCacheNodesResponse_reservedCacheNodes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -533,8 +533,8 @@ instance Core.AWSPager DescribeReservedCacheNodes where
           rq
             Prelude.& describeReservedCacheNodes_marker
               Lens..~ rs
-              Lens.^? describeReservedCacheNodesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeReservedCacheNodesResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeReservedCacheNodes where
   type
@@ -548,8 +548,7 @@ instance Core.AWSRequest DescribeReservedCacheNodes where
       ( \s h x ->
           DescribeReservedCacheNodesResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "ReservedCacheNodes"
+            Prelude.<*> ( x Data..@? "ReservedCacheNodes"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "ReservedCacheNode")
                         )

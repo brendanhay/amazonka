@@ -148,7 +148,7 @@ instance Core.AWSPager ListCandidatesForAutoMLJob where
     | Core.stop
         ( rs
             Lens.^? listCandidatesForAutoMLJobResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -161,8 +161,8 @@ instance Core.AWSPager ListCandidatesForAutoMLJob where
           rq
             Prelude.& listCandidatesForAutoMLJob_nextToken
               Lens..~ rs
-              Lens.^? listCandidatesForAutoMLJobResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCandidatesForAutoMLJobResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCandidatesForAutoMLJob where
   type

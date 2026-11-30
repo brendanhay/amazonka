@@ -123,8 +123,7 @@ instance Core.AWSRequest ListServices where
           ListServicesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ServiceSummaryList"
+            Prelude.<*> ( x Data..?> "ServiceSummaryList"
                             Core..!@ Prelude.mempty
                         )
       )

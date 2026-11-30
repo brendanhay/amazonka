@@ -176,13 +176,13 @@ instance Core.AWSPager ListWhatIfAnalyses where
     | Core.stop
         ( rs
             Lens.^? listWhatIfAnalysesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listWhatIfAnalysesResponse_whatIfAnalyses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -190,8 +190,8 @@ instance Core.AWSPager ListWhatIfAnalyses where
           rq
             Prelude.& listWhatIfAnalyses_nextToken
               Lens..~ rs
-              Lens.^? listWhatIfAnalysesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWhatIfAnalysesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWhatIfAnalyses where
   type

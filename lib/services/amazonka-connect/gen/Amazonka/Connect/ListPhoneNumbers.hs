@@ -150,13 +150,13 @@ instance Core.AWSPager ListPhoneNumbers where
     | Core.stop
         ( rs
             Lens.^? listPhoneNumbersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPhoneNumbersResponse_phoneNumberSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -164,8 +164,8 @@ instance Core.AWSPager ListPhoneNumbers where
           rq
             Prelude.& listPhoneNumbers_nextToken
               Lens..~ rs
-              Lens.^? listPhoneNumbersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPhoneNumbersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPhoneNumbers where
   type
@@ -178,8 +178,7 @@ instance Core.AWSRequest ListPhoneNumbers where
       ( \s h x ->
           ListPhoneNumbersResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PhoneNumberSummaryList"
+            Prelude.<*> ( x Data..?> "PhoneNumberSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

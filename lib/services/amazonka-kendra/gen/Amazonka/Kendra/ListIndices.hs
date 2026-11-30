@@ -99,8 +99,7 @@ instance Core.AWSRequest ListIndices where
     Response.receiveJSON
       ( \s h x ->
           ListIndicesResponse'
-            Prelude.<$> ( x
-                            Data..?> "IndexConfigurationSummaryItems"
+            Prelude.<$> ( x Data..?> "IndexConfigurationSummaryItems"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

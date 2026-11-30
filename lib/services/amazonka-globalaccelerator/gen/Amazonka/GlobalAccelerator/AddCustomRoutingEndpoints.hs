@@ -121,8 +121,7 @@ instance Core.AWSRequest AddCustomRoutingEndpoints where
     Response.receiveJSON
       ( \s h x ->
           AddCustomRoutingEndpointsResponse'
-            Prelude.<$> ( x
-                            Data..?> "EndpointDescriptions"
+            Prelude.<$> ( x Data..?> "EndpointDescriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "EndpointGroupArn")

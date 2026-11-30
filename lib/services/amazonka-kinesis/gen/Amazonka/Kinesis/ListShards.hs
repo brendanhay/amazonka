@@ -355,14 +355,12 @@ instance Core.AWSPager ListShards where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listShardsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listShardsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listShardsResponse_shards
-            Prelude.. Lens._Just
+            Lens.^? listShardsResponse_shards Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -370,8 +368,7 @@ instance Core.AWSPager ListShards where
           rq
             Prelude.& listShards_nextToken
               Lens..~ rs
-              Lens.^? listShardsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listShardsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListShards where
   type AWSResponse ListShards = ListShardsResponse

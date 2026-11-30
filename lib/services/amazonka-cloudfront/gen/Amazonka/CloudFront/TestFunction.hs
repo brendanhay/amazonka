@@ -120,8 +120,7 @@ newTestFunction pName_ pIfMatch_ pEventObject_ =
       name = pName_,
       ifMatch = pIfMatch_,
       eventObject =
-        Data._Sensitive
-          Prelude.. Data._Base64
+        Data._Sensitive Prelude.. Data._Base64
           Lens.# pEventObject_
     }
 

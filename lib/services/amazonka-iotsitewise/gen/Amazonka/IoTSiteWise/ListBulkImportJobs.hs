@@ -108,7 +108,7 @@ instance Core.AWSPager ListBulkImportJobs where
     | Core.stop
         ( rs
             Lens.^? listBulkImportJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -119,8 +119,8 @@ instance Core.AWSPager ListBulkImportJobs where
           rq
             Prelude.& listBulkImportJobs_nextToken
               Lens..~ rs
-              Lens.^? listBulkImportJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBulkImportJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBulkImportJobs where
   type

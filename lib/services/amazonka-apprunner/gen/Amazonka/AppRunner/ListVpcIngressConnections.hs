@@ -139,8 +139,7 @@ instance Core.AWSRequest ListVpcIngressConnections where
           ListVpcIngressConnectionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "VpcIngressConnectionSummaryList"
+            Prelude.<*> ( x Data..?> "VpcIngressConnectionSummaryList"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -126,14 +126,14 @@ instance Core.AWSPager ListInvalidations where
     | Core.stop
         ( rs
             Lens.^. listInvalidationsResponse_invalidationList
-            Prelude.. invalidationList_isTruncated
+              Prelude.. invalidationList_isTruncated
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listInvalidationsResponse_invalidationList
-            Prelude.. invalidationList_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. invalidationList_nextMarker
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -141,9 +141,9 @@ instance Core.AWSPager ListInvalidations where
           rq
             Prelude.& listInvalidations_marker
               Lens..~ rs
-              Lens.^? listInvalidationsResponse_invalidationList
-              Prelude.. invalidationList_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listInvalidationsResponse_invalidationList
+                  Prelude.. invalidationList_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInvalidations where
   type

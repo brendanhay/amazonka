@@ -251,13 +251,13 @@ instance Core.AWSPager DescribeInstanceEventWindows where
     | Core.stop
         ( rs
             Lens.^? describeInstanceEventWindowsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInstanceEventWindowsResponse_instanceEventWindows
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -265,8 +265,8 @@ instance Core.AWSPager DescribeInstanceEventWindows where
           rq
             Prelude.& describeInstanceEventWindows_nextToken
               Lens..~ rs
-              Lens.^? describeInstanceEventWindowsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInstanceEventWindowsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeInstanceEventWindows where
   type
@@ -278,8 +278,7 @@ instance Core.AWSRequest DescribeInstanceEventWindows where
     Response.receiveXML
       ( \s h x ->
           DescribeInstanceEventWindowsResponse'
-            Prelude.<$> ( x
-                            Data..@? "instanceEventWindowSet"
+            Prelude.<$> ( x Data..@? "instanceEventWindowSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

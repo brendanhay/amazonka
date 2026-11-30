@@ -166,8 +166,7 @@ instance Data.FromXML DeploymentTargets where
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
       Prelude.<*> (x Data..@? "AccountsUrl")
-      Prelude.<*> ( x
-                      Data..@? "OrganizationalUnitIds"
+      Prelude.<*> ( x Data..@? "OrganizationalUnitIds"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

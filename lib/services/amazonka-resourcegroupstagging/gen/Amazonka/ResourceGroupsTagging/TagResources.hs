@@ -152,8 +152,7 @@ instance Core.AWSRequest TagResources where
     Response.receiveJSON
       ( \s h x ->
           TagResourcesResponse'
-            Prelude.<$> ( x
-                            Data..?> "FailedResourcesMap"
+            Prelude.<$> ( x Data..?> "FailedResourcesMap"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

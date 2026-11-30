@@ -225,8 +225,7 @@ dbClusterSnapshot_vpcId = Lens.lens (\DBClusterSnapshot' {vpcId} -> vpcId) (\s@D
 instance Data.FromXML DBClusterSnapshot where
   parseXML x =
     DBClusterSnapshot'
-      Prelude.<$> ( x
-                      Data..@? "AvailabilityZones"
+      Prelude.<$> ( x Data..@? "AvailabilityZones"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "AvailabilityZone")
                   )

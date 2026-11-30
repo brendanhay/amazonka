@@ -159,7 +159,7 @@ instance
     | Core.stop
         ( rs
             Lens.^? listTrainingJobsForHyperParameterTuningJobResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -172,8 +172,8 @@ instance
           rq
             Prelude.& listTrainingJobsForHyperParameterTuningJob_nextToken
               Lens..~ rs
-              Lens.^? listTrainingJobsForHyperParameterTuningJobResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTrainingJobsForHyperParameterTuningJobResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -191,8 +191,7 @@ instance
           ListTrainingJobsForHyperParameterTuningJobResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "TrainingJobSummaries"
+            Prelude.<*> ( x Data..?> "TrainingJobSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

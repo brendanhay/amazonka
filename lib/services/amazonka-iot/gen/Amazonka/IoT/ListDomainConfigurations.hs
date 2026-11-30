@@ -107,13 +107,13 @@ instance Core.AWSPager ListDomainConfigurations where
     | Core.stop
         ( rs
             Lens.^? listDomainConfigurationsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDomainConfigurationsResponse_domainConfigurations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +121,8 @@ instance Core.AWSPager ListDomainConfigurations where
           rq
             Prelude.& listDomainConfigurations_marker
               Lens..~ rs
-              Lens.^? listDomainConfigurationsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listDomainConfigurationsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDomainConfigurations where
   type
@@ -134,8 +134,7 @@ instance Core.AWSRequest ListDomainConfigurations where
     Response.receiveJSON
       ( \s h x ->
           ListDomainConfigurationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "domainConfigurations"
+            Prelude.<$> ( x Data..?> "domainConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextMarker")

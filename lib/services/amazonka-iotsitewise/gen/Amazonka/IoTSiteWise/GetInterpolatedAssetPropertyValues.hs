@@ -414,7 +414,7 @@ instance
     | Core.stop
         ( rs
             Lens.^? getInterpolatedAssetPropertyValuesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -427,8 +427,8 @@ instance
           rq
             Prelude.& getInterpolatedAssetPropertyValues_nextToken
               Lens..~ rs
-              Lens.^? getInterpolatedAssetPropertyValuesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getInterpolatedAssetPropertyValuesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -445,8 +445,7 @@ instance
           GetInterpolatedAssetPropertyValuesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "interpolatedAssetPropertyValues"
+            Prelude.<*> ( x Data..?> "interpolatedAssetPropertyValues"
                             Core..!@ Prelude.mempty
                         )
       )

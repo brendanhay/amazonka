@@ -160,13 +160,13 @@ instance Core.AWSPager BatchGetRumMetricDefinitions where
     | Core.stop
         ( rs
             Lens.^? batchGetRumMetricDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? batchGetRumMetricDefinitionsResponse_metricDefinitions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -174,8 +174,8 @@ instance Core.AWSPager BatchGetRumMetricDefinitions where
           rq
             Prelude.& batchGetRumMetricDefinitions_nextToken
               Lens..~ rs
-              Lens.^? batchGetRumMetricDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? batchGetRumMetricDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest BatchGetRumMetricDefinitions where
   type
@@ -187,8 +187,7 @@ instance Core.AWSRequest BatchGetRumMetricDefinitions where
     Response.receiveJSON
       ( \s h x ->
           BatchGetRumMetricDefinitionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "MetricDefinitions"
+            Prelude.<$> ( x Data..?> "MetricDefinitions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

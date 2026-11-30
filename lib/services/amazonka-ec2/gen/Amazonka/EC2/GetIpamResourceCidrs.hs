@@ -189,13 +189,13 @@ instance Core.AWSPager GetIpamResourceCidrs where
     | Core.stop
         ( rs
             Lens.^? getIpamResourceCidrsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getIpamResourceCidrsResponse_ipamResourceCidrs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -203,8 +203,8 @@ instance Core.AWSPager GetIpamResourceCidrs where
           rq
             Prelude.& getIpamResourceCidrs_nextToken
               Lens..~ rs
-              Lens.^? getIpamResourceCidrsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getIpamResourceCidrsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetIpamResourceCidrs where
   type
@@ -216,8 +216,7 @@ instance Core.AWSRequest GetIpamResourceCidrs where
     Response.receiveXML
       ( \s h x ->
           GetIpamResourceCidrsResponse'
-            Prelude.<$> ( x
-                            Data..@? "ipamResourceCidrSet"
+            Prelude.<$> ( x Data..@? "ipamResourceCidrSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

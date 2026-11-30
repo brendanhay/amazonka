@@ -141,8 +141,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeOutboundCrossClusterSearchConnectionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CrossClusterSearchConnections"
+            Prelude.<$> ( x Data..?> "CrossClusterSearchConnections"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

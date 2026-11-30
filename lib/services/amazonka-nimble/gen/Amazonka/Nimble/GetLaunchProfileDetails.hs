@@ -111,12 +111,10 @@ instance Core.AWSRequest GetLaunchProfileDetails where
       ( \s h x ->
           GetLaunchProfileDetailsResponse'
             Prelude.<$> (x Data..?> "launchProfile")
-            Prelude.<*> ( x
-                            Data..?> "streamingImages"
+            Prelude.<*> ( x Data..?> "streamingImages"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "studioComponentSummaries"
+            Prelude.<*> ( x Data..?> "studioComponentSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

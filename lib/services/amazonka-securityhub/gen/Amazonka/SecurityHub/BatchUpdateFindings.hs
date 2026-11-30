@@ -335,12 +335,10 @@ instance Core.AWSRequest BatchUpdateFindings where
       ( \s h x ->
           BatchUpdateFindingsResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ProcessedFindings"
+            Prelude.<*> ( x Data..?> "ProcessedFindings"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "UnprocessedFindings"
+            Prelude.<*> ( x Data..?> "UnprocessedFindings"
                             Core..!@ Prelude.mempty
                         )
       )

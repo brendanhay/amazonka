@@ -105,13 +105,13 @@ instance Core.AWSPager ListSourceLocations where
     | Core.stop
         ( rs
             Lens.^? listSourceLocationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSourceLocationsResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -119,8 +119,8 @@ instance Core.AWSPager ListSourceLocations where
           rq
             Prelude.& listSourceLocations_nextToken
               Lens..~ rs
-              Lens.^? listSourceLocationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSourceLocationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSourceLocations where
   type

@@ -103,12 +103,10 @@ instance Core.AWSRequest BatchGetPreparedStatement where
     Response.receiveJSON
       ( \s h x ->
           BatchGetPreparedStatementResponse'
-            Prelude.<$> ( x
-                            Data..?> "PreparedStatements"
+            Prelude.<$> ( x Data..?> "PreparedStatements"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "UnprocessedPreparedStatementNames"
+            Prelude.<*> ( x Data..?> "UnprocessedPreparedStatementNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

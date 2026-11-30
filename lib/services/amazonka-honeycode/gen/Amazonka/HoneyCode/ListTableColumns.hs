@@ -141,7 +141,7 @@ instance Core.AWSPager ListTableColumns where
     | Core.stop
         ( rs
             Lens.^? listTableColumnsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -152,8 +152,8 @@ instance Core.AWSPager ListTableColumns where
           rq
             Prelude.& listTableColumns_nextToken
               Lens..~ rs
-              Lens.^? listTableColumnsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTableColumnsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTableColumns where
   type

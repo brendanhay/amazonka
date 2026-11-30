@@ -180,13 +180,13 @@ instance Core.AWSPager ListProtections where
     | Core.stop
         ( rs
             Lens.^? listProtectionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listProtectionsResponse_protections
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -194,8 +194,8 @@ instance Core.AWSPager ListProtections where
           rq
             Prelude.& listProtections_nextToken
               Lens..~ rs
-              Lens.^? listProtectionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listProtectionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListProtections where
   type

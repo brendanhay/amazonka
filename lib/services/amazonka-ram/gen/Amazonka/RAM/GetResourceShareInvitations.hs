@@ -165,13 +165,13 @@ instance Core.AWSPager GetResourceShareInvitations where
     | Core.stop
         ( rs
             Lens.^? getResourceShareInvitationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getResourceShareInvitationsResponse_resourceShareInvitations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -179,8 +179,8 @@ instance Core.AWSPager GetResourceShareInvitations where
           rq
             Prelude.& getResourceShareInvitations_nextToken
               Lens..~ rs
-              Lens.^? getResourceShareInvitationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getResourceShareInvitationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetResourceShareInvitations where
   type
@@ -193,8 +193,7 @@ instance Core.AWSRequest GetResourceShareInvitations where
       ( \s h x ->
           GetResourceShareInvitationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "resourceShareInvitations"
+            Prelude.<*> ( x Data..?> "resourceShareInvitations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

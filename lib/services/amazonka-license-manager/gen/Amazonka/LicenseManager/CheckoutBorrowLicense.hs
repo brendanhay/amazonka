@@ -163,12 +163,10 @@ instance Core.AWSRequest CheckoutBorrowLicense where
     Response.receiveJSON
       ( \s h x ->
           CheckoutBorrowLicenseResponse'
-            Prelude.<$> ( x
-                            Data..?> "CheckoutMetadata"
+            Prelude.<$> ( x Data..?> "CheckoutMetadata"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "EntitlementsAllowed"
+            Prelude.<*> ( x Data..?> "EntitlementsAllowed"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Expiration")

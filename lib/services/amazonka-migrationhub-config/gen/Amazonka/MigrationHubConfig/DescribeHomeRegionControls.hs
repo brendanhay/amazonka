@@ -141,8 +141,7 @@ instance Core.AWSRequest DescribeHomeRegionControls where
     Response.receiveJSON
       ( \s h x ->
           DescribeHomeRegionControlsResponse'
-            Prelude.<$> ( x
-                            Data..?> "HomeRegionControls"
+            Prelude.<$> ( x Data..?> "HomeRegionControls"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

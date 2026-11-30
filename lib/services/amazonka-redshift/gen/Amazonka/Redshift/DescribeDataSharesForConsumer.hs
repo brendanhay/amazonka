@@ -150,13 +150,13 @@ instance Core.AWSPager DescribeDataSharesForConsumer where
     | Core.stop
         ( rs
             Lens.^? describeDataSharesForConsumerResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDataSharesForConsumerResponse_dataShares
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -164,8 +164,8 @@ instance Core.AWSPager DescribeDataSharesForConsumer where
           rq
             Prelude.& describeDataSharesForConsumer_marker
               Lens..~ rs
-              Lens.^? describeDataSharesForConsumerResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDataSharesForConsumerResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

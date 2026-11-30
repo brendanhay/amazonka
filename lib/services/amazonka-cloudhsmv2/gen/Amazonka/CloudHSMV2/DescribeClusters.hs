@@ -148,13 +148,13 @@ instance Core.AWSPager DescribeClusters where
     | Core.stop
         ( rs
             Lens.^? describeClustersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClustersResponse_clusters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +162,8 @@ instance Core.AWSPager DescribeClusters where
           rq
             Prelude.& describeClusters_nextToken
               Lens..~ rs
-              Lens.^? describeClustersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeClustersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClusters where
   type

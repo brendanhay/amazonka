@@ -113,13 +113,13 @@ instance Core.AWSPager DescribeDirectoryConfigs where
     | Core.stop
         ( rs
             Lens.^? describeDirectoryConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDirectoryConfigsResponse_directoryConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,8 +127,8 @@ instance Core.AWSPager DescribeDirectoryConfigs where
           rq
             Prelude.& describeDirectoryConfigs_nextToken
               Lens..~ rs
-              Lens.^? describeDirectoryConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeDirectoryConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDirectoryConfigs where
   type
@@ -140,8 +140,7 @@ instance Core.AWSRequest DescribeDirectoryConfigs where
     Response.receiveJSON
       ( \s h x ->
           DescribeDirectoryConfigsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DirectoryConfigs"
+            Prelude.<$> ( x Data..?> "DirectoryConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

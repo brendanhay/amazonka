@@ -124,13 +124,13 @@ instance Core.AWSPager DescribeDomainControllers where
     | Core.stop
         ( rs
             Lens.^? describeDomainControllersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDomainControllersResponse_domainControllers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager DescribeDomainControllers where
           rq
             Prelude.& describeDomainControllers_nextToken
               Lens..~ rs
-              Lens.^? describeDomainControllersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeDomainControllersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDomainControllers where
   type
@@ -151,8 +151,7 @@ instance Core.AWSRequest DescribeDomainControllers where
     Response.receiveJSON
       ( \s h x ->
           DescribeDomainControllersResponse'
-            Prelude.<$> ( x
-                            Data..?> "DomainControllers"
+            Prelude.<$> ( x Data..?> "DomainControllers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

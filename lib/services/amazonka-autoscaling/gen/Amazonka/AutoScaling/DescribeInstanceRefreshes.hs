@@ -155,8 +155,7 @@ instance Core.AWSRequest DescribeInstanceRefreshes where
       "DescribeInstanceRefreshesResult"
       ( \s h x ->
           DescribeInstanceRefreshesResponse'
-            Prelude.<$> ( x
-                            Data..@? "InstanceRefreshes"
+            Prelude.<$> ( x Data..@? "InstanceRefreshes"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

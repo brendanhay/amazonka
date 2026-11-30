@@ -133,13 +133,13 @@ instance Core.AWSPager ListQuickConnects where
     | Core.stop
         ( rs
             Lens.^? listQuickConnectsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listQuickConnectsResponse_quickConnectSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -147,8 +147,8 @@ instance Core.AWSPager ListQuickConnects where
           rq
             Prelude.& listQuickConnects_nextToken
               Lens..~ rs
-              Lens.^? listQuickConnectsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listQuickConnectsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListQuickConnects where
   type
@@ -161,8 +161,7 @@ instance Core.AWSRequest ListQuickConnects where
       ( \s h x ->
           ListQuickConnectsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "QuickConnectSummaryList"
+            Prelude.<*> ( x Data..?> "QuickConnectSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

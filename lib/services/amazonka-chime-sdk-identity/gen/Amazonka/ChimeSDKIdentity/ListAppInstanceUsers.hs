@@ -112,8 +112,7 @@ instance Core.AWSRequest ListAppInstanceUsers where
       ( \s h x ->
           ListAppInstanceUsersResponse'
             Prelude.<$> (x Data..?> "AppInstanceArn")
-            Prelude.<*> ( x
-                            Data..?> "AppInstanceUsers"
+            Prelude.<*> ( x Data..?> "AppInstanceUsers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -99,12 +99,10 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeAuditMitigationActionsTaskResponse'
-            Prelude.<$> ( x
-                            Data..?> "actionsDefinition"
+            Prelude.<$> ( x Data..?> "actionsDefinition"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "auditCheckToActionsMapping"
+            Prelude.<*> ( x Data..?> "auditCheckToActionsMapping"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "endTime")

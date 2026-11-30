@@ -109,8 +109,7 @@ instance Data.FromXML PhoneNumberInformation where
     PhoneNumberInformation'
       Prelude.<$> (x Data..@? "CreatedAt")
       Prelude.<*> (x Data..@? "Iso2CountryCode")
-      Prelude.<*> ( x
-                      Data..@? "NumberCapabilities"
+      Prelude.<*> ( x Data..@? "NumberCapabilities"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

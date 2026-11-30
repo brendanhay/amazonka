@@ -162,13 +162,13 @@ instance Core.AWSPager ListAccountsForParent where
     | Core.stop
         ( rs
             Lens.^? listAccountsForParentResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAccountsForParentResponse_accounts
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -176,8 +176,8 @@ instance Core.AWSPager ListAccountsForParent where
           rq
             Prelude.& listAccountsForParent_nextToken
               Lens..~ rs
-              Lens.^? listAccountsForParentResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAccountsForParentResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAccountsForParent where
   type

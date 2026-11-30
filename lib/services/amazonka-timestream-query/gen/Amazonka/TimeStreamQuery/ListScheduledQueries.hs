@@ -105,7 +105,7 @@ instance Core.AWSPager ListScheduledQueries where
     | Core.stop
         ( rs
             Lens.^? listScheduledQueriesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -118,8 +118,8 @@ instance Core.AWSPager ListScheduledQueries where
           rq
             Prelude.& listScheduledQueries_nextToken
               Lens..~ rs
-              Lens.^? listScheduledQueriesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listScheduledQueriesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListScheduledQueries where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListScheduledQueries where
           ListScheduledQueriesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ScheduledQueries"
+            Prelude.<*> ( x Data..?> "ScheduledQueries"
                             Core..!@ Prelude.mempty
                         )
       )

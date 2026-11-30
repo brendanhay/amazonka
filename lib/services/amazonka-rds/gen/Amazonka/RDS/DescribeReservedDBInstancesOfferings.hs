@@ -238,13 +238,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeReservedDBInstancesOfferingsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedDBInstancesOfferingsResponse_reservedDBInstancesOfferings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -252,8 +252,8 @@ instance
           rq
             Prelude.& describeReservedDBInstancesOfferings_marker
               Lens..~ rs
-              Lens.^? describeReservedDBInstancesOfferingsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeReservedDBInstancesOfferingsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -270,8 +270,7 @@ instance
       ( \s h x ->
           DescribeReservedDBInstancesOfferingsResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "ReservedDBInstancesOfferings"
+            Prelude.<*> ( x Data..@? "ReservedDBInstancesOfferings"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               (Data.parseXMLList "ReservedDBInstancesOffering")

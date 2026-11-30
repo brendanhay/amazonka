@@ -93,13 +93,13 @@ instance Core.AWSPager ListSkillsStoreCategories where
     | Core.stop
         ( rs
             Lens.^? listSkillsStoreCategoriesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSkillsStoreCategoriesResponse_categoryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -107,8 +107,8 @@ instance Core.AWSPager ListSkillsStoreCategories where
           rq
             Prelude.& listSkillsStoreCategories_nextToken
               Lens..~ rs
-              Lens.^? listSkillsStoreCategoriesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSkillsStoreCategoriesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSkillsStoreCategories where
   type

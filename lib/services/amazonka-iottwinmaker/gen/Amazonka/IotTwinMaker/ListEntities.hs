@@ -127,8 +127,7 @@ instance Core.AWSRequest ListEntities where
     Response.receiveJSON
       ( \s h x ->
           ListEntitiesResponse'
-            Prelude.<$> ( x
-                            Data..?> "entitySummaries"
+            Prelude.<$> ( x Data..?> "entitySummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

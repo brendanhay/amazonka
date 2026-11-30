@@ -197,7 +197,7 @@ instance Core.AWSPager ListTransformJobs where
     | Core.stop
         ( rs
             Lens.^? listTransformJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -210,8 +210,8 @@ instance Core.AWSPager ListTransformJobs where
           rq
             Prelude.& listTransformJobs_nextToken
               Lens..~ rs
-              Lens.^? listTransformJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTransformJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTransformJobs where
   type
@@ -225,8 +225,7 @@ instance Core.AWSRequest ListTransformJobs where
           ListTransformJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "TransformJobSummaries"
+            Prelude.<*> ( x Data..?> "TransformJobSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

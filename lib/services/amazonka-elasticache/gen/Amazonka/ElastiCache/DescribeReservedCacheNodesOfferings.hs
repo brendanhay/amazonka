@@ -519,13 +519,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeReservedCacheNodesOfferingsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeReservedCacheNodesOfferingsResponse_reservedCacheNodesOfferings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -533,8 +533,8 @@ instance
           rq
             Prelude.& describeReservedCacheNodesOfferings_marker
               Lens..~ rs
-              Lens.^? describeReservedCacheNodesOfferingsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeReservedCacheNodesOfferingsResponse_marker
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -551,8 +551,7 @@ instance
       ( \s h x ->
           DescribeReservedCacheNodesOfferingsResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "ReservedCacheNodesOfferings"
+            Prelude.<*> ( x Data..@? "ReservedCacheNodesOfferings"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               (Data.parseXMLList "ReservedCacheNodesOffering")

@@ -178,13 +178,13 @@ instance Core.AWSPager ListMonitoringAlertHistory where
     | Core.stop
         ( rs
             Lens.^? listMonitoringAlertHistoryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listMonitoringAlertHistoryResponse_monitoringAlertHistory
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -192,8 +192,8 @@ instance Core.AWSPager ListMonitoringAlertHistory where
           rq
             Prelude.& listMonitoringAlertHistory_nextToken
               Lens..~ rs
-              Lens.^? listMonitoringAlertHistoryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listMonitoringAlertHistoryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListMonitoringAlertHistory where
   type
@@ -205,8 +205,7 @@ instance Core.AWSRequest ListMonitoringAlertHistory where
     Response.receiveJSON
       ( \s h x ->
           ListMonitoringAlertHistoryResponse'
-            Prelude.<$> ( x
-                            Data..?> "MonitoringAlertHistory"
+            Prelude.<$> ( x Data..?> "MonitoringAlertHistory"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

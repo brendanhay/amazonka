@@ -111,8 +111,7 @@ instance Core.AWSRequest GetBatchPredictionJobs where
     Response.receiveJSON
       ( \s h x ->
           GetBatchPredictionJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "batchPredictions"
+            Prelude.<$> ( x Data..?> "batchPredictions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

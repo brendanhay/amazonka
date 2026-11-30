@@ -146,13 +146,13 @@ instance Core.AWSPager ListExperiments where
     | Core.stop
         ( rs
             Lens.^? listExperimentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listExperimentsResponse_experimentSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -160,8 +160,8 @@ instance Core.AWSPager ListExperiments where
           rq
             Prelude.& listExperiments_nextToken
               Lens..~ rs
-              Lens.^? listExperimentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listExperimentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListExperiments where
   type
@@ -173,8 +173,7 @@ instance Core.AWSRequest ListExperiments where
     Response.receiveJSON
       ( \s h x ->
           ListExperimentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ExperimentSummaries"
+            Prelude.<$> ( x Data..?> "ExperimentSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

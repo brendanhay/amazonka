@@ -104,8 +104,7 @@ instance Core.AWSRequest ListNotifications where
       ( \s h x ->
           ListNotificationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "NotificationSummaries"
+            Prelude.<*> ( x Data..?> "NotificationSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

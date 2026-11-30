@@ -148,8 +148,7 @@ newSearchPlaceIndexForPosition pIndexName_ pPosition_ =
       maxResults = Prelude.Nothing,
       indexName = pIndexName_,
       position =
-        Data._Sensitive
-          Prelude.. Lens.coerced
+        Data._Sensitive Prelude.. Lens.coerced
           Lens.# pPosition_
     }
 

@@ -198,13 +198,13 @@ instance Core.AWSPager ListInferenceExperiments where
     | Core.stop
         ( rs
             Lens.^? listInferenceExperimentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listInferenceExperimentsResponse_inferenceExperiments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -212,8 +212,8 @@ instance Core.AWSPager ListInferenceExperiments where
           rq
             Prelude.& listInferenceExperiments_nextToken
               Lens..~ rs
-              Lens.^? listInferenceExperimentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listInferenceExperimentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListInferenceExperiments where
   type
@@ -225,8 +225,7 @@ instance Core.AWSRequest ListInferenceExperiments where
     Response.receiveJSON
       ( \s h x ->
           ListInferenceExperimentsResponse'
-            Prelude.<$> ( x
-                            Data..?> "InferenceExperiments"
+            Prelude.<$> ( x Data..?> "InferenceExperiments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

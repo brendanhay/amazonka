@@ -152,13 +152,13 @@ instance Core.AWSPager DescribeCacheParameters where
     | Core.stop
         ( rs
             Lens.^? describeCacheParametersResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeCacheParametersResponse_parameters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -166,8 +166,8 @@ instance Core.AWSPager DescribeCacheParameters where
           rq
             Prelude.& describeCacheParameters_marker
               Lens..~ rs
-              Lens.^? describeCacheParametersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeCacheParametersResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeCacheParameters where
   type
@@ -180,8 +180,7 @@ instance Core.AWSRequest DescribeCacheParameters where
       "DescribeCacheParametersResult"
       ( \s h x ->
           DescribeCacheParametersResponse'
-            Prelude.<$> ( x
-                            Data..@? "CacheNodeTypeSpecificParameters"
+            Prelude.<$> ( x Data..@? "CacheNodeTypeSpecificParameters"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may
                               (Data.parseXMLList "CacheNodeTypeSpecificParameter")

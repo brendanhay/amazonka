@@ -262,13 +262,13 @@ instance Core.AWSPager ListNotebookInstances where
     | Core.stop
         ( rs
             Lens.^? listNotebookInstancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listNotebookInstancesResponse_notebookInstances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -276,8 +276,8 @@ instance Core.AWSPager ListNotebookInstances where
           rq
             Prelude.& listNotebookInstances_nextToken
               Lens..~ rs
-              Lens.^? listNotebookInstancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listNotebookInstancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListNotebookInstances where
   type
@@ -290,8 +290,7 @@ instance Core.AWSRequest ListNotebookInstances where
       ( \s h x ->
           ListNotebookInstancesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "NotebookInstances"
+            Prelude.<*> ( x Data..?> "NotebookInstances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

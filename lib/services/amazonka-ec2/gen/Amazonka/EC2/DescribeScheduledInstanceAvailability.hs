@@ -237,13 +237,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeScheduledInstanceAvailabilityResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeScheduledInstanceAvailabilityResponse_scheduledInstanceAvailabilitySet
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -251,8 +251,8 @@ instance
           rq
             Prelude.& describeScheduledInstanceAvailability_nextToken
               Lens..~ rs
-              Lens.^? describeScheduledInstanceAvailabilityResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeScheduledInstanceAvailabilityResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -269,8 +269,7 @@ instance
       ( \s h x ->
           DescribeScheduledInstanceAvailabilityResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "scheduledInstanceAvailabilitySet"
+            Prelude.<*> ( x Data..@? "scheduledInstanceAvailabilitySet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -134,13 +134,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getManagedPrefixListAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getManagedPrefixListAssociationsResponse_prefixListAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -148,8 +148,8 @@ instance
           rq
             Prelude.& getManagedPrefixListAssociations_nextToken
               Lens..~ rs
-              Lens.^? getManagedPrefixListAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getManagedPrefixListAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -165,8 +165,7 @@ instance
       ( \s h x ->
           GetManagedPrefixListAssociationsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "prefixListAssociationSet"
+            Prelude.<*> ( x Data..@? "prefixListAssociationSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

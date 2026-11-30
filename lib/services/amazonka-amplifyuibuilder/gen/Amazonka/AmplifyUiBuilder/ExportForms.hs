@@ -106,8 +106,7 @@ instance Core.AWSPager ExportForms where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? exportFormsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? exportFormsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. exportFormsResponse_entities) =
@@ -117,8 +116,7 @@ instance Core.AWSPager ExportForms where
           rq
             Prelude.& exportForms_nextToken
               Lens..~ rs
-              Lens.^? exportFormsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? exportFormsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ExportForms where
   type AWSResponse ExportForms = ExportFormsResponse

@@ -157,13 +157,13 @@ instance Core.AWSPager DescribeEventsForOrganization where
     | Core.stop
         ( rs
             Lens.^? describeEventsForOrganizationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEventsForOrganizationResponse_events
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -171,8 +171,8 @@ instance Core.AWSPager DescribeEventsForOrganization where
           rq
             Prelude.& describeEventsForOrganization_nextToken
               Lens..~ rs
-              Lens.^? describeEventsForOrganizationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEventsForOrganizationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

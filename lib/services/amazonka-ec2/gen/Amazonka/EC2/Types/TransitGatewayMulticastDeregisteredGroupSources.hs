@@ -81,8 +81,7 @@ instance
   where
   parseXML x =
     TransitGatewayMulticastDeregisteredGroupSources'
-      Prelude.<$> ( x
-                      Data..@? "deregisteredNetworkInterfaceIds"
+      Prelude.<$> ( x Data..@? "deregisteredNetworkInterfaceIds"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

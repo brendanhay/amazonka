@@ -122,13 +122,13 @@ instance Core.AWSPager ListFileShares where
     | Core.stop
         ( rs
             Lens.^? listFileSharesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listFileSharesResponse_fileShareInfoList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance Core.AWSPager ListFileShares where
           rq
             Prelude.& listFileShares_marker
               Lens..~ rs
-              Lens.^? listFileSharesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listFileSharesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFileShares where
   type
@@ -149,8 +149,7 @@ instance Core.AWSRequest ListFileShares where
     Response.receiveJSON
       ( \s h x ->
           ListFileSharesResponse'
-            Prelude.<$> ( x
-                            Data..?> "FileShareInfoList"
+            Prelude.<$> ( x Data..?> "FileShareInfoList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Marker")

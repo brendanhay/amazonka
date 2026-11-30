@@ -116,13 +116,13 @@ instance Core.AWSPager ListAuthorizers where
     | Core.stop
         ( rs
             Lens.^? listAuthorizersResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAuthorizersResponse_authorizers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +130,8 @@ instance Core.AWSPager ListAuthorizers where
           rq
             Prelude.& listAuthorizers_marker
               Lens..~ rs
-              Lens.^? listAuthorizersResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listAuthorizersResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAuthorizers where
   type

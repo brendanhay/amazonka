@@ -156,13 +156,13 @@ instance Core.AWSPager ListSimulationApplications where
     | Core.stop
         ( rs
             Lens.^? listSimulationApplicationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSimulationApplicationsResponse_simulationApplicationSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -170,8 +170,8 @@ instance Core.AWSPager ListSimulationApplications where
           rq
             Prelude.& listSimulationApplications_nextToken
               Lens..~ rs
-              Lens.^? listSimulationApplicationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSimulationApplicationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSimulationApplications where
   type
@@ -184,8 +184,7 @@ instance Core.AWSRequest ListSimulationApplications where
       ( \s h x ->
           ListSimulationApplicationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "simulationApplicationSummaries"
+            Prelude.<*> ( x Data..?> "simulationApplicationSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

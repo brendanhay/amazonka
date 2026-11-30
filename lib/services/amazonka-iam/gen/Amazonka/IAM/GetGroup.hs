@@ -154,14 +154,12 @@ instance Core.AWSPager GetGroup where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getGroupResponse_isTruncated
-            Prelude.. Lens._Just
+            Lens.^? getGroupResponse_isTruncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? getGroupResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? getGroupResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -169,8 +167,7 @@ instance Core.AWSPager GetGroup where
           rq
             Prelude.& getGroup_marker
               Lens..~ rs
-              Lens.^? getGroupResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? getGroupResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest GetGroup where
   type AWSResponse GetGroup = GetGroupResponse

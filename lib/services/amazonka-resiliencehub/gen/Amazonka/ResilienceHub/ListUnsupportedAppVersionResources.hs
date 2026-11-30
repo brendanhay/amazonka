@@ -159,8 +159,7 @@ instance
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
             Prelude.<*> (x Data..:> "resolutionId")
-            Prelude.<*> ( x
-                            Data..?> "unsupportedResources"
+            Prelude.<*> ( x Data..?> "unsupportedResources"
                             Core..!@ Prelude.mempty
                         )
       )

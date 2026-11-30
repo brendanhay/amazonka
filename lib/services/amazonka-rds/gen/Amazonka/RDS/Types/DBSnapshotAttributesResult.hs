@@ -72,8 +72,7 @@ dbSnapshotAttributesResult_dbSnapshotIdentifier = Lens.lens (\DBSnapshotAttribut
 instance Data.FromXML DBSnapshotAttributesResult where
   parseXML x =
     DBSnapshotAttributesResult'
-      Prelude.<$> ( x
-                      Data..@? "DBSnapshotAttributes"
+      Prelude.<$> ( x Data..@? "DBSnapshotAttributes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "DBSnapshotAttribute")
                   )

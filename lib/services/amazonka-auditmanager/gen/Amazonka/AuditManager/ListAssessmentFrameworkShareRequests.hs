@@ -118,8 +118,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAssessmentFrameworkShareRequestsResponse'
-            Prelude.<$> ( x
-                            Data..?> "assessmentFrameworkShareRequests"
+            Prelude.<$> ( x Data..?> "assessmentFrameworkShareRequests"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

@@ -123,13 +123,13 @@ instance Core.AWSPager ListTemplateAliases where
     | Core.stop
         ( rs
             Lens.^? listTemplateAliasesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTemplateAliasesResponse_templateAliasList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +137,8 @@ instance Core.AWSPager ListTemplateAliases where
           rq
             Prelude.& listTemplateAliases_nextToken
               Lens..~ rs
-              Lens.^? listTemplateAliasesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTemplateAliasesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTemplateAliases where
   type
@@ -152,8 +152,7 @@ instance Core.AWSRequest ListTemplateAliases where
           ListTemplateAliasesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "RequestId")
-            Prelude.<*> ( x
-                            Data..?> "TemplateAliasList"
+            Prelude.<*> ( x Data..?> "TemplateAliasList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

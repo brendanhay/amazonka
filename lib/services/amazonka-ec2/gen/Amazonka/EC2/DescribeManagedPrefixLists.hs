@@ -160,13 +160,13 @@ instance Core.AWSPager DescribeManagedPrefixLists where
     | Core.stop
         ( rs
             Lens.^? describeManagedPrefixListsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeManagedPrefixListsResponse_prefixLists
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -174,8 +174,8 @@ instance Core.AWSPager DescribeManagedPrefixLists where
           rq
             Prelude.& describeManagedPrefixLists_nextToken
               Lens..~ rs
-              Lens.^? describeManagedPrefixListsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeManagedPrefixListsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeManagedPrefixLists where
   type

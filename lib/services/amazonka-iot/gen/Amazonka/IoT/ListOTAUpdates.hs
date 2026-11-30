@@ -106,13 +106,13 @@ instance Core.AWSPager ListOTAUpdates where
     | Core.stop
         ( rs
             Lens.^? listOTAUpdatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOTAUpdatesResponse_otaUpdates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -120,8 +120,7 @@ instance Core.AWSPager ListOTAUpdates where
           rq
             Prelude.& listOTAUpdates_nextToken
               Lens..~ rs
-              Lens.^? listOTAUpdatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOTAUpdatesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOTAUpdates where
   type

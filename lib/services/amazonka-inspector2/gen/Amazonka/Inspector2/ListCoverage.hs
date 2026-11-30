@@ -113,14 +113,13 @@ instance Core.AWSPager ListCoverage where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listCoverageResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listCoverageResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCoverageResponse_coveredResources
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -128,8 +127,7 @@ instance Core.AWSPager ListCoverage where
           rq
             Prelude.& listCoverage_nextToken
               Lens..~ rs
-              Lens.^? listCoverageResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCoverageResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCoverage where
   type AWSResponse ListCoverage = ListCoverageResponse
@@ -139,8 +137,7 @@ instance Core.AWSRequest ListCoverage where
     Response.receiveJSON
       ( \s h x ->
           ListCoverageResponse'
-            Prelude.<$> ( x
-                            Data..?> "coveredResources"
+            Prelude.<$> ( x Data..?> "coveredResources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

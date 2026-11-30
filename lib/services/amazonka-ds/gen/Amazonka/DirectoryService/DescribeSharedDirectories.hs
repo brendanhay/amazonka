@@ -117,13 +117,13 @@ instance Core.AWSPager DescribeSharedDirectories where
     | Core.stop
         ( rs
             Lens.^? describeSharedDirectoriesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSharedDirectoriesResponse_sharedDirectories
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager DescribeSharedDirectories where
           rq
             Prelude.& describeSharedDirectories_nextToken
               Lens..~ rs
-              Lens.^? describeSharedDirectoriesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSharedDirectoriesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSharedDirectories where
   type
@@ -145,8 +145,7 @@ instance Core.AWSRequest DescribeSharedDirectories where
       ( \s h x ->
           DescribeSharedDirectoriesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "SharedDirectories"
+            Prelude.<*> ( x Data..?> "SharedDirectories"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

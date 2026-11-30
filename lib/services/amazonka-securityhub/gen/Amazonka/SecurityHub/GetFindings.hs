@@ -154,8 +154,7 @@ instance Core.AWSPager GetFindings where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getFindingsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getFindingsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. getFindingsResponse_findings) =
@@ -165,8 +164,7 @@ instance Core.AWSPager GetFindings where
           rq
             Prelude.& getFindings_nextToken
               Lens..~ rs
-              Lens.^? getFindingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getFindingsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetFindings where
   type AWSResponse GetFindings = GetFindingsResponse

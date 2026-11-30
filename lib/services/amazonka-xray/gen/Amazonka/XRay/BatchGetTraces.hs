@@ -95,13 +95,12 @@ instance Core.AWSPager BatchGetTraces where
     | Core.stop
         ( rs
             Lens.^? batchGetTracesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? batchGetTracesResponse_traces
-            Prelude.. Lens._Just
+            Lens.^? batchGetTracesResponse_traces Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -109,8 +108,7 @@ instance Core.AWSPager BatchGetTraces where
           rq
             Prelude.& batchGetTraces_nextToken
               Lens..~ rs
-              Lens.^? batchGetTracesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? batchGetTracesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest BatchGetTraces where
   type
@@ -124,8 +122,7 @@ instance Core.AWSRequest BatchGetTraces where
           BatchGetTracesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "Traces" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "UnprocessedTraceIds"
+            Prelude.<*> ( x Data..?> "UnprocessedTraceIds"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

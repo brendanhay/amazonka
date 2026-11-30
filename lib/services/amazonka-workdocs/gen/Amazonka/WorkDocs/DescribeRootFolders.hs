@@ -117,13 +117,13 @@ instance Core.AWSPager DescribeRootFolders where
     | Core.stop
         ( rs
             Lens.^? describeRootFoldersResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeRootFoldersResponse_folders
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager DescribeRootFolders where
           rq
             Prelude.& describeRootFolders_marker
               Lens..~ rs
-              Lens.^? describeRootFoldersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeRootFoldersResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeRootFolders where
   type

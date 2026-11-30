@@ -117,13 +117,12 @@ instance Core.AWSPager ListLiveSources where
     | Core.stop
         ( rs
             Lens.^? listLiveSourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listLiveSourcesResponse_items
-            Prelude.. Lens._Just
+            Lens.^? listLiveSourcesResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +130,8 @@ instance Core.AWSPager ListLiveSources where
           rq
             Prelude.& listLiveSources_nextToken
               Lens..~ rs
-              Lens.^? listLiveSourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLiveSourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLiveSources where
   type

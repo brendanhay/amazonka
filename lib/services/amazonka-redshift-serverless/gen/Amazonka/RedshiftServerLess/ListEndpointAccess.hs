@@ -124,7 +124,7 @@ instance Core.AWSPager ListEndpointAccess where
     | Core.stop
         ( rs
             Lens.^? listEndpointAccessResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -135,8 +135,8 @@ instance Core.AWSPager ListEndpointAccess where
           rq
             Prelude.& listEndpointAccess_nextToken
               Lens..~ rs
-              Lens.^? listEndpointAccessResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEndpointAccessResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEndpointAccess where
   type

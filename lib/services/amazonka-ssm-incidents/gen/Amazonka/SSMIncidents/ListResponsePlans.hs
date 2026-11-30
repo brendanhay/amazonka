@@ -92,7 +92,7 @@ instance Core.AWSPager ListResponsePlans where
     | Core.stop
         ( rs
             Lens.^? listResponsePlansResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -105,8 +105,8 @@ instance Core.AWSPager ListResponsePlans where
           rq
             Prelude.& listResponsePlans_nextToken
               Lens..~ rs
-              Lens.^? listResponsePlansResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResponsePlansResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResponsePlans where
   type
@@ -120,8 +120,7 @@ instance Core.AWSRequest ListResponsePlans where
           ListResponsePlansResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "responsePlanSummaries"
+            Prelude.<*> ( x Data..?> "responsePlanSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

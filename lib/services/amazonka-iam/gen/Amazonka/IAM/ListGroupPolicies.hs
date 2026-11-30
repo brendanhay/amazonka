@@ -164,13 +164,13 @@ instance Core.AWSPager ListGroupPolicies where
     | Core.stop
         ( rs
             Lens.^? listGroupPoliciesResponse_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listGroupPoliciesResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -178,8 +178,7 @@ instance Core.AWSPager ListGroupPolicies where
           rq
             Prelude.& listGroupPolicies_marker
               Lens..~ rs
-              Lens.^? listGroupPoliciesResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listGroupPoliciesResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGroupPolicies where
   type

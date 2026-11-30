@@ -152,8 +152,7 @@ instance Core.AWSRequest TestInvokeAuthorizer where
           TestInvokeAuthorizerResponse'
             Prelude.<$> (x Data..?> "disconnectAfterInSeconds")
             Prelude.<*> (x Data..?> "isAuthenticated")
-            Prelude.<*> ( x
-                            Data..?> "policyDocuments"
+            Prelude.<*> ( x Data..?> "policyDocuments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "principalId")

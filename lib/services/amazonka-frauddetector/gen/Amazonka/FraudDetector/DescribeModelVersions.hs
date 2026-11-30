@@ -128,8 +128,7 @@ instance Core.AWSRequest DescribeModelVersions where
     Response.receiveJSON
       ( \s h x ->
           DescribeModelVersionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "modelVersionDetails"
+            Prelude.<$> ( x Data..?> "modelVersionDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

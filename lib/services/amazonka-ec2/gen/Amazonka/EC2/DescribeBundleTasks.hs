@@ -193,8 +193,7 @@ instance Core.AWSRequest DescribeBundleTasks where
     Response.receiveXML
       ( \s h x ->
           DescribeBundleTasksResponse'
-            Prelude.<$> ( x
-                            Data..@? "bundleInstanceTasksSet"
+            Prelude.<$> ( x Data..@? "bundleInstanceTasksSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

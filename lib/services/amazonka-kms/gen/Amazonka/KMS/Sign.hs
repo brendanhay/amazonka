@@ -240,8 +240,7 @@ newSign pKeyId_ pMessage_ pSigningAlgorithm_ =
       messageType = Prelude.Nothing,
       keyId = pKeyId_,
       message =
-        Data._Sensitive
-          Prelude.. Data._Base64
+        Data._Sensitive Prelude.. Data._Base64
           Lens.# pMessage_,
       signingAlgorithm = pSigningAlgorithm_
     }

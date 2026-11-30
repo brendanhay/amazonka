@@ -104,7 +104,7 @@ instance Core.AWSPager ListResourceServers where
     | Core.stop
         ( rs
             Lens.^? listResourceServersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -117,8 +117,8 @@ instance Core.AWSPager ListResourceServers where
           rq
             Prelude.& listResourceServers_nextToken
               Lens..~ rs
-              Lens.^? listResourceServersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listResourceServersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListResourceServers where
   type
@@ -132,8 +132,7 @@ instance Core.AWSRequest ListResourceServers where
           ListResourceServersResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ResourceServers"
+            Prelude.<*> ( x Data..?> "ResourceServers"
                             Core..!@ Prelude.mempty
                         )
       )

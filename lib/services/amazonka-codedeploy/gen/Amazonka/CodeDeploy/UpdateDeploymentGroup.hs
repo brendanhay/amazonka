@@ -375,8 +375,7 @@ instance Core.AWSRequest UpdateDeploymentGroup where
     Response.receiveJSON
       ( \s h x ->
           UpdateDeploymentGroupResponse'
-            Prelude.<$> ( x
-                            Data..?> "hooksNotCleanedUp"
+            Prelude.<$> ( x Data..?> "hooksNotCleanedUp"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -105,8 +105,7 @@ instance
     LocalGatewayVirtualInterfaceGroup'
       Prelude.<$> (x Data..@? "localGatewayId")
       Prelude.<*> (x Data..@? "localGatewayVirtualInterfaceGroupId")
-      Prelude.<*> ( x
-                      Data..@? "localGatewayVirtualInterfaceIdSet"
+      Prelude.<*> ( x Data..@? "localGatewayVirtualInterfaceIdSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

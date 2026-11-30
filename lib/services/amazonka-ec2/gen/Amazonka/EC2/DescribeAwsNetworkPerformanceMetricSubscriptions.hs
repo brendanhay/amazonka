@@ -133,13 +133,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeAwsNetworkPerformanceMetricSubscriptionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAwsNetworkPerformanceMetricSubscriptionsResponse_subscriptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -147,8 +147,8 @@ instance
           rq
             Prelude.& describeAwsNetworkPerformanceMetricSubscriptions_nextToken
               Lens..~ rs
-              Lens.^? describeAwsNetworkPerformanceMetricSubscriptionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAwsNetworkPerformanceMetricSubscriptionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

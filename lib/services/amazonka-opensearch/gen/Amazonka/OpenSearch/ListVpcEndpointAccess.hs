@@ -112,8 +112,7 @@ instance Core.AWSRequest ListVpcEndpointAccess where
       ( \s h x ->
           ListVpcEndpointAccessResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "AuthorizedPrincipalList"
+            Prelude.<*> ( x Data..?> "AuthorizedPrincipalList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..:> "NextToken")

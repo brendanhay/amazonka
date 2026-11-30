@@ -248,8 +248,7 @@ instance Data.FromXML ServiceLastAccessed where
       Prelude.<*> (x Data..@? "LastAuthenticatedEntity")
       Prelude.<*> (x Data..@? "LastAuthenticatedRegion")
       Prelude.<*> (x Data..@? "TotalAuthenticatedEntities")
-      Prelude.<*> ( x
-                      Data..@? "TrackedActionsLastAccessed"
+      Prelude.<*> ( x Data..@? "TrackedActionsLastAccessed"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

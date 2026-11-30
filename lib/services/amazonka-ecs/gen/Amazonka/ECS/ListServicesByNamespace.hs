@@ -175,13 +175,13 @@ instance Core.AWSPager ListServicesByNamespace where
     | Core.stop
         ( rs
             Lens.^? listServicesByNamespaceResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listServicesByNamespaceResponse_serviceArns
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -189,8 +189,8 @@ instance Core.AWSPager ListServicesByNamespace where
           rq
             Prelude.& listServicesByNamespace_nextToken
               Lens..~ rs
-              Lens.^? listServicesByNamespaceResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listServicesByNamespaceResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListServicesByNamespace where
   type

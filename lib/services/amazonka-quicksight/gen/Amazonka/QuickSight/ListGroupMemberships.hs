@@ -141,8 +141,7 @@ instance Core.AWSRequest ListGroupMemberships where
     Response.receiveJSON
       ( \s h x ->
           ListGroupMembershipsResponse'
-            Prelude.<$> ( x
-                            Data..?> "GroupMemberList"
+            Prelude.<$> ( x Data..?> "GroupMemberList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -112,13 +112,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listProvisioningTemplateVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listProvisioningTemplateVersionsResponse_versions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance
           rq
             Prelude.& listProvisioningTemplateVersions_nextToken
               Lens..~ rs
-              Lens.^? listProvisioningTemplateVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listProvisioningTemplateVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

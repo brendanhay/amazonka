@@ -104,13 +104,13 @@ instance Core.AWSPager GetExportSnapshotRecords where
     | Core.stop
         ( rs
             Lens.^? getExportSnapshotRecordsResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getExportSnapshotRecordsResponse_exportSnapshotRecords
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -118,8 +118,8 @@ instance Core.AWSPager GetExportSnapshotRecords where
           rq
             Prelude.& getExportSnapshotRecords_pageToken
               Lens..~ rs
-              Lens.^? getExportSnapshotRecordsResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? getExportSnapshotRecordsResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetExportSnapshotRecords where
   type
@@ -131,8 +131,7 @@ instance Core.AWSRequest GetExportSnapshotRecords where
     Response.receiveJSON
       ( \s h x ->
           GetExportSnapshotRecordsResponse'
-            Prelude.<$> ( x
-                            Data..?> "exportSnapshotRecords"
+            Prelude.<$> ( x Data..?> "exportSnapshotRecords"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextPageToken")

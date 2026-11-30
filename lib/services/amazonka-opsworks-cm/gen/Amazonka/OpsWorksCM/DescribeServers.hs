@@ -110,13 +110,12 @@ instance Core.AWSPager DescribeServers where
     | Core.stop
         ( rs
             Lens.^? describeServersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeServersResponse_servers
-            Prelude.. Lens._Just
+            Lens.^? describeServersResponse_servers Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +123,8 @@ instance Core.AWSPager DescribeServers where
           rq
             Prelude.& describeServers_nextToken
               Lens..~ rs
-              Lens.^? describeServersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeServersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeServers where
   type

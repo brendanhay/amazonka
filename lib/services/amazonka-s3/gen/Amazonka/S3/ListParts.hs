@@ -327,14 +327,13 @@ instance Core.AWSPager ListParts where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listPartsResponse_isTruncated
-            Prelude.. Lens._Just
+            Lens.^? listPartsResponse_isTruncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listPartsResponse_nextPartNumberMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -342,8 +341,8 @@ instance Core.AWSPager ListParts where
           rq
             Prelude.& listParts_partNumberMarker
               Lens..~ rs
-              Lens.^? listPartsResponse_nextPartNumberMarker
-              Prelude.. Lens._Just
+                Lens.^? listPartsResponse_nextPartNumberMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListParts where
   type AWSResponse ListParts = ListPartsResponse

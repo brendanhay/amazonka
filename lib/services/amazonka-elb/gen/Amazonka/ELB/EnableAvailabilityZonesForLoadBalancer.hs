@@ -117,8 +117,7 @@ instance
       "EnableAvailabilityZonesForLoadBalancerResult"
       ( \s h x ->
           EnableAvailabilityZonesForLoadBalancerResponse'
-            Prelude.<$> ( x
-                            Data..@? "AvailabilityZones"
+            Prelude.<$> ( x Data..@? "AvailabilityZones"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

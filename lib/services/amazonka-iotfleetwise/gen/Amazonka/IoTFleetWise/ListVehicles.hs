@@ -128,14 +128,13 @@ instance Core.AWSPager ListVehicles where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listVehiclesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listVehiclesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listVehiclesResponse_vehicleSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -143,8 +142,7 @@ instance Core.AWSPager ListVehicles where
           rq
             Prelude.& listVehicles_nextToken
               Lens..~ rs
-              Lens.^? listVehiclesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVehiclesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVehicles where
   type AWSResponse ListVehicles = ListVehiclesResponse
@@ -155,8 +153,7 @@ instance Core.AWSRequest ListVehicles where
       ( \s h x ->
           ListVehiclesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "vehicleSummaries"
+            Prelude.<*> ( x Data..?> "vehicleSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

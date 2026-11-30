@@ -138,8 +138,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListQuerySuggestionsBlockListsResponse'
-            Prelude.<$> ( x
-                            Data..?> "BlockListSummaryItems"
+            Prelude.<$> ( x Data..?> "BlockListSummaryItems"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

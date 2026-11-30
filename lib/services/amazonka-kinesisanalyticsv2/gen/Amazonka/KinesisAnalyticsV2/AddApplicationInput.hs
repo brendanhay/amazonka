@@ -137,8 +137,7 @@ instance Core.AWSRequest AddApplicationInput where
           AddApplicationInputResponse'
             Prelude.<$> (x Data..?> "ApplicationARN")
             Prelude.<*> (x Data..?> "ApplicationVersionId")
-            Prelude.<*> ( x
-                            Data..?> "InputDescriptions"
+            Prelude.<*> ( x Data..?> "InputDescriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

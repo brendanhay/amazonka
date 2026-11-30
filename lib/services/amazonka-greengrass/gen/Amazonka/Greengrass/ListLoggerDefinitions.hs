@@ -96,13 +96,13 @@ instance Core.AWSPager ListLoggerDefinitions where
     | Core.stop
         ( rs
             Lens.^? listLoggerDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLoggerDefinitionsResponse_definitions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -110,8 +110,8 @@ instance Core.AWSPager ListLoggerDefinitions where
           rq
             Prelude.& listLoggerDefinitions_nextToken
               Lens..~ rs
-              Lens.^? listLoggerDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLoggerDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLoggerDefinitions where
   type

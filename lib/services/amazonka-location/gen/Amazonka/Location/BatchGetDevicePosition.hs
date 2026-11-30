@@ -110,8 +110,7 @@ instance Core.AWSRequest BatchGetDevicePosition where
       ( \s h x ->
           BatchGetDevicePositionResponse'
             Prelude.<$> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "DevicePositions"
+            Prelude.<*> ( x Data..?> "DevicePositions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Errors" Core..!@ Prelude.mempty)

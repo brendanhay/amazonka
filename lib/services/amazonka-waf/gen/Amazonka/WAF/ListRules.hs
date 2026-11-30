@@ -121,14 +121,12 @@ instance Core.AWSPager ListRules where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listRulesResponse_nextMarker
-            Prelude.. Lens._Just
+            Lens.^? listRulesResponse_nextMarker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listRulesResponse_rules
-            Prelude.. Lens._Just
+            Lens.^? listRulesResponse_rules Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +134,7 @@ instance Core.AWSPager ListRules where
           rq
             Prelude.& listRules_nextMarker
               Lens..~ rs
-              Lens.^? listRulesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listRulesResponse_nextMarker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRules where
   type AWSResponse ListRules = ListRulesResponse

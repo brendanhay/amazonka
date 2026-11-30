@@ -212,8 +212,7 @@ instance Core.AWSRequest ListFindingsReports where
           ListFindingsReportsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "findingsReportSummaries"
+            Prelude.<*> ( x Data..?> "findingsReportSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

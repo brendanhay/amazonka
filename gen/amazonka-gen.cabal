@@ -1,6 +1,6 @@
 cabal-version: 2.2
 name:          amazonka-gen
-version:       2.0
+version:       2.1
 synopsis:      Amazon Web Services SDK Generator.
 homepage:      https://github.com/brendanhay/amazonka
 bug-reports:   https://github.com/brendanhay/amazonka/issues
@@ -11,6 +11,7 @@ maintainer:    Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 copyright:     Copyright (c) 2013-2023 Brendan Hay
 category:      AWS
 build-type:    Simple
+tested-with:   GHC ^>=9.6 || ^>=9.10 || ^>=9.14
 
 source-repository head
   type:     git

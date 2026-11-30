@@ -370,8 +370,7 @@ instance Data.FromXML Stack where
       Prelude.<*> (x Data..@? "DriftInformation")
       Prelude.<*> (x Data..@? "EnableTerminationProtection")
       Prelude.<*> (x Data..@? "LastUpdatedTime")
-      Prelude.<*> ( x
-                      Data..@? "NotificationARNs"
+      Prelude.<*> ( x Data..@? "NotificationARNs"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

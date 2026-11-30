@@ -130,8 +130,7 @@ instance Core.AWSRequest DescribeReservedInstances where
       ( \s h x ->
           DescribeReservedInstancesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ReservedInstances"
+            Prelude.<*> ( x Data..?> "ReservedInstances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

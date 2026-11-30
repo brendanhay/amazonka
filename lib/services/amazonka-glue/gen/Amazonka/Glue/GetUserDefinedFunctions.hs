@@ -140,13 +140,13 @@ instance Core.AWSPager GetUserDefinedFunctions where
     | Core.stop
         ( rs
             Lens.^? getUserDefinedFunctionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getUserDefinedFunctionsResponse_userDefinedFunctions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -154,8 +154,8 @@ instance Core.AWSPager GetUserDefinedFunctions where
           rq
             Prelude.& getUserDefinedFunctions_nextToken
               Lens..~ rs
-              Lens.^? getUserDefinedFunctionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getUserDefinedFunctionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetUserDefinedFunctions where
   type
@@ -168,8 +168,7 @@ instance Core.AWSRequest GetUserDefinedFunctions where
       ( \s h x ->
           GetUserDefinedFunctionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "UserDefinedFunctions"
+            Prelude.<*> ( x Data..?> "UserDefinedFunctions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

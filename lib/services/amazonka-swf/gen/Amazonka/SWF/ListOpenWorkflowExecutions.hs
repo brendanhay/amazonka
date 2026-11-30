@@ -263,7 +263,7 @@ instance Core.AWSPager ListOpenWorkflowExecutions where
     | Core.stop
         ( rs
             Lens.^? workflowExecutionInfos_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -274,8 +274,8 @@ instance Core.AWSPager ListOpenWorkflowExecutions where
           rq
             Prelude.& listOpenWorkflowExecutions_nextPageToken
               Lens..~ rs
-              Lens.^? workflowExecutionInfos_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? workflowExecutionInfos_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOpenWorkflowExecutions where
   type

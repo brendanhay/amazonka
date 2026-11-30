@@ -111,8 +111,7 @@ instance Core.AWSRequest AddEndpoints where
     Response.receiveJSON
       ( \s h x ->
           AddEndpointsResponse'
-            Prelude.<$> ( x
-                            Data..?> "EndpointDescriptions"
+            Prelude.<$> ( x Data..?> "EndpointDescriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "EndpointGroupArn")

@@ -160,8 +160,7 @@ instance Core.AWSRequest ListProjects where
           ListProjectsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ProjectSummaryList"
+            Prelude.<*> ( x Data..?> "ProjectSummaryList"
                             Core..!@ Prelude.mempty
                         )
       )

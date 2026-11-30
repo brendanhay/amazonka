@@ -580,13 +580,13 @@ instance Core.AWSPager DescribeInstanceTypes where
     | Core.stop
         ( rs
             Lens.^? describeInstanceTypesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInstanceTypesResponse_instanceTypes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -594,8 +594,8 @@ instance Core.AWSPager DescribeInstanceTypes where
           rq
             Prelude.& describeInstanceTypes_nextToken
               Lens..~ rs
-              Lens.^? describeInstanceTypesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInstanceTypesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeInstanceTypes where
   type

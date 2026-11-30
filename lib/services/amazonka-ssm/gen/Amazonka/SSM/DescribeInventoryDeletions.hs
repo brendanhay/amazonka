@@ -115,13 +115,13 @@ instance Core.AWSPager DescribeInventoryDeletions where
     | Core.stop
         ( rs
             Lens.^? describeInventoryDeletionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInventoryDeletionsResponse_inventoryDeletions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager DescribeInventoryDeletions where
           rq
             Prelude.& describeInventoryDeletions_nextToken
               Lens..~ rs
-              Lens.^? describeInventoryDeletionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInventoryDeletionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeInventoryDeletions where
   type
@@ -142,8 +142,7 @@ instance Core.AWSRequest DescribeInventoryDeletions where
     Response.receiveJSON
       ( \s h x ->
           DescribeInventoryDeletionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "InventoryDeletions"
+            Prelude.<$> ( x Data..?> "InventoryDeletions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

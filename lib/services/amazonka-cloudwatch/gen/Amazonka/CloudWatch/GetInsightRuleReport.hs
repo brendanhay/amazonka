@@ -309,8 +309,7 @@ instance Core.AWSRequest GetInsightRuleReport where
             Prelude.<*> ( x Data..@? "KeyLabels" Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )
-            Prelude.<*> ( x
-                            Data..@? "MetricDatapoints"
+            Prelude.<*> ( x Data..@? "MetricDatapoints"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

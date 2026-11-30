@@ -120,8 +120,7 @@ instance Data.FromXML TestResult where
     TestResult'
       Prelude.<$> (x Data..@? "ComputeUtilization")
       Prelude.<*> (x Data..@? "FunctionErrorMessage")
-      Prelude.<*> ( x
-                      Data..@? "FunctionExecutionLogs"
+      Prelude.<*> ( x Data..@? "FunctionExecutionLogs"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         ( Prelude.fmap

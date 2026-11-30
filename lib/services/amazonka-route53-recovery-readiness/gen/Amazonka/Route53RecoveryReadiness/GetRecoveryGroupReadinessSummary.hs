@@ -112,13 +112,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getRecoveryGroupReadinessSummaryResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getRecoveryGroupReadinessSummaryResponse_readinessChecks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance
           rq
             Prelude.& getRecoveryGroupReadinessSummary_nextToken
               Lens..~ rs
-              Lens.^? getRecoveryGroupReadinessSummaryResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getRecoveryGroupReadinessSummaryResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -144,8 +144,7 @@ instance
           GetRecoveryGroupReadinessSummaryResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (x Data..?> "readiness")
-            Prelude.<*> ( x
-                            Data..?> "readinessChecks"
+            Prelude.<*> ( x Data..?> "readinessChecks"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

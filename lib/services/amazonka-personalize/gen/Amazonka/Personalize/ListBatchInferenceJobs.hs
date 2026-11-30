@@ -110,13 +110,13 @@ instance Core.AWSPager ListBatchInferenceJobs where
     | Core.stop
         ( rs
             Lens.^? listBatchInferenceJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBatchInferenceJobsResponse_batchInferenceJobs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance Core.AWSPager ListBatchInferenceJobs where
           rq
             Prelude.& listBatchInferenceJobs_nextToken
               Lens..~ rs
-              Lens.^? listBatchInferenceJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBatchInferenceJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBatchInferenceJobs where
   type
@@ -137,8 +137,7 @@ instance Core.AWSRequest ListBatchInferenceJobs where
     Response.receiveJSON
       ( \s h x ->
           ListBatchInferenceJobsResponse'
-            Prelude.<$> ( x
-                            Data..?> "batchInferenceJobs"
+            Prelude.<$> ( x Data..?> "batchInferenceJobs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

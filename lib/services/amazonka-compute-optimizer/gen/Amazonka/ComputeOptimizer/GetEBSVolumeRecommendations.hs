@@ -173,8 +173,7 @@ instance Core.AWSRequest GetEBSVolumeRecommendations where
           GetEBSVolumeRecommendationsResponse'
             Prelude.<$> (x Data..?> "errors" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "volumeRecommendations"
+            Prelude.<*> ( x Data..?> "volumeRecommendations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

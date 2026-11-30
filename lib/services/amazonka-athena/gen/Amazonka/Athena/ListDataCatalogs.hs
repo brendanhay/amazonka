@@ -101,13 +101,13 @@ instance Core.AWSPager ListDataCatalogs where
     | Core.stop
         ( rs
             Lens.^? listDataCatalogsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDataCatalogsResponse_dataCatalogsSummary
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -115,8 +115,8 @@ instance Core.AWSPager ListDataCatalogs where
           rq
             Prelude.& listDataCatalogs_nextToken
               Lens..~ rs
-              Lens.^? listDataCatalogsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDataCatalogsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDataCatalogs where
   type
@@ -128,8 +128,7 @@ instance Core.AWSRequest ListDataCatalogs where
     Response.receiveJSON
       ( \s h x ->
           ListDataCatalogsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DataCatalogsSummary"
+            Prelude.<$> ( x Data..?> "DataCatalogsSummary"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

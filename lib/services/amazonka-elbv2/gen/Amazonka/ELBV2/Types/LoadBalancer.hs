@@ -208,8 +208,7 @@ loadBalancer_vpcId = Lens.lens (\LoadBalancer' {vpcId} -> vpcId) (\s@LoadBalance
 instance Data.FromXML LoadBalancer where
   parseXML x =
     LoadBalancer'
-      Prelude.<$> ( x
-                      Data..@? "AvailabilityZones"
+      Prelude.<$> ( x Data..@? "AvailabilityZones"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

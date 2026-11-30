@@ -109,8 +109,7 @@ instance Core.AWSRequest ListExports where
     Response.receiveJSON
       ( \s h x ->
           ListExportsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ExportSummaries"
+            Prelude.<$> ( x Data..?> "ExportSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

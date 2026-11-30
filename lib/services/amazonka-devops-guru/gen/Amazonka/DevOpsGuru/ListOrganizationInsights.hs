@@ -134,19 +134,19 @@ instance Core.AWSPager ListOrganizationInsights where
     | Core.stop
         ( rs
             Lens.^? listOrganizationInsightsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOrganizationInsightsResponse_proactiveInsights
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOrganizationInsightsResponse_reactiveInsights
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -154,8 +154,8 @@ instance Core.AWSPager ListOrganizationInsights where
           rq
             Prelude.& listOrganizationInsights_nextToken
               Lens..~ rs
-              Lens.^? listOrganizationInsightsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOrganizationInsightsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOrganizationInsights where
   type
@@ -168,12 +168,10 @@ instance Core.AWSRequest ListOrganizationInsights where
       ( \s h x ->
           ListOrganizationInsightsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ProactiveInsights"
+            Prelude.<*> ( x Data..?> "ProactiveInsights"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "ReactiveInsights"
+            Prelude.<*> ( x Data..?> "ReactiveInsights"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

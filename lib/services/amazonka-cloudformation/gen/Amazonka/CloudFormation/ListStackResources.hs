@@ -126,13 +126,13 @@ instance Core.AWSPager ListStackResources where
     | Core.stop
         ( rs
             Lens.^? listStackResourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listStackResourcesResponse_stackResourceSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +140,8 @@ instance Core.AWSPager ListStackResources where
           rq
             Prelude.& listStackResources_nextToken
               Lens..~ rs
-              Lens.^? listStackResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStackResourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStackResources where
   type
@@ -155,8 +155,7 @@ instance Core.AWSRequest ListStackResources where
       ( \s h x ->
           ListStackResourcesResponse'
             Prelude.<$> (x Data..@? "NextToken")
-            Prelude.<*> ( x
-                            Data..@? "StackResourceSummaries"
+            Prelude.<*> ( x Data..@? "StackResourceSummaries"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

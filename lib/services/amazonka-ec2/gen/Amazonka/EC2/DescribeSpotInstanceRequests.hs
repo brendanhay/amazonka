@@ -510,13 +510,13 @@ instance Core.AWSPager DescribeSpotInstanceRequests where
     | Core.stop
         ( rs
             Lens.^? describeSpotInstanceRequestsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSpotInstanceRequestsResponse_spotInstanceRequests
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -524,8 +524,8 @@ instance Core.AWSPager DescribeSpotInstanceRequests where
           rq
             Prelude.& describeSpotInstanceRequests_nextToken
               Lens..~ rs
-              Lens.^? describeSpotInstanceRequestsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSpotInstanceRequestsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSpotInstanceRequests where
   type
@@ -538,8 +538,7 @@ instance Core.AWSRequest DescribeSpotInstanceRequests where
       ( \s h x ->
           DescribeSpotInstanceRequestsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "spotInstanceRequestSet"
+            Prelude.<*> ( x Data..@? "spotInstanceRequestSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

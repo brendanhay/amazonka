@@ -131,8 +131,7 @@ instance Core.AWSRequest DescribeAccountAttributes where
     Response.receiveXML
       ( \s h x ->
           DescribeAccountAttributesResponse'
-            Prelude.<$> ( x
-                            Data..@? "accountAttributeSet"
+            Prelude.<$> ( x Data..@? "accountAttributeSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

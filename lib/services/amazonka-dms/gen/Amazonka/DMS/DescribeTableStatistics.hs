@@ -164,13 +164,13 @@ instance Core.AWSPager DescribeTableStatistics where
     | Core.stop
         ( rs
             Lens.^? describeTableStatisticsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeTableStatisticsResponse_tableStatistics
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -178,8 +178,8 @@ instance Core.AWSPager DescribeTableStatistics where
           rq
             Prelude.& describeTableStatistics_marker
               Lens..~ rs
-              Lens.^? describeTableStatisticsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeTableStatisticsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTableStatistics where
   type
@@ -193,8 +193,7 @@ instance Core.AWSRequest DescribeTableStatistics where
           DescribeTableStatisticsResponse'
             Prelude.<$> (x Data..?> "Marker")
             Prelude.<*> (x Data..?> "ReplicationTaskArn")
-            Prelude.<*> ( x
-                            Data..?> "TableStatistics"
+            Prelude.<*> ( x Data..?> "TableStatistics"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -1043,8 +1043,7 @@ instance Data.FromXML HealthCheckConfig where
   parseXML x =
     HealthCheckConfig'
       Prelude.<$> (x Data..@? "AlarmIdentifier")
-      Prelude.<*> ( x
-                      Data..@? "ChildHealthChecks"
+      Prelude.<*> ( x Data..@? "ChildHealthChecks"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "ChildHealthCheck")
                   )

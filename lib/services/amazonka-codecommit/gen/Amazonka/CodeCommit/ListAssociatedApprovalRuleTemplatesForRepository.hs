@@ -125,8 +125,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAssociatedApprovalRuleTemplatesForRepositoryResponse'
-            Prelude.<$> ( x
-                            Data..?> "approvalRuleTemplateNames"
+            Prelude.<$> ( x Data..?> "approvalRuleTemplateNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

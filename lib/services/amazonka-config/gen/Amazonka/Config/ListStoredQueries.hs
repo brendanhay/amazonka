@@ -100,8 +100,7 @@ instance Core.AWSRequest ListStoredQueries where
       ( \s h x ->
           ListStoredQueriesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "StoredQueryMetadata"
+            Prelude.<*> ( x Data..?> "StoredQueryMetadata"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

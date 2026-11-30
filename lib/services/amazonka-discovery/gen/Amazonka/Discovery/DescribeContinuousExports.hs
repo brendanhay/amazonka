@@ -108,13 +108,13 @@ instance Core.AWSPager DescribeContinuousExports where
     | Core.stop
         ( rs
             Lens.^? describeContinuousExportsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeContinuousExportsResponse_descriptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -122,8 +122,8 @@ instance Core.AWSPager DescribeContinuousExports where
           rq
             Prelude.& describeContinuousExports_nextToken
               Lens..~ rs
-              Lens.^? describeContinuousExportsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeContinuousExportsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeContinuousExports where
   type

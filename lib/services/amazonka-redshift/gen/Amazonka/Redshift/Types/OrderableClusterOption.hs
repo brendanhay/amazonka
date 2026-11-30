@@ -86,8 +86,7 @@ orderableClusterOption_nodeType = Lens.lens (\OrderableClusterOption' {nodeType}
 instance Data.FromXML OrderableClusterOption where
   parseXML x =
     OrderableClusterOption'
-      Prelude.<$> ( x
-                      Data..@? "AvailabilityZones"
+      Prelude.<$> ( x Data..@? "AvailabilityZones"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "AvailabilityZone")
                   )

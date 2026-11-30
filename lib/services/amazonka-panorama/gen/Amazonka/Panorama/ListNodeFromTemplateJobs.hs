@@ -104,8 +104,7 @@ instance Core.AWSRequest ListNodeFromTemplateJobs where
           ListNodeFromTemplateJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "NodeFromTemplateJobs"
+            Prelude.<*> ( x Data..?> "NodeFromTemplateJobs"
                             Core..!@ Prelude.mempty
                         )
       )

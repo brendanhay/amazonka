@@ -125,13 +125,13 @@ instance Core.AWSPager DescribeRecoverySnapshots where
     | Core.stop
         ( rs
             Lens.^? describeRecoverySnapshotsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeRecoverySnapshotsResponse_items
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager DescribeRecoverySnapshots where
           rq
             Prelude.& describeRecoverySnapshots_nextToken
               Lens..~ rs
-              Lens.^? describeRecoverySnapshotsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeRecoverySnapshotsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeRecoverySnapshots where
   type

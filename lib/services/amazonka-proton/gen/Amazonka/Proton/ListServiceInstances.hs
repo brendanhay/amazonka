@@ -166,7 +166,7 @@ instance Core.AWSPager ListServiceInstances where
     | Core.stop
         ( rs
             Lens.^? listServiceInstancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -179,8 +179,8 @@ instance Core.AWSPager ListServiceInstances where
           rq
             Prelude.& listServiceInstances_nextToken
               Lens..~ rs
-              Lens.^? listServiceInstancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listServiceInstancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListServiceInstances where
   type
@@ -194,8 +194,7 @@ instance Core.AWSRequest ListServiceInstances where
           ListServiceInstancesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "serviceInstances"
+            Prelude.<*> ( x Data..?> "serviceInstances"
                             Core..!@ Prelude.mempty
                         )
       )

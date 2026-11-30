@@ -125,13 +125,13 @@ instance Core.AWSPager GetLinkAssociations where
     | Core.stop
         ( rs
             Lens.^? getLinkAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getLinkAssociationsResponse_linkAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager GetLinkAssociations where
           rq
             Prelude.& getLinkAssociations_nextToken
               Lens..~ rs
-              Lens.^? getLinkAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getLinkAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetLinkAssociations where
   type
@@ -152,8 +152,7 @@ instance Core.AWSRequest GetLinkAssociations where
     Response.receiveJSON
       ( \s h x ->
           GetLinkAssociationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "LinkAssociations"
+            Prelude.<$> ( x Data..?> "LinkAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

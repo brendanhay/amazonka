@@ -150,13 +150,13 @@ instance Core.AWSPager DescribeTrafficMirrorFilters where
     | Core.stop
         ( rs
             Lens.^? describeTrafficMirrorFiltersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeTrafficMirrorFiltersResponse_trafficMirrorFilters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -164,8 +164,8 @@ instance Core.AWSPager DescribeTrafficMirrorFilters where
           rq
             Prelude.& describeTrafficMirrorFilters_nextToken
               Lens..~ rs
-              Lens.^? describeTrafficMirrorFiltersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeTrafficMirrorFiltersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeTrafficMirrorFilters where
   type
@@ -178,8 +178,7 @@ instance Core.AWSRequest DescribeTrafficMirrorFilters where
       ( \s h x ->
           DescribeTrafficMirrorFiltersResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "trafficMirrorFilterSet"
+            Prelude.<*> ( x Data..@? "trafficMirrorFilterSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

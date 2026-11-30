@@ -135,13 +135,13 @@ instance Core.AWSPager DescribePatchGroups where
     | Core.stop
         ( rs
             Lens.^? describePatchGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describePatchGroupsResponse_mappings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -149,8 +149,8 @@ instance Core.AWSPager DescribePatchGroups where
           rq
             Prelude.& describePatchGroups_nextToken
               Lens..~ rs
-              Lens.^? describePatchGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describePatchGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribePatchGroups where
   type

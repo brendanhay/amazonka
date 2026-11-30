@@ -130,13 +130,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listAvailableManagementCidrRangesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAvailableManagementCidrRangesResponse_managementCidrRanges
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance
           rq
             Prelude.& listAvailableManagementCidrRanges_nextToken
               Lens..~ rs
-              Lens.^? listAvailableManagementCidrRangesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAvailableManagementCidrRangesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -160,8 +160,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           ListAvailableManagementCidrRangesResponse'
-            Prelude.<$> ( x
-                            Data..?> "ManagementCidrRanges"
+            Prelude.<$> ( x Data..?> "ManagementCidrRanges"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

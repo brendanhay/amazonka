@@ -101,14 +101,12 @@ instance Core.AWSPager ListAssets where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listAssetsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listAssetsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listAssetsResponse_assets
-            Prelude.. Lens._Just
+            Lens.^? listAssetsResponse_assets Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -116,8 +114,7 @@ instance Core.AWSPager ListAssets where
           rq
             Prelude.& listAssets_nextToken
               Lens..~ rs
-              Lens.^? listAssetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAssetsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAssets where
   type AWSResponse ListAssets = ListAssetsResponse

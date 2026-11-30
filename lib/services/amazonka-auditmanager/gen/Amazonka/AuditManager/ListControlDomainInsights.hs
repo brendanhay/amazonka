@@ -105,8 +105,7 @@ instance Core.AWSRequest ListControlDomainInsights where
     Response.receiveJSON
       ( \s h x ->
           ListControlDomainInsightsResponse'
-            Prelude.<$> ( x
-                            Data..?> "controlDomainInsights"
+            Prelude.<$> ( x Data..?> "controlDomainInsights"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

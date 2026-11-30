@@ -122,13 +122,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listEndpointsByPlatformApplicationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEndpointsByPlatformApplicationResponse_endpoints
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance
           rq
             Prelude.& listEndpointsByPlatformApplication_nextToken
               Lens..~ rs
-              Lens.^? listEndpointsByPlatformApplicationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEndpointsByPlatformApplicationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

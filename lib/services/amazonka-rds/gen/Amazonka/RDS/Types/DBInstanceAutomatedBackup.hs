@@ -387,8 +387,7 @@ instance Data.FromXML DBInstanceAutomatedBackup where
       Prelude.<*> (x Data..@? "BackupTarget")
       Prelude.<*> (x Data..@? "DBInstanceArn")
       Prelude.<*> (x Data..@? "DBInstanceAutomatedBackupsArn")
-      Prelude.<*> ( x
-                      Data..@? "DBInstanceAutomatedBackupsReplications"
+      Prelude.<*> ( x Data..@? "DBInstanceAutomatedBackupsReplications"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         ( Data.parseXMLList

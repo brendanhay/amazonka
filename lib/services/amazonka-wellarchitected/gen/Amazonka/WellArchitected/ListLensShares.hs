@@ -127,8 +127,7 @@ instance Core.AWSRequest ListLensShares where
     Response.receiveJSON
       ( \s h x ->
           ListLensSharesResponse'
-            Prelude.<$> ( x
-                            Data..?> "LensShareSummaries"
+            Prelude.<$> ( x Data..?> "LensShareSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

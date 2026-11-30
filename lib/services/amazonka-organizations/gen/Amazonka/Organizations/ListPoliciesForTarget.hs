@@ -237,13 +237,13 @@ instance Core.AWSPager ListPoliciesForTarget where
     | Core.stop
         ( rs
             Lens.^? listPoliciesForTargetResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPoliciesForTargetResponse_policies
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -251,8 +251,8 @@ instance Core.AWSPager ListPoliciesForTarget where
           rq
             Prelude.& listPoliciesForTarget_nextToken
               Lens..~ rs
-              Lens.^? listPoliciesForTargetResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPoliciesForTargetResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPoliciesForTarget where
   type

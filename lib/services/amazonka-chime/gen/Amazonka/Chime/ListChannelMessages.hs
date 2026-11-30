@@ -165,8 +165,7 @@ instance Core.AWSRequest ListChannelMessages where
       ( \s h x ->
           ListChannelMessagesResponse'
             Prelude.<$> (x Data..?> "ChannelArn")
-            Prelude.<*> ( x
-                            Data..?> "ChannelMessages"
+            Prelude.<*> ( x Data..?> "ChannelMessages"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

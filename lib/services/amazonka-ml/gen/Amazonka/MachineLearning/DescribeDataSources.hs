@@ -318,13 +318,13 @@ instance Core.AWSPager DescribeDataSources where
     | Core.stop
         ( rs
             Lens.^? describeDataSourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDataSourcesResponse_results
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -332,8 +332,8 @@ instance Core.AWSPager DescribeDataSources where
           rq
             Prelude.& describeDataSources_nextToken
               Lens..~ rs
-              Lens.^? describeDataSourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeDataSourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDataSources where
   type

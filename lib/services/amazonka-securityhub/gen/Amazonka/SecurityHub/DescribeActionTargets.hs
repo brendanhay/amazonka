@@ -125,7 +125,7 @@ instance Core.AWSPager DescribeActionTargets where
     | Core.stop
         ( rs
             Lens.^? describeActionTargetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -138,8 +138,8 @@ instance Core.AWSPager DescribeActionTargets where
           rq
             Prelude.& describeActionTargets_nextToken
               Lens..~ rs
-              Lens.^? describeActionTargetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeActionTargetsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeActionTargets where
   type

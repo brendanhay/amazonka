@@ -98,7 +98,7 @@ instance Core.AWSPager ListWorkspaces where
     | Core.stop
         ( rs
             Lens.^? listWorkspacesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -109,8 +109,7 @@ instance Core.AWSPager ListWorkspaces where
           rq
             Prelude.& listWorkspaces_nextToken
               Lens..~ rs
-              Lens.^? listWorkspacesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorkspacesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorkspaces where
   type

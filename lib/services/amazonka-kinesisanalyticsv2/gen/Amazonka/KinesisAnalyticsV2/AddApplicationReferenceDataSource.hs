@@ -149,8 +149,7 @@ instance
           AddApplicationReferenceDataSourceResponse'
             Prelude.<$> (x Data..?> "ApplicationARN")
             Prelude.<*> (x Data..?> "ApplicationVersionId")
-            Prelude.<*> ( x
-                            Data..?> "ReferenceDataSourceDescriptions"
+            Prelude.<*> ( x Data..?> "ReferenceDataSourceDescriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

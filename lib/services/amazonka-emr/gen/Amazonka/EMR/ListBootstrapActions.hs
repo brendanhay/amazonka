@@ -97,13 +97,13 @@ instance Core.AWSPager ListBootstrapActions where
     | Core.stop
         ( rs
             Lens.^? listBootstrapActionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBootstrapActionsResponse_bootstrapActions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +111,8 @@ instance Core.AWSPager ListBootstrapActions where
           rq
             Prelude.& listBootstrapActions_marker
               Lens..~ rs
-              Lens.^? listBootstrapActionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listBootstrapActionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBootstrapActions where
   type
@@ -124,8 +124,7 @@ instance Core.AWSRequest ListBootstrapActions where
     Response.receiveJSON
       ( \s h x ->
           ListBootstrapActionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "BootstrapActions"
+            Prelude.<$> ( x Data..?> "BootstrapActions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Marker")

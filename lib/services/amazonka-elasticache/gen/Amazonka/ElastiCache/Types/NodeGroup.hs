@@ -124,8 +124,7 @@ instance Data.FromXML NodeGroup where
   parseXML x =
     NodeGroup'
       Prelude.<$> (x Data..@? "NodeGroupId")
-      Prelude.<*> ( x
-                      Data..@? "NodeGroupMembers"
+      Prelude.<*> ( x Data..@? "NodeGroupMembers"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "NodeGroupMember")
                   )

@@ -186,13 +186,13 @@ instance Core.AWSPager DescribeClusterParameters where
     | Core.stop
         ( rs
             Lens.^? describeClusterParametersResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClusterParametersResponse_parameters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -200,8 +200,8 @@ instance Core.AWSPager DescribeClusterParameters where
           rq
             Prelude.& describeClusterParameters_marker
               Lens..~ rs
-              Lens.^? describeClusterParametersResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeClusterParametersResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClusterParameters where
   type

@@ -121,8 +121,7 @@ instance Core.AWSRequest GetPackageVersionHistory where
           GetPackageVersionHistoryResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "PackageID")
-            Prelude.<*> ( x
-                            Data..?> "PackageVersionHistoryList"
+            Prelude.<*> ( x Data..?> "PackageVersionHistoryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

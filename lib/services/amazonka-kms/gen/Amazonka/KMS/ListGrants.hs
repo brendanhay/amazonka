@@ -226,14 +226,12 @@ instance Core.AWSPager ListGrants where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listGrantsResponse_truncated
-            Prelude.. Lens._Just
+            Lens.^? listGrantsResponse_truncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listGrantsResponse_nextMarker
-            Prelude.. Lens._Just
+            Lens.^? listGrantsResponse_nextMarker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -241,8 +239,7 @@ instance Core.AWSPager ListGrants where
           rq
             Prelude.& listGrants_marker
               Lens..~ rs
-              Lens.^? listGrantsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listGrantsResponse_nextMarker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGrants where
   type AWSResponse ListGrants = ListGrantsResponse

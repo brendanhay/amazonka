@@ -174,8 +174,7 @@ instance Core.AWSRequest DescribeFleetHistory where
       ( \s h x ->
           DescribeFleetHistoryResponse'
             Prelude.<$> (x Data..@? "fleetId")
-            Prelude.<*> ( x
-                            Data..@? "historyRecordSet"
+            Prelude.<*> ( x Data..@? "historyRecordSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

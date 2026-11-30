@@ -311,13 +311,13 @@ instance Core.AWSPager ListObjectsV2 where
     | Core.stop
         ( rs
             Lens.^? listObjectsV2Response_isTruncated
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
             Lens.^? listObjectsV2Response_nextContinuationToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -325,8 +325,8 @@ instance Core.AWSPager ListObjectsV2 where
           rq
             Prelude.& listObjectsV2_continuationToken
               Lens..~ rs
-              Lens.^? listObjectsV2Response_nextContinuationToken
-              Prelude.. Lens._Just
+                Lens.^? listObjectsV2Response_nextContinuationToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListObjectsV2 where
   type

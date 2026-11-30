@@ -137,8 +137,7 @@ instance Core.AWSRequest PutEvaluations where
     Response.receiveJSON
       ( \s h x ->
           PutEvaluationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "FailedEvaluations"
+            Prelude.<$> ( x Data..?> "FailedEvaluations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

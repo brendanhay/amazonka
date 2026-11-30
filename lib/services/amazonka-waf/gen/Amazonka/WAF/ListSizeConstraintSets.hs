@@ -131,13 +131,13 @@ instance Core.AWSPager ListSizeConstraintSets where
     | Core.stop
         ( rs
             Lens.^? listSizeConstraintSetsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSizeConstraintSetsResponse_sizeConstraintSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListSizeConstraintSets where
           rq
             Prelude.& listSizeConstraintSets_nextMarker
               Lens..~ rs
-              Lens.^? listSizeConstraintSetsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listSizeConstraintSetsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSizeConstraintSets where
   type
@@ -159,8 +159,7 @@ instance Core.AWSRequest ListSizeConstraintSets where
       ( \s h x ->
           ListSizeConstraintSetsResponse'
             Prelude.<$> (x Data..?> "NextMarker")
-            Prelude.<*> ( x
-                            Data..?> "SizeConstraintSets"
+            Prelude.<*> ( x Data..?> "SizeConstraintSets"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

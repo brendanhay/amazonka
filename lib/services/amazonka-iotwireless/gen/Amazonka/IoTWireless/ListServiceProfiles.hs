@@ -102,8 +102,7 @@ instance Core.AWSRequest ListServiceProfiles where
       ( \s h x ->
           ListServiceProfilesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "ServiceProfileList"
+            Prelude.<*> ( x Data..?> "ServiceProfileList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -147,14 +147,13 @@ instance Core.AWSPager ListThemes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listThemesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listThemesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listThemesResponse_themeSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -162,8 +161,7 @@ instance Core.AWSPager ListThemes where
           rq
             Prelude.& listThemes_nextToken
               Lens..~ rs
-              Lens.^? listThemesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listThemesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListThemes where
   type AWSResponse ListThemes = ListThemesResponse
@@ -175,8 +173,7 @@ instance Core.AWSRequest ListThemes where
           ListThemesResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "RequestId")
-            Prelude.<*> ( x
-                            Data..?> "ThemeSummaryList"
+            Prelude.<*> ( x Data..?> "ThemeSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

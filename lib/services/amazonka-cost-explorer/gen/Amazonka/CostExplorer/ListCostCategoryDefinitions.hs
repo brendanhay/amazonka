@@ -119,8 +119,7 @@ instance Core.AWSRequest ListCostCategoryDefinitions where
     Response.receiveJSON
       ( \s h x ->
           ListCostCategoryDefinitionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CostCategoryReferences"
+            Prelude.<$> ( x Data..?> "CostCategoryReferences"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

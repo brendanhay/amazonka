@@ -201,13 +201,13 @@ instance Core.AWSPager DescribeSnapshots where
     | Core.stop
         ( rs
             Lens.^? describeSnapshotsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSnapshotsResponse_snapshots
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -215,8 +215,7 @@ instance Core.AWSPager DescribeSnapshots where
           rq
             Prelude.& describeSnapshots_marker
               Lens..~ rs
-              Lens.^? describeSnapshotsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeSnapshotsResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSnapshots where
   type

@@ -96,14 +96,12 @@ instance Core.AWSPager GetDomainNames where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getDomainNamesResponse_position
-            Prelude.. Lens._Just
+            Lens.^? getDomainNamesResponse_position Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getDomainNamesResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getDomainNamesResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -111,8 +109,7 @@ instance Core.AWSPager GetDomainNames where
           rq
             Prelude.& getDomainNames_position
               Lens..~ rs
-              Lens.^? getDomainNamesResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getDomainNamesResponse_position Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDomainNames where
   type

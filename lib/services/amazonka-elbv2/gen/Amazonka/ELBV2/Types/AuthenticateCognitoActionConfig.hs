@@ -179,8 +179,7 @@ authenticateCognitoActionConfig_userPoolDomain = Lens.lens (\AuthenticateCognito
 instance Data.FromXML AuthenticateCognitoActionConfig where
   parseXML x =
     AuthenticateCognitoActionConfig'
-      Prelude.<$> ( x
-                      Data..@? "AuthenticationRequestExtraParams"
+      Prelude.<$> ( x Data..@? "AuthenticationRequestExtraParams"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLMap "entry" "key" "value")
                   )

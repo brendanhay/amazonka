@@ -125,13 +125,13 @@ instance Core.AWSPager ListByteMatchSets where
     | Core.stop
         ( rs
             Lens.^? listByteMatchSetsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listByteMatchSetsResponse_byteMatchSets
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListByteMatchSets where
           rq
             Prelude.& listByteMatchSets_nextMarker
               Lens..~ rs
-              Lens.^? listByteMatchSetsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listByteMatchSetsResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListByteMatchSets where
   type

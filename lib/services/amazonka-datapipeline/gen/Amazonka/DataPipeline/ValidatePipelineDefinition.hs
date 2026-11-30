@@ -125,12 +125,10 @@ instance Core.AWSRequest ValidatePipelineDefinition where
     Response.receiveJSON
       ( \s h x ->
           ValidatePipelineDefinitionResponse'
-            Prelude.<$> ( x
-                            Data..?> "validationErrors"
+            Prelude.<$> ( x Data..?> "validationErrors"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "validationWarnings"
+            Prelude.<*> ( x Data..?> "validationWarnings"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

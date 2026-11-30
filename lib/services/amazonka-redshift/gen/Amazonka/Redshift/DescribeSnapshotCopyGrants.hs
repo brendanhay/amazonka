@@ -208,13 +208,13 @@ instance Core.AWSPager DescribeSnapshotCopyGrants where
     | Core.stop
         ( rs
             Lens.^? describeSnapshotCopyGrantsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSnapshotCopyGrantsResponse_snapshotCopyGrants
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -222,8 +222,8 @@ instance Core.AWSPager DescribeSnapshotCopyGrants where
           rq
             Prelude.& describeSnapshotCopyGrants_marker
               Lens..~ rs
-              Lens.^? describeSnapshotCopyGrantsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeSnapshotCopyGrantsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSnapshotCopyGrants where
   type
@@ -237,8 +237,7 @@ instance Core.AWSRequest DescribeSnapshotCopyGrants where
       ( \s h x ->
           DescribeSnapshotCopyGrantsResponse'
             Prelude.<$> (x Data..@? "Marker")
-            Prelude.<*> ( x
-                            Data..@? "SnapshotCopyGrants"
+            Prelude.<*> ( x Data..@? "SnapshotCopyGrants"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "SnapshotCopyGrant")
                         )

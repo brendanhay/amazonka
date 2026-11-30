@@ -176,8 +176,7 @@ instance Core.AWSRequest DescribeManagedRuleGroup where
     Response.receiveJSON
       ( \s h x ->
           DescribeManagedRuleGroupResponse'
-            Prelude.<$> ( x
-                            Data..?> "AvailableLabels"
+            Prelude.<$> ( x Data..?> "AvailableLabels"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Capacity")

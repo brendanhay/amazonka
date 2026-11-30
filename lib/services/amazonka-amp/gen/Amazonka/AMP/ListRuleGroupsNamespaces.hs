@@ -126,7 +126,7 @@ instance Core.AWSPager ListRuleGroupsNamespaces where
     | Core.stop
         ( rs
             Lens.^? listRuleGroupsNamespacesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -139,8 +139,8 @@ instance Core.AWSPager ListRuleGroupsNamespaces where
           rq
             Prelude.& listRuleGroupsNamespaces_nextToken
               Lens..~ rs
-              Lens.^? listRuleGroupsNamespacesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listRuleGroupsNamespacesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListRuleGroupsNamespaces where
   type
@@ -154,8 +154,7 @@ instance Core.AWSRequest ListRuleGroupsNamespaces where
           ListRuleGroupsNamespacesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "ruleGroupsNamespaces"
+            Prelude.<*> ( x Data..?> "ruleGroupsNamespaces"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -119,13 +119,13 @@ instance Core.AWSPager GetCoreNetworkChangeEvents where
     | Core.stop
         ( rs
             Lens.^? getCoreNetworkChangeEventsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getCoreNetworkChangeEventsResponse_coreNetworkChangeEvents
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +133,8 @@ instance Core.AWSPager GetCoreNetworkChangeEvents where
           rq
             Prelude.& getCoreNetworkChangeEvents_nextToken
               Lens..~ rs
-              Lens.^? getCoreNetworkChangeEventsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getCoreNetworkChangeEventsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetCoreNetworkChangeEvents where
   type
@@ -146,8 +146,7 @@ instance Core.AWSRequest GetCoreNetworkChangeEvents where
     Response.receiveJSON
       ( \s h x ->
           GetCoreNetworkChangeEventsResponse'
-            Prelude.<$> ( x
-                            Data..?> "CoreNetworkChangeEvents"
+            Prelude.<$> ( x Data..?> "CoreNetworkChangeEvents"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

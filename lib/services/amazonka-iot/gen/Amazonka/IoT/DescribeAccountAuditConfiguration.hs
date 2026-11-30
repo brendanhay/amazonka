@@ -80,12 +80,10 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeAccountAuditConfigurationResponse'
-            Prelude.<$> ( x
-                            Data..?> "auditCheckConfigurations"
+            Prelude.<$> ( x Data..?> "auditCheckConfigurations"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "auditNotificationTargetConfigurations"
+            Prelude.<*> ( x Data..?> "auditNotificationTargetConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "roleArn")

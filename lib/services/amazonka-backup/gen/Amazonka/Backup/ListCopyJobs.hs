@@ -290,14 +290,12 @@ instance Core.AWSPager ListCopyJobs where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listCopyJobsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listCopyJobsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listCopyJobsResponse_copyJobs
-            Prelude.. Lens._Just
+            Lens.^? listCopyJobsResponse_copyJobs Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -305,8 +303,7 @@ instance Core.AWSPager ListCopyJobs where
           rq
             Prelude.& listCopyJobs_nextToken
               Lens..~ rs
-              Lens.^? listCopyJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCopyJobsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCopyJobs where
   type AWSResponse ListCopyJobs = ListCopyJobsResponse

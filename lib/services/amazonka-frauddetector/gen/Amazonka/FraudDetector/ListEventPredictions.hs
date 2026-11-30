@@ -163,8 +163,7 @@ instance Core.AWSRequest ListEventPredictions where
     Response.receiveJSON
       ( \s h x ->
           ListEventPredictionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "eventPredictionSummaries"
+            Prelude.<$> ( x Data..?> "eventPredictionSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

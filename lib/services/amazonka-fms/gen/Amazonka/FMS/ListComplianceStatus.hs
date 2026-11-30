@@ -139,13 +139,13 @@ instance Core.AWSPager ListComplianceStatus where
     | Core.stop
         ( rs
             Lens.^? listComplianceStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listComplianceStatusResponse_policyComplianceStatusList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -153,8 +153,8 @@ instance Core.AWSPager ListComplianceStatus where
           rq
             Prelude.& listComplianceStatus_nextToken
               Lens..~ rs
-              Lens.^? listComplianceStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listComplianceStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListComplianceStatus where
   type
@@ -167,8 +167,7 @@ instance Core.AWSRequest ListComplianceStatus where
       ( \s h x ->
           ListComplianceStatusResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "PolicyComplianceStatusList"
+            Prelude.<*> ( x Data..?> "PolicyComplianceStatusList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

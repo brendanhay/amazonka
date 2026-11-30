@@ -115,13 +115,13 @@ instance Core.AWSPager ListLogSubscriptions where
     | Core.stop
         ( rs
             Lens.^? listLogSubscriptionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listLogSubscriptionsResponse_logSubscriptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -129,8 +129,8 @@ instance Core.AWSPager ListLogSubscriptions where
           rq
             Prelude.& listLogSubscriptions_nextToken
               Lens..~ rs
-              Lens.^? listLogSubscriptionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listLogSubscriptionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListLogSubscriptions where
   type
@@ -142,8 +142,7 @@ instance Core.AWSRequest ListLogSubscriptions where
     Response.receiveJSON
       ( \s h x ->
           ListLogSubscriptionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "LogSubscriptions"
+            Prelude.<$> ( x Data..?> "LogSubscriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -104,13 +104,13 @@ instance Core.AWSPager ListDeploymentGroups where
     | Core.stop
         ( rs
             Lens.^? listDeploymentGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDeploymentGroupsResponse_deploymentGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -118,8 +118,8 @@ instance Core.AWSPager ListDeploymentGroups where
           rq
             Prelude.& listDeploymentGroups_nextToken
               Lens..~ rs
-              Lens.^? listDeploymentGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDeploymentGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDeploymentGroups where
   type
@@ -132,8 +132,7 @@ instance Core.AWSRequest ListDeploymentGroups where
       ( \s h x ->
           ListDeploymentGroupsResponse'
             Prelude.<$> (x Data..?> "applicationName")
-            Prelude.<*> ( x
-                            Data..?> "deploymentGroups"
+            Prelude.<*> ( x Data..?> "deploymentGroups"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

@@ -129,7 +129,7 @@ instance Core.AWSPager ListVectorEnrichmentJobs where
     | Core.stop
         ( rs
             Lens.^? listVectorEnrichmentJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -142,8 +142,8 @@ instance Core.AWSPager ListVectorEnrichmentJobs where
           rq
             Prelude.& listVectorEnrichmentJobs_nextToken
               Lens..~ rs
-              Lens.^? listVectorEnrichmentJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listVectorEnrichmentJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListVectorEnrichmentJobs where
   type
@@ -157,8 +157,7 @@ instance Core.AWSRequest ListVectorEnrichmentJobs where
           ListVectorEnrichmentJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "VectorEnrichmentJobSummaries"
+            Prelude.<*> ( x Data..?> "VectorEnrichmentJobSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

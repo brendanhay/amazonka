@@ -167,8 +167,7 @@ instance Data.FromXML Parameter where
       Prelude.<*> (x Data..@? "ParameterName")
       Prelude.<*> (x Data..@? "ParameterValue")
       Prelude.<*> (x Data..@? "Source")
-      Prelude.<*> ( x
-                      Data..@? "SupportedEngineModes"
+      Prelude.<*> ( x Data..@? "SupportedEngineModes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

@@ -147,8 +147,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           ModifyVpcEndpointServicePermissionsResponse'
-            Prelude.<$> ( x
-                            Data..@? "addedPrincipalSet"
+            Prelude.<$> ( x Data..@? "addedPrincipalSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

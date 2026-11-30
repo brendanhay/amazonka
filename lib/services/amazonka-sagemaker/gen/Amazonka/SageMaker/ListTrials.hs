@@ -168,14 +168,13 @@ instance Core.AWSPager ListTrials where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTrialsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listTrialsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTrialsResponse_trialSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -183,8 +182,7 @@ instance Core.AWSPager ListTrials where
           rq
             Prelude.& listTrials_nextToken
               Lens..~ rs
-              Lens.^? listTrialsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTrialsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTrials where
   type AWSResponse ListTrials = ListTrialsResponse

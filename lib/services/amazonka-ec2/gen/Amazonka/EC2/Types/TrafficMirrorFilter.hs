@@ -115,18 +115,15 @@ instance Data.FromXML TrafficMirrorFilter where
   parseXML x =
     TrafficMirrorFilter'
       Prelude.<$> (x Data..@? "description")
-      Prelude.<*> ( x
-                      Data..@? "egressFilterRuleSet"
+      Prelude.<*> ( x Data..@? "egressFilterRuleSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "ingressFilterRuleSet"
+      Prelude.<*> ( x Data..@? "ingressFilterRuleSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "networkServiceSet"
+      Prelude.<*> ( x Data..@? "networkServiceSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

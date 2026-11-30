@@ -109,8 +109,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeSecurityGroupReferencesResponse'
-            Prelude.<$> ( x
-                            Data..@? "securityGroupReferenceSet"
+            Prelude.<$> ( x Data..@? "securityGroupReferenceSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

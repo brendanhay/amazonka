@@ -111,13 +111,13 @@ instance Core.AWSPager ListTopicsDetectionJobs where
     | Core.stop
         ( rs
             Lens.^? listTopicsDetectionJobsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listTopicsDetectionJobsResponse_topicsDetectionJobPropertiesList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +125,8 @@ instance Core.AWSPager ListTopicsDetectionJobs where
           rq
             Prelude.& listTopicsDetectionJobs_nextToken
               Lens..~ rs
-              Lens.^? listTopicsDetectionJobsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTopicsDetectionJobsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTopicsDetectionJobs where
   type
@@ -139,8 +139,7 @@ instance Core.AWSRequest ListTopicsDetectionJobs where
       ( \s h x ->
           ListTopicsDetectionJobsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TopicsDetectionJobPropertiesList"
+            Prelude.<*> ( x Data..?> "TopicsDetectionJobPropertiesList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

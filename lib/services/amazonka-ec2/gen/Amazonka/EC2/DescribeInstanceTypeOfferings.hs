@@ -159,13 +159,13 @@ instance Core.AWSPager DescribeInstanceTypeOfferings where
     | Core.stop
         ( rs
             Lens.^? describeInstanceTypeOfferingsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeInstanceTypeOfferingsResponse_instanceTypeOfferings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -173,8 +173,8 @@ instance Core.AWSPager DescribeInstanceTypeOfferings where
           rq
             Prelude.& describeInstanceTypeOfferings_nextToken
               Lens..~ rs
-              Lens.^? describeInstanceTypeOfferingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeInstanceTypeOfferingsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -189,8 +189,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeInstanceTypeOfferingsResponse'
-            Prelude.<$> ( x
-                            Data..@? "instanceTypeOfferingSet"
+            Prelude.<$> ( x Data..@? "instanceTypeOfferingSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

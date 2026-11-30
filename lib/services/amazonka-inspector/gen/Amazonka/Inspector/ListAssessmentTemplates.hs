@@ -147,7 +147,7 @@ instance Core.AWSPager ListAssessmentTemplates where
     | Core.stop
         ( rs
             Lens.^? listAssessmentTemplatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -160,8 +160,8 @@ instance Core.AWSPager ListAssessmentTemplates where
           rq
             Prelude.& listAssessmentTemplates_nextToken
               Lens..~ rs
-              Lens.^? listAssessmentTemplatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAssessmentTemplatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAssessmentTemplates where
   type
@@ -175,8 +175,7 @@ instance Core.AWSRequest ListAssessmentTemplates where
           ListAssessmentTemplatesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "assessmentTemplateArns"
+            Prelude.<*> ( x Data..?> "assessmentTemplateArns"
                             Core..!@ Prelude.mempty
                         )
       )

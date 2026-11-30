@@ -120,8 +120,7 @@ instance Core.AWSRequest GetPatchBaseline where
       ( \s h x ->
           GetPatchBaselineResponse'
             Prelude.<$> (x Data..?> "ApprovalRules")
-            Prelude.<*> ( x
-                            Data..?> "ApprovedPatches"
+            Prelude.<*> ( x Data..?> "ApprovedPatches"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "ApprovedPatchesComplianceLevel")
@@ -134,8 +133,7 @@ instance Core.AWSRequest GetPatchBaseline where
             Prelude.<*> (x Data..?> "Name")
             Prelude.<*> (x Data..?> "OperatingSystem")
             Prelude.<*> (x Data..?> "PatchGroups" Core..!@ Prelude.mempty)
-            Prelude.<*> ( x
-                            Data..?> "RejectedPatches"
+            Prelude.<*> ( x Data..?> "RejectedPatches"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "RejectedPatchesAction")

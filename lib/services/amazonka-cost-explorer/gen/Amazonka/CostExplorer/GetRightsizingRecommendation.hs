@@ -164,8 +164,7 @@ instance Core.AWSRequest GetRightsizingRecommendation where
             Prelude.<$> (x Data..?> "Configuration")
             Prelude.<*> (x Data..?> "Metadata")
             Prelude.<*> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "RightsizingRecommendations"
+            Prelude.<*> ( x Data..?> "RightsizingRecommendations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Summary")

@@ -125,13 +125,13 @@ instance Core.AWSPager DescribeExportTasks where
     | Core.stop
         ( rs
             Lens.^? describeExportTasksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeExportTasksResponse_exportTasks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager DescribeExportTasks where
           rq
             Prelude.& describeExportTasks_nextToken
               Lens..~ rs
-              Lens.^? describeExportTasksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeExportTasksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeExportTasks where
   type

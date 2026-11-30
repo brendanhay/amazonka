@@ -154,8 +154,7 @@ instance Core.AWSRequest RestoreVolumeFromSnapshot where
     Response.receiveJSON
       ( \s h x ->
           RestoreVolumeFromSnapshotResponse'
-            Prelude.<$> ( x
-                            Data..?> "AdministrativeActions"
+            Prelude.<$> ( x Data..?> "AdministrativeActions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Lifecycle")

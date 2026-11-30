@@ -324,13 +324,12 @@ instance Core.AWSPager ListUsers where
     | Core.stop
         ( rs
             Lens.^? listUsersResponse_paginationToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listUsersResponse_users
-            Prelude.. Lens._Just
+            Lens.^? listUsersResponse_users Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -338,8 +337,8 @@ instance Core.AWSPager ListUsers where
           rq
             Prelude.& listUsers_paginationToken
               Lens..~ rs
-              Lens.^? listUsersResponse_paginationToken
-              Prelude.. Lens._Just
+                Lens.^? listUsersResponse_paginationToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUsers where
   type AWSResponse ListUsers = ListUsersResponse

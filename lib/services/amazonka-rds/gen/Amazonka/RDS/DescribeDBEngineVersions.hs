@@ -473,13 +473,13 @@ instance Core.AWSPager DescribeDBEngineVersions where
     | Core.stop
         ( rs
             Lens.^? describeDBEngineVersionsResponse_marker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDBEngineVersionsResponse_dbEngineVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -487,8 +487,8 @@ instance Core.AWSPager DescribeDBEngineVersions where
           rq
             Prelude.& describeDBEngineVersions_marker
               Lens..~ rs
-              Lens.^? describeDBEngineVersionsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? describeDBEngineVersionsResponse_marker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDBEngineVersions where
   type
@@ -501,8 +501,7 @@ instance Core.AWSRequest DescribeDBEngineVersions where
       "DescribeDBEngineVersionsResult"
       ( \s h x ->
           DescribeDBEngineVersionsResponse'
-            Prelude.<$> ( x
-                            Data..@? "DBEngineVersions"
+            Prelude.<$> ( x Data..@? "DBEngineVersions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "DBEngineVersion")
                         )

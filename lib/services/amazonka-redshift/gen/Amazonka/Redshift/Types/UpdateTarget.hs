@@ -78,8 +78,7 @@ instance Data.FromXML UpdateTarget where
     UpdateTarget'
       Prelude.<$> (x Data..@? "DatabaseVersion")
       Prelude.<*> (x Data..@? "MaintenanceTrackName")
-      Prelude.<*> ( x
-                      Data..@? "SupportedOperations"
+      Prelude.<*> ( x Data..@? "SupportedOperations"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "SupportedOperation")
                   )

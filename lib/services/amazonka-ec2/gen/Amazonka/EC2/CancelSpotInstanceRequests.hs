@@ -109,8 +109,7 @@ instance Core.AWSRequest CancelSpotInstanceRequests where
     Response.receiveXML
       ( \s h x ->
           CancelSpotInstanceRequestsResponse'
-            Prelude.<$> ( x
-                            Data..@? "spotInstanceRequestSet"
+            Prelude.<$> ( x Data..@? "spotInstanceRequestSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

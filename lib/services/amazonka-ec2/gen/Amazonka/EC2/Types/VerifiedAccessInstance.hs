@@ -112,8 +112,7 @@ instance Data.FromXML VerifiedAccessInstance where
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
       Prelude.<*> (x Data..@? "verifiedAccessInstanceId")
-      Prelude.<*> ( x
-                      Data..@? "verifiedAccessTrustProviderSet"
+      Prelude.<*> ( x Data..@? "verifiedAccessTrustProviderSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

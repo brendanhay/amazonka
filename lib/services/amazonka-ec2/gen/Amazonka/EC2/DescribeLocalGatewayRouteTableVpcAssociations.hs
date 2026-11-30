@@ -197,13 +197,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewayRouteTableVpcAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLocalGatewayRouteTableVpcAssociationsResponse_localGatewayRouteTableVpcAssociations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -211,8 +211,8 @@ instance
           rq
             Prelude.& describeLocalGatewayRouteTableVpcAssociations_nextToken
               Lens..~ rs
-              Lens.^? describeLocalGatewayRouteTableVpcAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLocalGatewayRouteTableVpcAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -228,8 +228,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeLocalGatewayRouteTableVpcAssociationsResponse'
-            Prelude.<$> ( x
-                            Data..@? "localGatewayRouteTableVpcAssociationSet"
+            Prelude.<$> ( x Data..@? "localGatewayRouteTableVpcAssociationSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

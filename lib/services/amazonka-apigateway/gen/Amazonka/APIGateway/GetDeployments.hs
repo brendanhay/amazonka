@@ -108,14 +108,12 @@ instance Core.AWSPager GetDeployments where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getDeploymentsResponse_position
-            Prelude.. Lens._Just
+            Lens.^? getDeploymentsResponse_position Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getDeploymentsResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getDeploymentsResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -123,8 +121,7 @@ instance Core.AWSPager GetDeployments where
           rq
             Prelude.& getDeployments_position
               Lens..~ rs
-              Lens.^? getDeploymentsResponse_position
-              Prelude.. Lens._Just
+                Lens.^? getDeploymentsResponse_position Prelude.. Lens._Just
 
 instance Core.AWSRequest GetDeployments where
   type

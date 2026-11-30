@@ -102,13 +102,13 @@ instance Core.AWSPager ListDataCellsFilter where
     | Core.stop
         ( rs
             Lens.^? listDataCellsFilterResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDataCellsFilterResponse_dataCellsFilters
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -116,8 +116,8 @@ instance Core.AWSPager ListDataCellsFilter where
           rq
             Prelude.& listDataCellsFilter_nextToken
               Lens..~ rs
-              Lens.^? listDataCellsFilterResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDataCellsFilterResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDataCellsFilter where
   type
@@ -129,8 +129,7 @@ instance Core.AWSRequest ListDataCellsFilter where
     Response.receiveJSON
       ( \s h x ->
           ListDataCellsFilterResponse'
-            Prelude.<$> ( x
-                            Data..?> "DataCellsFilters"
+            Prelude.<$> ( x Data..?> "DataCellsFilters"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

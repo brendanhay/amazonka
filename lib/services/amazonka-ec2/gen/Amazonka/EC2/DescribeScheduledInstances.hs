@@ -184,13 +184,13 @@ instance Core.AWSPager DescribeScheduledInstances where
     | Core.stop
         ( rs
             Lens.^? describeScheduledInstancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeScheduledInstancesResponse_scheduledInstanceSet
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -198,8 +198,8 @@ instance Core.AWSPager DescribeScheduledInstances where
           rq
             Prelude.& describeScheduledInstances_nextToken
               Lens..~ rs
-              Lens.^? describeScheduledInstancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeScheduledInstancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeScheduledInstances where
   type
@@ -212,8 +212,7 @@ instance Core.AWSRequest DescribeScheduledInstances where
       ( \s h x ->
           DescribeScheduledInstancesResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "scheduledInstanceSet"
+            Prelude.<*> ( x Data..@? "scheduledInstanceSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -194,8 +194,7 @@ instance Core.AWSRequest GetObjectAcl where
     Response.receiveXML
       ( \s h x ->
           GetObjectAclResponse'
-            Prelude.<$> ( x
-                            Data..@? "AccessControlList"
+            Prelude.<$> ( x Data..@? "AccessControlList"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "Grant")
                         )

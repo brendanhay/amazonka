@@ -167,14 +167,14 @@ instance Core.AWSPager ListSharedProjects where
     | Core.stop
         ( rs
             Lens.^? listSharedProjectsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSharedProjectsResponse_projects
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -182,8 +182,8 @@ instance Core.AWSPager ListSharedProjects where
           rq
             Prelude.& listSharedProjects_nextToken
               Lens..~ rs
-              Lens.^? listSharedProjectsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSharedProjectsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSharedProjects where
   type

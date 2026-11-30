@@ -269,13 +269,13 @@ instance Core.AWSPager GetComplianceSummary where
     | Core.stop
         ( rs
             Lens.^? getComplianceSummaryResponse_paginationToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getComplianceSummaryResponse_summaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -283,8 +283,8 @@ instance Core.AWSPager GetComplianceSummary where
           rq
             Prelude.& getComplianceSummary_paginationToken
               Lens..~ rs
-              Lens.^? getComplianceSummaryResponse_paginationToken
-              Prelude.. Lens._Just
+                Lens.^? getComplianceSummaryResponse_paginationToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetComplianceSummary where
   type

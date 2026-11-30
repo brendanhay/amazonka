@@ -104,8 +104,7 @@ instance Core.AWSPager ListSchedules where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listSchedulesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listSchedulesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -116,8 +115,7 @@ instance Core.AWSPager ListSchedules where
           rq
             Prelude.& listSchedules_nextToken
               Lens..~ rs
-              Lens.^? listSchedulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSchedulesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSchedules where
   type

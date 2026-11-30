@@ -126,7 +126,7 @@ instance Core.AWSPager ListBatchJobDefinitions where
     | Core.stop
         ( rs
             Lens.^? listBatchJobDefinitionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -139,8 +139,8 @@ instance Core.AWSPager ListBatchJobDefinitions where
           rq
             Prelude.& listBatchJobDefinitions_nextToken
               Lens..~ rs
-              Lens.^? listBatchJobDefinitionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBatchJobDefinitionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBatchJobDefinitions where
   type
@@ -154,8 +154,7 @@ instance Core.AWSRequest ListBatchJobDefinitions where
           ListBatchJobDefinitionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "batchJobDefinitions"
+            Prelude.<*> ( x Data..?> "batchJobDefinitions"
                             Core..!@ Prelude.mempty
                         )
       )

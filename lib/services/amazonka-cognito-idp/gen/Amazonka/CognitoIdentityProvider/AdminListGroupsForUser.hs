@@ -124,13 +124,13 @@ instance Core.AWSPager AdminListGroupsForUser where
     | Core.stop
         ( rs
             Lens.^? adminListGroupsForUserResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? adminListGroupsForUserResponse_groups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager AdminListGroupsForUser where
           rq
             Prelude.& adminListGroupsForUser_nextToken
               Lens..~ rs
-              Lens.^? adminListGroupsForUserResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? adminListGroupsForUserResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest AdminListGroupsForUser where
   type

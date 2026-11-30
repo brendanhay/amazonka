@@ -115,8 +115,7 @@ instance
           GetArchitectureRecommendationsResponse'
             Prelude.<$> (x Data..?> "lastAuditTimestamp")
             Prelude.<*> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "recommendations"
+            Prelude.<*> ( x Data..?> "recommendations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

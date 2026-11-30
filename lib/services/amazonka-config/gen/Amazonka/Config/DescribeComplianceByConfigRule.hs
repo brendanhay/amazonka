@@ -138,13 +138,13 @@ instance Core.AWSPager DescribeComplianceByConfigRule where
     | Core.stop
         ( rs
             Lens.^? describeComplianceByConfigRuleResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeComplianceByConfigRuleResponse_complianceByConfigRules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +152,8 @@ instance Core.AWSPager DescribeComplianceByConfigRule where
           rq
             Prelude.& describeComplianceByConfigRule_nextToken
               Lens..~ rs
-              Lens.^? describeComplianceByConfigRuleResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeComplianceByConfigRuleResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -168,8 +168,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           DescribeComplianceByConfigRuleResponse'
-            Prelude.<$> ( x
-                            Data..?> "ComplianceByConfigRules"
+            Prelude.<$> ( x Data..?> "ComplianceByConfigRules"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

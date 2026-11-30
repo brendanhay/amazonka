@@ -114,8 +114,7 @@ instance Core.AWSRequest ListResiliencyPolicies where
           ListResiliencyPoliciesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "resiliencyPolicies"
+            Prelude.<*> ( x Data..?> "resiliencyPolicies"
                             Core..!@ Prelude.mempty
                         )
       )

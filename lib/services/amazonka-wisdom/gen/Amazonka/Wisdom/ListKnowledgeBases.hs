@@ -98,7 +98,7 @@ instance Core.AWSPager ListKnowledgeBases where
     | Core.stop
         ( rs
             Lens.^? listKnowledgeBasesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -111,8 +111,8 @@ instance Core.AWSPager ListKnowledgeBases where
           rq
             Prelude.& listKnowledgeBases_nextToken
               Lens..~ rs
-              Lens.^? listKnowledgeBasesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listKnowledgeBasesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListKnowledgeBases where
   type
@@ -126,8 +126,7 @@ instance Core.AWSRequest ListKnowledgeBases where
           ListKnowledgeBasesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "knowledgeBaseSummaries"
+            Prelude.<*> ( x Data..?> "knowledgeBaseSummaries"
                             Core..!@ Prelude.mempty
                         )
       )

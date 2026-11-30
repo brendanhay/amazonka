@@ -221,7 +221,7 @@ instance Core.AWSPager ListProfileTimes where
     | Core.stop
         ( rs
             Lens.^? listProfileTimesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -232,8 +232,8 @@ instance Core.AWSPager ListProfileTimes where
           rq
             Prelude.& listProfileTimes_nextToken
               Lens..~ rs
-              Lens.^? listProfileTimesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listProfileTimesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListProfileTimes where
   type

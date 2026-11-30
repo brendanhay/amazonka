@@ -122,8 +122,7 @@ instance Core.AWSRequest ListEmailTemplates where
       ( \s h x ->
           ListEmailTemplatesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "TemplatesMetadata"
+            Prelude.<*> ( x Data..?> "TemplatesMetadata"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

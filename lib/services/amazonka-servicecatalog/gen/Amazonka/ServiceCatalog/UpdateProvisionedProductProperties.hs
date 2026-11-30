@@ -232,8 +232,7 @@ instance
       ( \s h x ->
           UpdateProvisionedProductPropertiesResponse'
             Prelude.<$> (x Data..?> "ProvisionedProductId")
-            Prelude.<*> ( x
-                            Data..?> "ProvisionedProductProperties"
+            Prelude.<*> ( x Data..?> "ProvisionedProductProperties"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "RecordId")

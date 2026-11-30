@@ -120,13 +120,13 @@ instance Core.AWSPager ListBillingGroups where
     | Core.stop
         ( rs
             Lens.^? listBillingGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBillingGroupsResponse_billingGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,8 @@ instance Core.AWSPager ListBillingGroups where
           rq
             Prelude.& listBillingGroups_nextToken
               Lens..~ rs
-              Lens.^? listBillingGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBillingGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBillingGroups where
   type

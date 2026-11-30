@@ -179,13 +179,13 @@ instance Core.AWSPager DescribeStoreImageTasks where
     | Core.stop
         ( rs
             Lens.^? describeStoreImageTasksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeStoreImageTasksResponse_storeImageTaskResults
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -193,8 +193,8 @@ instance Core.AWSPager DescribeStoreImageTasks where
           rq
             Prelude.& describeStoreImageTasks_nextToken
               Lens..~ rs
-              Lens.^? describeStoreImageTasksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeStoreImageTasksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeStoreImageTasks where
   type
@@ -207,8 +207,7 @@ instance Core.AWSRequest DescribeStoreImageTasks where
       ( \s h x ->
           DescribeStoreImageTasksResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "storeImageTaskResultSet"
+            Prelude.<*> ( x Data..@? "storeImageTaskResultSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

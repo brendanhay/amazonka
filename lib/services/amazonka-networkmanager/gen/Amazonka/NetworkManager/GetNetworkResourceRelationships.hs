@@ -265,13 +265,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getNetworkResourceRelationshipsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getNetworkResourceRelationshipsResponse_relationships
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -279,8 +279,8 @@ instance
           rq
             Prelude.& getNetworkResourceRelationships_nextToken
               Lens..~ rs
-              Lens.^? getNetworkResourceRelationshipsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getNetworkResourceRelationshipsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

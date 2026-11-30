@@ -128,8 +128,7 @@ instance Core.AWSRequest CreateVpcLink where
           CreateVpcLinkResponse'
             Prelude.<$> (x Data..?> "createdDate")
             Prelude.<*> (x Data..?> "name")
-            Prelude.<*> ( x
-                            Data..?> "securityGroupIds"
+            Prelude.<*> ( x Data..?> "securityGroupIds"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "subnetIds" Core..!@ Prelude.mempty)

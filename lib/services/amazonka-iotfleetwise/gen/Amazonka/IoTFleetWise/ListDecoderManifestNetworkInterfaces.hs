@@ -129,14 +129,14 @@ instance
     | Core.stop
         ( rs
             Lens.^? listDecoderManifestNetworkInterfacesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDecoderManifestNetworkInterfacesResponse_networkInterfaces
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -144,8 +144,8 @@ instance
           rq
             Prelude.& listDecoderManifestNetworkInterfaces_nextToken
               Lens..~ rs
-              Lens.^? listDecoderManifestNetworkInterfacesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDecoderManifestNetworkInterfacesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

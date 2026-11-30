@@ -129,15 +129,15 @@ instance Core.AWSPager GetQueryResults where
     | Core.stop
         ( rs
             Lens.^? getQueryResultsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getQueryResultsResponse_resultSet
-            Prelude.. Lens._Just
-            Prelude.. resultSet_rows
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
+              Prelude.. resultSet_rows
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager GetQueryResults where
           rq
             Prelude.& getQueryResults_nextToken
               Lens..~ rs
-              Lens.^? getQueryResultsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getQueryResultsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetQueryResults where
   type

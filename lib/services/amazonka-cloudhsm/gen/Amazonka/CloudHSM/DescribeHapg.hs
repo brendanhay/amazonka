@@ -108,22 +108,18 @@ instance Core.AWSRequest DescribeHapg where
           DescribeHapgResponse'
             Prelude.<$> (x Data..?> "HapgArn")
             Prelude.<*> (x Data..?> "HapgSerial")
-            Prelude.<*> ( x
-                            Data..?> "HsmsLastActionFailed"
+            Prelude.<*> ( x Data..?> "HsmsLastActionFailed"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "HsmsPendingDeletion"
+            Prelude.<*> ( x Data..?> "HsmsPendingDeletion"
                             Core..!@ Prelude.mempty
                         )
-            Prelude.<*> ( x
-                            Data..?> "HsmsPendingRegistration"
+            Prelude.<*> ( x Data..?> "HsmsPendingRegistration"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Label")
             Prelude.<*> (x Data..?> "LastModifiedTimestamp")
-            Prelude.<*> ( x
-                            Data..?> "PartitionSerialList"
+            Prelude.<*> ( x Data..?> "PartitionSerialList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "State")

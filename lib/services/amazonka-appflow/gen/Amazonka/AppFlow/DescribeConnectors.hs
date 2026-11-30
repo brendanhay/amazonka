@@ -115,8 +115,7 @@ instance Core.AWSRequest DescribeConnectors where
     Response.receiveJSON
       ( \s h x ->
           DescribeConnectorsResponse'
-            Prelude.<$> ( x
-                            Data..?> "connectorConfigurations"
+            Prelude.<$> ( x Data..?> "connectorConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "connectors" Core..!@ Prelude.mempty)

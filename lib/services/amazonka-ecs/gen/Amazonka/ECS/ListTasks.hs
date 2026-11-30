@@ -277,14 +277,12 @@ instance Core.AWSPager ListTasks where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listTasksResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listTasksResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listTasksResponse_taskArns
-            Prelude.. Lens._Just
+            Lens.^? listTasksResponse_taskArns Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -292,8 +290,7 @@ instance Core.AWSPager ListTasks where
           rq
             Prelude.& listTasks_nextToken
               Lens..~ rs
-              Lens.^? listTasksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listTasksResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListTasks where
   type AWSResponse ListTasks = ListTasksResponse

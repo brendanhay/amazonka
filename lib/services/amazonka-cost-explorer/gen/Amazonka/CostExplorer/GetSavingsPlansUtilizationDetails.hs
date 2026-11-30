@@ -275,8 +275,7 @@ instance
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "Total")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "SavingsPlansUtilizationDetails"
+            Prelude.<*> ( x Data..?> "SavingsPlansUtilizationDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..:> "TimePeriod")

@@ -118,8 +118,7 @@ instance Core.AWSRequest AdminGetUser where
             Prelude.<*> (x Data..?> "UserAttributes" Core..!@ Prelude.mempty)
             Prelude.<*> (x Data..?> "UserCreateDate")
             Prelude.<*> (x Data..?> "UserLastModifiedDate")
-            Prelude.<*> ( x
-                            Data..?> "UserMFASettingList"
+            Prelude.<*> ( x Data..?> "UserMFASettingList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "UserStatus")

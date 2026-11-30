@@ -136,8 +136,7 @@ instance Core.AWSRequest GetDocument where
     Response.receiveJSON
       ( \s h x ->
           GetDocumentResponse'
-            Prelude.<$> ( x
-                            Data..?> "AttachmentsContent"
+            Prelude.<$> ( x Data..?> "AttachmentsContent"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Content")

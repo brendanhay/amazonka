@@ -137,13 +137,13 @@ instance Core.AWSPager ListStageDeployments where
     | Core.stop
         ( rs
             Lens.^? listStageDeploymentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listStageDeploymentsResponse_stageDeployments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance Core.AWSPager ListStageDeployments where
           rq
             Prelude.& listStageDeployments_nextToken
               Lens..~ rs
-              Lens.^? listStageDeploymentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listStageDeploymentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListStageDeployments where
   type
@@ -165,8 +165,7 @@ instance Core.AWSRequest ListStageDeployments where
       ( \s h x ->
           ListStageDeploymentsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "StageDeployments"
+            Prelude.<*> ( x Data..?> "StageDeployments"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -108,8 +108,7 @@ instance Core.AWSRequest ListControls where
     Response.receiveJSON
       ( \s h x ->
           ListControlsResponse'
-            Prelude.<$> ( x
-                            Data..?> "controlMetadataList"
+            Prelude.<$> ( x Data..?> "controlMetadataList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

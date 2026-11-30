@@ -120,13 +120,12 @@ instance Core.AWSPager DescribeQueries where
     | Core.stop
         ( rs
             Lens.^? describeQueriesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeQueriesResponse_queries
-            Prelude.. Lens._Just
+            Lens.^? describeQueriesResponse_queries Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +133,8 @@ instance Core.AWSPager DescribeQueries where
           rq
             Prelude.& describeQueries_nextToken
               Lens..~ rs
-              Lens.^? describeQueriesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeQueriesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeQueries where
   type

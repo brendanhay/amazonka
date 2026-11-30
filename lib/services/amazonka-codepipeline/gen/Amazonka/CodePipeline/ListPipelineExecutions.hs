@@ -125,13 +125,13 @@ instance Core.AWSPager ListPipelineExecutions where
     | Core.stop
         ( rs
             Lens.^? listPipelineExecutionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listPipelineExecutionsResponse_pipelineExecutionSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListPipelineExecutions where
           rq
             Prelude.& listPipelineExecutions_nextToken
               Lens..~ rs
-              Lens.^? listPipelineExecutionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listPipelineExecutionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListPipelineExecutions where
   type
@@ -153,8 +153,7 @@ instance Core.AWSRequest ListPipelineExecutions where
       ( \s h x ->
           ListPipelineExecutionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "pipelineExecutionSummaries"
+            Prelude.<*> ( x Data..?> "pipelineExecutionSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

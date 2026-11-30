@@ -167,8 +167,7 @@ instance Core.AWSRequest ListWirelessDevices where
       ( \s h x ->
           ListWirelessDevicesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "WirelessDeviceList"
+            Prelude.<*> ( x Data..?> "WirelessDeviceList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

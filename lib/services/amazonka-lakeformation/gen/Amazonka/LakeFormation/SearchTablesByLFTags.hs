@@ -133,13 +133,13 @@ instance Core.AWSPager SearchTablesByLFTags where
     | Core.stop
         ( rs
             Lens.^? searchTablesByLFTagsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchTablesByLFTagsResponse_tableList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -147,8 +147,8 @@ instance Core.AWSPager SearchTablesByLFTags where
           rq
             Prelude.& searchTablesByLFTags_nextToken
               Lens..~ rs
-              Lens.^? searchTablesByLFTagsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchTablesByLFTagsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchTablesByLFTags where
   type

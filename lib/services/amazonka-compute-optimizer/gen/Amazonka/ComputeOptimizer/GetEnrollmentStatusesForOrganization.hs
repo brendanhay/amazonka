@@ -128,13 +128,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getEnrollmentStatusesForOrganizationResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getEnrollmentStatusesForOrganizationResponse_accountEnrollmentStatuses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -142,8 +142,8 @@ instance
           rq
             Prelude.& getEnrollmentStatusesForOrganization_nextToken
               Lens..~ rs
-              Lens.^? getEnrollmentStatusesForOrganizationResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getEnrollmentStatusesForOrganizationResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -158,8 +158,7 @@ instance
     Response.receiveJSON
       ( \s h x ->
           GetEnrollmentStatusesForOrganizationResponse'
-            Prelude.<$> ( x
-                            Data..?> "accountEnrollmentStatuses"
+            Prelude.<$> ( x Data..?> "accountEnrollmentStatuses"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

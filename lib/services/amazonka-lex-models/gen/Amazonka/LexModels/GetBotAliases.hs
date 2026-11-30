@@ -133,14 +133,13 @@ instance Core.AWSPager GetBotAliases where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getBotAliasesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getBotAliasesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getBotAliasesResponse_botAliases
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -148,8 +147,7 @@ instance Core.AWSPager GetBotAliases where
           rq
             Prelude.& getBotAliases_nextToken
               Lens..~ rs
-              Lens.^? getBotAliasesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getBotAliasesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetBotAliases where
   type

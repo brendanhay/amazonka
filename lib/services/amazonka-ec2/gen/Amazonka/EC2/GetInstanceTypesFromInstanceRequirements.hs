@@ -177,13 +177,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? getInstanceTypesFromInstanceRequirementsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getInstanceTypesFromInstanceRequirementsResponse_instanceTypes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -191,8 +191,8 @@ instance
           rq
             Prelude.& getInstanceTypesFromInstanceRequirements_nextToken
               Lens..~ rs
-              Lens.^? getInstanceTypesFromInstanceRequirementsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getInstanceTypesFromInstanceRequirementsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

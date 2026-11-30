@@ -158,8 +158,7 @@ instance Core.AWSRequest GetExclusionsPreview where
     Response.receiveJSON
       ( \s h x ->
           GetExclusionsPreviewResponse'
-            Prelude.<$> ( x
-                            Data..?> "exclusionPreviews"
+            Prelude.<$> ( x Data..?> "exclusionPreviews"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

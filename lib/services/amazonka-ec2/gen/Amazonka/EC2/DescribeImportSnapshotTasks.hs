@@ -138,13 +138,13 @@ instance Core.AWSPager DescribeImportSnapshotTasks where
     | Core.stop
         ( rs
             Lens.^? describeImportSnapshotTasksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeImportSnapshotTasksResponse_importSnapshotTasks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -152,8 +152,8 @@ instance Core.AWSPager DescribeImportSnapshotTasks where
           rq
             Prelude.& describeImportSnapshotTasks_nextToken
               Lens..~ rs
-              Lens.^? describeImportSnapshotTasksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeImportSnapshotTasksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeImportSnapshotTasks where
   type
@@ -165,8 +165,7 @@ instance Core.AWSRequest DescribeImportSnapshotTasks where
     Response.receiveXML
       ( \s h x ->
           DescribeImportSnapshotTasksResponse'
-            Prelude.<$> ( x
-                            Data..@? "importSnapshotTaskSet"
+            Prelude.<$> ( x Data..@? "importSnapshotTaskSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

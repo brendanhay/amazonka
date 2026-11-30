@@ -110,7 +110,7 @@ instance Core.AWSPager ListAccessPreviews where
     | Core.stop
         ( rs
             Lens.^? listAccessPreviewsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -123,8 +123,8 @@ instance Core.AWSPager ListAccessPreviews where
           rq
             Prelude.& listAccessPreviews_nextToken
               Lens..~ rs
-              Lens.^? listAccessPreviewsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAccessPreviewsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAccessPreviews where
   type
@@ -138,8 +138,7 @@ instance Core.AWSRequest ListAccessPreviews where
           ListAccessPreviewsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "accessPreviews"
+            Prelude.<*> ( x Data..?> "accessPreviews"
                             Core..!@ Prelude.mempty
                         )
       )

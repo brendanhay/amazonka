@@ -358,13 +358,13 @@ instance Core.AWSPager DescribeLaunchTemplateVersions where
     | Core.stop
         ( rs
             Lens.^? describeLaunchTemplateVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeLaunchTemplateVersionsResponse_launchTemplateVersions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -372,8 +372,8 @@ instance Core.AWSPager DescribeLaunchTemplateVersions where
           rq
             Prelude.& describeLaunchTemplateVersions_nextToken
               Lens..~ rs
-              Lens.^? describeLaunchTemplateVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeLaunchTemplateVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -388,8 +388,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           DescribeLaunchTemplateVersionsResponse'
-            Prelude.<$> ( x
-                            Data..@? "launchTemplateVersionSet"
+            Prelude.<$> ( x Data..@? "launchTemplateVersionSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

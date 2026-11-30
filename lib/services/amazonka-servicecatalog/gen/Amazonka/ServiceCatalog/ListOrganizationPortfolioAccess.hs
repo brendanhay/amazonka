@@ -183,13 +183,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listOrganizationPortfolioAccessResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOrganizationPortfolioAccessResponse_organizationNodes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -197,8 +197,8 @@ instance
           rq
             Prelude.& listOrganizationPortfolioAccess_pageToken
               Lens..~ rs
-              Lens.^? listOrganizationPortfolioAccessResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listOrganizationPortfolioAccessResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -214,8 +214,7 @@ instance
       ( \s h x ->
           ListOrganizationPortfolioAccessResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "OrganizationNodes"
+            Prelude.<*> ( x Data..?> "OrganizationNodes"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

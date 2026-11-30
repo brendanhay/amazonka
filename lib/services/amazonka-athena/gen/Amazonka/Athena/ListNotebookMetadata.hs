@@ -125,8 +125,7 @@ instance Core.AWSRequest ListNotebookMetadata where
       ( \s h x ->
           ListNotebookMetadataResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "NotebookMetadataList"
+            Prelude.<*> ( x Data..?> "NotebookMetadataList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

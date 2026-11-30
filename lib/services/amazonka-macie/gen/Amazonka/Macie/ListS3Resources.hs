@@ -122,13 +122,13 @@ instance Core.AWSPager ListS3Resources where
     | Core.stop
         ( rs
             Lens.^? listS3ResourcesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listS3ResourcesResponse_s3Resources
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -136,8 +136,8 @@ instance Core.AWSPager ListS3Resources where
           rq
             Prelude.& listS3Resources_nextToken
               Lens..~ rs
-              Lens.^? listS3ResourcesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listS3ResourcesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListS3Resources where
   type

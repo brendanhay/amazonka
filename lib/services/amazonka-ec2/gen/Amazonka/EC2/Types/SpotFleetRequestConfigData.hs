@@ -756,13 +756,11 @@ instance Data.FromXML SpotFleetRequestConfigData where
       Prelude.<*> (x Data..@? "fulfilledCapacity")
       Prelude.<*> (x Data..@? "instanceInterruptionBehavior")
       Prelude.<*> (x Data..@? "instancePoolsToUseCount")
-      Prelude.<*> ( x
-                      Data..@? "launchSpecifications"
+      Prelude.<*> ( x Data..@? "launchSpecifications"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "launchTemplateConfigs"
+      Prelude.<*> ( x Data..@? "launchTemplateConfigs"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
@@ -775,8 +773,7 @@ instance Data.FromXML SpotFleetRequestConfigData where
       Prelude.<*> (x Data..@? "spotMaintenanceStrategies")
       Prelude.<*> (x Data..@? "spotMaxTotalPrice")
       Prelude.<*> (x Data..@? "spotPrice")
-      Prelude.<*> ( x
-                      Data..@? "TagSpecification"
+      Prelude.<*> ( x Data..@? "TagSpecification"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

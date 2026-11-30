@@ -140,13 +140,13 @@ instance Core.AWSPager GetConnections where
     | Core.stop
         ( rs
             Lens.^? getConnectionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getConnectionsResponse_connectionList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -154,8 +154,7 @@ instance Core.AWSPager GetConnections where
           rq
             Prelude.& getConnections_nextToken
               Lens..~ rs
-              Lens.^? getConnectionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getConnectionsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetConnections where
   type

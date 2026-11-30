@@ -189,20 +189,18 @@ instance Core.AWSPager ListGroups where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listGroupsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listGroupsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listGroupsResponse_groupIdentifiers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listGroupsResponse_groups
-            Prelude.. Lens._Just
+            Lens.^? listGroupsResponse_groups Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -210,8 +208,7 @@ instance Core.AWSPager ListGroups where
           rq
             Prelude.& listGroups_nextToken
               Lens..~ rs
-              Lens.^? listGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listGroupsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGroups where
   type AWSResponse ListGroups = ListGroupsResponse
@@ -221,8 +218,7 @@ instance Core.AWSRequest ListGroups where
     Response.receiveJSON
       ( \s h x ->
           ListGroupsResponse'
-            Prelude.<$> ( x
-                            Data..?> "GroupIdentifiers"
+            Prelude.<$> ( x Data..?> "GroupIdentifiers"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Groups" Core..!@ Prelude.mempty)

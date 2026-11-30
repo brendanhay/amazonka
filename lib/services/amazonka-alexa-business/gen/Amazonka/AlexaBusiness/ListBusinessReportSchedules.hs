@@ -99,13 +99,13 @@ instance Core.AWSPager ListBusinessReportSchedules where
     | Core.stop
         ( rs
             Lens.^? listBusinessReportSchedulesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBusinessReportSchedulesResponse_businessReportSchedules
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +113,8 @@ instance Core.AWSPager ListBusinessReportSchedules where
           rq
             Prelude.& listBusinessReportSchedules_nextToken
               Lens..~ rs
-              Lens.^? listBusinessReportSchedulesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBusinessReportSchedulesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBusinessReportSchedules where
   type
@@ -126,8 +126,7 @@ instance Core.AWSRequest ListBusinessReportSchedules where
     Response.receiveJSON
       ( \s h x ->
           ListBusinessReportSchedulesResponse'
-            Prelude.<$> ( x
-                            Data..?> "BusinessReportSchedules"
+            Prelude.<$> ( x Data..?> "BusinessReportSchedules"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

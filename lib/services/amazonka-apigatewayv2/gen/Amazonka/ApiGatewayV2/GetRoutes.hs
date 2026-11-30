@@ -106,14 +106,12 @@ instance Core.AWSPager GetRoutes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getRoutesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getRoutesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getRoutesResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getRoutesResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -121,8 +119,7 @@ instance Core.AWSPager GetRoutes where
           rq
             Prelude.& getRoutes_nextToken
               Lens..~ rs
-              Lens.^? getRoutesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getRoutesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetRoutes where
   type AWSResponse GetRoutes = GetRoutesResponse

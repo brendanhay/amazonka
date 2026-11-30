@@ -147,8 +147,7 @@ instance Core.AWSRequest DescribeImageAttribute where
     Response.receiveXML
       ( \s h x ->
           DescribeImageAttributeResponse'
-            Prelude.<$> ( x
-                            Data..@? "blockDeviceMapping"
+            Prelude.<$> ( x Data..@? "blockDeviceMapping"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )
@@ -158,8 +157,7 @@ instance Core.AWSRequest DescribeImageAttribute where
             Prelude.<*> (x Data..@? "imdsSupport")
             Prelude.<*> (x Data..@? "kernel")
             Prelude.<*> (x Data..@? "lastLaunchedTime")
-            Prelude.<*> ( x
-                            Data..@? "launchPermission"
+            Prelude.<*> ( x Data..@? "launchPermission"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

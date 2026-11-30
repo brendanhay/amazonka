@@ -110,13 +110,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listAssociatedRoute53HealthChecksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAssociatedRoute53HealthChecksResponse_healthCheckIds
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -124,8 +124,8 @@ instance
           rq
             Prelude.& listAssociatedRoute53HealthChecks_nextToken
               Lens..~ rs
-              Lens.^? listAssociatedRoute53HealthChecksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAssociatedRoute53HealthChecksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

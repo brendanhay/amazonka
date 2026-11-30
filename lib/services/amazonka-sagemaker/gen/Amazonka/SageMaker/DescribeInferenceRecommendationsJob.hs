@@ -108,8 +108,7 @@ instance
       ( \s h x ->
           DescribeInferenceRecommendationsJobResponse'
             Prelude.<$> (x Data..?> "CompletionTime")
-            Prelude.<*> ( x
-                            Data..?> "EndpointPerformances"
+            Prelude.<*> ( x Data..?> "EndpointPerformances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "FailureReason")

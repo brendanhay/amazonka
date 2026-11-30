@@ -240,8 +240,7 @@ instance Core.AWSRequest DisassociateResourceShare where
       ( \s h x ->
           DisassociateResourceShareResponse'
             Prelude.<$> (x Data..?> "clientToken")
-            Prelude.<*> ( x
-                            Data..?> "resourceShareAssociations"
+            Prelude.<*> ( x Data..?> "resourceShareAssociations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

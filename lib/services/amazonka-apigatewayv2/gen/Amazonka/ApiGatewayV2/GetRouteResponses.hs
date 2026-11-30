@@ -119,13 +119,12 @@ instance Core.AWSPager GetRouteResponses where
     | Core.stop
         ( rs
             Lens.^? getRouteResponsesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? getRouteResponsesResponse_items
-            Prelude.. Lens._Just
+            Lens.^? getRouteResponsesResponse_items Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -133,8 +132,8 @@ instance Core.AWSPager GetRouteResponses where
           rq
             Prelude.& getRouteResponses_nextToken
               Lens..~ rs
-              Lens.^? getRouteResponsesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getRouteResponsesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetRouteResponses where
   type

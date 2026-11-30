@@ -122,8 +122,7 @@ instance Core.AWSRequest UpdateLiveSource where
           UpdateLiveSourceResponse'
             Prelude.<$> (x Data..?> "Arn")
             Prelude.<*> (x Data..?> "CreationTime")
-            Prelude.<*> ( x
-                            Data..?> "HttpPackageConfigurations"
+            Prelude.<*> ( x Data..?> "HttpPackageConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "LastModifiedTime")

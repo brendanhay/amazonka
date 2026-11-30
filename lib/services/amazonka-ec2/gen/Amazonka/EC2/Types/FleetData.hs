@@ -365,13 +365,11 @@ instance Data.FromXML FleetData where
       Prelude.<*> (x Data..@? "fleetState")
       Prelude.<*> (x Data..@? "fulfilledCapacity")
       Prelude.<*> (x Data..@? "fulfilledOnDemandCapacity")
-      Prelude.<*> ( x
-                      Data..@? "fleetInstanceSet"
+      Prelude.<*> ( x Data..@? "fleetInstanceSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )
-      Prelude.<*> ( x
-                      Data..@? "launchTemplateConfigs"
+      Prelude.<*> ( x Data..@? "launchTemplateConfigs"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

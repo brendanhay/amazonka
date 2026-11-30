@@ -97,14 +97,13 @@ instance Core.AWSPager GetConnectors where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? getConnectorsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? getConnectorsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getConnectorsResponse_connectorList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +111,7 @@ instance Core.AWSPager GetConnectors where
           rq
             Prelude.& getConnectors_nextToken
               Lens..~ rs
-              Lens.^? getConnectorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getConnectorsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest GetConnectors where
   type

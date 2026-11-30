@@ -124,14 +124,14 @@ instance Core.AWSPager ListQueryExecutions where
     | Core.stop
         ( rs
             Lens.^? listQueryExecutionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listQueryExecutionsResponse_queryExecutionIds
-            Prelude.. Lens._Just
-            Prelude.. Lens.to Prelude.toList
+              Prelude.. Lens._Just
+              Prelude.. Lens.to Prelude.toList
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -139,8 +139,8 @@ instance Core.AWSPager ListQueryExecutions where
           rq
             Prelude.& listQueryExecutions_nextToken
               Lens..~ rs
-              Lens.^? listQueryExecutionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listQueryExecutionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListQueryExecutions where
   type

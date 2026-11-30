@@ -167,14 +167,12 @@ instance Core.AWSPager ListIndexes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listIndexesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listIndexesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listIndexesResponse_indexes
-            Prelude.. Lens._Just
+            Lens.^? listIndexesResponse_indexes Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -182,8 +180,7 @@ instance Core.AWSPager ListIndexes where
           rq
             Prelude.& listIndexes_nextToken
               Lens..~ rs
-              Lens.^? listIndexesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listIndexesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListIndexes where
   type AWSResponse ListIndexes = ListIndexesResponse

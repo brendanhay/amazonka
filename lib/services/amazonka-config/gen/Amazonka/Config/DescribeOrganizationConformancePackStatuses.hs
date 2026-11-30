@@ -132,13 +132,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? describeOrganizationConformancePackStatusesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeOrganizationConformancePackStatusesResponse_organizationConformancePackStatuses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -146,8 +146,8 @@ instance
           rq
             Prelude.& describeOrganizationConformancePackStatuses_nextToken
               Lens..~ rs
-              Lens.^? describeOrganizationConformancePackStatusesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeOrganizationConformancePackStatusesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -164,8 +164,7 @@ instance
       ( \s h x ->
           DescribeOrganizationConformancePackStatusesResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "OrganizationConformancePackStatuses"
+            Prelude.<*> ( x Data..?> "OrganizationConformancePackStatuses"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

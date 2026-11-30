@@ -95,13 +95,13 @@ instance Core.AWSPager ListOrganizations where
     | Core.stop
         ( rs
             Lens.^? listOrganizationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listOrganizationsResponse_organizationSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -109,8 +109,8 @@ instance Core.AWSPager ListOrganizations where
           rq
             Prelude.& listOrganizations_nextToken
               Lens..~ rs
-              Lens.^? listOrganizationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listOrganizationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListOrganizations where
   type
@@ -123,8 +123,7 @@ instance Core.AWSRequest ListOrganizations where
       ( \s h x ->
           ListOrganizationsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "OrganizationSummaries"
+            Prelude.<*> ( x Data..?> "OrganizationSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

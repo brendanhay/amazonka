@@ -151,8 +151,7 @@ instance Core.AWSRequest ListAppVersionResources where
           ListAppVersionResourcesResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "physicalResources"
+            Prelude.<*> ( x Data..?> "physicalResources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..:> "resolutionId")

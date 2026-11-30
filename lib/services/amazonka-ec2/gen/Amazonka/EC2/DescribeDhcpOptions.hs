@@ -205,13 +205,13 @@ instance Core.AWSPager DescribeDhcpOptions where
     | Core.stop
         ( rs
             Lens.^? describeDhcpOptionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeDhcpOptionsResponse_dhcpOptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -219,8 +219,8 @@ instance Core.AWSPager DescribeDhcpOptions where
           rq
             Prelude.& describeDhcpOptions_nextToken
               Lens..~ rs
-              Lens.^? describeDhcpOptionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeDhcpOptionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeDhcpOptions where
   type

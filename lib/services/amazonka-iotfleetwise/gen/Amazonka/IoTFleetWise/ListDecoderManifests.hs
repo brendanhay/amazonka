@@ -126,13 +126,13 @@ instance Core.AWSPager ListDecoderManifests where
     | Core.stop
         ( rs
             Lens.^? listDecoderManifestsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDecoderManifestsResponse_summaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +140,8 @@ instance Core.AWSPager ListDecoderManifests where
           rq
             Prelude.& listDecoderManifests_nextToken
               Lens..~ rs
-              Lens.^? listDecoderManifestsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDecoderManifestsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDecoderManifests where
   type

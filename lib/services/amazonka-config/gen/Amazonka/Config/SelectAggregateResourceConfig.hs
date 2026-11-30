@@ -156,13 +156,13 @@ instance Core.AWSPager SelectAggregateResourceConfig where
     | Core.stop
         ( rs
             Lens.^? selectAggregateResourceConfigResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? selectAggregateResourceConfigResponse_results
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -170,8 +170,8 @@ instance Core.AWSPager SelectAggregateResourceConfig where
           rq
             Prelude.& selectAggregateResourceConfig_nextToken
               Lens..~ rs
-              Lens.^? selectAggregateResourceConfigResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? selectAggregateResourceConfigResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

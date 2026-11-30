@@ -426,13 +426,13 @@ instance Core.AWSPager DescribeSecurityGroups where
     | Core.stop
         ( rs
             Lens.^? describeSecurityGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSecurityGroupsResponse_securityGroups
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -440,8 +440,8 @@ instance Core.AWSPager DescribeSecurityGroups where
           rq
             Prelude.& describeSecurityGroups_nextToken
               Lens..~ rs
-              Lens.^? describeSecurityGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSecurityGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSecurityGroups where
   type
@@ -454,8 +454,7 @@ instance Core.AWSRequest DescribeSecurityGroups where
       ( \s h x ->
           DescribeSecurityGroupsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "securityGroupInfo"
+            Prelude.<*> ( x Data..@? "securityGroupInfo"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

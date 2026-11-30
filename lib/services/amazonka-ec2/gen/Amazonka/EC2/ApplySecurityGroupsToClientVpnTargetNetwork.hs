@@ -144,8 +144,7 @@ instance
     Response.receiveXML
       ( \s h x ->
           ApplySecurityGroupsToClientVpnTargetNetworkResponse'
-            Prelude.<$> ( x
-                            Data..@? "securityGroupIds"
+            Prelude.<$> ( x Data..@? "securityGroupIds"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

@@ -100,13 +100,13 @@ instance Core.AWSPager ListWorkerConfigurations where
     | Core.stop
         ( rs
             Lens.^? listWorkerConfigurationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listWorkerConfigurationsResponse_workerConfigurations
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -114,8 +114,8 @@ instance Core.AWSPager ListWorkerConfigurations where
           rq
             Prelude.& listWorkerConfigurations_nextToken
               Lens..~ rs
-              Lens.^? listWorkerConfigurationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listWorkerConfigurationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListWorkerConfigurations where
   type
@@ -128,8 +128,7 @@ instance Core.AWSRequest ListWorkerConfigurations where
       ( \s h x ->
           ListWorkerConfigurationsResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "workerConfigurations"
+            Prelude.<*> ( x Data..?> "workerConfigurations"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

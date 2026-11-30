@@ -178,13 +178,13 @@ instance Core.AWSPager SearchProductsAsAdmin where
     | Core.stop
         ( rs
             Lens.^? searchProductsAsAdminResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchProductsAsAdminResponse_productViewDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -192,8 +192,8 @@ instance Core.AWSPager SearchProductsAsAdmin where
           rq
             Prelude.& searchProductsAsAdmin_pageToken
               Lens..~ rs
-              Lens.^? searchProductsAsAdminResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? searchProductsAsAdminResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchProductsAsAdmin where
   type
@@ -206,8 +206,7 @@ instance Core.AWSRequest SearchProductsAsAdmin where
       ( \s h x ->
           SearchProductsAsAdminResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "ProductViewDetails"
+            Prelude.<*> ( x Data..?> "ProductViewDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

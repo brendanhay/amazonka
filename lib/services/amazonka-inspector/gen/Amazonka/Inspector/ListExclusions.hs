@@ -125,7 +125,7 @@ instance Core.AWSPager ListExclusions where
     | Core.stop
         ( rs
             Lens.^? listExclusionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -136,8 +136,7 @@ instance Core.AWSPager ListExclusions where
           rq
             Prelude.& listExclusions_nextToken
               Lens..~ rs
-              Lens.^? listExclusionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listExclusionsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListExclusions where
   type

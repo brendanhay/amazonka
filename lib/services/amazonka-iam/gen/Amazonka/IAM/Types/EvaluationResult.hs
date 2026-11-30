@@ -240,26 +240,22 @@ evaluationResult_evalDecision = Lens.lens (\EvaluationResult' {evalDecision} -> 
 instance Data.FromXML EvaluationResult where
   parseXML x =
     EvaluationResult'
-      Prelude.<$> ( x
-                      Data..@? "EvalDecisionDetails"
+      Prelude.<$> ( x Data..@? "EvalDecisionDetails"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLMap "entry" "key" "value")
                   )
       Prelude.<*> (x Data..@? "EvalResourceName")
-      Prelude.<*> ( x
-                      Data..@? "MatchedStatements"
+      Prelude.<*> ( x Data..@? "MatchedStatements"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "MissingContextValues"
+      Prelude.<*> ( x Data..@? "MissingContextValues"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
       Prelude.<*> (x Data..@? "OrganizationsDecisionDetail")
       Prelude.<*> (x Data..@? "PermissionsBoundaryDecisionDetail")
-      Prelude.<*> ( x
-                      Data..@? "ResourceSpecificResults"
+      Prelude.<*> ( x Data..@? "ResourceSpecificResults"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

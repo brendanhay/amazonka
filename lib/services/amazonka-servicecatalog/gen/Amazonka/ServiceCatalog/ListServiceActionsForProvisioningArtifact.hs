@@ -158,13 +158,13 @@ instance
     | Core.stop
         ( rs
             Lens.^? listServiceActionsForProvisioningArtifactResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listServiceActionsForProvisioningArtifactResponse_serviceActionSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -172,8 +172,8 @@ instance
           rq
             Prelude.& listServiceActionsForProvisioningArtifact_pageToken
               Lens..~ rs
-              Lens.^? listServiceActionsForProvisioningArtifactResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? listServiceActionsForProvisioningArtifactResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest
@@ -190,8 +190,7 @@ instance
       ( \s h x ->
           ListServiceActionsForProvisioningArtifactResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "ServiceActionSummaries"
+            Prelude.<*> ( x Data..?> "ServiceActionSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

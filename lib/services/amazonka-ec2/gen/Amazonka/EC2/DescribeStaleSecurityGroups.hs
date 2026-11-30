@@ -137,13 +137,13 @@ instance Core.AWSPager DescribeStaleSecurityGroups where
     | Core.stop
         ( rs
             Lens.^? describeStaleSecurityGroupsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeStaleSecurityGroupsResponse_staleSecurityGroupSet
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -151,8 +151,8 @@ instance Core.AWSPager DescribeStaleSecurityGroups where
           rq
             Prelude.& describeStaleSecurityGroups_nextToken
               Lens..~ rs
-              Lens.^? describeStaleSecurityGroupsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeStaleSecurityGroupsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeStaleSecurityGroups where
   type
@@ -165,8 +165,7 @@ instance Core.AWSRequest DescribeStaleSecurityGroups where
       ( \s h x ->
           DescribeStaleSecurityGroupsResponse'
             Prelude.<$> (x Data..@? "nextToken")
-            Prelude.<*> ( x
-                            Data..@? "staleSecurityGroupSet"
+            Prelude.<*> ( x Data..@? "staleSecurityGroupSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

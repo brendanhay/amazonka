@@ -107,8 +107,7 @@ instance Core.AWSRequest GetDevicePosition where
           GetDevicePositionResponse'
             Prelude.<$> (x Data..?> "Accuracy")
             Prelude.<*> (x Data..?> "DeviceId")
-            Prelude.<*> ( x
-                            Data..?> "PositionProperties"
+            Prelude.<*> ( x Data..?> "PositionProperties"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
@@ -222,8 +221,7 @@ newGetDevicePositionResponse
         positionProperties = Prelude.Nothing,
         httpStatus = pHttpStatus_,
         position =
-          Data._Sensitive
-            Prelude.. Lens.coerced
+          Data._Sensitive Prelude.. Lens.coerced
             Lens.# pPosition_,
         receivedTime = Data._Time Lens.# pReceivedTime_,
         sampleTime = Data._Time Lens.# pSampleTime_

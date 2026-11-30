@@ -195,8 +195,7 @@ instance Core.AWSRequest ListHostedZonesByVPC where
           ListHostedZonesByVPCResponse'
             Prelude.<$> (x Data..@? "NextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..@? "HostedZoneSummaries"
+            Prelude.<*> ( x Data..@? "HostedZoneSummaries"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Data.parseXMLList "HostedZoneSummary"
                         )

@@ -136,13 +136,13 @@ instance Core.AWSPager ScanProvisionedProducts where
     | Core.stop
         ( rs
             Lens.^? scanProvisionedProductsResponse_nextPageToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? scanProvisionedProductsResponse_provisionedProducts
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +150,8 @@ instance Core.AWSPager ScanProvisionedProducts where
           rq
             Prelude.& scanProvisionedProducts_pageToken
               Lens..~ rs
-              Lens.^? scanProvisionedProductsResponse_nextPageToken
-              Prelude.. Lens._Just
+                Lens.^? scanProvisionedProductsResponse_nextPageToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ScanProvisionedProducts where
   type
@@ -164,8 +164,7 @@ instance Core.AWSRequest ScanProvisionedProducts where
       ( \s h x ->
           ScanProvisionedProductsResponse'
             Prelude.<$> (x Data..?> "NextPageToken")
-            Prelude.<*> ( x
-                            Data..?> "ProvisionedProducts"
+            Prelude.<*> ( x Data..?> "ProvisionedProducts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

@@ -212,8 +212,7 @@ instance Core.AWSRequest SearchAssociatedTranscripts where
     Response.receiveJSON
       ( \s h x ->
           SearchAssociatedTranscriptsResponse'
-            Prelude.<$> ( x
-                            Data..?> "associatedTranscripts"
+            Prelude.<$> ( x Data..?> "associatedTranscripts"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "botId")

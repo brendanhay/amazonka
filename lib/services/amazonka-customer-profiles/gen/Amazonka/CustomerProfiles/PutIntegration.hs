@@ -175,8 +175,7 @@ instance Core.AWSRequest PutIntegration where
           PutIntegrationResponse'
             Prelude.<$> (x Data..?> "IsUnstructured")
             Prelude.<*> (x Data..?> "ObjectTypeName")
-            Prelude.<*> ( x
-                            Data..?> "ObjectTypeNames"
+            Prelude.<*> ( x Data..?> "ObjectTypeNames"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "Tags" Core..!@ Prelude.mempty)

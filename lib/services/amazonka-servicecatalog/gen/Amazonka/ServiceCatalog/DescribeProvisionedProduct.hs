@@ -153,8 +153,7 @@ instance Core.AWSRequest DescribeProvisionedProduct where
     Response.receiveJSON
       ( \s h x ->
           DescribeProvisionedProductResponse'
-            Prelude.<$> ( x
-                            Data..?> "CloudWatchDashboards"
+            Prelude.<$> ( x Data..?> "CloudWatchDashboards"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "ProvisionedProductDetail")

@@ -171,14 +171,12 @@ instance Core.AWSPager ListGroups where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listGroupsResponse_isTruncated
-            Prelude.. Lens._Just
+            Lens.^? listGroupsResponse_isTruncated Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.isNothing
         ( rs
-            Lens.^? listGroupsResponse_marker
-            Prelude.. Lens._Just
+            Lens.^? listGroupsResponse_marker Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -186,8 +184,7 @@ instance Core.AWSPager ListGroups where
           rq
             Prelude.& listGroups_marker
               Lens..~ rs
-              Lens.^? listGroupsResponse_marker
-              Prelude.. Lens._Just
+                Lens.^? listGroupsResponse_marker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListGroups where
   type AWSResponse ListGroups = ListGroupsResponse

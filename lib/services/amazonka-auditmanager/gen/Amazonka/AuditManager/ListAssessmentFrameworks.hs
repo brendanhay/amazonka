@@ -115,8 +115,7 @@ instance Core.AWSRequest ListAssessmentFrameworks where
     Response.receiveJSON
       ( \s h x ->
           ListAssessmentFrameworksResponse'
-            Prelude.<$> ( x
-                            Data..?> "frameworkMetadataList"
+            Prelude.<$> ( x Data..?> "frameworkMetadataList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

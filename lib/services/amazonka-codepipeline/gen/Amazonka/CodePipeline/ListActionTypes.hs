@@ -112,7 +112,7 @@ instance Core.AWSPager ListActionTypes where
     | Core.stop
         ( rs
             Lens.^? listActionTypesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
@@ -123,8 +123,8 @@ instance Core.AWSPager ListActionTypes where
           rq
             Prelude.& listActionTypes_nextToken
               Lens..~ rs
-              Lens.^? listActionTypesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listActionTypesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListActionTypes where
   type

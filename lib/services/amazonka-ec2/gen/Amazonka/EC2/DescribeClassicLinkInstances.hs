@@ -215,13 +215,13 @@ instance Core.AWSPager DescribeClassicLinkInstances where
     | Core.stop
         ( rs
             Lens.^? describeClassicLinkInstancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeClassicLinkInstancesResponse_instances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -229,8 +229,8 @@ instance Core.AWSPager DescribeClassicLinkInstances where
           rq
             Prelude.& describeClassicLinkInstances_nextToken
               Lens..~ rs
-              Lens.^? describeClassicLinkInstancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeClassicLinkInstancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeClassicLinkInstances where
   type

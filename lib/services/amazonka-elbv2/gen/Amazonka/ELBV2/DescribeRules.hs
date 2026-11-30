@@ -116,13 +116,12 @@ instance Core.AWSPager DescribeRules where
     | Core.stop
         ( rs
             Lens.^? describeRulesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeRulesResponse_rules
-            Prelude.. Lens._Just
+            Lens.^? describeRulesResponse_rules Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -130,8 +129,7 @@ instance Core.AWSPager DescribeRules where
           rq
             Prelude.& describeRules_marker
               Lens..~ rs
-              Lens.^? describeRulesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? describeRulesResponse_nextMarker Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeRules where
   type

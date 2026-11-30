@@ -227,8 +227,7 @@ instance Core.AWSRequest DescribeType where
             Prelude.<*> (x Data..@? "ProvisioningType")
             Prelude.<*> (x Data..@? "PublicVersionNumber")
             Prelude.<*> (x Data..@? "PublisherId")
-            Prelude.<*> ( x
-                            Data..@? "RequiredActivatedTypes"
+            Prelude.<*> ( x Data..@? "RequiredActivatedTypes"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

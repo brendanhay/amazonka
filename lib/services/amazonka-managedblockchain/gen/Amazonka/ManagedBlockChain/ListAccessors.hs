@@ -98,14 +98,12 @@ instance Core.AWSPager ListAccessors where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listAccessorsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listAccessorsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listAccessorsResponse_accessors
-            Prelude.. Lens._Just
+            Lens.^? listAccessorsResponse_accessors Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -113,8 +111,7 @@ instance Core.AWSPager ListAccessors where
           rq
             Prelude.& listAccessors_nextToken
               Lens..~ rs
-              Lens.^? listAccessorsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAccessorsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAccessors where
   type

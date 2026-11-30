@@ -118,13 +118,13 @@ instance Core.AWSPager SearchDataSets where
     | Core.stop
         ( rs
             Lens.^? searchDataSetsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? searchDataSetsResponse_dataSetSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -132,8 +132,7 @@ instance Core.AWSPager SearchDataSets where
           rq
             Prelude.& searchDataSets_nextToken
               Lens..~ rs
-              Lens.^? searchDataSetsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? searchDataSetsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest SearchDataSets where
   type
@@ -145,8 +144,7 @@ instance Core.AWSRequest SearchDataSets where
     Response.receiveJSON
       ( \s h x ->
           SearchDataSetsResponse'
-            Prelude.<$> ( x
-                            Data..?> "DataSetSummaries"
+            Prelude.<$> ( x Data..?> "DataSetSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -141,13 +141,13 @@ instance Core.AWSPager DescribeServiceUpdates where
     | Core.stop
         ( rs
             Lens.^? describeServiceUpdatesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeServiceUpdatesResponse_serviceUpdates
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -155,8 +155,8 @@ instance Core.AWSPager DescribeServiceUpdates where
           rq
             Prelude.& describeServiceUpdates_nextToken
               Lens..~ rs
-              Lens.^? describeServiceUpdatesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeServiceUpdatesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeServiceUpdates where
   type

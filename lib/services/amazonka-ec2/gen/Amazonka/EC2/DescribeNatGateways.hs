@@ -194,13 +194,13 @@ instance Core.AWSPager DescribeNatGateways where
     | Core.stop
         ( rs
             Lens.^? describeNatGatewaysResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeNatGatewaysResponse_natGateways
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -208,8 +208,8 @@ instance Core.AWSPager DescribeNatGateways where
           rq
             Prelude.& describeNatGateways_nextToken
               Lens..~ rs
-              Lens.^? describeNatGatewaysResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeNatGatewaysResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeNatGateways where
   type

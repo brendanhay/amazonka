@@ -898,8 +898,7 @@ instance Data.FromXML CacheCluster where
                       Prelude.>>= Core.may (Data.parseXMLList "CacheNode")
                   )
       Prelude.<*> (x Data..@? "CacheParameterGroup")
-      Prelude.<*> ( x
-                      Data..@? "CacheSecurityGroups"
+      Prelude.<*> ( x Data..@? "CacheSecurityGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "CacheSecurityGroup")
                   )
@@ -909,8 +908,7 @@ instance Data.FromXML CacheCluster where
       Prelude.<*> (x Data..@? "Engine")
       Prelude.<*> (x Data..@? "EngineVersion")
       Prelude.<*> (x Data..@? "IpDiscovery")
-      Prelude.<*> ( x
-                      Data..@? "LogDeliveryConfigurations"
+      Prelude.<*> ( x Data..@? "LogDeliveryConfigurations"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may
                         (Data.parseXMLList "LogDeliveryConfiguration")

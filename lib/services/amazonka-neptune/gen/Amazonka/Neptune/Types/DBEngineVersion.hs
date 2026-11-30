@@ -190,26 +190,22 @@ instance Data.FromXML DBEngineVersion where
       Prelude.<*> (x Data..@? "DefaultCharacterSet")
       Prelude.<*> (x Data..@? "Engine")
       Prelude.<*> (x Data..@? "EngineVersion")
-      Prelude.<*> ( x
-                      Data..@? "ExportableLogTypes"
+      Prelude.<*> ( x Data..@? "ExportableLogTypes"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )
-      Prelude.<*> ( x
-                      Data..@? "SupportedCharacterSets"
+      Prelude.<*> ( x Data..@? "SupportedCharacterSets"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "CharacterSet")
                   )
-      Prelude.<*> ( x
-                      Data..@? "SupportedTimezones"
+      Prelude.<*> ( x Data..@? "SupportedTimezones"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "Timezone")
                   )
       Prelude.<*> (x Data..@? "SupportsGlobalDatabases")
       Prelude.<*> (x Data..@? "SupportsLogExportsToCloudwatchLogs")
       Prelude.<*> (x Data..@? "SupportsReadReplica")
-      Prelude.<*> ( x
-                      Data..@? "ValidUpgradeTarget"
+      Prelude.<*> ( x Data..@? "ValidUpgradeTarget"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "UpgradeTarget")
                   )

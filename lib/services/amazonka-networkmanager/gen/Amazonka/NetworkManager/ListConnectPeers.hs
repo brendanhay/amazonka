@@ -113,13 +113,13 @@ instance Core.AWSPager ListConnectPeers where
     | Core.stop
         ( rs
             Lens.^? listConnectPeersResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listConnectPeersResponse_connectPeers
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -127,8 +127,8 @@ instance Core.AWSPager ListConnectPeers where
           rq
             Prelude.& listConnectPeers_nextToken
               Lens..~ rs
-              Lens.^? listConnectPeersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listConnectPeersResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListConnectPeers where
   type

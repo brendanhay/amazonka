@@ -121,13 +121,13 @@ instance Core.AWSPager ListEmailIdentities where
     | Core.stop
         ( rs
             Lens.^? listEmailIdentitiesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listEmailIdentitiesResponse_emailIdentities
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -135,8 +135,8 @@ instance Core.AWSPager ListEmailIdentities where
           rq
             Prelude.& listEmailIdentities_nextToken
               Lens..~ rs
-              Lens.^? listEmailIdentitiesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listEmailIdentitiesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListEmailIdentities where
   type
@@ -148,8 +148,7 @@ instance Core.AWSRequest ListEmailIdentities where
     Response.receiveJSON
       ( \s h x ->
           ListEmailIdentitiesResponse'
-            Prelude.<$> ( x
-                            Data..?> "EmailIdentities"
+            Prelude.<$> ( x Data..?> "EmailIdentities"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

@@ -97,14 +97,13 @@ instance Core.AWSPager ListBrokers where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listBrokersResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listBrokersResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listBrokersResponse_brokerSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -112,8 +111,7 @@ instance Core.AWSPager ListBrokers where
           rq
             Prelude.& listBrokers_nextToken
               Lens..~ rs
-              Lens.^? listBrokersResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listBrokersResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListBrokers where
   type AWSResponse ListBrokers = ListBrokersResponse
@@ -123,8 +121,7 @@ instance Core.AWSRequest ListBrokers where
     Response.receiveJSON
       ( \s h x ->
           ListBrokersResponse'
-            Prelude.<$> ( x
-                            Data..?> "brokerSummaries"
+            Prelude.<$> ( x Data..?> "brokerSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

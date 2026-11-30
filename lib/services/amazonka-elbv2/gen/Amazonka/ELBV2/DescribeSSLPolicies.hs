@@ -126,13 +126,13 @@ instance Core.AWSPager DescribeSSLPolicies where
     | Core.stop
         ( rs
             Lens.^? describeSSLPoliciesResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSSLPoliciesResponse_sslPolicies
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -140,8 +140,8 @@ instance Core.AWSPager DescribeSSLPolicies where
           rq
             Prelude.& describeSSLPolicies_marker
               Lens..~ rs
-              Lens.^? describeSSLPoliciesResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? describeSSLPoliciesResponse_nextMarker
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSSLPolicies where
   type

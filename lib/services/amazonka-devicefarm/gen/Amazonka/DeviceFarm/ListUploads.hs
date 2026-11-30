@@ -312,14 +312,12 @@ instance Core.AWSPager ListUploads where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listUploadsResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listUploadsResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listUploadsResponse_uploads
-            Prelude.. Lens._Just
+            Lens.^? listUploadsResponse_uploads Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -327,8 +325,7 @@ instance Core.AWSPager ListUploads where
           rq
             Prelude.& listUploads_nextToken
               Lens..~ rs
-              Lens.^? listUploadsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listUploadsResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUploads where
   type AWSResponse ListUploads = ListUploadsResponse

@@ -143,13 +143,13 @@ instance Core.AWSPager ListCustomRoutingPortMappings where
     | Core.stop
         ( rs
             Lens.^? listCustomRoutingPortMappingsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCustomRoutingPortMappingsResponse_portMappings
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -157,8 +157,8 @@ instance Core.AWSPager ListCustomRoutingPortMappings where
           rq
             Prelude.& listCustomRoutingPortMappings_nextToken
               Lens..~ rs
-              Lens.^? listCustomRoutingPortMappingsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCustomRoutingPortMappingsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance
   Core.AWSRequest

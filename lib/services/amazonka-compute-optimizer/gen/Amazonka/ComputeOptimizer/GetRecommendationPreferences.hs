@@ -182,13 +182,13 @@ instance Core.AWSPager GetRecommendationPreferences where
     | Core.stop
         ( rs
             Lens.^? getRecommendationPreferencesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getRecommendationPreferencesResponse_recommendationPreferencesDetails
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -196,8 +196,8 @@ instance Core.AWSPager GetRecommendationPreferences where
           rq
             Prelude.& getRecommendationPreferences_nextToken
               Lens..~ rs
-              Lens.^? getRecommendationPreferencesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getRecommendationPreferencesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetRecommendationPreferences where
   type
@@ -210,8 +210,7 @@ instance Core.AWSRequest GetRecommendationPreferences where
       ( \s h x ->
           GetRecommendationPreferencesResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "recommendationPreferencesDetails"
+            Prelude.<*> ( x Data..?> "recommendationPreferencesDetails"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

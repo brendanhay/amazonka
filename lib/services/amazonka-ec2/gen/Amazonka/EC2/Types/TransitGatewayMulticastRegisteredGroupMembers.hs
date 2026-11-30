@@ -82,8 +82,7 @@ instance
   parseXML x =
     TransitGatewayMulticastRegisteredGroupMembers'
       Prelude.<$> (x Data..@? "groupIpAddress")
-      Prelude.<*> ( x
-                      Data..@? "registeredNetworkInterfaceIds"
+      Prelude.<*> ( x Data..@? "registeredNetworkInterfaceIds"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

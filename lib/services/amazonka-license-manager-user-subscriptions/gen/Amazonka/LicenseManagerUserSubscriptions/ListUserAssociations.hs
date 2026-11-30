@@ -131,13 +131,13 @@ instance Core.AWSPager ListUserAssociations where
     | Core.stop
         ( rs
             Lens.^? listUserAssociationsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listUserAssociationsResponse_instanceUserSummaries
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -145,8 +145,8 @@ instance Core.AWSPager ListUserAssociations where
           rq
             Prelude.& listUserAssociations_nextToken
               Lens..~ rs
-              Lens.^? listUserAssociationsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listUserAssociationsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListUserAssociations where
   type
@@ -158,8 +158,7 @@ instance Core.AWSRequest ListUserAssociations where
     Response.receiveJSON
       ( \s h x ->
           ListUserAssociationsResponse'
-            Prelude.<$> ( x
-                            Data..?> "InstanceUserSummaries"
+            Prelude.<$> ( x Data..?> "InstanceUserSummaries"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

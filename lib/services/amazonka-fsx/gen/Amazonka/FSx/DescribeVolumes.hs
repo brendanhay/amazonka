@@ -111,13 +111,12 @@ instance Core.AWSPager DescribeVolumes where
     | Core.stop
         ( rs
             Lens.^? describeVolumesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? describeVolumesResponse_volumes
-            Prelude.. Lens._Just
+            Lens.^? describeVolumesResponse_volumes Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -125,8 +124,8 @@ instance Core.AWSPager DescribeVolumes where
           rq
             Prelude.& describeVolumes_nextToken
               Lens..~ rs
-              Lens.^? describeVolumesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeVolumesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeVolumes where
   type

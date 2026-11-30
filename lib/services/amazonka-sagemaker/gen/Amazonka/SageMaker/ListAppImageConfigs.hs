@@ -189,13 +189,13 @@ instance Core.AWSPager ListAppImageConfigs where
     | Core.stop
         ( rs
             Lens.^? listAppImageConfigsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listAppImageConfigsResponse_appImageConfigs
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -203,8 +203,8 @@ instance Core.AWSPager ListAppImageConfigs where
           rq
             Prelude.& listAppImageConfigs_nextToken
               Lens..~ rs
-              Lens.^? listAppImageConfigsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listAppImageConfigsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListAppImageConfigs where
   type
@@ -216,8 +216,7 @@ instance Core.AWSRequest ListAppImageConfigs where
     Response.receiveJSON
       ( \s h x ->
           ListAppImageConfigsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AppImageConfigs"
+            Prelude.<$> ( x Data..?> "AppImageConfigs"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

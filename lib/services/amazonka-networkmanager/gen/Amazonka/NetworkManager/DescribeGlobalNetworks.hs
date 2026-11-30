@@ -106,13 +106,13 @@ instance Core.AWSPager DescribeGlobalNetworks where
     | Core.stop
         ( rs
             Lens.^? describeGlobalNetworksResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeGlobalNetworksResponse_globalNetworks
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -120,8 +120,8 @@ instance Core.AWSPager DescribeGlobalNetworks where
           rq
             Prelude.& describeGlobalNetworks_nextToken
               Lens..~ rs
-              Lens.^? describeGlobalNetworksResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeGlobalNetworksResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeGlobalNetworks where
   type

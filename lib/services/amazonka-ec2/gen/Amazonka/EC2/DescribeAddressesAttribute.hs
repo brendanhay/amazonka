@@ -140,13 +140,13 @@ instance Core.AWSPager DescribeAddressesAttribute where
     | Core.stop
         ( rs
             Lens.^? describeAddressesAttributeResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAddressesAttributeResponse_addresses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -154,8 +154,8 @@ instance Core.AWSPager DescribeAddressesAttribute where
           rq
             Prelude.& describeAddressesAttribute_nextToken
               Lens..~ rs
-              Lens.^? describeAddressesAttributeResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAddressesAttributeResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAddressesAttribute where
   type

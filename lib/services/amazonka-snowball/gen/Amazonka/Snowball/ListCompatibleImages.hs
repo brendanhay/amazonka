@@ -106,13 +106,13 @@ instance Core.AWSPager ListCompatibleImages where
     | Core.stop
         ( rs
             Lens.^? listCompatibleImagesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCompatibleImagesResponse_compatibleImages
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -120,8 +120,8 @@ instance Core.AWSPager ListCompatibleImages where
           rq
             Prelude.& listCompatibleImages_nextToken
               Lens..~ rs
-              Lens.^? listCompatibleImagesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCompatibleImagesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCompatibleImages where
   type
@@ -133,8 +133,7 @@ instance Core.AWSRequest ListCompatibleImages where
     Response.receiveJSON
       ( \s h x ->
           ListCompatibleImagesResponse'
-            Prelude.<$> ( x
-                            Data..?> "CompatibleImages"
+            Prelude.<$> ( x Data..?> "CompatibleImages"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

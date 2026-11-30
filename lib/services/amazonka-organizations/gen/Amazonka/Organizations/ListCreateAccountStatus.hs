@@ -159,13 +159,13 @@ instance Core.AWSPager ListCreateAccountStatus where
     | Core.stop
         ( rs
             Lens.^? listCreateAccountStatusResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listCreateAccountStatusResponse_createAccountStatuses
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -173,8 +173,8 @@ instance Core.AWSPager ListCreateAccountStatus where
           rq
             Prelude.& listCreateAccountStatus_nextToken
               Lens..~ rs
-              Lens.^? listCreateAccountStatusResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listCreateAccountStatusResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListCreateAccountStatus where
   type
@@ -186,8 +186,7 @@ instance Core.AWSRequest ListCreateAccountStatus where
     Response.receiveJSON
       ( \s h x ->
           ListCreateAccountStatusResponse'
-            Prelude.<$> ( x
-                            Data..?> "CreateAccountStatuses"
+            Prelude.<$> ( x Data..?> "CreateAccountStatuses"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

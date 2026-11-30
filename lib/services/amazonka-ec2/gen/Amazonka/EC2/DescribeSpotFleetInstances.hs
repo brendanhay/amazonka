@@ -136,13 +136,13 @@ instance Core.AWSPager DescribeSpotFleetInstances where
     | Core.stop
         ( rs
             Lens.^? describeSpotFleetInstancesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeSpotFleetInstancesResponse_activeInstances
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -150,8 +150,8 @@ instance Core.AWSPager DescribeSpotFleetInstances where
           rq
             Prelude.& describeSpotFleetInstances_nextToken
               Lens..~ rs
-              Lens.^? describeSpotFleetInstancesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeSpotFleetInstancesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeSpotFleetInstances where
   type
@@ -163,8 +163,7 @@ instance Core.AWSRequest DescribeSpotFleetInstances where
     Response.receiveXML
       ( \s h x ->
           DescribeSpotFleetInstancesResponse'
-            Prelude.<$> ( x
-                            Data..@? "activeInstanceSet"
+            Prelude.<$> ( x Data..@? "activeInstanceSet"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "item")
                         )

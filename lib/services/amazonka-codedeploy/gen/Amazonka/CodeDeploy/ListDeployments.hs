@@ -210,13 +210,13 @@ instance Core.AWSPager ListDeployments where
     | Core.stop
         ( rs
             Lens.^? listDeploymentsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listDeploymentsResponse_deployments
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -224,8 +224,8 @@ instance Core.AWSPager ListDeployments where
           rq
             Prelude.& listDeployments_nextToken
               Lens..~ rs
-              Lens.^? listDeploymentsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listDeploymentsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListDeployments where
   type

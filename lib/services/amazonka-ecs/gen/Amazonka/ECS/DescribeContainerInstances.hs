@@ -134,8 +134,7 @@ instance Core.AWSRequest DescribeContainerInstances where
     Response.receiveJSON
       ( \s h x ->
           DescribeContainerInstancesResponse'
-            Prelude.<$> ( x
-                            Data..?> "containerInstances"
+            Prelude.<$> ( x Data..?> "containerInstances"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "failures" Core..!@ Prelude.mempty)

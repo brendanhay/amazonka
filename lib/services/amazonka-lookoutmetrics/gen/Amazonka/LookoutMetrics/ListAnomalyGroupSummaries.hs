@@ -127,8 +127,7 @@ instance Core.AWSRequest ListAnomalyGroupSummaries where
       ( \s h x ->
           ListAnomalyGroupSummariesResponse'
             Prelude.<$> (x Data..?> "AnomalyGroupStatistics")
-            Prelude.<*> ( x
-                            Data..?> "AnomalyGroupSummaryList"
+            Prelude.<*> ( x Data..?> "AnomalyGroupSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

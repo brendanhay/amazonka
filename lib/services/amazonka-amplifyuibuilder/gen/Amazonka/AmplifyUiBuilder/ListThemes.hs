@@ -116,8 +116,7 @@ instance Core.AWSPager ListThemes where
   page rq rs
     | Core.stop
         ( rs
-            Lens.^? listThemesResponse_nextToken
-            Prelude.. Lens._Just
+            Lens.^? listThemesResponse_nextToken Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop (rs Lens.^. listThemesResponse_entities) =
@@ -127,8 +126,7 @@ instance Core.AWSPager ListThemes where
           rq
             Prelude.& listThemes_nextToken
               Lens..~ rs
-              Lens.^? listThemesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listThemesResponse_nextToken Prelude.. Lens._Just
 
 instance Core.AWSRequest ListThemes where
   type AWSResponse ListThemes = ListThemesResponse

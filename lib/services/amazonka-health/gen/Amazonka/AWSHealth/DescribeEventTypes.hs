@@ -141,13 +141,13 @@ instance Core.AWSPager DescribeEventTypes where
     | Core.stop
         ( rs
             Lens.^? describeEventTypesResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeEventTypesResponse_eventTypes
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -155,8 +155,8 @@ instance Core.AWSPager DescribeEventTypes where
           rq
             Prelude.& describeEventTypes_nextToken
               Lens..~ rs
-              Lens.^? describeEventTypesResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeEventTypesResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeEventTypes where
   type

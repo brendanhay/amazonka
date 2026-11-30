@@ -112,13 +112,13 @@ instance Core.AWSPager DescribeAutomationExecutions where
     | Core.stop
         ( rs
             Lens.^? describeAutomationExecutionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? describeAutomationExecutionsResponse_automationExecutionMetadataList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -126,8 +126,8 @@ instance Core.AWSPager DescribeAutomationExecutions where
           rq
             Prelude.& describeAutomationExecutions_nextToken
               Lens..~ rs
-              Lens.^? describeAutomationExecutionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? describeAutomationExecutionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest DescribeAutomationExecutions where
   type
@@ -139,8 +139,7 @@ instance Core.AWSRequest DescribeAutomationExecutions where
     Response.receiveJSON
       ( \s h x ->
           DescribeAutomationExecutionsResponse'
-            Prelude.<$> ( x
-                            Data..?> "AutomationExecutionMetadataList"
+            Prelude.<$> ( x Data..?> "AutomationExecutionMetadataList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

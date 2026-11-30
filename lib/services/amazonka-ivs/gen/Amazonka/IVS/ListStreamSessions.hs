@@ -113,8 +113,7 @@ instance Core.AWSRequest ListStreamSessions where
           ListStreamSessionsResponse'
             Prelude.<$> (x Data..?> "nextToken")
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))
-            Prelude.<*> ( x
-                            Data..?> "streamSessions"
+            Prelude.<*> ( x Data..?> "streamSessions"
                             Core..!@ Prelude.mempty
                         )
       )

@@ -120,13 +120,13 @@ instance Core.AWSPager GetServerDetails where
     | Core.stop
         ( rs
             Lens.^? getServerDetailsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getServerDetailsResponse_associatedApplications
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -134,8 +134,8 @@ instance Core.AWSPager GetServerDetails where
           rq
             Prelude.& getServerDetails_nextToken
               Lens..~ rs
-              Lens.^? getServerDetailsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getServerDetailsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetServerDetails where
   type
@@ -147,8 +147,7 @@ instance Core.AWSRequest GetServerDetails where
     Response.receiveJSON
       ( \s h x ->
           GetServerDetailsResponse'
-            Prelude.<$> ( x
-                            Data..?> "associatedApplications"
+            Prelude.<$> ( x Data..?> "associatedApplications"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "nextToken")

@@ -225,8 +225,7 @@ instance Data.FromXML GlobalReplicationGroup where
       Prelude.<*> (x Data..@? "ClusterEnabled")
       Prelude.<*> (x Data..@? "Engine")
       Prelude.<*> (x Data..@? "EngineVersion")
-      Prelude.<*> ( x
-                      Data..@? "GlobalNodeGroups"
+      Prelude.<*> ( x Data..@? "GlobalNodeGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "GlobalNodeGroup")
                   )

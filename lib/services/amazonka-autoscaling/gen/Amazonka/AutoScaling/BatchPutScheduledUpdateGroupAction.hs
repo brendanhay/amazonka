@@ -104,8 +104,7 @@ instance
       "BatchPutScheduledUpdateGroupActionResult"
       ( \s h x ->
           BatchPutScheduledUpdateGroupActionResponse'
-            Prelude.<$> ( x
-                            Data..@? "FailedScheduledUpdateGroupActions"
+            Prelude.<$> ( x Data..@? "FailedScheduledUpdateGroupActions"
                             Core..!@ Prelude.mempty
                             Prelude.>>= Core.may (Data.parseXMLList "member")
                         )

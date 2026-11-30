@@ -104,13 +104,13 @@ instance Core.AWSPager ListImportFailures where
     | Core.stop
         ( rs
             Lens.^? listImportFailuresResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listImportFailuresResponse_failures
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -118,8 +118,8 @@ instance Core.AWSPager ListImportFailures where
           rq
             Prelude.& listImportFailures_nextToken
               Lens..~ rs
-              Lens.^? listImportFailuresResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listImportFailuresResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListImportFailures where
   type

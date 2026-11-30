@@ -124,13 +124,13 @@ instance Core.AWSPager ListThemeVersions where
     | Core.stop
         ( rs
             Lens.^? listThemeVersionsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listThemeVersionsResponse_themeVersionSummaryList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -138,8 +138,8 @@ instance Core.AWSPager ListThemeVersions where
           rq
             Prelude.& listThemeVersions_nextToken
               Lens..~ rs
-              Lens.^? listThemeVersionsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listThemeVersionsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListThemeVersions where
   type
@@ -153,8 +153,7 @@ instance Core.AWSRequest ListThemeVersions where
           ListThemeVersionsResponse'
             Prelude.<$> (x Data..?> "NextToken")
             Prelude.<*> (x Data..?> "RequestId")
-            Prelude.<*> ( x
-                            Data..?> "ThemeVersionSummaryList"
+            Prelude.<*> ( x Data..?> "ThemeVersionSummaryList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

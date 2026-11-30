@@ -136,24 +136,21 @@ validStorageOptions_supportsStorageAutoscaling = Lens.lens (\ValidStorageOptions
 instance Data.FromXML ValidStorageOptions where
   parseXML x =
     ValidStorageOptions'
-      Prelude.<$> ( x
-                      Data..@? "IopsToStorageRatio"
+      Prelude.<$> ( x Data..@? "IopsToStorageRatio"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "DoubleRange")
                   )
       Prelude.<*> ( x Data..@? "ProvisionedIops" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "Range")
                   )
-      Prelude.<*> ( x
-                      Data..@? "ProvisionedStorageThroughput"
+      Prelude.<*> ( x Data..@? "ProvisionedStorageThroughput"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "Range")
                   )
       Prelude.<*> ( x Data..@? "StorageSize" Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "Range")
                   )
-      Prelude.<*> ( x
-                      Data..@? "StorageThroughputToIopsRatio"
+      Prelude.<*> ( x Data..@? "StorageThroughputToIopsRatio"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "DoubleRange")
                   )

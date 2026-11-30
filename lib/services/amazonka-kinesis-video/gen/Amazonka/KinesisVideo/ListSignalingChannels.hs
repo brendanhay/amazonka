@@ -117,13 +117,13 @@ instance Core.AWSPager ListSignalingChannels where
     | Core.stop
         ( rs
             Lens.^? listSignalingChannelsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? listSignalingChannelsResponse_channelInfoList
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -131,8 +131,8 @@ instance Core.AWSPager ListSignalingChannels where
           rq
             Prelude.& listSignalingChannels_nextToken
               Lens..~ rs
-              Lens.^? listSignalingChannelsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? listSignalingChannelsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest ListSignalingChannels where
   type
@@ -144,8 +144,7 @@ instance Core.AWSRequest ListSignalingChannels where
     Response.receiveJSON
       ( \s h x ->
           ListSignalingChannelsResponse'
-            Prelude.<$> ( x
-                            Data..?> "ChannelInfoList"
+            Prelude.<$> ( x Data..?> "ChannelInfoList"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (x Data..?> "NextToken")

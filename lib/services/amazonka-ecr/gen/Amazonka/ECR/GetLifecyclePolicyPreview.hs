@@ -195,13 +195,13 @@ instance Core.AWSPager GetLifecyclePolicyPreview where
     | Core.stop
         ( rs
             Lens.^? getLifecyclePolicyPreviewResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getLifecyclePolicyPreviewResponse_previewResults
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -209,8 +209,8 @@ instance Core.AWSPager GetLifecyclePolicyPreview where
           rq
             Prelude.& getLifecyclePolicyPreview_nextToken
               Lens..~ rs
-              Lens.^? getLifecyclePolicyPreviewResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getLifecyclePolicyPreviewResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetLifecyclePolicyPreview where
   type

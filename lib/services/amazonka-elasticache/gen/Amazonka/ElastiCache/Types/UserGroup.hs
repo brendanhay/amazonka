@@ -125,8 +125,7 @@ instance Data.FromXML UserGroup where
       Prelude.<*> (x Data..@? "Engine")
       Prelude.<*> (x Data..@? "MinimumEngineVersion")
       Prelude.<*> (x Data..@? "PendingChanges")
-      Prelude.<*> ( x
-                      Data..@? "ReplicationGroups"
+      Prelude.<*> ( x Data..@? "ReplicationGroups"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "member")
                   )

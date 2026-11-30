@@ -145,13 +145,12 @@ instance Core.AWSPager ListFunctions where
     | Core.stop
         ( rs
             Lens.^? listFunctionsResponse_nextMarker
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
-            Lens.^? listFunctionsResponse_functions
-            Prelude.. Lens._Just
+            Lens.^? listFunctionsResponse_functions Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -159,8 +158,7 @@ instance Core.AWSPager ListFunctions where
           rq
             Prelude.& listFunctions_marker
               Lens..~ rs
-              Lens.^? listFunctionsResponse_nextMarker
-              Prelude.. Lens._Just
+                Lens.^? listFunctionsResponse_nextMarker Prelude.. Lens._Just
 
 instance Core.AWSRequest ListFunctions where
   type

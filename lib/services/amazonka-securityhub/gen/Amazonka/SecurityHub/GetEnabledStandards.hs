@@ -123,13 +123,13 @@ instance Core.AWSPager GetEnabledStandards where
     | Core.stop
         ( rs
             Lens.^? getEnabledStandardsResponse_nextToken
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Core.stop
         ( rs
             Lens.^? getEnabledStandardsResponse_standardsSubscriptions
-            Prelude.. Lens._Just
+              Prelude.. Lens._Just
         ) =
         Prelude.Nothing
     | Prelude.otherwise =
@@ -137,8 +137,8 @@ instance Core.AWSPager GetEnabledStandards where
           rq
             Prelude.& getEnabledStandards_nextToken
               Lens..~ rs
-              Lens.^? getEnabledStandardsResponse_nextToken
-              Prelude.. Lens._Just
+                Lens.^? getEnabledStandardsResponse_nextToken
+                  Prelude.. Lens._Just
 
 instance Core.AWSRequest GetEnabledStandards where
   type
@@ -151,8 +151,7 @@ instance Core.AWSRequest GetEnabledStandards where
       ( \s h x ->
           GetEnabledStandardsResponse'
             Prelude.<$> (x Data..?> "NextToken")
-            Prelude.<*> ( x
-                            Data..?> "StandardsSubscriptions"
+            Prelude.<*> ( x Data..?> "StandardsSubscriptions"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

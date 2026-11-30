@@ -142,8 +142,7 @@ instance
       ( \s h x ->
           ListRelatedResourcesForAuditFindingResponse'
             Prelude.<$> (x Data..?> "nextToken")
-            Prelude.<*> ( x
-                            Data..?> "relatedResources"
+            Prelude.<*> ( x Data..?> "relatedResources"
                             Core..!@ Prelude.mempty
                         )
             Prelude.<*> (Prelude.pure (Prelude.fromEnum s))

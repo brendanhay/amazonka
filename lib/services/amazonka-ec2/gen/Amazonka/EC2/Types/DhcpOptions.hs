@@ -89,8 +89,7 @@ dhcpOptions_tags = Lens.lens (\DhcpOptions' {tags} -> tags) (\s@DhcpOptions' {} 
 instance Data.FromXML DhcpOptions where
   parseXML x =
     DhcpOptions'
-      Prelude.<$> ( x
-                      Data..@? "dhcpConfigurationSet"
+      Prelude.<$> ( x Data..@? "dhcpConfigurationSet"
                       Core..!@ Prelude.mempty
                       Prelude.>>= Core.may (Data.parseXMLList "item")
                   )

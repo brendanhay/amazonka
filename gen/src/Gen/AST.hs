@@ -120,7 +120,7 @@ renderShapes cfg svc = do
 
   -- Convert shape ASTs into a rendered Haskell AST declaration,
   xs <- traverse (operationData cfg svc) x
-  ys <- kvTraverseMaybe (const (shapeData svc)) (prune y)
+  let ys = vMapMaybe (shapeData svc) (prune y)
   zs <- HashMap.traverseWithKey (waiterData svc x) (svc ^. waiters)
 
   return $!

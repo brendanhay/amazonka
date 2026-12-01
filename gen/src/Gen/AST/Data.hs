@@ -260,15 +260,15 @@ shapeData ::
   (HasMetadata a Identity) =>
   a ->
   Shape Solved ->
-  Either String (Maybe SData)
+  Maybe SData
 shapeData m (a :< s) = case s of
-  _ | s ^. infoException -> pure (Just (errorData m a (s ^. info)))
-  Enum i vs -> pure (Just (sumData a i vs))
+  _ | s ^. infoException -> Just (errorData m a (s ^. info))
+  Enum i vs -> Just (sumData a i vs)
   Struct st ->
     let (d, fs) = prodData m a st
         is = renderInsts p (a ^. annId) (addInstances a fs (shapeInsts p r fs))
-     in pure $! Just $ Prod a d is
-  _ -> pure Nothing
+     in Just (Prod a d is)
+  _ -> Nothing
   where
     p = m ^. protocol
     r = a ^. relMode

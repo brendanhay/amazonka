@@ -524,8 +524,8 @@ serviceData ::
   (HasMetadata a Identity) =>
   a ->
   Retry ->
-  Either String Fun
-serviceData m r = pure mk
+  Fun
+serviceData m r = mk
   where
     mk =
       Fun'

@@ -65,7 +65,7 @@ rewrite _version' _config' s' = do
       -- Ignore imports from a type to itself; they don't cause circular imports.
       _sourceImports' = Set.filter (uncurry (/=)) $ breakLoops edges nodes
 
-  _instance' <- serviceData (_service' ^. metadata) (_service' ^. retry)
+  let _instance' = serviceData (_service' ^. metadata) (_service' ^. retry)
   pure $ Library {_version', _config', _service', _sourceImports', _instance'}
 
 deprecate :: Service f a b c -> Service f a b c

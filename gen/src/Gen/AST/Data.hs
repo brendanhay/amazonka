@@ -40,8 +40,8 @@ operationData cfg m o = do
   (xa, x) <- struct (xr ^. refAnn)
   (ya, y) <- struct (yr ^. refAnn)
 
-  (xd, xs) <- prodData m xa x
-  (yd, ys) <- prodData m ya y
+  let (xd, xs) = prodData m xa x
+      (yd, ys) = prodData m ya y
 
   xis <- addInstances xa xs <$> requestInsts m (_opName o) h xr xs
 
@@ -265,7 +265,7 @@ shapeData m (a :< s) = case s of
   _ | s ^. infoException -> pure (Just (errorData m a (s ^. info)))
   Enum i vs -> pure (Just (sumData a i vs))
   Struct st -> do
-    (d, fs) <- prodData m a st
+    let (d, fs) = prodData m a st
     is <- renderInsts p (a ^. annId) (addInstances a fs (shapeInsts p r fs))
     pure $! Just $ Prod a d is
   _ -> pure Nothing
@@ -353,8 +353,8 @@ prodData ::
   a ->
   Solved ->
   StructF (Shape Solved) ->
-  Either String (Prod, [Field])
-prodData m s st = pure (mk, fields)
+  (Prod, [Field])
+prodData m s st = (mk, fields)
   where
     mk = Prod' {..}
       where

@@ -103,6 +103,8 @@ library
     Gen.IO
     Gen.JSON
     Gen.Output.Operation.AWSRequest
+    Gen.Output.Shape.Field
+    Gen.Output.Shape.FromJSON
     Gen.Output.Template
     Gen.Output.Template.CabalFile
     Gen.Prelude

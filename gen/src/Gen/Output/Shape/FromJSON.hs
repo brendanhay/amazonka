@@ -15,7 +15,7 @@ import qualified Language.Haskell.Exts as Exts
 -- struct shape.
 data Config = Config
   { -- | The shape being decoded, and the generated type the instance is for.
-    shapeType :: Id,
+    typeName :: Id,
     -- | Members to decode, in constructor order.
     fields :: [FromJsonField]
   }
@@ -30,14 +30,14 @@ data FromJsonField
 
 instanceD :: Config -> Exts.Decl ()
 instanceD Config {..} =
-  instD "Data.FromJSON" shapeType (Just [parseJsonD])
+  instD "Data.FromJSON" typeName (Just [parseJsonD])
   where
     parseJsonD =
       funD "parseJSON" $
         Exts.appFun
           (var "Data.withObject")
-          [ str (typeId shapeType),
-            Exts.lamE [Exts.pvar "x"] (ctorE shapeType (map parseJsonE fields))
+          [ str (typeId typeName),
+            Exts.lamE [Exts.pvar "x"] (ctorE typeName (map parseJsonE fields))
           ]
 
     parseJsonE :: FromJsonField -> Exts.Exp ()

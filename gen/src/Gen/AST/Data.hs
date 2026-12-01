@@ -8,6 +8,7 @@ module Gen.AST.Data
   )
 where
 
+import Control.Arrow ((&&&))
 import Control.Comonad (extract)
 import qualified Control.Lens as Lens
 import qualified Control.Monad.Trans.State as State
@@ -24,6 +25,7 @@ import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
 import qualified Gen.Output.Shape.Field as Field
+import qualified Gen.Output.Shape.FromJSON as FromJSON
 import Gen.Prelude
 import Gen.Protocol (Names (..))
 import Gen.Types hiding (method)
@@ -516,9 +518,25 @@ prodData m s st = (mk, fields)
     n = s ^. annId
 
 renderInsts :: Protocol -> Id -> [Inst] -> HashMap Text Text.Lazy.Text
-renderInsts p n = HashMap.fromList . map go
+renderInsts p typeName = HashMap.fromList . map (instToText &&& go)
   where
-    go i = (instToText i, pp Print (instanceD p n i))
+    go =
+      pp Print . \case
+        FromJSON fs ->
+          FromJSON.instanceD
+            FromJSON.Config
+              { typeName,
+                fields = map fromField fs
+              }
+          where
+            fromField :: Field -> FromJSON.FromJsonField
+            fromField f
+              | fieldMonoid f = FromJSON.Monoid name
+              | fieldMaybe f = FromJSON.Single name Field.Optional
+              | otherwise = FromJSON.Single name Field.Required
+              where
+                name = memberName p Output f
+        i -> instanceD p typeName i
 
 serviceData ::
   (HasMetadata a Identity) =>

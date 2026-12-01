@@ -262,7 +262,7 @@ shapeData ::
   Shape Solved ->
   Either String (Maybe SData)
 shapeData m (a :< s) = case s of
-  _ | s ^. infoException -> Just <$> errorData m a (s ^. info)
+  _ | s ^. infoException -> pure (Just (errorData m a (s ^. info)))
   Enum i vs -> Just <$> sumData a i vs
   Struct st -> do
     (d, fs) <- prodData m a st
@@ -287,8 +287,8 @@ errorData ::
   a ->
   Solved ->
   Info ->
-  Either String SData
-errorData m s i = pure (Fun mk)
+  SData
+errorData m s i = Fun mk
   where
     mk =
       Fun'

@@ -229,11 +229,11 @@ operationData cfg m o = do
               }
   mpage <- fmap (pp Print . pagerD xn) <$> pagerFields m o
 
-  yis' <- renderInsts p yn (responseInsts ys)
-  xis' <-
-    maybe id (HashMap.insert "AWSPager") mpage
-      . HashMap.insert "AWSRequest" cls
-      <$> renderInsts p xn xis
+  let yis' = renderInsts p yn (responseInsts ys)
+      xis' =
+        maybe id (HashMap.insert "AWSPager") mpage
+          . HashMap.insert "AWSRequest" cls
+          $ renderInsts p xn xis
 
   pure $!
     o
@@ -264,10 +264,10 @@ shapeData ::
 shapeData m (a :< s) = case s of
   _ | s ^. infoException -> pure (Just (errorData m a (s ^. info)))
   Enum i vs -> pure (Just (sumData a i vs))
-  Struct st -> do
+  Struct st ->
     let (d, fs) = prodData m a st
-    is <- renderInsts p (a ^. annId) (addInstances a fs (shapeInsts p r fs))
-    pure $! Just $ Prod a d is
+        is = renderInsts p (a ^. annId) (addInstances a fs (shapeInsts p r fs))
+     in pure $! Just $ Prod a d is
   _ -> pure Nothing
   where
     p = m ^. protocol
@@ -515,8 +515,8 @@ prodData m s st = (mk, fields)
 
     n = s ^. annId
 
-renderInsts :: Protocol -> Id -> [Inst] -> Either String (HashMap Text Text.Lazy.Text)
-renderInsts p n = pure . HashMap.fromList . map go
+renderInsts :: Protocol -> Id -> [Inst] -> HashMap Text Text.Lazy.Text
+renderInsts p n = HashMap.fromList . map go
   where
     go i = (instToText i, pp Print (instanceD p n i))
 

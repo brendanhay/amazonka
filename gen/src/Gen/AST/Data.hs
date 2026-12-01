@@ -263,7 +263,7 @@ shapeData ::
   Either String (Maybe SData)
 shapeData m (a :< s) = case s of
   _ | s ^. infoException -> pure (Just (errorData m a (s ^. info)))
-  Enum i vs -> Just <$> sumData a i vs
+  Enum i vs -> pure (Just (sumData a i vs))
   Struct st -> do
     (d, fs) <- prodData m a st
     is <- renderInsts p (a ^. annId) (addInstances a fs (shapeInsts p r fs))
@@ -313,8 +313,8 @@ sumData ::
   Solved ->
   Info ->
   HashMap Id Text ->
-  Either String SData
-sumData s i vs = pure (Sum s mk)
+  SData
+sumData s i vs = Sum s mk
   where
     mk =
       Sum'

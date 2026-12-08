@@ -23,6 +23,8 @@ import Gen.AST.Data.Field
 import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
+import qualified Gen.Output.Shape.Json as Json
+import qualified Gen.Output.Shape.Presence as Presence
 import Gen.Prelude
 import Gen.Protocol (Names (..))
 import Gen.Types hiding (method)
@@ -39,8 +41,8 @@ operationData cfg m o = do
   (xa, x) <- struct (xr ^. refAnn)
   (ya, y) <- struct (yr ^. refAnn)
 
-  (xd, xs) <- prodData m xa x
-  (yd, ys) <- prodData m ya y
+  let (xd, xs) = prodData m xa x
+      (yd, ys) = prodData m ya y
 
   xis <- addInstances xa xs <$> requestInsts m (_opName o) h xr xs
 
@@ -120,9 +122,9 @@ operationData cfg m o = do
                     TMap {} ->
                       AWSRequest.HeaderMap name
                     TMaybe {} ->
-                      AWSRequest.HeaderSingle name AWSRequest.Optional
+                      AWSRequest.HeaderSingle name Presence.Optional
                     _ ->
-                      AWSRequest.HeaderSingle name AWSRequest.Required
+                      AWSRequest.HeaderSingle name Presence.Required
                 Just StatusCode -> AWSRequest.ResponseFieldStatus
                 Just Body
                   | hasStreamingBody ->
@@ -150,13 +152,16 @@ operationData cfg m o = do
                   Query -> AWSRequest.ResponseFieldXml xmlParser
                   EC2 -> AWSRequest.ResponseFieldXml xmlParser
                   where
-                    jsonParser
-                      | fieldMonoid f =
-                          AWSRequest.JsonMonoid name
-                      | fieldMaybe f =
-                          AWSRequest.JsonSingle name AWSRequest.Optional
-                      | otherwise =
-                          AWSRequest.JsonSingle name AWSRequest.Required
+                    jsonParser =
+                      Json.Field
+                        { objectKey = name,
+                          recordSelector = fieldAccessor f,
+                          presence =
+                            if fieldMaybe f
+                              then Presence.Optional
+                              else Presence.Required,
+                          monoidal = fieldMonoid f
+                        }
 
                     xmlParser =
                       case outputNames p f of
@@ -179,8 +184,8 @@ operationData cfg m o = do
                         NName n -> AWSRequest.XmlElement n presence
                       where
                         presence
-                          | fieldMaybe f = AWSRequest.Optional
-                          | otherwise = AWSRequest.Required
+                          | fieldMaybe f = Presence.Optional
+                          | otherwise = Presence.Required
 
                         sensitivity
                           | fieldSensitive f = AWSRequest.Sensitive
@@ -209,30 +214,30 @@ operationData cfg m o = do
             ++ "': "
             ++ List.intercalate ", " (map (Text.unpack . memberId . _fieldId) fs)
 
-  cls <-
-    pp Print $
-      AWSRequest.instanceD
-        AWSRequest.Config
-          { requestType = identifier xr,
-            -- Lookup a specific operationPlugins key before checking
-            -- for the wildcard.
-            requestOperationPlugins =
-              fromMaybe [] $
-                (cfg ^. operationPlugins . Lens.at (identifier xr))
-                  <|> (cfg ^. operationPlugins . Lens.at (mkId "*")),
-            requestFunction,
-            responseType = identifier yr,
-            responseReceiver,
-            serviceConfig = m ^. serviceConfig,
-            idempotencyTokenLensName
-          }
-  mpage <- pagerFields m o >>= traverse (pp Print . pagerD xn)
+  let cls =
+        pp Print $
+          AWSRequest.instanceD
+            AWSRequest.Config
+              { requestType = identifier xr,
+                -- Lookup a specific operationPlugins key before checking
+                -- for the wildcard.
+                requestOperationPlugins =
+                  fromMaybe [] $
+                    (cfg ^. operationPlugins . Lens.at (identifier xr))
+                      <|> (cfg ^. operationPlugins . Lens.at (mkId "*")),
+                requestFunction,
+                responseType = identifier yr,
+                responseReceiver,
+                serviceConfig = m ^. serviceConfig,
+                idempotencyTokenLensName
+              }
+  mpage <- fmap (pp Print . pagerD xn) <$> pagerFields m o
 
-  yis' <- renderInsts p yn (responseInsts ys)
-  xis' <-
-    maybe id (HashMap.insert "AWSPager") mpage
-      . HashMap.insert "AWSRequest" cls
-      <$> renderInsts p xn xis
+  let yis' = renderInsts p yn (responseInsts ys)
+      xis' =
+        maybe id (HashMap.insert "AWSPager") mpage
+          . HashMap.insert "AWSRequest" cls
+          $ renderInsts p xn xis
 
   pure $!
     o
@@ -259,15 +264,15 @@ shapeData ::
   (HasMetadata a Identity) =>
   a ->
   Shape Solved ->
-  Either String (Maybe SData)
+  Maybe SData
 shapeData m (a :< s) = case s of
-  _ | s ^. infoException -> Just <$> errorData m a (s ^. info)
-  Enum i vs -> Just <$> sumData p a i vs
-  Struct st -> do
-    (d, fs) <- prodData m a st
-    is <- renderInsts p (a ^. annId) (addInstances a fs (shapeInsts p r fs))
-    pure $! Just $ Prod a d is
-  _ -> pure Nothing
+  _ | s ^. infoException -> Just (errorData m a (s ^. info))
+  Enum i vs -> Just (sumData a i vs)
+  Struct st ->
+    let (d, fs) = prodData m a st
+        is = renderInsts p (a ^. annId) (addInstances a fs (shapeInsts p r fs))
+     in Just (Prod a d is)
+  _ -> Nothing
   where
     p = m ^. protocol
     r = a ^. relMode
@@ -286,14 +291,16 @@ errorData ::
   a ->
   Solved ->
   Info ->
-  Either String SData
-errorData m s i = Fun <$> mk
+  SData
+errorData m s i = Fun mk
   where
     mk =
-      Fun' p help
-        <$> pp None (errorS p)
-        <*> pp Print (errorD m p status code)
-        <*> pure mempty
+      Fun'
+        p
+        help
+        (pp None (errorS p))
+        (pp Print (errorD m p status code))
+        mempty
 
     help =
       flip fromMaybe (i ^. infoDocumentation)
@@ -307,18 +314,19 @@ errorData m s i = Fun <$> mk
     n = s ^. annId
 
 sumData ::
-  Protocol ->
   Solved ->
   Info ->
   HashMap Id Text ->
-  Either String SData
-sumData p s i vs = Sum s <$> mk <*> fmap HashMap.keys insts
+  SData
+sumData s i vs = Sum s mk
   where
     mk =
-      Sum' (typeId n) (i ^. infoDocumentation)
-        <$> pp Print datatype
-        <*> pure ctor
-        <*> pure branches
+      Sum'
+        (typeId n)
+        (i ^. infoDocumentation)
+        (pp Print datatype)
+        ctor
+        branches
 
     datatype =
       Exts.DataDecl
@@ -340,8 +348,6 @@ sumData p s i vs = Sum s <$> mk <*> fmap HashMap.keys insts
     -- data constructor to avoid clashes.
     ctor = ((<> "'") . typeId) n
 
-    insts = renderInsts p n $ shapeInsts p (s ^. relMode) []
-
     branches = vs & kvTraversal %~ first (branchId (s ^. annPrefix))
 
     n = s ^. annId
@@ -351,69 +357,64 @@ prodData ::
   a ->
   Solved ->
   StructF (Shape Solved) ->
-  Either String (Prod, [Field])
-prodData m s st = (,fields) <$> mk
+  (Prod, [Field])
+prodData m s st = (mk, fields)
   where
-    mk = do
-      _prodDecl <- declaration
-      _prodBootDecl <- bootDeclaration
-      _prodCtor <- mkCtor
-      _prodLenses <- traverse mkLens fields
-
-      pure $ Prod' {..}
+    mk = Prod' {..}
       where
         _prodName = typeId n
         _prodDoc = st ^. infoDocumentation
+        _prodDecl = declaration
+        _prodBootDecl = bootDeclaration
+        _prodCtor = mkCtor
+        _prodLenses = map mkLens fields
         _prodDeps = dependencies
 
-    declaration = do
-      decl <- datatype
-      sels <- sequenceA selectors
-      derv <- derivings
+    declaration =
+      Text.Lazy.unlines
+        [ datatype,
+          "    {",
+          Text.Lazy.unlines selectors,
+          "    } " <> derivings
+        ]
 
-      pure $
-        Text.Lazy.unlines
-          [ decl,
-            "    {",
-            Text.Lazy.unlines sels,
-            "    } " <> derv
-          ]
+    bootDeclaration =
+      Text.Lazy.unlines $ [decl] ++ derivedInsts ++ instInsts
+      where
+        decl =
+          pp None $
+            Exts.DataDecl
+              ()
+              (Exts.DataType ())
+              Nothing
+              (Exts.DHead () (ident (typeId n)))
+              []
+              []
 
-    bootDeclaration = do
-      decl <-
-        pp None $
-          Exts.DataDecl
-            ()
-            (Exts.DataType ())
-            Nothing
-            (Exts.DHead () (ident (typeId n)))
-            []
-            []
-      -- Instance declarations for instances we derive in the real .hs file.
-      let derives = derivingOf s
-      derivedInsts <- for (mapMaybe deriveInstHead derives) $ \h ->
-        pp None $
-          Exts.InstDecl
-            ()
-            Nothing
-            ( Exts.IRule () Nothing Nothing $
-                Exts.IHApp () h (Exts.TyCon () . unqual $ typeId n)
+        -- Instance declarations for instances we derive in the real .hs file.
+        derives = derivingOf s
+        derivedInsts =
+          map
+            ( \h ->
+                pp None $
+                  Exts.InstDecl
+                    ()
+                    Nothing
+                    ( Exts.IRule () Nothing Nothing $
+                        Exts.IHApp () h (Exts.TyCon () . unqual $ typeId n)
+                    )
+                    Nothing
             )
-            Nothing
+            (mapMaybe deriveInstHead derives)
 
-      -- Instance declarations which are generated from the Inst data type
-      let insts =
-            concat
-              [ shapeInsts (m ^. protocol) (s ^. relMode) [],
-                -- Handle the two oddballs that switch from Derive to
-                -- Inst halfway through generation.
-                [IsNFData [] | DNFData <- derives],
-                [IsHashable [] | DHashable <- derives]
-              ]
-      instInsts <- for insts $ \inst ->
-        pp None $ instD (instToQualifiedText inst) n Nothing
-
-      pure . Text.Lazy.unlines $ [decl] ++ derivedInsts ++ instInsts
+        -- Instance declarations which are generated from the Inst data type
+        insts =
+          addInstances s fields $
+            shapeInsts (m ^. protocol) (s ^. relMode) fields
+        instInsts =
+          map
+            (\inst -> pp None $ instD (instToQualifiedText inst) n Nothing)
+            insts
 
     datatype =
       pp None $
@@ -430,9 +431,11 @@ prodData m s st = (,fields) <$> mk
         x : xs -> selector False x : map (selector True) xs
         [] -> []
       where
-        selector comma f = do
-          doc <- pp None (Exts.FieldDecl () [ident (fieldAccessor f)] (Syntax.internal m f))
-          pure (annotate f <> "    " <> (if comma then ", " else "") <> doc)
+        selector comma f =
+          annotate f
+            <> "    "
+            <> (if comma then ", " else "")
+            <> pp None (Exts.FieldDecl () [ident (fieldAccessor f)] (Syntax.internal m f))
 
         annotate f =
           maybe mempty (renderHaddock True 4) $
@@ -453,19 +456,23 @@ prodData m s st = (,fields) <$> mk
     fields :: [Field]
     fields = mkFields m s st
 
-    mkLens :: Field -> Either String Fun
+    mkLens :: Field -> Fun
     mkLens f =
-      Fun' (fieldLens f) (fieldHelp f)
-        <$> pp None (lensS m (s ^. annType) f)
-        <*> pp None (lensD n f)
-        <*> pure (Text.Lazy.fromStrict (fieldAccessor f))
+      Fun'
+        (fieldLens f)
+        (fieldHelp f)
+        (pp None (lensS m (s ^. annType) f))
+        (pp None (lensD n f))
+        (Text.Lazy.fromStrict (fieldAccessor f))
 
-    mkCtor :: Either String Fun
+    mkCtor :: Fun
     mkCtor =
-      Fun' (smartCtorId n) mkHelp
-        <$> (pp None (ctorS m n fields) <&> addParamComments fields)
-        <*> pp Print (ctorD n fields)
-        <*> pure mempty
+      Fun'
+        (smartCtorId n)
+        mkHelp
+        (addParamComments fields (pp None (ctorS m n fields)))
+        (pp Print (ctorD n fields))
+        mempty
 
     mkHelp :: Help
     mkHelp =
@@ -512,22 +519,48 @@ prodData m s st = (,fields) <$> mk
 
     n = s ^. annId
 
-renderInsts :: Protocol -> Id -> [Inst] -> Either String (HashMap Text Text.Lazy.Text)
-renderInsts p n = fmap HashMap.fromList . traverse go
+renderInsts :: Protocol -> Id -> [Inst] -> HashMap Text Text.Lazy.Text
+renderInsts p typeName = HashMap.fromList . map go
   where
-    go i = (instToText i,) <$> pp Print (instanceD p n i)
+    go i = (instToText i, pp Print (render i))
+
+    render = \case
+      FromJSON fs ->
+        Json.fromJSOND
+          Json.Config
+            { typeName,
+              fields = map fromField fs,
+              payloadSelector = fieldAccessor <$> List.find _fieldPayload fs
+            }
+        where
+          fromField :: Field -> Json.Field
+          fromField f =
+            Json.Field
+              { objectKey = memberName p Output f,
+                recordSelector = fieldAccessor f,
+                presence =
+                  if fieldMaybe f
+                    then Presence.Optional
+                    else Presence.Required,
+                monoidal = fieldMonoid f
+              }
+      i -> instanceD p typeName i
 
 serviceData ::
   (HasMetadata a Identity) =>
   a ->
   Retry ->
-  Either String Fun
-serviceData m r =
-  Fun' (m ^. serviceConfig) help
-    <$> pp None (serviceS m)
-    <*> pp Print (serviceD m r)
-    <*> pure mempty
+  Fun
+serviceData m r = mk
   where
+    mk =
+      Fun'
+        (m ^. serviceConfig)
+        help
+        (pp None (serviceS m))
+        (pp Print (serviceD m r))
+        mempty
+
     help =
       Help $
         "API version @"
@@ -546,11 +579,13 @@ waiterData ::
 waiterData m os n w = do
   o <- note (missingErr key (HashMap.map _opName os)) $ HashMap.lookup key os
   wf <- waiterFields m o w
-  c <-
-    Fun' (smartCtorId n) help
-      <$> pp None (waiterS n wf)
-      <*> pp Print (waiterD n wf)
-      <*> pure mempty
+  let c =
+        Fun'
+          (smartCtorId n)
+          help
+          (pp None (waiterS n wf))
+          (pp Print (waiterD n wf))
+          mempty
 
   pure $! WData (typeId n) (_opName o) c
   where
@@ -679,8 +714,8 @@ data PP
   | None
   deriving stock (Eq)
 
-pp :: (Pretty a) => PP -> a -> Either String Rendered
-pp i d = pure (Text.Lazy.fromStrict (Text.Encoding.decodeUtf8 printed))
+pp :: (Pretty a) => PP -> a -> Rendered
+pp i d = Text.Lazy.fromStrict (Text.Encoding.decodeUtf8 printed)
   where
     printed =
       ByteString.Char8.dropWhile Char.isSpace . ByteString.Char8.pack $

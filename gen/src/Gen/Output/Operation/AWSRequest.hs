@@ -8,7 +8,6 @@ module Gen.Output.Operation.AWSRequest
     JsonField (..),
     XmlField (..),
     XmlCollection (..),
-    Presence (..),
     Sensitivity (..),
   )
 where
@@ -26,6 +25,7 @@ import Gen.AST.Data.Syntax
     tycon,
     var,
   )
+import Gen.Output.Shape.Presence (Presence (..))
 import Gen.Prelude
 import Gen.Types hiding (Config, serviceConfig)
 import qualified Language.Haskell.Exts as Exts
@@ -157,8 +157,6 @@ data XmlCollection
   | XmlList1 Text
   | XmlMap {entry :: Text, key :: Text, value :: Text}
   deriving (Show)
-
-data Presence = Optional | Required deriving (Show)
 
 data Sensitivity = NotSensitive | Sensitive deriving (Show)
 

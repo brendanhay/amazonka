@@ -118,25 +118,6 @@ errorD m n s c =
 
     rhs = Exts.appFun (var "Core._MatchServiceError") [var (m ^. serviceConfig), str c]
 
-dataD :: Id -> [QualConDecl] -> [Derive] -> Decl
-dataD n fs cs = Exts.DataDecl () arity Nothing head' fs [derives]
-  where
-    arity =
-      case fs of
-        [Exts.QualConDecl _ _ _ (Exts.RecDecl _ _ [_])] ->
-          Exts.NewType ()
-        _ -> Exts.DataType ()
-
-    head' =
-      Exts.DHead () (ident (typeId n))
-
-    derives =
-      Exts.Deriving () Nothing $
-        map (rule . mappend "Prelude." . Text.pack) (mapMaybe derivingName cs)
-
-    rule c =
-      Exts.IRule () Nothing Nothing (Exts.IHCon () (unqual c))
-
 recordD :: (HasMetadata a Identity) => a -> Id -> [Field] -> QualConDecl
 recordD m n =
   conD . \case
@@ -315,7 +296,9 @@ notationE' withLensIso = \case
 instanceD :: Protocol -> Id -> Inst -> Decl
 instanceD p n = \case
   FromXML fs -> fromXMLD p n fs
-  FromJSON fs -> fromJSOND p n fs
+  FromJSON _ ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Shape.Json"
   ToElement ns e -> toElementD p n ns e
   ToXML fs -> toXMLD p n fs
   ToJSON fs -> toJSOND p n fs
@@ -365,27 +348,6 @@ nfDataD n fs =
 -- FIXME: merge D + E constructors where possible
 fromXMLD :: Protocol -> Id -> [Field] -> Decl
 fromXMLD p n = decodeD "Data.FromXML" n "parseXML" (ctorE n) . map (parseXMLE p)
-
-fromJSOND :: Protocol -> Id -> [Field] -> Decl
-fromJSOND p n fs = instD1 "Data.FromJSON" n with
-  where
-    with =
-      funD "parseJSON" $
-        Exts.appFun (var "Data.withObject") [str (typeId n), Exts.lamE [Exts.pvar "x"] es]
-
-    es = ctorE n $ map parseJSONE fs
-
-    parseJSONE :: Field -> Exp
-    parseJSONE f
-      | fieldMonoid f =
-          Exts.infixApp
-            (Exts.infixApp (var "x") "Data..:?" name)
-            "Data..!="
-            memptyE
-      | fieldMaybe f = Exts.infixApp (var "x") "Data..:?" name
-      | otherwise = Exts.infixApp (var "x") "Data..:" name
-      where
-        name = str $ memberName p Output f
 
 toElementD :: Protocol -> Id -> Maybe Text -> Either Text Field -> Decl
 toElementD p n ns ef =
@@ -812,9 +774,6 @@ pvar = Exts.pvar . ident
 
 var :: Text -> Exp
 var = Exts.var . ident
-
-param :: Int -> Name
-param = Exts.name . mappend "p" . show
 
 unqual :: Text -> QName
 unqual = Exts.UnQual () . ident

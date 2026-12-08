@@ -529,22 +529,29 @@ renderInsts p typeName = HashMap.fromList . map go
         Json.fromJSOND
           Json.Config
             { typeName,
-              fields = map fromField fs,
+              fields = jsonField Output <$> fs,
               payloadSelector = fieldAccessor <$> List.find _fieldPayload fs
             }
-        where
-          fromField :: Field -> Json.Field
-          fromField f =
-            Json.Field
-              { objectKey = memberName p Output f,
-                recordSelector = fieldAccessor f,
-                presence =
-                  if fieldMaybe f
-                    then Presence.Optional
-                    else Presence.Required,
-                monoidal = fieldMonoid f
-              }
+      ToJSON fs ->
+        Json.toJSOND
+          Json.Config
+            { typeName,
+              fields = jsonField Input <$> fs,
+              payloadSelector = fieldAccessor <$> List.find _fieldPayload fs
+            }
       i -> instanceD p typeName i
+
+    jsonField :: Direction -> Field -> Json.Field
+    jsonField direction f =
+      Json.Field
+        { objectKey = memberName p direction f,
+          recordSelector = fieldAccessor f,
+          presence =
+            if fieldMaybe f
+              then Presence.Optional
+              else Presence.Required,
+          monoidal = fieldMonoid f
+        }
 
 serviceData ::
   (HasMetadata a Identity) =>

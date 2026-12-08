@@ -5,7 +5,6 @@ module Gen.Output.Operation.AWSRequest
     ResponseField (..),
     HeaderField (..),
     BodyField (..),
-    JsonField (..),
     XmlField (..),
     XmlCollection (..),
     Sensitivity (..),
@@ -25,6 +24,7 @@ import Gen.AST.Data.Syntax
     tycon,
     var,
   )
+import Gen.Output.Shape.Json (Field (..))
 import Gen.Output.Shape.Presence (Presence (..))
 import Gen.Prelude
 import Gen.Types hiding (Config, serviceConfig)
@@ -97,7 +97,7 @@ data ResponseField
   | -- | Parse the field from the response body as a whole.
     ResponseFieldBody BodyField
   | -- | Parse one member from a JSON response body.
-    ResponseFieldJson JsonField
+    ResponseFieldJson Field
   | -- | Parse one member from an XML response body.
     ResponseFieldXml XmlField
   deriving (Show)
@@ -127,17 +127,6 @@ data BodyField
   | -- | Parse the enture body as a single XML document using
     -- @parseXML x@
     XmlBody
-  deriving (Show)
-
--- | How to parse one member of a JSON response body.
---
--- 'JsonMonoid' emits a @.!\@ mempty@ for list and map members even
--- when the member is required.
-data JsonField
-  = -- | Single items: @x .:> name@ or @x .?> name@
-    JsonSingle Text Presence
-  | -- | @x .?> name .!\@ mempty@
-    JsonMonoid Text
   deriving (Show)
 
 -- | How to parse one member of an XML response body.
@@ -251,16 +240,17 @@ responseD Config {..} =
         var "Data.eitherParseJSON" `Exts.app` var "x"
       ResponseFieldBody XmlBody ->
         var "Data.parseXML" `Exts.app` var "x"
-      ResponseFieldJson jField -> case jField of
-        JsonSingle name Required ->
-          Exts.infixApp (var "x") "Data..:>" (str name)
-        JsonSingle name Optional ->
-          Exts.infixApp (var "x") "Data..?>" (str name)
-        JsonMonoid name ->
-          Exts.infixApp
-            (Exts.infixApp (var "x") "Data..?>" (str name))
-            "Core..!@"
-            (var "Prelude.mempty")
+      ResponseFieldJson Field {objectKey, presence, monoidal}
+        | monoidal ->
+            Exts.infixApp
+              (Exts.infixApp (var "x") "Data..?>" (str objectKey))
+              "Core..!@"
+              (var "Prelude.mempty")
+        | otherwise -> case presence of
+            Required ->
+              Exts.infixApp (var "x") "Data..:>" (str objectKey)
+            Optional ->
+              Exts.infixApp (var "x") "Data..?>" (str objectKey)
       ResponseFieldXml xField -> case xField of
         XmlElement name Required ->
           Exts.infixApp (var "x") "Data..@" (str name)

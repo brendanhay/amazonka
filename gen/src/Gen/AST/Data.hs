@@ -23,6 +23,7 @@ import Gen.AST.Data.Field
 import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
+import qualified Gen.Output.Shape.Json as Json
 import qualified Gen.Output.Shape.Presence as Presence
 import Gen.Prelude
 import Gen.Protocol (Names (..))
@@ -151,13 +152,16 @@ operationData cfg m o = do
                   Query -> AWSRequest.ResponseFieldXml xmlParser
                   EC2 -> AWSRequest.ResponseFieldXml xmlParser
                   where
-                    jsonParser
-                      | fieldMonoid f =
-                          AWSRequest.JsonMonoid name
-                      | fieldMaybe f =
-                          AWSRequest.JsonSingle name Presence.Optional
-                      | otherwise =
-                          AWSRequest.JsonSingle name Presence.Required
+                    jsonParser =
+                      Json.Field
+                        { objectKey = name,
+                          recordSelector = fieldAccessor f,
+                          presence =
+                            if fieldMaybe f
+                              then Presence.Optional
+                              else Presence.Required,
+                          monoidal = fieldMonoid f
+                        }
 
                     xmlParser =
                       case outputNames p f of
@@ -516,9 +520,31 @@ prodData m s st = (mk, fields)
     n = s ^. annId
 
 renderInsts :: Protocol -> Id -> [Inst] -> HashMap Text Text.Lazy.Text
-renderInsts p n = HashMap.fromList . map go
+renderInsts p typeName = HashMap.fromList . map go
   where
-    go i = (instToText i, pp Print (instanceD p n i))
+    go i = (instToText i, pp Print (render i))
+
+    render = \case
+      FromJSON fs ->
+        Json.fromJSOND
+          Json.Config
+            { typeName,
+              fields = map fromField fs,
+              payloadSelector = fieldAccessor <$> List.find _fieldPayload fs
+            }
+        where
+          fromField :: Field -> Json.Field
+          fromField f =
+            Json.Field
+              { objectKey = memberName p Output f,
+                recordSelector = fieldAccessor f,
+                presence =
+                  if fieldMaybe f
+                    then Presence.Optional
+                    else Presence.Required,
+                monoidal = fieldMonoid f
+              }
+      i -> instanceD p typeName i
 
 serviceData ::
   (HasMetadata a Identity) =>

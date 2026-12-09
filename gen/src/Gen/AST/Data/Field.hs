@@ -137,7 +137,7 @@ fieldAnn = fieldRef . refAnn
 
 fieldLens, fieldSelector :: Field -> Text
 fieldLens f = lensId (_fieldPrefix f) (_fieldId f)
-fieldSelector f = accessorId (_fieldId f)
+fieldSelector f = selectorId (_fieldId f)
 
 fieldIsParam :: Field -> Bool
 fieldIsParam f = not (fieldMaybe f) && not (fieldMonoid f)

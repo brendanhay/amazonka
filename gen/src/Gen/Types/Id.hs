@@ -12,7 +12,7 @@ module Gen.Types.Id
     ctorId,
     branchId,
     smartCtorId,
-    accessorId,
+    selectorId,
     lensId,
 
     -- * Modify representation
@@ -101,8 +101,8 @@ branchId (Just p) = mappend p . mappend "_" . typeId
 smartCtorId :: Id -> Text
 smartCtorId = mappend "new" . typeId
 
-accessorId :: Id -> Text
-accessorId = renameReserved . lowerHead . memberId
+selectorId :: Id -> Text
+selectorId = renameReserved . lowerHead . memberId
 
 lensId :: Maybe Text -> Id -> Text
 lensId = accessor

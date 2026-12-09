@@ -24,6 +24,7 @@ import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
 import qualified Gen.Output.Instance.Json as Json
 import qualified Gen.Output.Instance.Presence as Presence
+import qualified Gen.Output.Instance.Xml as Xml
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
 import Gen.Prelude
 import Gen.Protocol (Names (..))
@@ -525,6 +526,8 @@ renderInsts p typeName = HashMap.fromList . map go
     go i = (instToText i, pp Print (render i))
 
     render = \case
+      FromXML fs ->
+        Xml.fromXMLD Xml.Config {typeName, fields = xmlField Output <$> fs}
       FromJSON fs ->
         Json.fromJSOND
           Json.Config
@@ -552,6 +555,7 @@ renderInsts p typeName = HashMap.fromList . map go
               else Presence.Required,
           monoidal = fieldMonoid f
         }
+
     xmlField :: Direction -> Field -> Xml.Field
     xmlField direction f =
       Xml.Field

@@ -295,7 +295,9 @@ notationE' withLensIso = \case
 
 instanceD :: Protocol -> Id -> Inst -> Decl
 instanceD p n = \case
-  FromXML fs -> fromXMLD p n fs
+  FromXML _ ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: FromXML is rendered by Gen.Output.Instance.Xml"
   FromJSON _ ->
     error
       "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Instance.Json"
@@ -348,9 +350,6 @@ nfDataD n fs =
     seqE = (`Exts.infixApp` "`Prelude.seq`")
 
 -- FIXME: merge D + E constructors where possible
-fromXMLD :: Protocol -> Id -> [Field] -> Decl
-fromXMLD p n = decodeD "Data.FromXML" n "parseXML" (ctorE n) . map (parseXMLE p)
-
 toElementD :: Protocol -> Id -> Maybe Text -> Either Text Field -> Decl
 toElementD p n ns ef =
   instD1 "Data.ToElement" n (if isLeft ef then funD "toElement" body else decl)
@@ -430,58 +429,6 @@ funArgsD :: Text -> [Text] -> Exp -> InstDecl
 funArgsD f as e =
   Exts.InsDecl () $
     Exts.sfun (ident f) (map ident as) (unguarded e) Exts.noBinds
-
-decodeD :: Text -> Id -> Text -> ([a] -> Exp) -> [a] -> Decl
-decodeD c n f dec =
-  instD1 c n . \case
-    [] -> funD f (var "Prelude.const" `Exts.app` dec [])
-    es -> funArgsD f ["x"] (dec es)
-
-parseXMLE :: Protocol -> Field -> Exp
-parseXMLE p f = case outputNames p f of
-  NMap mOuter entry key value ->
-    case mOuter of
-      Nothing -> parser `Exts.app` var "x"
-      Just outer -> unwrapOuter outer parser
-    where
-      parser =
-        wrapParser $
-          Exts.appFun (var "Data.parseXMLMap") [str entry, str key, str value]
-  NList mOuter item ->
-    case mOuter of
-      Nothing -> parser `Exts.app` var "x"
-      Just outer -> unwrapOuter outer parser
-    where
-      parser
-        | fieldMonoid f = wrapParser (var "Data.parseXMLList" `Exts.app` str item)
-        | otherwise = wrapParser (var "Data.parseXMLList1" `Exts.app` str item)
-  NName n
-    | fieldMaybe f -> Exts.infixApp (var "x") "Data..@?" (str n)
-    | otherwise -> Exts.infixApp (var "x") "Data..@" (str n)
-  where
-    -- Add code to unwrap an outer layer of the XML before parsing items.
-    unwrapOuter outer parser =
-      Exts.infixApp
-        (Exts.infixApp (var "x") "Data..@?" (str outer))
-        "Core..!@"
-        memptyE
-        `bindE` parser
-      where
-        bindE m = Exts.infixApp m "Prelude.>>="
-
-    -- Wrap the parser with code to handle optional and/or sensitive fields.
-    wrapParser expr
-      | fieldMaybe f = var "Core.may" `Exts.app` sensitiveParser
-      | otherwise = sensitiveParser
-      where
-        sensitiveParser
-          | fieldSensitive f =
-              Exts.appFun
-                (var "Prelude.fmap")
-                [ var "Prelude.fmap" `Exts.app` var "Data.Sensitive",
-                  expr
-                ]
-          | otherwise = expr
 
 toXMLE :: Protocol -> Field -> Exp
 toXMLE p f = toGenericE p opX "Data.toXML" (var "Data.toXMLMap") (var "Data.toXMLList") f

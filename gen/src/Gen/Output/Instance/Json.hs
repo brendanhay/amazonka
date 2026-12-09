@@ -1,4 +1,4 @@
-module Gen.Output.Shape.Json
+module Gen.Output.Instance.Json
   ( Config (..),
     Field (..),
     fromJSOND,
@@ -7,7 +7,7 @@ module Gen.Output.Shape.Json
 where
 
 import Gen.AST.Data.Syntax (ctorE, funD, ident, instD, memptyE, str, unqual, var)
-import Gen.Output.Shape.Presence (Presence (..))
+import Gen.Output.Instance.Presence (Presence (..))
 import Gen.Prelude
 import Gen.Types.Id (Id, ctorId, typeId)
 import qualified Language.Haskell.Exts as Exts

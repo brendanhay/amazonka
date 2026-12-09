@@ -1,4 +1,4 @@
-module Gen.Output.Shape.Presence
+module Gen.Output.Instance.Presence
   ( Presence (..),
   )
 where

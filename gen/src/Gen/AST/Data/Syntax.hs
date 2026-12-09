@@ -298,12 +298,12 @@ instanceD p n = \case
   FromXML fs -> fromXMLD p n fs
   FromJSON _ ->
     error
-      "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Shape.Json"
+      "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Instance.Json"
   ToElement ns e -> toElementD p n ns e
   ToXML fs -> toXMLD p n fs
   ToJSON _ ->
     error
-      "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Shape.Json"
+      "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Instance.Json"
   ToHeaders es -> toHeadersD p n es
   ToPath es -> toPathD n es
   ToQuery es -> toQueryD p n es

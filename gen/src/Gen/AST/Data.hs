@@ -22,9 +22,9 @@ import qualified Data.Text.Lazy as Text.Lazy
 import Gen.AST.Data.Field
 import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
+import qualified Gen.Output.Instance.Json as Json
+import qualified Gen.Output.Instance.Presence as Presence
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
-import qualified Gen.Output.Shape.Json as Json
-import qualified Gen.Output.Shape.Presence as Presence
 import Gen.Prelude
 import Gen.Protocol (Names (..))
 import Gen.Types hiding (method)

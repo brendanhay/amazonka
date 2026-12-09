@@ -24,8 +24,8 @@ import Gen.AST.Data.Syntax
     tycon,
     var,
   )
-import Gen.Output.Shape.Json (Field (..))
-import Gen.Output.Shape.Presence (Presence (..))
+import Gen.Output.Instance.Json (Field (..))
+import Gen.Output.Instance.Presence (Presence (..))
 import Gen.Prelude
 import Gen.Types hiding (Config, serviceConfig)
 import qualified Language.Haskell.Exts as Exts

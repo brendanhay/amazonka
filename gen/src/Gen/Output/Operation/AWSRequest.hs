@@ -5,9 +5,6 @@ module Gen.Output.Operation.AWSRequest
     ResponseField (..),
     HeaderField (..),
     BodyField (..),
-    XmlField (..),
-    XmlCollection (..),
-    Sensitivity (..),
   )
 where
 
@@ -24,8 +21,9 @@ import Gen.AST.Data.Syntax
     tycon,
     var,
   )
-import Gen.Output.Shape.Json (Field (..))
-import Gen.Output.Shape.Presence (Presence (..))
+import qualified Gen.Output.Instance.Json as Json
+import Gen.Output.Instance.Presence (Presence (..))
+import qualified Gen.Output.Instance.Xml as Xml
 import Gen.Prelude
 import Gen.Types hiding (Config, serviceConfig)
 import qualified Language.Haskell.Exts as Exts
@@ -97,9 +95,9 @@ data ResponseField
   | -- | Parse the field from the response body as a whole.
     ResponseFieldBody BodyField
   | -- | Parse one member from a JSON response body.
-    ResponseFieldJson Field
+    ResponseFieldJson Json.Field
   | -- | Parse one member from an XML response body.
-    ResponseFieldXml XmlField
+    ResponseFieldXml Xml.Field
   deriving (Show)
 
 -- | How to parse a single field from the HTTP response headers.
@@ -128,26 +126,6 @@ data BodyField
     -- @parseXML x@
     XmlBody
   deriving (Show)
-
--- | How to parse one member of an XML response body.
-data XmlField
-  = -- | Single items: @x .\@ name@ or @x .\@? name@.
-    --
-    -- We do not carry a 'Sensitivity' here because
-    -- 'Amazonka.Data.Sensitive.Sensitive' has a @newtype@-derived
-    -- instance of 'Amazonka.Data.XML.FromXML'.
-    XmlElement Text Presence
-  | -- | Collections, optionally inside a wrapper element.
-    XmlCollection (Maybe Text) XmlCollection Sensitivity Presence
-  deriving (Show)
-
-data XmlCollection
-  = XmlList Text
-  | XmlList1 Text
-  | XmlMap {entry :: Text, key :: Text, value :: Text}
-  deriving (Show)
-
-data Sensitivity = NotSensitive | Sensitive deriving (Show)
 
 instanceD :: Config -> Exts.Decl ()
 instanceD c@Config {requestType} =
@@ -240,59 +218,8 @@ responseD Config {..} =
         var "Data.eitherParseJSON" `Exts.app` var "x"
       ResponseFieldBody XmlBody ->
         var "Data.parseXML" `Exts.app` var "x"
-      ResponseFieldJson Field {objectKey, presence, monoidal}
-        | monoidal ->
-            Exts.infixApp
-              (Exts.infixApp (var "x") "Data..?>" (str objectKey))
-              "Core..!@"
-              (var "Prelude.mempty")
-        | otherwise -> case presence of
-            Required ->
-              Exts.infixApp (var "x") "Data..:>" (str objectKey)
-            Optional ->
-              Exts.infixApp (var "x") "Data..?>" (str objectKey)
-      ResponseFieldXml xField -> case xField of
-        XmlElement name Required ->
-          Exts.infixApp (var "x") "Data..@" (str name)
-        XmlElement name Optional ->
-          Exts.infixApp (var "x") "Data..@?" (str name)
-        XmlCollection mOuter collection sensitivity presence ->
-          case mOuter of
-            Nothing -> parser `Exts.app` var "x"
-            -- Add code to unwrap an outer layer of the XML before
-            -- parsing items.
-            Just outer ->
-              Exts.infixApp
-                (Exts.infixApp (var "x") "Data..@?" (str outer))
-                "Core..!@"
-                (var "Prelude.mempty")
-                `bindE` parser
-          where
-            bindE m = Exts.infixApp m "Prelude.>>="
-
-            parser = case presence of
-              Required -> sensitiveParser
-              Optional -> var "Core.may" `Exts.app` sensitiveParser
-
-            sensitiveParser = case sensitivity of
-              NotSensitive -> baseParser
-              Sensitive ->
-                Exts.appFun
-                  (var "Prelude.fmap")
-                  [ var "Prelude.fmap" `Exts.app` var "Data.Sensitive",
-                    baseParser
-                  ]
-
-            baseParser = case collection of
-              XmlList item -> var "Data.parseXMLList" `Exts.app` str item
-              XmlList1 item -> var "Data.parseXMLList1" `Exts.app` str item
-              XmlMap {..} ->
-                Exts.appFun
-                  (var "Data.parseXMLMap")
-                  [ str entry,
-                    str key,
-                    str value
-                  ]
+      ResponseFieldJson field -> Json.parseField field
+      ResponseFieldXml field -> Xml.parseField field
 
 -- | If an idempotency token field is set, generate a definition of
 -- @idempotencyTokenLens@ that reuses the field lens generated for the

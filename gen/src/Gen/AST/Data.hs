@@ -22,9 +22,11 @@ import qualified Data.Text.Lazy as Text.Lazy
 import Gen.AST.Data.Field
 import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
+import qualified Gen.Output.Instance.Json as Json
+import qualified Gen.Output.Instance.Presence as Presence
+import qualified Gen.Output.Instance.Xml as Xml
+import qualified Gen.Output.Instance.Xml.ToElement as XmlToElement
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
-import qualified Gen.Output.Shape.Json as Json
-import qualified Gen.Output.Shape.Presence as Presence
 import Gen.Prelude
 import Gen.Protocol (Names (..))
 import Gen.Types hiding (method)
@@ -148,48 +150,20 @@ operationData cfg m o = do
                   JSON -> AWSRequest.ResponseFieldJson jsonParser
                   RestJSON -> AWSRequest.ResponseFieldJson jsonParser
                   APIGateway -> AWSRequest.ResponseFieldJson jsonParser
-                  RestXML -> AWSRequest.ResponseFieldXml xmlParser
-                  Query -> AWSRequest.ResponseFieldXml xmlParser
-                  EC2 -> AWSRequest.ResponseFieldXml xmlParser
+                  RestXML -> AWSRequest.ResponseFieldXml (xmlField p Output f)
+                  Query -> AWSRequest.ResponseFieldXml (xmlField p Output f)
+                  EC2 -> AWSRequest.ResponseFieldXml (xmlField p Output f)
                   where
                     jsonParser =
                       Json.Field
                         { objectKey = name,
-                          recordSelector = fieldAccessor f,
+                          recordSelector = fieldSelector f,
                           presence =
                             if fieldMaybe f
                               then Presence.Optional
                               else Presence.Required,
                           monoidal = fieldMonoid f
                         }
-
-                    xmlParser =
-                      case outputNames p f of
-                        NMap {..} ->
-                          AWSRequest.XmlCollection
-                            wrapper
-                            (AWSRequest.XmlMap entry key value)
-                            sensitivity
-                            presence
-                        NList {..} ->
-                          AWSRequest.XmlCollection
-                            wrapper
-                            (listParser item)
-                            sensitivity
-                            presence
-                          where
-                            listParser
-                              | fieldMonoid f = AWSRequest.XmlList
-                              | otherwise = AWSRequest.XmlList1
-                        NName n -> AWSRequest.XmlElement n presence
-                      where
-                        presence
-                          | fieldMaybe f = Presence.Optional
-                          | otherwise = Presence.Required
-
-                        sensitivity
-                          | fieldSensitive f = AWSRequest.Sensitive
-                          | otherwise = AWSRequest.NotSensitive
 
       hasStreamingBody = any fieldStream ys
 
@@ -435,7 +409,7 @@ prodData m s st = (mk, fields)
           annotate f
             <> "    "
             <> (if comma then ", " else "")
-            <> pp None (Exts.FieldDecl () [ident (fieldAccessor f)] (Syntax.internal m f))
+            <> pp None (Exts.FieldDecl () [ident (fieldSelector f)] (Syntax.internal m f))
 
         annotate f =
           maybe mempty (renderHaddock True 4) $
@@ -463,7 +437,7 @@ prodData m s st = (mk, fields)
         (fieldHelp f)
         (pp None (lensS m (s ^. annType) f))
         (pp None (lensD n f))
-        (Text.Lazy.fromStrict (fieldAccessor f))
+        (Text.Lazy.fromStrict (fieldSelector f))
 
     mkCtor :: Fun
     mkCtor =
@@ -491,7 +465,7 @@ prodData m s st = (mk, fields)
         . Text.Lazy.splitOn "->"
       where
         rel Nothing t = t
-        rel (Just p) t = t <> " -- ^ '" <> Text.Lazy.fromStrict (fieldAccessor p) <> "'"
+        rel (Just p) t = t <> " -- ^ '" <> Text.Lazy.fromStrict (fieldSelector p) <> "'"
 
         ps = map Just (filter fieldIsParam fs) ++ repeat Nothing
 
@@ -525,19 +499,35 @@ renderInsts p typeName = HashMap.fromList . map go
     go i = (instToText i, pp Print (render i))
 
     render = \case
+      FromXML fs ->
+        Xml.fromXMLD Xml.Config {typeName, fields = xmlField p Output <$> fs}
       FromJSON fs ->
         Json.fromJSOND
           Json.Config
             { typeName,
               fields = jsonField Output <$> fs,
-              payloadSelector = fieldAccessor <$> List.find _fieldPayload fs
+              payloadSelector = fieldSelector <$> List.find _fieldPayload fs
+            }
+      ToXML fs ->
+        Xml.toXMLD Xml.Config {typeName, fields = xmlField p Input <$> fs}
+      ToElement namespaceUri root ->
+        XmlToElement.toElementD
+          XmlToElement.Config
+            { typeName,
+              localName = case root of
+                Left localName -> localName
+                Right f -> memberName p Input f,
+              namespaceUri,
+              fieldSelector = case root of
+                Left _ -> Nothing
+                Right f -> Just (fieldSelector f)
             }
       ToJSON fs ->
         Json.toJSOND
           Json.Config
             { typeName,
               fields = jsonField Input <$> fs,
-              payloadSelector = fieldAccessor <$> List.find _fieldPayload fs
+              payloadSelector = fieldSelector <$> List.find _fieldPayload fs
             }
       i -> instanceD p typeName i
 
@@ -545,13 +535,41 @@ renderInsts p typeName = HashMap.fromList . map go
     jsonField direction f =
       Json.Field
         { objectKey = memberName p direction f,
-          recordSelector = fieldAccessor f,
+          recordSelector = fieldSelector f,
           presence =
             if fieldMaybe f
               then Presence.Optional
               else Presence.Required,
           monoidal = fieldMonoid f
         }
+
+xmlField :: Protocol -> Direction -> Field -> Xml.Field
+xmlField p direction f =
+  Xml.Field
+    { recordSelector = fieldSelector f,
+      presence =
+        if fieldMaybe f
+          then Presence.Optional
+          else Presence.Required,
+      structure =
+        case names f of
+          NMap wrapper entry key value ->
+            Xml.Map {wrapper, entry, key, value}
+          NList wrapper item ->
+            Xml.List
+              { wrapper,
+                item,
+                nonEmpty = fieldList1 f
+              }
+          NName name
+            | f ^. fieldRef . refXMLAttribute -> Xml.Attribute name
+            | otherwise -> Xml.Element name,
+      sensitive = fieldSensitive f
+    }
+  where
+    names = case direction of
+      Input -> inputNames p
+      Output -> outputNames p
 
 serviceData ::
   (HasMetadata a Identity) =>

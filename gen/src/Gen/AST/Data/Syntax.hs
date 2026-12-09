@@ -61,7 +61,7 @@ ctorD n fs = Exts.sfun (ident (smartCtorId n)) ps (unguarded rhs) Exts.noBinds
       | otherwise = recconstr (unqual (ctorId n)) (map fieldUpdate fs)
 
 fieldUpdate :: Field -> FieldUpdate
-fieldUpdate f = field (unqual (fieldAccessor f)) rhs
+fieldUpdate f = field (unqual (fieldSelector f)) rhs
   where
     rhs
       | fieldMaybe f = nothingE
@@ -85,7 +85,7 @@ lensD :: Id -> Field -> Decl
 lensD type' f = Exts.sfun (ident l) [] (unguarded rhs) Exts.noBinds
   where
     l = fieldLens f
-    a = fieldAccessor f
+    a = fieldSelector f
 
     rhs =
       mapping (_fieldType f) $
@@ -124,7 +124,7 @@ recordD m n =
     [] -> Exts.ConDecl () c []
     xs -> Exts.RecDecl () c (map (fieldDecl (internal m)) xs)
   where
-    fieldDecl h f = Exts.FieldDecl () [ident (fieldAccessor f)] (h f)
+    fieldDecl h f = Exts.FieldDecl () [ident (fieldSelector f)] (h f)
 
     c = ident (ctorId n)
 
@@ -295,15 +295,21 @@ notationE' withLensIso = \case
 
 instanceD :: Protocol -> Id -> Inst -> Decl
 instanceD p n = \case
-  FromXML fs -> fromXMLD p n fs
+  FromXML _ ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: FromXML is rendered by Gen.Output.Instance.Xml"
   FromJSON _ ->
     error
-      "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Shape.Json"
-  ToElement ns e -> toElementD p n ns e
-  ToXML fs -> toXMLD p n fs
+      "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Instance.Json"
+  ToElement {} ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: ToElement is rendered by Gen.Output.Instance.Xml.ToElement"
+  ToXML _ ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: ToXML is rendered by Gen.Output.Instance.Xml"
   ToJSON _ ->
     error
-      "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Shape.Json"
+      "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Instance.Json"
   ToHeaders es -> toHeadersD p n es
   ToPath es -> toPathD n es
   ToQuery es -> toQueryD p n es
@@ -325,7 +331,7 @@ hashableD n fs =
       | null fs = hashWithSaltE (Exts.var "_salt") (Exts.tuple [])
       | otherwise =
           foldl' hashWithSaltE (Exts.var "_salt") $
-            var . fieldAccessor <$> fs
+            var . fieldSelector <$> fs
 
     hashWithSaltE = (`Exts.infixApp` "`Prelude.hashWithSalt`")
 
@@ -339,34 +345,13 @@ nfDataD n fs =
       | null fs = Exts.PWildCard ()
       | otherwise = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
 
-    rhs = case NE.nonEmpty $ rnfE . var . fieldAccessor <$> fs of
+    rhs = case NE.nonEmpty $ rnfE . var . fieldSelector <$> fs of
       Nothing -> Exts.tuple []
       Just rnfs -> foldr1 seqE rnfs
 
     rnfE = (var "Prelude.rnf" `Exts.app`)
 
     seqE = (`Exts.infixApp` "`Prelude.seq`")
-
--- FIXME: merge D + E constructors where possible
-fromXMLD :: Protocol -> Id -> [Field] -> Decl
-fromXMLD p n = decodeD "Data.FromXML" n "parseXML" (ctorE n) . map (parseXMLE p)
-
-toElementD :: Protocol -> Id -> Maybe Text -> Either Text Field -> Decl
-toElementD p n ns ef =
-  instD1 "Data.ToElement" n (if isLeft ef then funD "toElement" body else decl)
-  where
-    decl = Exts.InsDecl () (Exts.FunBind () [match])
-    match = Exts.Match () (ident "toElement") [prec] (unguarded body) Exts.noBinds
-    prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-    body = toElementE p ns ef
-
-toXMLD :: Protocol -> Id -> [Field] -> Decl
-toXMLD p n =
-  instD1 "Data.ToXML" n
-    . wildcardD n "toXML" enc memptyE
-    . map (Right . toXMLE p)
-  where
-    enc = mconcatE . map (either id id)
 
 toHeadersD :: Protocol -> Id -> [Either (Text, Text) Field] -> Decl
 toHeadersD p n = instD1 "Data.ToHeaders" n . wildcardD n "toHeaders" enc memptyE
@@ -393,7 +378,7 @@ toBodyD n f =
     decl = Exts.InsDecl () (Exts.FunBind () [match])
     match = Exts.Match () (ident "toBody") [prec] (unguarded body) Exts.noBinds
     prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-    body = var "Data.toBody" `Exts.app` var (fieldAccessor f)
+    body = var "Data.toBody" `Exts.app` var (fieldSelector f)
 
 wildcardD ::
   Id ->
@@ -431,78 +416,6 @@ funArgsD f as e =
   Exts.InsDecl () $
     Exts.sfun (ident f) (map ident as) (unguarded e) Exts.noBinds
 
-decodeD :: Text -> Id -> Text -> ([a] -> Exp) -> [a] -> Decl
-decodeD c n f dec =
-  instD1 c n . \case
-    [] -> funD f (var "Prelude.const" `Exts.app` dec [])
-    es -> funArgsD f ["x"] (dec es)
-
-parseXMLE :: Protocol -> Field -> Exp
-parseXMLE p f = case outputNames p f of
-  NMap mOuter entry key value ->
-    case mOuter of
-      Nothing -> parser `Exts.app` var "x"
-      Just outer -> unwrapOuter outer parser
-    where
-      parser =
-        wrapParser $
-          Exts.appFun (var "Data.parseXMLMap") [str entry, str key, str value]
-  NList mOuter item ->
-    case mOuter of
-      Nothing -> parser `Exts.app` var "x"
-      Just outer -> unwrapOuter outer parser
-    where
-      parser
-        | fieldMonoid f = wrapParser (var "Data.parseXMLList" `Exts.app` str item)
-        | otherwise = wrapParser (var "Data.parseXMLList1" `Exts.app` str item)
-  NName n
-    | fieldMaybe f -> Exts.infixApp (var "x") "Data..@?" (str n)
-    | otherwise -> Exts.infixApp (var "x") "Data..@" (str n)
-  where
-    -- Add code to unwrap an outer layer of the XML before parsing items.
-    unwrapOuter outer parser =
-      Exts.infixApp
-        (Exts.infixApp (var "x") "Data..@?" (str outer))
-        "Core..!@"
-        memptyE
-        `bindE` parser
-      where
-        bindE m = Exts.infixApp m "Prelude.>>="
-
-    -- Wrap the parser with code to handle optional and/or sensitive fields.
-    wrapParser expr
-      | fieldMaybe f = var "Core.may" `Exts.app` sensitiveParser
-      | otherwise = sensitiveParser
-      where
-        sensitiveParser
-          | fieldSensitive f =
-              Exts.appFun
-                (var "Prelude.fmap")
-                [ var "Prelude.fmap" `Exts.app` var "Data.Sensitive",
-                  expr
-                ]
-          | otherwise = expr
-
-toXMLE :: Protocol -> Field -> Exp
-toXMLE p f = toGenericE p opX "Data.toXML" (var "Data.toXMLMap") (var "Data.toXMLList") f
-  where
-    opX
-      | f ^. fieldRef . refXMLAttribute = "Data.@@="
-      | otherwise = "Data.@="
-
-toElementE :: Protocol -> Maybe Text -> Either Text Field -> Exp
-toElementE p ns = either (`root` []) node
-  where
-    root n = Exts.appFun (var "Data.mkElement") . (str (qual n) :)
-
-    node f = root n [var (fieldAccessor f)]
-      where
-        n = memberName p Input f
-
-    qual n
-      | Just x <- ns = "{" <> x <> "}" <> n
-      | otherwise = n
-
 toHeadersE :: Protocol -> Either (Text, Text) Field -> Exp
 toHeadersE p = either pair field'
   where
@@ -513,7 +426,7 @@ toHeadersE p = either pair field'
       Exts.infixApp
         (str (memberName p Input f))
         "Data.=#"
-        (var (fieldAccessor f))
+        (var (fieldSelector f))
 
 toQueryE :: Protocol -> Either (Text, Maybe Text) Field -> Exp
 toQueryE p = either pair field'
@@ -528,7 +441,7 @@ toQueryE p = either pair field'
 toPathE :: Either Text Field -> Exp
 toPathE = \case
   Left t -> str t
-  Right f -> var "Data.toBS" `Exts.app` var (fieldAccessor f)
+  Right f -> var "Data.toBS" `Exts.app` var (fieldSelector f)
 
 toGenericE :: Protocol -> QOp -> Text -> Exp -> Exp -> Field -> Exp
 toGenericE p toO toF toM toL f = case inputNames p f of
@@ -545,7 +458,7 @@ toGenericE p toO toF toM toL f = case inputNames p f of
   NName n ->
     Exts.infixApp (str n) toO a
   where
-    a = var (fieldAccessor f)
+    a = var (fieldSelector f)
 
 pureE :: Exp
 pureE = var "Prelude.pure"

@@ -135,9 +135,9 @@ sortFields xs =
 fieldAnn :: Lens' Field (Shape Solved)
 fieldAnn = fieldRef . refAnn
 
-fieldLens, fieldAccessor :: Field -> Text
+fieldLens, fieldSelector :: Field -> Text
 fieldLens f = lensId (_fieldPrefix f) (_fieldId f)
-fieldAccessor f = accessorId (_fieldId f)
+fieldSelector f = selectorId (_fieldId f)
 
 fieldIsParam :: Field -> Bool
 fieldIsParam f = not (fieldMaybe f) && not (fieldMonoid f)

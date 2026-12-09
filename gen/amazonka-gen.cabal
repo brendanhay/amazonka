@@ -102,9 +102,11 @@ library
     Gen.Import
     Gen.IO
     Gen.JSON
+    Gen.Output.Instance.Json
+    Gen.Output.Instance.Presence
+    Gen.Output.Instance.Xml
+    Gen.Output.Instance.Xml.ToElement
     Gen.Output.Operation.AWSRequest
-    Gen.Output.Shape.Json
-    Gen.Output.Shape.Presence
     Gen.Output.Template
     Gen.Output.Template.CabalFile
     Gen.Prelude

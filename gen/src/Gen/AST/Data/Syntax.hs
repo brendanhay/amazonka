@@ -313,7 +313,9 @@ instanceD n = \case
   ToHeaders {} ->
     error
       "Gen.AST.Data.Syntax.instanceD: ToHeaders is rendered by Gen.Output.Instance.Headers"
-  ToPath es -> toPathD n es
+  ToPath {} ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: ToPath is rendered by Gen.Output.Instance.Path"
   ToQuery {} ->
     error
       "Gen.AST.Data.Syntax.instanceD: ToQuery is rendered by Gen.Output.Instance.Query"
@@ -357,14 +359,6 @@ nfDataD n fs =
 
     seqE = (`Exts.infixApp` "`Prelude.seq`")
 
-toPathD :: Id -> [Either Text Field] -> Decl
-toPathD n =
-  instD1 "Data.ToPath" n . \case
-    [Left t] -> funD "toPath" (var "Prelude.const" `Exts.app` str t)
-    es -> wildcardD n "toPath" enc memptyE es
-  where
-    enc = mconcatE . map toPathE
-
 toBodyD :: Id -> Field -> Decl
 toBodyD n f =
   instD1 "Data.ToBody" n decl
@@ -373,24 +367,6 @@ toBodyD n f =
     match = Exts.Match () (ident "toBody") [prec] (unguarded body) Exts.noBinds
     prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
     body = var "Data.toBody" `Exts.app` var (fieldSelector f)
-
-wildcardD ::
-  Id ->
-  Text ->
-  ([Either a b] -> Exp) ->
-  Exp ->
-  [Either a b] ->
-  InstDecl
-wildcardD n f enc xs = \case
-  [] -> funArgsD f [] (var "Prelude.const" `Exts.app` xs)
-  es
-    | all isLeft es -> funD f $ var "Prelude.const" `Exts.app` enc es
-    | otherwise -> Exts.InsDecl () (Exts.FunBind () [match prec es])
-  where
-    match p es =
-      Exts.Match () (ident f) [p] (unguarded (enc es)) Exts.noBinds
-
-    prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
 
 instD1 :: Text -> Id -> InstDecl -> Decl
 instD1 c n = instD c n . Just . (: [])
@@ -409,11 +385,6 @@ funArgsD :: Text -> [Text] -> Exp -> InstDecl
 funArgsD f as e =
   Exts.InsDecl () $
     Exts.sfun (ident f) (map ident as) (unguarded e) Exts.noBinds
-
-toPathE :: Either Text Field -> Exp
-toPathE = \case
-  Left t -> str t
-  Right f -> var "Data.toBS" `Exts.app` var (fieldSelector f)
 
 pureE :: Exp
 pureE = var "Prelude.pure"

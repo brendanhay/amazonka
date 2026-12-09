@@ -104,6 +104,7 @@ library
     Gen.JSON
     Gen.Output.Instance.Headers
     Gen.Output.Instance.Json
+    Gen.Output.Instance.Path
     Gen.Output.Instance.Presence
     Gen.Output.Instance.Query
     Gen.Output.Instance.Xml

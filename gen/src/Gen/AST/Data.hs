@@ -24,6 +24,7 @@ import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
 import qualified Gen.Output.Instance.Headers as Headers
 import qualified Gen.Output.Instance.Json as Json
+import qualified Gen.Output.Instance.Path as Path
 import qualified Gen.Output.Instance.Presence as Presence
 import qualified Gen.Output.Instance.Query as Query
 import qualified Gen.Output.Instance.Xml as Xml
@@ -532,6 +533,12 @@ renderInsts p typeName = HashMap.fromList . map go
             { typeName,
               headers = header <$> hs
             }
+      ToPath es ->
+        Path.toPathD
+          Path.Config
+            { typeName,
+              segments = pathSegment <$> es
+            }
       i -> instanceD typeName i
 
     queryParameter ::
@@ -561,6 +568,11 @@ renderInsts p typeName = HashMap.fromList . map go
           { headerName = memberName p Input f,
             recordSelector = fieldSelector f
           }
+
+    pathSegment :: Either Text Field -> Path.Segment
+    pathSegment = \case
+      Left text -> Path.Literal text
+      Right f -> Path.Variable {recordSelector = fieldSelector f}
 
 jsonField :: Protocol -> Direction -> Field -> Json.Field
 jsonField p direction f =

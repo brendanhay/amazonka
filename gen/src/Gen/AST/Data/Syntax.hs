@@ -302,7 +302,9 @@ instanceD p n = \case
     error
       "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Instance.Json"
   ToElement ns e -> toElementD p n ns e
-  ToXML fs -> toXMLD p n fs
+  ToXML _ ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: ToXML is rendered by Gen.Output.Instance.Xml"
   ToJSON _ ->
     error
       "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Instance.Json"
@@ -358,14 +360,6 @@ toElementD p n ns ef =
     match = Exts.Match () (ident "toElement") [prec] (unguarded body) Exts.noBinds
     prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
     body = toElementE p ns ef
-
-toXMLD :: Protocol -> Id -> [Field] -> Decl
-toXMLD p n =
-  instD1 "Data.ToXML" n
-    . wildcardD n "toXML" enc memptyE
-    . map (Right . toXMLE p)
-  where
-    enc = mconcatE . map (either id id)
 
 toHeadersD :: Protocol -> Id -> [Either (Text, Text) Field] -> Decl
 toHeadersD p n = instD1 "Data.ToHeaders" n . wildcardD n "toHeaders" enc memptyE
@@ -429,13 +423,6 @@ funArgsD :: Text -> [Text] -> Exp -> InstDecl
 funArgsD f as e =
   Exts.InsDecl () $
     Exts.sfun (ident f) (map ident as) (unguarded e) Exts.noBinds
-
-toXMLE :: Protocol -> Field -> Exp
-toXMLE p f = toGenericE p opX "Data.toXML" (var "Data.toXMLMap") (var "Data.toXMLList") f
-  where
-    opX
-      | f ^. fieldRef . refXMLAttribute = "Data.@@="
-      | otherwise = "Data.@="
 
 toElementE :: Protocol -> Maybe Text -> Either Text Field -> Exp
 toElementE p ns = either (`root` []) node

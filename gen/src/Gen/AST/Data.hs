@@ -535,6 +535,8 @@ renderInsts p typeName = HashMap.fromList . map go
               fields = jsonField Output <$> fs,
               payloadSelector = fieldAccessor <$> List.find _fieldPayload fs
             }
+      ToXML fs ->
+        Xml.toXMLD Xml.Config {typeName, fields = xmlField Input <$> fs}
       ToJSON fs ->
         Json.toJSOND
           Json.Config

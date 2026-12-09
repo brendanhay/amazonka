@@ -293,8 +293,8 @@ notationE' withLensIso = \case
       TMaybe x -> var "Lens._Just" : lensIso x
       _other -> []
 
-instanceD :: Protocol -> Id -> Inst -> Decl
-instanceD p n = \case
+instanceD :: Id -> Inst -> Decl
+instanceD n = \case
   FromXML _ ->
     error
       "Gen.AST.Data.Syntax.instanceD: FromXML is rendered by Gen.Output.Instance.Xml"
@@ -310,7 +310,9 @@ instanceD p n = \case
   ToJSON _ ->
     error
       "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Instance.Json"
-  ToHeaders es -> toHeadersD p n es
+  ToHeaders {} ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: ToHeaders is rendered by Gen.Output.Instance.Headers"
   ToPath es -> toPathD n es
   ToQuery {} ->
     error
@@ -354,11 +356,6 @@ nfDataD n fs =
     rnfE = (var "Prelude.rnf" `Exts.app`)
 
     seqE = (`Exts.infixApp` "`Prelude.seq`")
-
-toHeadersD :: Protocol -> Id -> [Either (Text, Text) Field] -> Decl
-toHeadersD p n = instD1 "Data.ToHeaders" n . wildcardD n "toHeaders" enc memptyE
-  where
-    enc = mconcatE . map (toHeadersE p)
 
 toPathD :: Id -> [Either Text Field] -> Decl
 toPathD n =
@@ -413,18 +410,6 @@ funArgsD f as e =
   Exts.InsDecl () $
     Exts.sfun (ident f) (map ident as) (unguarded e) Exts.noBinds
 
-toHeadersE :: Protocol -> Either (Text, Text) Field -> Exp
-toHeadersE p = either pair field'
-  where
-    pair (k, v) =
-      Exts.infixApp (str k) "Data.=#" (impliesE v (var "Prelude.ByteString"))
-
-    field' f =
-      Exts.infixApp
-        (str (memberName p Input f))
-        "Data.=#"
-        (var (fieldSelector f))
-
 toPathE :: Either Text Field -> Exp
 toPathE = \case
   Left t -> str t
@@ -461,9 +446,6 @@ applicativeE l (r : rs) = Exts.infixApp l "Prelude.<$>" (infixE r "Prelude.<*>" 
 infixE :: Exp -> QOp -> [Exp] -> Exp
 infixE l _ [] = l
 infixE l o (r : rs) = infixE (Exts.infixApp l o r) o rs
-
-impliesE :: Text -> Exp -> Exp
-impliesE x y = Exts.paren (Exts.infixApp (str x) "::" y)
 
 memberName :: Protocol -> Direction -> Field -> Text
 memberName p d f = Proto.memberName p d (f ^. fieldId) (f ^. fieldRef)

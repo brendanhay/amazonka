@@ -22,6 +22,7 @@ import qualified Data.Text.Lazy as Text.Lazy
 import Gen.AST.Data.Field
 import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
+import qualified Gen.Output.Instance.Headers as Headers
 import qualified Gen.Output.Instance.Json as Json
 import qualified Gen.Output.Instance.Presence as Presence
 import qualified Gen.Output.Instance.Query as Query
@@ -525,7 +526,13 @@ renderInsts p typeName = HashMap.fromList . map go
             { typeName,
               parameters = queryParameter <$> ps
             }
-      i -> instanceD p typeName i
+      ToHeaders hs ->
+        Headers.toHeadersD
+          Headers.Config
+            { typeName,
+              headers = header <$> hs
+            }
+      i -> instanceD typeName i
 
     queryParameter ::
       Either (Text, Maybe Text) Field -> Query.Parameter
@@ -544,6 +551,15 @@ renderInsts p typeName = HashMap.fromList . map go
                 NList wrapper item -> Query.List wrapper item
                 NMap wrapper entry key value ->
                   Query.Map wrapper entry key value
+          }
+
+    header :: Either (Text, Text) Field -> Headers.Header
+    header = \case
+      Left (key, value) -> Headers.Constant {key, value}
+      Right f ->
+        Headers.Member
+          { headerName = memberName p Input f,
+            recordSelector = fieldSelector f
           }
 
 jsonField :: Protocol -> Direction -> Field -> Json.Field

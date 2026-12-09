@@ -8,10 +8,8 @@ import qualified Data.Foldable as Fold
 import Data.Function (on)
 import qualified Data.HashMap.Strict as HashMap
 import Data.List (nubBy, sortOn)
-import qualified Data.List.NonEmpty as NE
 import qualified Data.Text as Text
 import Gen.AST.Data.Field
-import Gen.AST.Data.Instance
 import Gen.Prelude
 import Gen.Protocol (Names (..))
 import qualified Gen.Protocol as Proto
@@ -292,58 +290,6 @@ notationE' withLensIso = \case
       TList1 x -> var "Lens.to" `Exts.app` var "Prelude.toList" : lensIso x
       TMaybe x -> var "Lens._Just" : lensIso x
       _other -> []
-
-instanceD :: Id -> Inst -> Decl
-instanceD n = \case
-  FromXML _ ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: FromXML is rendered by Gen.Output.Instance.Xml"
-  FromJSON _ ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Instance.Json"
-  ToElement {} ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToElement is rendered by Gen.Output.Instance.Xml.ToElement"
-  ToXML _ ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToXML is rendered by Gen.Output.Instance.Xml"
-  ToJSON _ ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Instance.Json"
-  ToHeaders {} ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToHeaders is rendered by Gen.Output.Instance.Headers"
-  ToPath {} ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToPath is rendered by Gen.Output.Instance.Path"
-  ToQuery {} ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToQuery is rendered by Gen.Output.Instance.Query"
-  ToBody _ ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToBody is rendered by Gen.Output.Instance.Body"
-  IsHashable {} ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: IsHashable is rendered by Gen.Output.Instance.Hashable"
-  IsNFData fs -> nfDataD n fs
-
-nfDataD :: Id -> [Field] -> Decl
-nfDataD n fs =
-  instD1 "Prelude.NFData" n (Exts.InsDecl () (Exts.FunBind () [match]))
-  where
-    match = Exts.Match () (ident "rnf") [lhs] (unguarded rhs) Exts.noBinds
-
-    lhs
-      | null fs = Exts.PWildCard ()
-      | otherwise = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-
-    rhs = case NE.nonEmpty $ rnfE . var . fieldSelector <$> fs of
-      Nothing -> Exts.tuple []
-      Just rnfs -> foldr1 seqE rnfs
-
-    rnfE = (var "Prelude.rnf" `Exts.app`)
-
-    seqE = (`Exts.infixApp` "`Prelude.seq`")
 
 instD1 :: Text -> Id -> InstDecl -> Decl
 instD1 c n = instD c n . Just . (: [])

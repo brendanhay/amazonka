@@ -106,6 +106,7 @@ library
     Gen.Output.Instance.Hashable
     Gen.Output.Instance.Headers
     Gen.Output.Instance.Json
+    Gen.Output.Instance.NFData
     Gen.Output.Instance.Path
     Gen.Output.Instance.Presence
     Gen.Output.Instance.Query

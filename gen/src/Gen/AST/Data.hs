@@ -26,6 +26,7 @@ import qualified Gen.Output.Instance.Body as Body
 import qualified Gen.Output.Instance.Hashable as Hashable
 import qualified Gen.Output.Instance.Headers as Headers
 import qualified Gen.Output.Instance.Json as Json
+import qualified Gen.Output.Instance.NFData as NFData
 import qualified Gen.Output.Instance.Path as Path
 import qualified Gen.Output.Instance.Presence as Presence
 import qualified Gen.Output.Instance.Query as Query
@@ -553,7 +554,12 @@ renderInsts p typeName = HashMap.fromList . map go
             { typeName,
               recordSelectors = fieldSelector <$> fs
             }
-      i -> instanceD typeName i
+      IsNFData fs ->
+        NFData.nfDataD
+          NFData.Config
+            { typeName,
+              recordSelectors = fieldSelector <$> fs
+            }
 
     queryParameter ::
       Either (Text, Maybe Text) Field -> Query.Parameter

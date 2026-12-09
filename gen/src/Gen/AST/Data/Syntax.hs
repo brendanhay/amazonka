@@ -322,26 +322,10 @@ instanceD n = \case
   ToBody _ ->
     error
       "Gen.AST.Data.Syntax.instanceD: ToBody is rendered by Gen.Output.Instance.Body"
-  IsHashable fs -> hashableD n fs
+  IsHashable {} ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: IsHashable is rendered by Gen.Output.Instance.Hashable"
   IsNFData fs -> nfDataD n fs
-
-hashableD :: Id -> [Field] -> Decl
-hashableD n fs =
-  instD1 "Prelude.Hashable" n (Exts.InsDecl () (Exts.FunBind () [match]))
-  where
-    match = Exts.Match () (ident "hashWithSalt") [Exts.pvar "_salt", lhs] (unguarded rhs) Exts.noBinds
-
-    lhs
-      | null fs = Exts.PWildCard ()
-      | otherwise = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-
-    rhs
-      | null fs = hashWithSaltE (Exts.var "_salt") (Exts.tuple [])
-      | otherwise =
-          foldl' hashWithSaltE (Exts.var "_salt") $
-            var . fieldSelector <$> fs
-
-    hashWithSaltE = (`Exts.infixApp` "`Prelude.hashWithSalt`")
 
 nfDataD :: Id -> [Field] -> Decl
 nfDataD n fs =

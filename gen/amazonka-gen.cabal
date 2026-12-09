@@ -103,6 +103,7 @@ library
     Gen.IO
     Gen.JSON
     Gen.Output.Instance.Body
+    Gen.Output.Instance.Hashable
     Gen.Output.Instance.Headers
     Gen.Output.Instance.Json
     Gen.Output.Instance.Path

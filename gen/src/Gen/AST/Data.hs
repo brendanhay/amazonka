@@ -23,6 +23,7 @@ import Gen.AST.Data.Field
 import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
 import qualified Gen.Output.Instance.Body as Body
+import qualified Gen.Output.Instance.Hashable as Hashable
 import qualified Gen.Output.Instance.Headers as Headers
 import qualified Gen.Output.Instance.Json as Json
 import qualified Gen.Output.Instance.Path as Path
@@ -545,6 +546,12 @@ renderInsts p typeName = HashMap.fromList . map go
           Body.Config
             { typeName,
               recordSelector = fieldSelector f
+            }
+      IsHashable fs ->
+        Hashable.hashableD
+          Hashable.Config
+            { typeName,
+              recordSelectors = fieldSelector <$> fs
             }
       i -> instanceD typeName i
 

@@ -4,13 +4,14 @@ module Gen.Output.Instance.Xml
     Structure (..),
     fromXMLD,
     parseField,
+    toXMLD,
   )
 where
 
-import Gen.AST.Data.Syntax (ctorE, funArgsD, funD, instD1, memptyE, str, var)
+import Gen.AST.Data.Syntax (ctorE, funArgsD, funD, ident, instD1, memptyE, str, unqual, var)
 import Gen.Output.Instance.Presence (Presence (..))
 import Gen.Prelude
-import Gen.Types.Id (Id)
+import Gen.Types.Id (Id, ctorId)
 import qualified Language.Haskell.Exts as Exts
 
 data Config = Config
@@ -83,9 +84,9 @@ fromXMLD Config {..} =
 
 parseField :: Field -> Exts.Exp ()
 parseField Field {presence, structure, sensitive} = case structure of
-  -- FIXME: Amazonka.Data.XML.childrenOf folds attributes into the
-  -- child node list, so attributes are currently parsed like
-  -- elements.
+  -- FIXME: Attributes are currently parsed using the element
+  -- parser. Amazonka.Data.XML.childrenOf folds attributes into the
+  -- child node list to make this work, but it's a bit hacky.
   Attribute name -> element name
   Element name -> element name
   List {wrapper, item, nonEmpty} ->
@@ -127,3 +128,51 @@ parseField Field {presence, structure, sensitive} = case structure of
                   expr
                 ]
           | otherwise = expr
+
+toXMLD :: Config -> Exts.Decl ()
+toXMLD Config {..} =
+  instD1 "Data.ToXML" typeName $
+    case fields of
+      [] -> funD "toXML" $ var "Prelude.const" `Exts.app` memptyE
+      _ ->
+        Exts.InsDecl () $
+          Exts.FunBind
+            ()
+            [ Exts.Match
+                ()
+                (ident "toXML")
+                [Exts.PRec () (unqual (ctorId typeName)) [Exts.PFieldWildcard ()]]
+                (Exts.UnGuardedRhs () encodeE)
+                Exts.noBinds
+            ]
+  where
+    encodeE =
+      var "Prelude.mconcat"
+        `Exts.app` Exts.listE (encodeField <$> fields)
+
+    encodeField Field {recordSelector, presence, structure} =
+      case structure of
+        Attribute name ->
+          Exts.infixApp (str name) "Data.@@=" (var recordSelector)
+        Element name ->
+          Exts.infixApp (str name) "Data.@=" (var recordSelector)
+        List {wrapper, item} ->
+          wrapped wrapper $
+            optionalFmap
+              (var "Data.toXMLList" `Exts.app` str item)
+              (var recordSelector)
+        Map {wrapper, entry, key, value} ->
+          wrapped wrapper $
+            optionalFmap
+              (Exts.appFun (var "Data.toXMLMap") [str entry, str key, str value])
+              (var recordSelector)
+      where
+        optionalFmap f x = case presence of
+          Optional ->
+            var "Data.toXML"
+              `Exts.app` Exts.infixApp f "Prelude.<$>" x
+          Required -> f `Exts.app` x
+
+        wrapped wrapper expr = case wrapper of
+          Nothing -> expr
+          Just name -> Exts.infixApp (str name) "Data.@=" expr

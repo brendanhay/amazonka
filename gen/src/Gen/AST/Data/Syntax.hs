@@ -7,7 +7,7 @@ import qualified Data.Char as Char
 import qualified Data.Foldable as Fold
 import Data.Function (on)
 import qualified Data.HashMap.Strict as HashMap
-import Data.List (find, nubBy, sortOn)
+import Data.List (nubBy, sortOn)
 import qualified Data.List.NonEmpty as NE
 import qualified Data.Text as Text
 import Gen.AST.Data.Field
@@ -301,7 +301,9 @@ instanceD p n = \case
       "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Shape.Json"
   ToElement ns e -> toElementD p n ns e
   ToXML fs -> toXMLD p n fs
-  ToJSON fs -> toJSOND p n fs
+  ToJSON _ ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Shape.Json"
   ToHeaders es -> toHeadersD p n es
   ToPath es -> toPathD n es
   ToQuery es -> toQueryD p n es
@@ -365,18 +367,6 @@ toXMLD p n =
     . map (Right . toXMLE p)
   where
     enc = mconcatE . map (either id id)
-
-toJSOND :: Protocol -> Id -> [Field] -> Decl
-toJSOND p n fs =
-  instD1 "Data.ToJSON" n
-    . wildcardD n "toJSON" enc (Exts.paren $ var "Data.Object" `Exts.app` memptyE)
-    $ map (Right . toJSONE p) fs
-  where
-    enc es = case find _fieldPayload fs of
-      Nothing ->
-        var "Data.object"
-          `Exts.app` (var "Prelude.catMaybes" `Exts.app` Exts.listE (map (either id id) es))
-      Just f -> var "Data.toJSON" `Exts.app` var (fieldAccessor f)
 
 toHeadersD :: Protocol -> Id -> [Either (Text, Text) Field] -> Decl
 toHeadersD p n = instD1 "Data.ToHeaders" n . wildcardD n "toHeaders" enc memptyE
@@ -512,16 +502,6 @@ toElementE p ns = either (`root` []) node
     qual n
       | Just x <- ns = "{" <> x <> "}" <> n
       | otherwise = n
-
-toJSONE :: Protocol -> Field -> Exp
-toJSONE p f
-  | fieldMaybe f = Exts.infixApp (Exts.paren (str n `Exts.app` o)) "Prelude.<$>" a
-  | otherwise =
-      var "Prelude.Just" `Exts.app` Exts.infixApp (str n) "Data..=" a
-  where
-    n = memberName p Input f
-    a = var (fieldAccessor f)
-    o = var "Data..="
 
 toHeadersE :: Protocol -> Either (Text, Text) Field -> Exp
 toHeadersE p = either pair field'

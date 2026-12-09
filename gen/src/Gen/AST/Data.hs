@@ -24,6 +24,7 @@ import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
 import qualified Gen.Output.Instance.Json as Json
 import qualified Gen.Output.Instance.Presence as Presence
+import qualified Gen.Output.Instance.Query as Query
 import qualified Gen.Output.Instance.Xml as Xml
 import qualified Gen.Output.Instance.Xml.ToElement as XmlToElement
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
@@ -518,7 +519,32 @@ renderInsts p typeName = HashMap.fromList . map go
               fields = jsonField p Input <$> fs,
               payloadSelector = fieldSelector <$> List.find _fieldPayload fs
             }
+      ToQuery ps ->
+        Query.toQueryD
+          Query.Config
+            { typeName,
+              parameters = queryParameter <$> ps
+            }
       i -> instanceD p typeName i
+
+    queryParameter ::
+      Either (Text, Maybe Text) Field -> Query.Parameter
+    queryParameter = \case
+      Left (key, value) -> Query.Constant {key, value}
+      Right f ->
+        Query.Member
+          { recordSelector = fieldSelector f,
+            presence =
+              if fieldMaybe f
+                then Presence.Optional
+                else Presence.Required,
+            shape =
+              case inputNames p f of
+                NName name -> Query.Scalar name
+                NList wrapper item -> Query.List wrapper item
+                NMap wrapper entry key value ->
+                  Query.Map wrapper entry key value
+          }
 
 jsonField :: Protocol -> Direction -> Field -> Json.Field
 jsonField p direction f =

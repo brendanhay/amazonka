@@ -312,7 +312,9 @@ instanceD p n = \case
       "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Instance.Json"
   ToHeaders es -> toHeadersD p n es
   ToPath es -> toPathD n es
-  ToQuery es -> toQueryD p n es
+  ToQuery {} ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: ToQuery is rendered by Gen.Output.Instance.Query"
   ToBody f -> toBodyD n f
   IsHashable fs -> hashableD n fs
   IsNFData fs -> nfDataD n fs
@@ -357,11 +359,6 @@ toHeadersD :: Protocol -> Id -> [Either (Text, Text) Field] -> Decl
 toHeadersD p n = instD1 "Data.ToHeaders" n . wildcardD n "toHeaders" enc memptyE
   where
     enc = mconcatE . map (toHeadersE p)
-
-toQueryD :: Protocol -> Id -> [Either (Text, Maybe Text) Field] -> Decl
-toQueryD p n = instD1 "Data.ToQuery" n . wildcardD n "toQuery" enc memptyE
-  where
-    enc = mconcatE . map (toQueryE p)
 
 toPathD :: Id -> [Either Text Field] -> Decl
 toPathD n =
@@ -428,37 +425,10 @@ toHeadersE p = either pair field'
         "Data.=#"
         (var (fieldSelector f))
 
-toQueryE :: Protocol -> Either (Text, Maybe Text) Field -> Exp
-toQueryE p = either pair field'
-  where
-    pair (k, Nothing) = str k
-    pair (k, Just v) =
-      Exts.infixApp (str k) "Data.=:" (impliesE v (var "Prelude.ByteString"))
-
-    field' =
-      toGenericE p "Data.=:" "Data.toQuery" (var "Data.toQueryMap") (var "Data.toQueryList")
-
 toPathE :: Either Text Field -> Exp
 toPathE = \case
   Left t -> str t
   Right f -> var "Data.toBS" `Exts.app` var (fieldSelector f)
-
-toGenericE :: Protocol -> QOp -> Text -> Exp -> Exp -> Field -> Exp
-toGenericE p toO toF toM toL f = case inputNames p f of
-  NMap mn e k v
-    | fieldMaybe f ->
-        flatE mn toO (var toF `Exts.app` Exts.appFun toM [str e, str k, str v, var "Prelude.<$>", a])
-    | otherwise ->
-        flatE mn toO $ Exts.appFun toM [str e, str k, str v, a]
-  NList mn i
-    | fieldMaybe f ->
-        flatE mn toO (var toF `Exts.app` Exts.appFun toL [str i, var "Prelude.<$>", a])
-    | otherwise ->
-        flatE mn toO $ Exts.appFun toL [str i, a]
-  NName n ->
-    Exts.infixApp (str n) toO a
-  where
-    a = var (fieldSelector f)
 
 pureE :: Exp
 pureE = var "Prelude.pure"
@@ -494,10 +464,6 @@ infixE l o (r : rs) = infixE (Exts.infixApp l o r) o rs
 
 impliesE :: Text -> Exp -> Exp
 impliesE x y = Exts.paren (Exts.infixApp (str x) "::" y)
-
-flatE :: Maybe Text -> QOp -> Exp -> Exp
-flatE (Just n) o = Exts.infixApp (str n) o
-flatE Nothing _ = id
 
 memberName :: Protocol -> Direction -> Field -> Text
 memberName p d f = Proto.memberName p d (f ^. fieldId) (f ^. fieldRef)

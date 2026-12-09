@@ -104,6 +104,7 @@ library
     Gen.JSON
     Gen.Output.Instance.Json
     Gen.Output.Instance.Presence
+    Gen.Output.Instance.Xml
     Gen.Output.Operation.AWSRequest
     Gen.Output.Template
     Gen.Output.Template.CabalFile

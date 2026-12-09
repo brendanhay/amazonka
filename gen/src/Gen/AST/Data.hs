@@ -552,6 +552,33 @@ renderInsts p typeName = HashMap.fromList . map go
               else Presence.Required,
           monoidal = fieldMonoid f
         }
+    xmlField :: Direction -> Field -> Xml.Field
+    xmlField direction f =
+      Xml.Field
+        { recordSelector = fieldAccessor f,
+          presence =
+            if fieldMaybe f
+              then Presence.Optional
+              else Presence.Required,
+          structure =
+            case names f of
+              NMap wrapper entry key value ->
+                Xml.Map {wrapper, entry, key, value}
+              NList wrapper item ->
+                Xml.List
+                  { wrapper,
+                    item,
+                    nonEmpty = fieldList1 f
+                  }
+              NName name
+                | f ^. fieldRef . refXMLAttribute -> Xml.Attribute name
+                | otherwise -> Xml.Element name,
+          sensitive = fieldSensitive f
+        }
+      where
+        names = case direction of
+          Input -> inputNames p
+          Output -> outputNames p
 
 serviceData ::
   (HasMetadata a Identity) =>

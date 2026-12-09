@@ -157,7 +157,7 @@ operationData cfg m o = do
                     jsonParser =
                       Json.Field
                         { objectKey = name,
-                          recordSelector = fieldAccessor f,
+                          recordSelector = fieldSelector f,
                           presence =
                             if fieldMaybe f
                               then Presence.Optional
@@ -409,7 +409,7 @@ prodData m s st = (mk, fields)
           annotate f
             <> "    "
             <> (if comma then ", " else "")
-            <> pp None (Exts.FieldDecl () [ident (fieldAccessor f)] (Syntax.internal m f))
+            <> pp None (Exts.FieldDecl () [ident (fieldSelector f)] (Syntax.internal m f))
 
         annotate f =
           maybe mempty (renderHaddock True 4) $
@@ -437,7 +437,7 @@ prodData m s st = (mk, fields)
         (fieldHelp f)
         (pp None (lensS m (s ^. annType) f))
         (pp None (lensD n f))
-        (Text.Lazy.fromStrict (fieldAccessor f))
+        (Text.Lazy.fromStrict (fieldSelector f))
 
     mkCtor :: Fun
     mkCtor =
@@ -465,7 +465,7 @@ prodData m s st = (mk, fields)
         . Text.Lazy.splitOn "->"
       where
         rel Nothing t = t
-        rel (Just p) t = t <> " -- ^ '" <> Text.Lazy.fromStrict (fieldAccessor p) <> "'"
+        rel (Just p) t = t <> " -- ^ '" <> Text.Lazy.fromStrict (fieldSelector p) <> "'"
 
         ps = map Just (filter fieldIsParam fs) ++ repeat Nothing
 
@@ -506,7 +506,7 @@ renderInsts p typeName = HashMap.fromList . map go
           Json.Config
             { typeName,
               fields = jsonField Output <$> fs,
-              payloadSelector = fieldAccessor <$> List.find _fieldPayload fs
+              payloadSelector = fieldSelector <$> List.find _fieldPayload fs
             }
       ToXML fs ->
         Xml.toXMLD Xml.Config {typeName, fields = xmlField p Input <$> fs}
@@ -520,14 +520,14 @@ renderInsts p typeName = HashMap.fromList . map go
               namespaceUri,
               fieldSelector = case root of
                 Left _ -> Nothing
-                Right f -> Just (fieldAccessor f)
+                Right f -> Just (fieldSelector f)
             }
       ToJSON fs ->
         Json.toJSOND
           Json.Config
             { typeName,
               fields = jsonField Input <$> fs,
-              payloadSelector = fieldAccessor <$> List.find _fieldPayload fs
+              payloadSelector = fieldSelector <$> List.find _fieldPayload fs
             }
       i -> instanceD p typeName i
 
@@ -535,7 +535,7 @@ renderInsts p typeName = HashMap.fromList . map go
     jsonField direction f =
       Json.Field
         { objectKey = memberName p direction f,
-          recordSelector = fieldAccessor f,
+          recordSelector = fieldSelector f,
           presence =
             if fieldMaybe f
               then Presence.Optional
@@ -546,7 +546,7 @@ renderInsts p typeName = HashMap.fromList . map go
 xmlField :: Protocol -> Direction -> Field -> Xml.Field
 xmlField p direction f =
   Xml.Field
-    { recordSelector = fieldAccessor f,
+    { recordSelector = fieldSelector f,
       presence =
         if fieldMaybe f
           then Presence.Optional

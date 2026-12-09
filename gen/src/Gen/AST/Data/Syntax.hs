@@ -61,7 +61,7 @@ ctorD n fs = Exts.sfun (ident (smartCtorId n)) ps (unguarded rhs) Exts.noBinds
       | otherwise = recconstr (unqual (ctorId n)) (map fieldUpdate fs)
 
 fieldUpdate :: Field -> FieldUpdate
-fieldUpdate f = field (unqual (fieldAccessor f)) rhs
+fieldUpdate f = field (unqual (fieldSelector f)) rhs
   where
     rhs
       | fieldMaybe f = nothingE
@@ -85,7 +85,7 @@ lensD :: Id -> Field -> Decl
 lensD type' f = Exts.sfun (ident l) [] (unguarded rhs) Exts.noBinds
   where
     l = fieldLens f
-    a = fieldAccessor f
+    a = fieldSelector f
 
     rhs =
       mapping (_fieldType f) $
@@ -124,7 +124,7 @@ recordD m n =
     [] -> Exts.ConDecl () c []
     xs -> Exts.RecDecl () c (map (fieldDecl (internal m)) xs)
   where
-    fieldDecl h f = Exts.FieldDecl () [ident (fieldAccessor f)] (h f)
+    fieldDecl h f = Exts.FieldDecl () [ident (fieldSelector f)] (h f)
 
     c = ident (ctorId n)
 
@@ -331,7 +331,7 @@ hashableD n fs =
       | null fs = hashWithSaltE (Exts.var "_salt") (Exts.tuple [])
       | otherwise =
           foldl' hashWithSaltE (Exts.var "_salt") $
-            var . fieldAccessor <$> fs
+            var . fieldSelector <$> fs
 
     hashWithSaltE = (`Exts.infixApp` "`Prelude.hashWithSalt`")
 
@@ -345,7 +345,7 @@ nfDataD n fs =
       | null fs = Exts.PWildCard ()
       | otherwise = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
 
-    rhs = case NE.nonEmpty $ rnfE . var . fieldAccessor <$> fs of
+    rhs = case NE.nonEmpty $ rnfE . var . fieldSelector <$> fs of
       Nothing -> Exts.tuple []
       Just rnfs -> foldr1 seqE rnfs
 
@@ -378,7 +378,7 @@ toBodyD n f =
     decl = Exts.InsDecl () (Exts.FunBind () [match])
     match = Exts.Match () (ident "toBody") [prec] (unguarded body) Exts.noBinds
     prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-    body = var "Data.toBody" `Exts.app` var (fieldAccessor f)
+    body = var "Data.toBody" `Exts.app` var (fieldSelector f)
 
 wildcardD ::
   Id ->
@@ -426,7 +426,7 @@ toHeadersE p = either pair field'
       Exts.infixApp
         (str (memberName p Input f))
         "Data.=#"
-        (var (fieldAccessor f))
+        (var (fieldSelector f))
 
 toQueryE :: Protocol -> Either (Text, Maybe Text) Field -> Exp
 toQueryE p = either pair field'
@@ -441,7 +441,7 @@ toQueryE p = either pair field'
 toPathE :: Either Text Field -> Exp
 toPathE = \case
   Left t -> str t
-  Right f -> var "Data.toBS" `Exts.app` var (fieldAccessor f)
+  Right f -> var "Data.toBS" `Exts.app` var (fieldSelector f)
 
 toGenericE :: Protocol -> QOp -> Text -> Exp -> Exp -> Field -> Exp
 toGenericE p toO toF toM toL f = case inputNames p f of
@@ -458,7 +458,7 @@ toGenericE p toO toF toM toL f = case inputNames p f of
   NName n ->
     Exts.infixApp (str n) toO a
   where
-    a = var (fieldAccessor f)
+    a = var (fieldSelector f)
 
 pureE :: Exp
 pureE = var "Prelude.pure"

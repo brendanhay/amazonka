@@ -21,7 +21,7 @@ import Gen.AST.Data.Syntax
     tycon,
     var,
   )
-import Gen.Output.Instance.Json (Field (..))
+import qualified Gen.Output.Instance.Json as Json
 import Gen.Output.Instance.Presence (Presence (..))
 import qualified Gen.Output.Instance.Xml as Xml
 import Gen.Prelude
@@ -95,7 +95,7 @@ data ResponseField
   | -- | Parse the field from the response body as a whole.
     ResponseFieldBody BodyField
   | -- | Parse one member from a JSON response body.
-    ResponseFieldJson Field
+    ResponseFieldJson Json.Field
   | -- | Parse one member from an XML response body.
     ResponseFieldXml Xml.Field
   deriving (Show)
@@ -218,17 +218,7 @@ responseD Config {..} =
         var "Data.eitherParseJSON" `Exts.app` var "x"
       ResponseFieldBody XmlBody ->
         var "Data.parseXML" `Exts.app` var "x"
-      ResponseFieldJson Field {objectKey, presence, monoidal}
-        | monoidal ->
-            Exts.infixApp
-              (Exts.infixApp (var "x") "Data..?>" (str objectKey))
-              "Core..!@"
-              (var "Prelude.mempty")
-        | otherwise -> case presence of
-            Required ->
-              Exts.infixApp (var "x") "Data..:>" (str objectKey)
-            Optional ->
-              Exts.infixApp (var "x") "Data..?>" (str objectKey)
+      ResponseFieldJson field -> Json.parseField field
       ResponseFieldXml field -> Xml.parseField field
 
 -- | If an idempotency token field is set, generate a definition of

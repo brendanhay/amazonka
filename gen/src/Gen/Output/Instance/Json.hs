@@ -2,6 +2,7 @@ module Gen.Output.Instance.Json
   ( Config (..),
     Field (..),
     fromJSOND,
+    parseField,
     toJSOND,
   )
 where
@@ -17,7 +18,7 @@ data Config = Config
     -- for. Until we remove 'Id' from the Output phase, also holds the
     -- botocore shape name being parsed/encoded.
     typeName :: Id,
-    -- | Members of the Haskell records, in constructed order.
+    -- | Members of the Haskell record, in constructor order.
     fields :: [Field],
     -- | Name of the record selector for the field encoded as the whole
     -- payload body, if any.
@@ -58,6 +59,17 @@ fromJSOND Config {..} =
       | otherwise = case presence of
           Optional -> Exts.infixApp (var "x") "Data..:?" (str objectKey)
           Required -> Exts.infixApp (var "x") "Data..:" (str objectKey)
+
+parseField :: Field -> Exts.Exp ()
+parseField Field {objectKey, presence, monoidal}
+  | monoidal =
+      Exts.infixApp
+        (Exts.infixApp (var "x") "Data..?>" (str objectKey))
+        "Core..!@"
+        (var "Prelude.mempty")
+  | otherwise = case presence of
+      Required -> Exts.infixApp (var "x") "Data..:>" (str objectKey)
+      Optional -> Exts.infixApp (var "x") "Data..?>" (str objectKey)
 
 toJSOND :: Config -> Exts.Decl ()
 toJSOND Config {..} =

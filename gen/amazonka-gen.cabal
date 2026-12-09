@@ -104,6 +104,7 @@ library
     Gen.JSON
     Gen.Output.Instance.Json
     Gen.Output.Instance.Presence
+    Gen.Output.Instance.Query
     Gen.Output.Instance.Xml
     Gen.Output.Instance.Xml.ToElement
     Gen.Output.Operation.AWSRequest

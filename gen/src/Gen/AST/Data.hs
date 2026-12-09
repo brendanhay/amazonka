@@ -147,23 +147,12 @@ operationData cfg m o = do
                   | hasStreamingBody ->
                       AWSRequest.ResponseFieldBody AWSRequest.PureBody
                 _ -> case p of
-                  JSON -> AWSRequest.ResponseFieldJson jsonParser
-                  RestJSON -> AWSRequest.ResponseFieldJson jsonParser
-                  APIGateway -> AWSRequest.ResponseFieldJson jsonParser
-                  RestXML -> AWSRequest.ResponseFieldXml (xmlField p Output f)
-                  Query -> AWSRequest.ResponseFieldXml (xmlField p Output f)
-                  EC2 -> AWSRequest.ResponseFieldXml (xmlField p Output f)
-                  where
-                    jsonParser =
-                      Json.Field
-                        { objectKey = name,
-                          recordSelector = fieldSelector f,
-                          presence =
-                            if fieldMaybe f
-                              then Presence.Optional
-                              else Presence.Required,
-                          monoidal = fieldMonoid f
-                        }
+                  JSON -> AWSRequest.ResponseFieldJson $ jsonField p Output f
+                  RestJSON -> AWSRequest.ResponseFieldJson $ jsonField p Output f
+                  APIGateway -> AWSRequest.ResponseFieldJson $ jsonField p Output f
+                  RestXML -> AWSRequest.ResponseFieldXml $ xmlField p Output f
+                  Query -> AWSRequest.ResponseFieldXml $ xmlField p Output f
+                  EC2 -> AWSRequest.ResponseFieldXml $ xmlField p Output f
 
       hasStreamingBody = any fieldStream ys
 
@@ -505,7 +494,7 @@ renderInsts p typeName = HashMap.fromList . map go
         Json.fromJSOND
           Json.Config
             { typeName,
-              fields = jsonField Output <$> fs,
+              fields = jsonField p Output <$> fs,
               payloadSelector = fieldSelector <$> List.find _fieldPayload fs
             }
       ToXML fs ->
@@ -526,22 +515,22 @@ renderInsts p typeName = HashMap.fromList . map go
         Json.toJSOND
           Json.Config
             { typeName,
-              fields = jsonField Input <$> fs,
+              fields = jsonField p Input <$> fs,
               payloadSelector = fieldSelector <$> List.find _fieldPayload fs
             }
       i -> instanceD p typeName i
 
-    jsonField :: Direction -> Field -> Json.Field
-    jsonField direction f =
-      Json.Field
-        { objectKey = memberName p direction f,
-          recordSelector = fieldSelector f,
-          presence =
-            if fieldMaybe f
-              then Presence.Optional
-              else Presence.Required,
-          monoidal = fieldMonoid f
-        }
+jsonField :: Protocol -> Direction -> Field -> Json.Field
+jsonField p direction f =
+  Json.Field
+    { objectKey = memberName p direction f,
+      recordSelector = fieldSelector f,
+      presence =
+        if fieldMaybe f
+          then Presence.Optional
+          else Presence.Required,
+      monoidal = fieldMonoid f
+    }
 
 xmlField :: Protocol -> Direction -> Field -> Xml.Field
 xmlField p direction f =

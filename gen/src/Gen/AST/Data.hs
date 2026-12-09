@@ -22,6 +22,7 @@ import qualified Data.Text.Lazy as Text.Lazy
 import Gen.AST.Data.Field
 import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
+import qualified Gen.Output.Instance.Body as Body
 import qualified Gen.Output.Instance.Headers as Headers
 import qualified Gen.Output.Instance.Json as Json
 import qualified Gen.Output.Instance.Path as Path
@@ -538,6 +539,12 @@ renderInsts p typeName = HashMap.fromList . map go
           Path.Config
             { typeName,
               segments = pathSegment <$> es
+            }
+      ToBody f ->
+        Body.toBodyD
+          Body.Config
+            { typeName,
+              recordSelector = fieldSelector f
             }
       i -> instanceD typeName i
 

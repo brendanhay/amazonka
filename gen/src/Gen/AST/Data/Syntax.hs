@@ -319,7 +319,9 @@ instanceD n = \case
   ToQuery {} ->
     error
       "Gen.AST.Data.Syntax.instanceD: ToQuery is rendered by Gen.Output.Instance.Query"
-  ToBody f -> toBodyD n f
+  ToBody _ ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: ToBody is rendered by Gen.Output.Instance.Body"
   IsHashable fs -> hashableD n fs
   IsNFData fs -> nfDataD n fs
 
@@ -358,15 +360,6 @@ nfDataD n fs =
     rnfE = (var "Prelude.rnf" `Exts.app`)
 
     seqE = (`Exts.infixApp` "`Prelude.seq`")
-
-toBodyD :: Id -> Field -> Decl
-toBodyD n f =
-  instD1 "Data.ToBody" n decl
-  where
-    decl = Exts.InsDecl () (Exts.FunBind () [match])
-    match = Exts.Match () (ident "toBody") [prec] (unguarded body) Exts.noBinds
-    prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-    body = var "Data.toBody" `Exts.app` var (fieldSelector f)
 
 instD1 :: Text -> Id -> InstDecl -> Decl
 instD1 c n = instD c n . Just . (: [])

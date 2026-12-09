@@ -25,6 +25,7 @@ import Gen.AST.Data.Syntax as Syntax
 import qualified Gen.Output.Instance.Json as Json
 import qualified Gen.Output.Instance.Presence as Presence
 import qualified Gen.Output.Instance.Xml as Xml
+import qualified Gen.Output.Instance.Xml.ToElement as XmlToElement
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
 import Gen.Prelude
 import Gen.Protocol (Names (..))
@@ -509,6 +510,18 @@ renderInsts p typeName = HashMap.fromList . map go
             }
       ToXML fs ->
         Xml.toXMLD Xml.Config {typeName, fields = xmlField p Input <$> fs}
+      ToElement namespaceUri root ->
+        XmlToElement.toElementD
+          XmlToElement.Config
+            { typeName,
+              localName = case root of
+                Left localName -> localName
+                Right f -> memberName p Input f,
+              namespaceUri,
+              fieldSelector = case root of
+                Left _ -> Nothing
+                Right f -> Just (fieldAccessor f)
+            }
       ToJSON fs ->
         Json.toJSOND
           Json.Config

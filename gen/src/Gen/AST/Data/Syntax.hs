@@ -301,7 +301,9 @@ instanceD p n = \case
   FromJSON _ ->
     error
       "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Instance.Json"
-  ToElement ns e -> toElementD p n ns e
+  ToElement {} ->
+    error
+      "Gen.AST.Data.Syntax.instanceD: ToElement is rendered by Gen.Output.Instance.Xml.ToElement"
   ToXML _ ->
     error
       "Gen.AST.Data.Syntax.instanceD: ToXML is rendered by Gen.Output.Instance.Xml"
@@ -350,16 +352,6 @@ nfDataD n fs =
     rnfE = (var "Prelude.rnf" `Exts.app`)
 
     seqE = (`Exts.infixApp` "`Prelude.seq`")
-
--- FIXME: merge D + E constructors where possible
-toElementD :: Protocol -> Id -> Maybe Text -> Either Text Field -> Decl
-toElementD p n ns ef =
-  instD1 "Data.ToElement" n (if isLeft ef then funD "toElement" body else decl)
-  where
-    decl = Exts.InsDecl () (Exts.FunBind () [match])
-    match = Exts.Match () (ident "toElement") [prec] (unguarded body) Exts.noBinds
-    prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-    body = toElementE p ns ef
 
 toHeadersD :: Protocol -> Id -> [Either (Text, Text) Field] -> Decl
 toHeadersD p n = instD1 "Data.ToHeaders" n . wildcardD n "toHeaders" enc memptyE
@@ -423,19 +415,6 @@ funArgsD :: Text -> [Text] -> Exp -> InstDecl
 funArgsD f as e =
   Exts.InsDecl () $
     Exts.sfun (ident f) (map ident as) (unguarded e) Exts.noBinds
-
-toElementE :: Protocol -> Maybe Text -> Either Text Field -> Exp
-toElementE p ns = either (`root` []) node
-  where
-    root n = Exts.appFun (var "Data.mkElement") . (str (qual n) :)
-
-    node f = root n [var (fieldAccessor f)]
-      where
-        n = memberName p Input f
-
-    qual n
-      | Just x <- ns = "{" <> x <> "}" <> n
-      | otherwise = n
 
 toHeadersE :: Protocol -> Either (Text, Text) Field -> Exp
 toHeadersE p = either pair field'

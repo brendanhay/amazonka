@@ -8,10 +8,8 @@ import qualified Data.Foldable as Fold
 import Data.Function (on)
 import qualified Data.HashMap.Strict as HashMap
 import Data.List (nubBy, sortOn)
-import qualified Data.List.NonEmpty as NE
 import qualified Data.Text as Text
 import Gen.AST.Data.Field
-import Gen.AST.Data.Instance
 import Gen.Prelude
 import Gen.Protocol (Names (..))
 import qualified Gen.Protocol as Proto
@@ -293,111 +291,6 @@ notationE' withLensIso = \case
       TMaybe x -> var "Lens._Just" : lensIso x
       _other -> []
 
-instanceD :: Protocol -> Id -> Inst -> Decl
-instanceD p n = \case
-  FromXML _ ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: FromXML is rendered by Gen.Output.Instance.Xml"
-  FromJSON _ ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: FromJSON is rendered by Gen.Output.Instance.Json"
-  ToElement {} ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToElement is rendered by Gen.Output.Instance.Xml.ToElement"
-  ToXML _ ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToXML is rendered by Gen.Output.Instance.Xml"
-  ToJSON _ ->
-    error
-      "Gen.AST.Data.Syntax.instanceD: ToJSON is rendered by Gen.Output.Instance.Json"
-  ToHeaders es -> toHeadersD p n es
-  ToPath es -> toPathD n es
-  ToQuery es -> toQueryD p n es
-  ToBody f -> toBodyD n f
-  IsHashable fs -> hashableD n fs
-  IsNFData fs -> nfDataD n fs
-
-hashableD :: Id -> [Field] -> Decl
-hashableD n fs =
-  instD1 "Prelude.Hashable" n (Exts.InsDecl () (Exts.FunBind () [match]))
-  where
-    match = Exts.Match () (ident "hashWithSalt") [Exts.pvar "_salt", lhs] (unguarded rhs) Exts.noBinds
-
-    lhs
-      | null fs = Exts.PWildCard ()
-      | otherwise = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-
-    rhs
-      | null fs = hashWithSaltE (Exts.var "_salt") (Exts.tuple [])
-      | otherwise =
-          foldl' hashWithSaltE (Exts.var "_salt") $
-            var . fieldSelector <$> fs
-
-    hashWithSaltE = (`Exts.infixApp` "`Prelude.hashWithSalt`")
-
-nfDataD :: Id -> [Field] -> Decl
-nfDataD n fs =
-  instD1 "Prelude.NFData" n (Exts.InsDecl () (Exts.FunBind () [match]))
-  where
-    match = Exts.Match () (ident "rnf") [lhs] (unguarded rhs) Exts.noBinds
-
-    lhs
-      | null fs = Exts.PWildCard ()
-      | otherwise = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-
-    rhs = case NE.nonEmpty $ rnfE . var . fieldSelector <$> fs of
-      Nothing -> Exts.tuple []
-      Just rnfs -> foldr1 seqE rnfs
-
-    rnfE = (var "Prelude.rnf" `Exts.app`)
-
-    seqE = (`Exts.infixApp` "`Prelude.seq`")
-
-toHeadersD :: Protocol -> Id -> [Either (Text, Text) Field] -> Decl
-toHeadersD p n = instD1 "Data.ToHeaders" n . wildcardD n "toHeaders" enc memptyE
-  where
-    enc = mconcatE . map (toHeadersE p)
-
-toQueryD :: Protocol -> Id -> [Either (Text, Maybe Text) Field] -> Decl
-toQueryD p n = instD1 "Data.ToQuery" n . wildcardD n "toQuery" enc memptyE
-  where
-    enc = mconcatE . map (toQueryE p)
-
-toPathD :: Id -> [Either Text Field] -> Decl
-toPathD n =
-  instD1 "Data.ToPath" n . \case
-    [Left t] -> funD "toPath" (var "Prelude.const" `Exts.app` str t)
-    es -> wildcardD n "toPath" enc memptyE es
-  where
-    enc = mconcatE . map toPathE
-
-toBodyD :: Id -> Field -> Decl
-toBodyD n f =
-  instD1 "Data.ToBody" n decl
-  where
-    decl = Exts.InsDecl () (Exts.FunBind () [match])
-    match = Exts.Match () (ident "toBody") [prec] (unguarded body) Exts.noBinds
-    prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-    body = var "Data.toBody" `Exts.app` var (fieldSelector f)
-
-wildcardD ::
-  Id ->
-  Text ->
-  ([Either a b] -> Exp) ->
-  Exp ->
-  [Either a b] ->
-  InstDecl
-wildcardD n f enc xs = \case
-  [] -> funArgsD f [] (var "Prelude.const" `Exts.app` xs)
-  es
-    | all isLeft es -> funD f $ var "Prelude.const" `Exts.app` enc es
-    | otherwise -> Exts.InsDecl () (Exts.FunBind () [match prec es])
-  where
-    match p es =
-      Exts.Match () (ident f) [p] (unguarded (enc es)) Exts.noBinds
-
-    prec = Exts.PRec () (unqual (ctorId n)) [Exts.PFieldWildcard ()]
-
 instD1 :: Text -> Id -> InstDecl -> Decl
 instD1 c n = instD c n . Just . (: [])
 
@@ -415,50 +308,6 @@ funArgsD :: Text -> [Text] -> Exp -> InstDecl
 funArgsD f as e =
   Exts.InsDecl () $
     Exts.sfun (ident f) (map ident as) (unguarded e) Exts.noBinds
-
-toHeadersE :: Protocol -> Either (Text, Text) Field -> Exp
-toHeadersE p = either pair field'
-  where
-    pair (k, v) =
-      Exts.infixApp (str k) "Data.=#" (impliesE v (var "Prelude.ByteString"))
-
-    field' f =
-      Exts.infixApp
-        (str (memberName p Input f))
-        "Data.=#"
-        (var (fieldSelector f))
-
-toQueryE :: Protocol -> Either (Text, Maybe Text) Field -> Exp
-toQueryE p = either pair field'
-  where
-    pair (k, Nothing) = str k
-    pair (k, Just v) =
-      Exts.infixApp (str k) "Data.=:" (impliesE v (var "Prelude.ByteString"))
-
-    field' =
-      toGenericE p "Data.=:" "Data.toQuery" (var "Data.toQueryMap") (var "Data.toQueryList")
-
-toPathE :: Either Text Field -> Exp
-toPathE = \case
-  Left t -> str t
-  Right f -> var "Data.toBS" `Exts.app` var (fieldSelector f)
-
-toGenericE :: Protocol -> QOp -> Text -> Exp -> Exp -> Field -> Exp
-toGenericE p toO toF toM toL f = case inputNames p f of
-  NMap mn e k v
-    | fieldMaybe f ->
-        flatE mn toO (var toF `Exts.app` Exts.appFun toM [str e, str k, str v, var "Prelude.<$>", a])
-    | otherwise ->
-        flatE mn toO $ Exts.appFun toM [str e, str k, str v, a]
-  NList mn i
-    | fieldMaybe f ->
-        flatE mn toO (var toF `Exts.app` Exts.appFun toL [str i, var "Prelude.<$>", a])
-    | otherwise ->
-        flatE mn toO $ Exts.appFun toL [str i, a]
-  NName n ->
-    Exts.infixApp (str n) toO a
-  where
-    a = var (fieldSelector f)
 
 pureE :: Exp
 pureE = var "Prelude.pure"
@@ -491,13 +340,6 @@ applicativeE l (r : rs) = Exts.infixApp l "Prelude.<$>" (infixE r "Prelude.<*>" 
 infixE :: Exp -> QOp -> [Exp] -> Exp
 infixE l _ [] = l
 infixE l o (r : rs) = infixE (Exts.infixApp l o r) o rs
-
-impliesE :: Text -> Exp -> Exp
-impliesE x y = Exts.paren (Exts.infixApp (str x) "::" y)
-
-flatE :: Maybe Text -> QOp -> Exp -> Exp
-flatE (Just n) o = Exts.infixApp (str n) o
-flatE Nothing _ = id
 
 memberName :: Protocol -> Direction -> Field -> Text
 memberName p d f = Proto.memberName p d (f ^. fieldId) (f ^. fieldRef)

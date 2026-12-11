@@ -22,8 +22,14 @@ import qualified Data.Text.Lazy as Text.Lazy
 import Gen.AST.Data.Field
 import Gen.AST.Data.Instance
 import Gen.AST.Data.Syntax as Syntax
+import qualified Gen.Output.Instance.Body as Body
+import qualified Gen.Output.Instance.Hashable as Hashable
+import qualified Gen.Output.Instance.Headers as Headers
 import qualified Gen.Output.Instance.Json as Json
+import qualified Gen.Output.Instance.NFData as NFData
+import qualified Gen.Output.Instance.Path as Path
 import qualified Gen.Output.Instance.Presence as Presence
+import qualified Gen.Output.Instance.Query as Query
 import qualified Gen.Output.Instance.Xml as Xml
 import qualified Gen.Output.Instance.Xml.ToElement as XmlToElement
 import qualified Gen.Output.Operation.AWSRequest as AWSRequest
@@ -147,23 +153,12 @@ operationData cfg m o = do
                   | hasStreamingBody ->
                       AWSRequest.ResponseFieldBody AWSRequest.PureBody
                 _ -> case p of
-                  JSON -> AWSRequest.ResponseFieldJson jsonParser
-                  RestJSON -> AWSRequest.ResponseFieldJson jsonParser
-                  APIGateway -> AWSRequest.ResponseFieldJson jsonParser
-                  RestXML -> AWSRequest.ResponseFieldXml (xmlField p Output f)
-                  Query -> AWSRequest.ResponseFieldXml (xmlField p Output f)
-                  EC2 -> AWSRequest.ResponseFieldXml (xmlField p Output f)
-                  where
-                    jsonParser =
-                      Json.Field
-                        { objectKey = name,
-                          recordSelector = fieldSelector f,
-                          presence =
-                            if fieldMaybe f
-                              then Presence.Optional
-                              else Presence.Required,
-                          monoidal = fieldMonoid f
-                        }
+                  JSON -> AWSRequest.ResponseFieldJson $ jsonField p Output f
+                  RestJSON -> AWSRequest.ResponseFieldJson $ jsonField p Output f
+                  APIGateway -> AWSRequest.ResponseFieldJson $ jsonField p Output f
+                  RestXML -> AWSRequest.ResponseFieldXml $ xmlField p Output f
+                  Query -> AWSRequest.ResponseFieldXml $ xmlField p Output f
+                  EC2 -> AWSRequest.ResponseFieldXml $ xmlField p Output f
 
       hasStreamingBody = any fieldStream ys
 
@@ -505,7 +500,7 @@ renderInsts p typeName = HashMap.fromList . map go
         Json.fromJSOND
           Json.Config
             { typeName,
-              fields = jsonField Output <$> fs,
+              fields = jsonField p Output <$> fs,
               payloadSelector = fieldSelector <$> List.find _fieldPayload fs
             }
       ToXML fs ->
@@ -526,22 +521,90 @@ renderInsts p typeName = HashMap.fromList . map go
         Json.toJSOND
           Json.Config
             { typeName,
-              fields = jsonField Input <$> fs,
+              fields = jsonField p Input <$> fs,
               payloadSelector = fieldSelector <$> List.find _fieldPayload fs
             }
-      i -> instanceD p typeName i
+      ToQuery ps ->
+        Query.toQueryD
+          Query.Config
+            { typeName,
+              parameters = queryParameter <$> ps
+            }
+      ToHeaders hs ->
+        Headers.toHeadersD
+          Headers.Config
+            { typeName,
+              headers = header <$> hs
+            }
+      ToPath es ->
+        Path.toPathD
+          Path.Config
+            { typeName,
+              segments = pathSegment <$> es
+            }
+      ToBody f ->
+        Body.toBodyD
+          Body.Config
+            { typeName,
+              recordSelector = fieldSelector f
+            }
+      IsHashable fs ->
+        Hashable.hashableD
+          Hashable.Config
+            { typeName,
+              recordSelectors = fieldSelector <$> fs
+            }
+      IsNFData fs ->
+        NFData.nfDataD
+          NFData.Config
+            { typeName,
+              recordSelectors = fieldSelector <$> fs
+            }
 
-    jsonField :: Direction -> Field -> Json.Field
-    jsonField direction f =
-      Json.Field
-        { objectKey = memberName p direction f,
-          recordSelector = fieldSelector f,
-          presence =
-            if fieldMaybe f
-              then Presence.Optional
-              else Presence.Required,
-          monoidal = fieldMonoid f
-        }
+    queryParameter ::
+      Either (Text, Maybe Text) Field -> Query.Parameter
+    queryParameter = \case
+      Left (key, value) -> Query.Constant {key, value}
+      Right f ->
+        Query.Member
+          { recordSelector = fieldSelector f,
+            presence =
+              if fieldMaybe f
+                then Presence.Optional
+                else Presence.Required,
+            shape =
+              case inputNames p f of
+                NName name -> Query.Scalar name
+                NList wrapper item -> Query.List wrapper item
+                NMap wrapper entry key value ->
+                  Query.Map wrapper entry key value
+          }
+
+    header :: Either (Text, Text) Field -> Headers.Header
+    header = \case
+      Left (key, value) -> Headers.Constant {key, value}
+      Right f ->
+        Headers.Member
+          { headerName = memberName p Input f,
+            recordSelector = fieldSelector f
+          }
+
+    pathSegment :: Either Text Field -> Path.Segment
+    pathSegment = \case
+      Left text -> Path.Literal text
+      Right f -> Path.Variable {recordSelector = fieldSelector f}
+
+jsonField :: Protocol -> Direction -> Field -> Json.Field
+jsonField p direction f =
+  Json.Field
+    { objectKey = memberName p direction f,
+      recordSelector = fieldSelector f,
+      presence =
+        if fieldMaybe f
+          then Presence.Optional
+          else Presence.Required,
+      monoidal = fieldMonoid f
+    }
 
 xmlField :: Protocol -> Direction -> Field -> Xml.Field
 xmlField p direction f =

@@ -46,7 +46,7 @@ fromJSOND Config {..} =
         Exts.appFun
           (var "Data.withObject")
           [ str (typeId typeName),
-            Exts.lamE [Exts.pvar "x"] (ctorE typeName (map parseJsonE fields))
+            Exts.lamE [Exts.pvar "x"] (ctorE typeName (parseJsonE <$> fields))
           ]
 
     parseJsonE :: Field -> Exts.Exp ()

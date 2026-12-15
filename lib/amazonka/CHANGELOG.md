@@ -1,5 +1,13 @@
 # Change Log
 
+## [2.1](https://github.com/brendanhay/amazonka/tree/2.1)
+Released: **15 December 2026**, Compare: [2.1-rc1](https://github.com/brendanhay/amazonka/compare/2.1-rc1...2.1)
+
+### Changed
+
+- `amazonka-core`, `amazonka-s3-encryption`: Require `crypton >=1.1.1 && <1.2 || >=2.0 && <2.4`, adding support for `crypton` 2.2 and 2.3.
+  [\#1083](https://github.com/brendanhay/amazonka/pull/1083)
+
 ## [2.1 RC1](https://github.com/brendanhay/amazonka/tree/2.1-rc1)
 Released: **30 November 2026**, Compare: [2.0.0](https://github.com/brendanhay/amazonka/compare/2.0.0...2.1-rc1)
 

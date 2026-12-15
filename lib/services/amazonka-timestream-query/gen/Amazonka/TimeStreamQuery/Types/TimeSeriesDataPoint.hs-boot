@@ -24,8 +24,8 @@ instance Prelude.Show TimeSeriesDataPoint
 
 instance Prelude.Generic TimeSeriesDataPoint
 
-instance Data.FromJSON TimeSeriesDataPoint
+instance Prelude.Hashable TimeSeriesDataPoint
 
 instance Prelude.NFData TimeSeriesDataPoint
 
-instance Prelude.Hashable TimeSeriesDataPoint
+instance Data.FromJSON TimeSeriesDataPoint

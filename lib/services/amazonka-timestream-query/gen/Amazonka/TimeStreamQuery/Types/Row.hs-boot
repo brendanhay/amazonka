@@ -24,8 +24,8 @@ instance Prelude.Show Row
 
 instance Prelude.Generic Row
 
-instance Data.FromJSON Row
+instance Prelude.Hashable Row
 
 instance Prelude.NFData Row
 
-instance Prelude.Hashable Row
+instance Data.FromJSON Row

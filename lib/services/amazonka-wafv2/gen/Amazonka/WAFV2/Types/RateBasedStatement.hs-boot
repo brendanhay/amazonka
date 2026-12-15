@@ -24,10 +24,10 @@ instance Prelude.Show RateBasedStatement
 
 instance Prelude.Generic RateBasedStatement
 
-instance Data.ToJSON RateBasedStatement
-
-instance Data.FromJSON RateBasedStatement
+instance Prelude.Hashable RateBasedStatement
 
 instance Prelude.NFData RateBasedStatement
 
-instance Prelude.Hashable RateBasedStatement
+instance Data.ToJSON RateBasedStatement
+
+instance Data.FromJSON RateBasedStatement

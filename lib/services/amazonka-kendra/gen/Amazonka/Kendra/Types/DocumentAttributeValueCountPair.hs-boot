@@ -24,8 +24,8 @@ instance Prelude.Show DocumentAttributeValueCountPair
 
 instance Prelude.Generic DocumentAttributeValueCountPair
 
-instance Data.FromJSON DocumentAttributeValueCountPair
+instance Prelude.Hashable DocumentAttributeValueCountPair
 
 instance Prelude.NFData DocumentAttributeValueCountPair
 
-instance Prelude.Hashable DocumentAttributeValueCountPair
+instance Data.FromJSON DocumentAttributeValueCountPair

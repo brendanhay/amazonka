@@ -24,8 +24,8 @@ instance Prelude.Show FacetResult
 
 instance Prelude.Generic FacetResult
 
-instance Data.FromJSON FacetResult
+instance Prelude.Hashable FacetResult
 
 instance Prelude.NFData FacetResult
 
-instance Prelude.Hashable FacetResult
+instance Data.FromJSON FacetResult

@@ -24,10 +24,10 @@ instance Prelude.Show OrStatement
 
 instance Prelude.Generic OrStatement
 
-instance Data.ToJSON OrStatement
-
-instance Data.FromJSON OrStatement
+instance Prelude.Hashable OrStatement
 
 instance Prelude.NFData OrStatement
 
-instance Prelude.Hashable OrStatement
+instance Data.ToJSON OrStatement
+
+instance Data.FromJSON OrStatement

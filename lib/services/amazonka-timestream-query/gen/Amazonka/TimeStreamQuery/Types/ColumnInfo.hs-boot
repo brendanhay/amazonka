@@ -24,8 +24,8 @@ instance Prelude.Show ColumnInfo
 
 instance Prelude.Generic ColumnInfo
 
-instance Data.FromJSON ColumnInfo
+instance Prelude.Hashable ColumnInfo
 
 instance Prelude.NFData ColumnInfo
 
-instance Prelude.Hashable ColumnInfo
+instance Data.FromJSON ColumnInfo

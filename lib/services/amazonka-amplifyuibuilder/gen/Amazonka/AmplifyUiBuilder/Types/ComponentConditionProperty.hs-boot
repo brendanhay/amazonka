@@ -24,10 +24,10 @@ instance Prelude.Show ComponentConditionProperty
 
 instance Prelude.Generic ComponentConditionProperty
 
-instance Data.ToJSON ComponentConditionProperty
-
-instance Data.FromJSON ComponentConditionProperty
+instance Prelude.Hashable ComponentConditionProperty
 
 instance Prelude.NFData ComponentConditionProperty
 
-instance Prelude.Hashable ComponentConditionProperty
+instance Data.ToJSON ComponentConditionProperty
+
+instance Data.FromJSON ComponentConditionProperty

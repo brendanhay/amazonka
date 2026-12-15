@@ -24,10 +24,10 @@ instance Prelude.Show NotStatement
 
 instance Prelude.Generic NotStatement
 
-instance Data.ToJSON NotStatement
-
-instance Data.FromJSON NotStatement
+instance Prelude.Hashable NotStatement
 
 instance Prelude.NFData NotStatement
 
-instance Prelude.Hashable NotStatement
+instance Data.ToJSON NotStatement
+
+instance Data.FromJSON NotStatement

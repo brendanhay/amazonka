@@ -24,8 +24,8 @@ instance Prelude.Show AdministrativeAction
 
 instance Prelude.Generic AdministrativeAction
 
-instance Data.FromJSON AdministrativeAction
+instance Prelude.Hashable AdministrativeAction
 
 instance Prelude.NFData AdministrativeAction
 
-instance Prelude.Hashable AdministrativeAction
+instance Data.FromJSON AdministrativeAction

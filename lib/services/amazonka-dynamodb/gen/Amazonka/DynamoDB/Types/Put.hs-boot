@@ -24,8 +24,8 @@ instance Prelude.Show Put
 
 instance Prelude.Generic Put
 
-instance Data.ToJSON Put
+instance Prelude.Hashable Put
 
 instance Prelude.NFData Put
 
-instance Prelude.Hashable Put
+instance Data.ToJSON Put

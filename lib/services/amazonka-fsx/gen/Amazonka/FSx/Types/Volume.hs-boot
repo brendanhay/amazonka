@@ -24,8 +24,8 @@ instance Prelude.Show Volume
 
 instance Prelude.Generic Volume
 
-instance Data.FromJSON Volume
+instance Prelude.Hashable Volume
 
 instance Prelude.NFData Volume
 
-instance Prelude.Hashable Volume
+instance Data.FromJSON Volume

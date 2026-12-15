@@ -24,8 +24,8 @@ instance Prelude.Show Delete
 
 instance Prelude.Generic Delete
 
-instance Data.ToJSON Delete
+instance Prelude.Hashable Delete
 
 instance Prelude.NFData Delete
 
-instance Prelude.Hashable Delete
+instance Data.ToJSON Delete

@@ -24,8 +24,8 @@ instance Prelude.Show Type
 
 instance Prelude.Generic Type
 
-instance Data.FromJSON Type
+instance Prelude.Hashable Type
 
 instance Prelude.NFData Type
 
-instance Prelude.Hashable Type
+instance Data.FromJSON Type

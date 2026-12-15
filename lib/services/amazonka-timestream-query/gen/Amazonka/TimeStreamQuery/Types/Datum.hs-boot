@@ -24,8 +24,8 @@ instance Prelude.Show Datum
 
 instance Prelude.Generic Datum
 
-instance Data.FromJSON Datum
+instance Prelude.Hashable Datum
 
 instance Prelude.NFData Datum
 
-instance Prelude.Hashable Datum
+instance Data.FromJSON Datum

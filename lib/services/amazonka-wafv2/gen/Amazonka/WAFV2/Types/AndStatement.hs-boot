@@ -24,10 +24,10 @@ instance Prelude.Show AndStatement
 
 instance Prelude.Generic AndStatement
 
-instance Data.ToJSON AndStatement
-
-instance Data.FromJSON AndStatement
+instance Prelude.Hashable AndStatement
 
 instance Prelude.NFData AndStatement
 
-instance Prelude.Hashable AndStatement
+instance Data.ToJSON AndStatement
+
+instance Data.FromJSON AndStatement

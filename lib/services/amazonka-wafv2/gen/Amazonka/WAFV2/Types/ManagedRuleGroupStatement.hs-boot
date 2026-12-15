@@ -24,10 +24,10 @@ instance Prelude.Show ManagedRuleGroupStatement
 
 instance Prelude.Generic ManagedRuleGroupStatement
 
-instance Data.ToJSON ManagedRuleGroupStatement
-
-instance Data.FromJSON ManagedRuleGroupStatement
+instance Prelude.Hashable ManagedRuleGroupStatement
 
 instance Prelude.NFData ManagedRuleGroupStatement
 
-instance Prelude.Hashable ManagedRuleGroupStatement
+instance Data.ToJSON ManagedRuleGroupStatement
+
+instance Data.FromJSON ManagedRuleGroupStatement

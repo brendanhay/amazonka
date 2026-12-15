@@ -24,10 +24,10 @@ instance Prelude.Show Statement
 
 instance Prelude.Generic Statement
 
-instance Data.ToJSON Statement
-
-instance Data.FromJSON Statement
+instance Prelude.Hashable Statement
 
 instance Prelude.NFData Statement
 
-instance Prelude.Hashable Statement
+instance Data.ToJSON Statement
+
+instance Data.FromJSON Statement

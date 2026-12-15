@@ -24,10 +24,10 @@ instance Prelude.Show ComponentProperty
 
 instance Prelude.Generic ComponentProperty
 
-instance Data.ToJSON ComponentProperty
-
-instance Data.FromJSON ComponentProperty
+instance Prelude.Hashable ComponentProperty
 
 instance Prelude.NFData ComponentProperty
 
-instance Prelude.Hashable ComponentProperty
+instance Data.ToJSON ComponentProperty
+
+instance Data.FromJSON ComponentProperty

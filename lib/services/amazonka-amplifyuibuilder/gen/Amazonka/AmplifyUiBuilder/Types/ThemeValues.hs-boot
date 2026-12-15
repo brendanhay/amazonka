@@ -24,10 +24,10 @@ instance Prelude.Show ThemeValues
 
 instance Prelude.Generic ThemeValues
 
-instance Data.ToJSON ThemeValues
-
-instance Data.FromJSON ThemeValues
+instance Prelude.Hashable ThemeValues
 
 instance Prelude.NFData ThemeValues
 
-instance Prelude.Hashable ThemeValues
+instance Data.ToJSON ThemeValues
+
+instance Data.FromJSON ThemeValues

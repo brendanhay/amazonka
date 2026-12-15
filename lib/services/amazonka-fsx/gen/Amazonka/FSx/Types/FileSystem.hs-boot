@@ -24,8 +24,8 @@ instance Prelude.Show FileSystem
 
 instance Prelude.Generic FileSystem
 
-instance Data.FromJSON FileSystem
+instance Prelude.Hashable FileSystem
 
 instance Prelude.NFData FileSystem
 
-instance Prelude.Hashable FileSystem
+instance Data.FromJSON FileSystem

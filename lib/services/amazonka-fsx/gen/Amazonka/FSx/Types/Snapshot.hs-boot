@@ -24,8 +24,8 @@ instance Prelude.Show Snapshot
 
 instance Prelude.Generic Snapshot
 
-instance Data.FromJSON Snapshot
+instance Prelude.Hashable Snapshot
 
 instance Prelude.NFData Snapshot
 
-instance Prelude.Hashable Snapshot
+instance Data.FromJSON Snapshot

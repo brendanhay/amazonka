@@ -24,8 +24,8 @@ instance Prelude.Show ConditionCheck
 
 instance Prelude.Generic ConditionCheck
 
-instance Data.ToJSON ConditionCheck
+instance Prelude.Hashable ConditionCheck
 
 instance Prelude.NFData ConditionCheck
 
-instance Prelude.Hashable ConditionCheck
+instance Data.ToJSON ConditionCheck

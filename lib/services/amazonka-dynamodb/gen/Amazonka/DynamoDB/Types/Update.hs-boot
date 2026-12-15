@@ -24,8 +24,8 @@ instance Prelude.Show Update
 
 instance Prelude.Generic Update
 
-instance Data.ToJSON Update
+instance Prelude.Hashable Update
 
 instance Prelude.NFData Update
 
-instance Prelude.Hashable Update
+instance Data.ToJSON Update

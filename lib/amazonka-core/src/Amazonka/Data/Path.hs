@@ -1,6 +1,6 @@
 -- |
 -- Module      : Amazonka.Data.Path
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -39,7 +39,7 @@ instance ToPath ByteString where
 instance ToPath Text where
   toPath = toBS
 
-rawPath :: ToPath a => a -> Path 'NoEncoding
+rawPath :: (ToPath a) => a -> Path 'NoEncoding
 rawPath = Raw . strip . BS8.split sep . toPath
   where
     strip (x : xs)

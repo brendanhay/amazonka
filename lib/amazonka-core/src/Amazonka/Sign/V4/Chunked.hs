@@ -1,6 +1,6 @@
 -- |
 -- Module      : Amazonka.Sign.V4.Chunked
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -52,7 +52,7 @@ chunked
 
       body = Chunked (c `fuseChunks` sign (metaSignature meta))
 
-      sign :: Monad m => Signature -> ConduitM ByteString ByteString m ()
+      sign :: (Monad m) => Signature -> ConduitM ByteString ByteString m ()
       sign prev = do
         mx <- Conduit.await
 
@@ -104,7 +104,7 @@ metadataLength c =
     -- The final empty chunk.
     + chunkLength (0 :: Integer)
   where
-    chunkLength :: Integral a => a -> Integer
+    chunkLength :: (Integral a) => a -> Integer
     chunkLength (toInteger -> n) =
       fromIntegral (Prelude.length (Numeric.showHex n ""))
         + headerLength

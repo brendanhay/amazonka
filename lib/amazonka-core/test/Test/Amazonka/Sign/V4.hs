@@ -1,6 +1,6 @@
 -- |
 -- Module      : Test.Amazonka.Sign.V4
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional

@@ -2,7 +2,7 @@
 
 -- |
 -- Module      : Amazonka.Env.Hooks
--- Copyright   : (c) 2023 Brendan Hay
+-- Copyright   : (c) 2023-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : highly experimental

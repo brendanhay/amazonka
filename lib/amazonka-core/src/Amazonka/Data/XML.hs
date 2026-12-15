@@ -1,6 +1,6 @@
 -- |
 -- Module      : Amazonka.Data.XML
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -24,10 +24,10 @@ import qualified Text.XML.Unresolved as XML.Unresolved
 
 infixl 7 .@, .@?
 
-(.@) :: FromXML a => [Node] -> Text -> Either String a
+(.@) :: (FromXML a) => [Node] -> Text -> Either String a
 ns .@ n = findElement n ns >>= parseXML
 
-(.@?) :: FromXML a => [Node] -> Text -> Either String (Maybe a)
+(.@?) :: (FromXML a) => [Node] -> Text -> Either String (Maybe a)
 ns .@? n =
   case findElement n ns of
     Left _ -> Right Nothing
@@ -35,16 +35,16 @@ ns .@? n =
 
 infixr 7 @=, @@=
 
-(@=) :: ToXML a => Name -> a -> XML
+(@=) :: (ToXML a) => Name -> a -> XML
 n @= x =
   case toXML x of
     XNull -> XNull
     xs -> XOne . NodeElement $ mkElement n xs
 
-(@@=) :: ToText a => Name -> a -> XML
+(@@=) :: (ToText a) => Name -> a -> XML
 n @@= x = XAttr n (toText x)
 
-decodeXML :: FromXML a => ByteStringLazy -> Either String a
+decodeXML :: (FromXML a) => ByteStringLazy -> Either String a
 decodeXML lbs =
   bimap show documentRoot (parseLBS def lbs)
     >>= parseXML . childrenOf
@@ -54,7 +54,7 @@ decodeXML lbs =
 --   'not generally safe, but we know that runResourceT
 --    will not deallocate any of the resources being used
 --    by the process.'
-encodeXML :: ToElement a => a -> ByteStringLazy
+encodeXML :: (ToElement a) => a -> ByteStringLazy
 encodeXML x =
   LBS.fromChunks . unsafePerformIO . Conduit.Lazy.lazyConsume $
     Conduit.List.sourceList (XML.Unresolved.toEvents doc)
@@ -92,7 +92,7 @@ class FromXML a where
 instance FromXML [Node] where
   parseXML = pure
 
-instance FromXML a => FromXML (Maybe a) where
+instance (FromXML a) => FromXML (Maybe a) where
   parseXML [] = pure Nothing
   parseXML ns = Just <$> parseXML ns
 
@@ -120,7 +120,7 @@ instance ToElement Element where
   toElement = id
 
 -- | Convert to an 'Element', only if the resulting element contains @> 0@ nodes.
-maybeElement :: ToElement a => a -> Maybe Element
+maybeElement :: (ToElement a) => a -> Maybe Element
 maybeElement x =
   case toElement x of
     e@(Element _ _ ns)
@@ -169,7 +169,7 @@ class ToXML a where
 instance ToXML XML where
   toXML = id
 
-instance ToXML a => ToXML (Maybe a) where
+instance (ToXML a) => ToXML (Maybe a) where
   toXML (Just x) = toXML x
   toXML Nothing = XNull
 
@@ -203,7 +203,7 @@ parseXMLMap e k v =
         <*> ns .@ v
 
 parseXMLList1 ::
-  FromXML a =>
+  (FromXML a) =>
   Text ->
   [Node] ->
   Either String (NonEmpty a)
@@ -216,13 +216,13 @@ parseXMLList1 n = parseXMLList n >=> parse
         (NonEmpty.nonEmpty xs)
 
 parseXMLList ::
-  FromXML a =>
+  (FromXML a) =>
   Text ->
   [Node] ->
   Either String [a]
 parseXMLList n = traverse parseXML . mapMaybe (childNodesOf n)
 
-parseXMLText :: FromText a => String -> [Node] -> Either String a
+parseXMLText :: (FromText a) => String -> [Node] -> Either String a
 parseXMLText n =
   withContent n
     >=> maybe
@@ -232,10 +232,10 @@ parseXMLText n =
 toXMLList :: (IsList a, ToXML (Item a)) => Name -> a -> XML
 toXMLList n = XMany [] . map (NodeElement . mkElement n) . toList
 
-toXMLText :: ToText a => a -> XML
+toXMLText :: (ToText a) => a -> XML
 toXMLText = XOne . NodeContent . toText
 
-mkElement :: ToXML a => Name -> a -> Element
+mkElement :: (ToXML a) => Name -> a -> Element
 mkElement n (toXML -> x) =
   Element n (fromList (listXMLAttributes x)) (listXMLNodes x)
 

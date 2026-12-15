@@ -1,6 +1,6 @@
 -- |
 -- Module      : Amazonka.Data.Text
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -82,13 +82,13 @@ instance FromText HTTP.StdMethod where
       Left err -> Left (BS8.unpack err)
       Right ok -> pure ok
 
-showText :: ToText a => a -> String
+showText :: (ToText a) => a -> String
 showText = Text.unpack . toText
 
 class ToText a where
   toText :: a -> Text
 
-instance ToText a => ToText (CI a) where
+instance (ToText a) => ToText (CI a) where
   toText = toText . CI.original
 
 instance ToText Text where
@@ -134,5 +134,5 @@ instance ToText Bool where
 shortText :: TextBuilder -> Text
 shortText = LText.toStrict . Build.toLazyTextWith 32
 
-toTextCI :: ToText a => a -> CI Text
+toTextCI :: (ToText a) => a -> CI Text
 toTextCI = CI.mk . toText

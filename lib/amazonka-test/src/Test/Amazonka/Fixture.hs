@@ -11,7 +11,7 @@
 
 -- |
 -- Module      : Test.Amazonka.Fixture
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -83,7 +83,7 @@ req n f e = testCase n $ do
 
 testResponse ::
   forall a.
-  AWSRequest a =>
+  (AWSRequest a) =>
   Service ->
   Proxy a ->
   ByteStringLazy ->
@@ -134,5 +134,5 @@ instance FromJSON Req where
       <*> pure (map (bimap (CI.mk . Text.encodeUtf8) Text.encodeUtf8) headers)
       <*> (o .:? "body" .!= mempty)
 
-sortKeys :: Ord a => [(a, b)] -> [(a, b)]
+sortKeys :: (Ord a) => [(a, b)] -> [(a, b)]
 sortKeys = List.sortBy (Ord.comparing fst)

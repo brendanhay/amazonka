@@ -10,7 +10,7 @@ author:        Brendan Hay
 maintainer:
   Brendan Hay <brendan.g.hay+amazonka@gmail.com>, Jack Kelly <jack@jackkelly.name>
 
-copyright:     Copyright (c) 2013-2023 Brendan Hay
+copyright:     Copyright (c) 2013-2027 Brendan Hay
 category:      AWS
 build-type:    Simple
 tested-with:   GHC ^>=9.6 || ^>=9.10 || ^>=9.14

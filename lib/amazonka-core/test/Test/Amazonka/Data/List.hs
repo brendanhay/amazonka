@@ -1,6 +1,6 @@
 -- |
 -- Module      : Test.Amazonka.Data.List
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -137,14 +137,14 @@ absent = Nothing
 data NonFlat a = NonFlat Text (Maybe [a])
   deriving stock (Eq, Show)
 
-instance ToQuery a => ToQuery (NonFlat a) where
+instance (ToQuery a) => ToQuery (NonFlat a) where
   toQuery (NonFlat n x) =
     mconcat
       [ "name" =: n,
         "itemSet" =: toQuery (toQueryList "item" <$> x)
       ]
 
-instance FromXML a => FromXML (NonFlat a) where
+instance (FromXML a) => FromXML (NonFlat a) where
   parseXML x =
     NonFlat
       <$> x .@ "name"
@@ -154,7 +154,7 @@ instance FromXML a => FromXML (NonFlat a) where
               >>= may (parseXMLList "item")
           )
 
-instance ToXML a => ToXML (NonFlat a) where
+instance (ToXML a) => ToXML (NonFlat a) where
   toXML (NonFlat n x) =
     mconcat
       [ "name" @= n,
@@ -164,20 +164,20 @@ instance ToXML a => ToXML (NonFlat a) where
 data Flat a = Flat Text (Maybe [a])
   deriving stock (Eq, Show)
 
-instance ToQuery a => ToQuery (Flat a) where
+instance (ToQuery a) => ToQuery (Flat a) where
   toQuery (Flat n x) =
     mconcat
       [ "name" =: n,
         toQuery (toQueryList "item" <$> x)
       ]
 
-instance FromXML a => FromXML (Flat a) where
+instance (FromXML a) => FromXML (Flat a) where
   parseXML x =
     Flat
       <$> x .@ "name"
       <*> may (parseXMLList "item") x
 
-instance ToXML a => ToXML (Flat a) where
+instance (ToXML a) => ToXML (Flat a) where
   toXML (Flat n x) =
     mconcat
       [ "name" @= n,

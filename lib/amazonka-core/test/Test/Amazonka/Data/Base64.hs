@@ -1,6 +1,6 @@
 -- |
 -- Module      : Test.Amazonka.Data.Base64
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -38,7 +38,7 @@ tests =
         ]
     ]
 
-encoded :: IsString a => a
+encoded :: (IsString a) => a
 encoded = "U2VkIHV0IHBlcnNwaWNpYXRpcyB1bmRlIG9tbmlzIGlzdGUgbmF0dXMgZXJyb3Igc2l0IHZvbHVwdGF0ZW0="
 
 decoded :: Base64

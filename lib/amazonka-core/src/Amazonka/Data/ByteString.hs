@@ -2,7 +2,7 @@
 
 -- |
 -- Module      : Amazonka.Data.ByteString
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -28,7 +28,7 @@ import qualified Data.Text.Encoding as Text
 import qualified Network.HTTP.Types as HTTP
 import qualified Numeric
 
-showBS :: ToByteString a => a -> String
+showBS :: (ToByteString a) => a -> String
 showBS = BS8.unpack . toBS
 
 stripBS :: ByteString -> ByteString
@@ -36,7 +36,7 @@ stripBS = BS8.dropWhile Char.isSpace . fst . BS8.spanEnd Char.isSpace
 
 class ToByteString a where
   toBS :: a -> ByteString
-  default toBS :: ToText a => a -> ByteString
+  default toBS :: (ToText a) => a -> ByteString
   toBS = Text.encodeUtf8 . toText
 
 instance ToByteString ByteString where
@@ -72,5 +72,5 @@ instance ToByteString HTTP.StdMethod where
 instance ToByteString UTCTime where
   toBS = BS8.pack . show
 
-instance ToByteString a => ToByteString (CI a) where
+instance (ToByteString a) => ToByteString (CI a) where
   toBS = toBS . CI.original

@@ -1,6 +1,6 @@
 -- |
 -- Module      : Amazonka.Data.Headers
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -28,13 +28,13 @@ import qualified Network.HTTP.Types as HTTP
 infixl 7 .#, .#?
 
 -- FIXME: This whole toText/fromText shit is just stupid.
-(.#) :: FromText a => ResponseHeaders -> HeaderName -> Either String a
+(.#) :: (FromText a) => ResponseHeaders -> HeaderName -> Either String a
 hs .# k = hs .#? k >>= note
   where
     note Nothing = Left (BS8.unpack $ "Unable to find header: " <> CI.original k)
     note (Just x) = Right x
 
-(.#?) :: FromText a => ResponseHeaders -> HeaderName -> Either String (Maybe a)
+(.#?) :: (FromText a) => ResponseHeaders -> HeaderName -> Either String (Maybe a)
 hs .#? k =
   maybe
     (Right Nothing)
@@ -43,7 +43,7 @@ hs .#? k =
 
 infixr 7 =#
 
-(=#) :: ToHeader a => HeaderName -> a -> [Header]
+(=#) :: (ToHeader a) => HeaderName -> a -> [Header]
 (=#) = toHeader
 
 hdr :: HeaderName -> ByteString -> [Header] -> [Header]
@@ -57,7 +57,7 @@ instance (ToByteString k, ToByteString v) => ToHeaders (HashMap k v) where
 
 class ToHeader a where
   toHeader :: HeaderName -> a -> [Header]
-  default toHeader :: ToText a => HeaderName -> a -> [Header]
+  default toHeader :: (ToText a) => HeaderName -> a -> [Header]
   toHeader k = toHeader k . toText
 
 instance ToHeader Int
@@ -72,10 +72,10 @@ instance ToHeader Text where
 instance ToHeader ByteString where
   toHeader k v = [(k, v)]
 
-instance ToText a => ToHeader (Maybe a) where
+instance (ToText a) => ToHeader (Maybe a) where
   toHeader k = maybe [] (toHeader k . toText)
 
-instance ToText a => ToHeader [a] where
+instance (ToText a) => ToHeader [a] where
   toHeader k vs = case vs of
     [] -> []
     _ -> toHeader k . Text.intercalate "," $ map toText vs
@@ -87,7 +87,7 @@ instance (ToByteString k, ToByteString v) => ToHeader (HashMap k v) where
       v = toBS
 
 parseHeadersMap ::
-  FromText a =>
+  (FromText a) =>
   ByteString ->
   ResponseHeaders ->
   Either String (HashMap Text a)

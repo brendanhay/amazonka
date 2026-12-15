@@ -1,6 +1,6 @@
 -- |
 -- Module      : Amazonka.Data.Log
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -111,10 +111,10 @@ instance ToLog EscapedPath where
 buildLines :: [ByteStringBuilder] -> ByteStringBuilder
 buildLines = mconcat . List.intersperse "\n"
 
-instance ToLog a => ToLog (CI a) where
+instance (ToLog a) => ToLog (CI a) where
   build = build . CI.foldedCase
 
-instance ToLog a => ToLog (Maybe a) where
+instance (ToLog a) => ToLog (Maybe a) where
   build Nothing = "Nothing"
   build (Just x) = "Just " <> build x
 

@@ -1,6 +1,6 @@
 -- |
 -- Module      : Amazonka.Request
--- Copyright   : (c) 2013-2023 Brendan Hay
+-- Copyright   : (c) 2013-2027 Brendan Hay
 -- License     : Mozilla Public License, v. 2.0.
 -- Maintainer  : Brendan Hay <brendan.g.hay+amazonka@gmail.com>
 -- Stability   : provisional
@@ -53,19 +53,19 @@ import Text.Regex.Posix
 
 type ToRequest a = (ToPath a, ToQuery a, ToHeaders a)
 
-head' :: ToRequest a => Service -> a -> Request a
+head' :: (ToRequest a) => Service -> a -> Request a
 head' s x = (get s x) {method = HEAD}
 
-delete :: ToRequest a => Service -> a -> Request a
+delete :: (ToRequest a) => Service -> a -> Request a
 delete s x = (get s x) {method = DELETE}
 
-get :: ToRequest a => Service -> a -> Request a
+get :: (ToRequest a) => Service -> a -> Request a
 get = defaultRequest
 
-post :: ToRequest a => Service -> a -> Request a
+post :: (ToRequest a) => Service -> a -> Request a
 post s x = (get s x) {method = POST}
 
-put :: ToRequest a => Service -> a -> Request a
+put :: (ToRequest a) => Service -> a -> Request a
 put s x = (get s x) {method = PUT}
 
 patchBody :: (ToRequest a, ToBody a) => Service -> a -> Request a
@@ -80,7 +80,7 @@ postXML s x = (putXML s x) {method = POST}
 postJSON :: (ToRequest a, ToJSON a) => Service -> a -> Request a
 postJSON s x = (putJSON s x) {method = POST}
 
-postQuery :: ToRequest a => Service -> a -> Request a
+postQuery :: (ToRequest a) => Service -> a -> Request a
 postQuery service x =
   Request
     { service,
@@ -103,7 +103,7 @@ putJSON s x = (put s x) {body = toBody (toJSON x)}
 putBody :: (ToRequest a, ToBody a) => Service -> a -> Request a
 putBody s x = (put s x) {body = toBody x}
 
-defaultRequest :: ToRequest a => Service -> a -> Request a
+defaultRequest :: (ToRequest a) => Service -> a -> Request a
 defaultRequest service x =
   Request
     { service,
